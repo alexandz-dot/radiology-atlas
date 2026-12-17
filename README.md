@@ -1,16 +1,25 @@
-# Atlas CT · 1.0 preview
+# Atlas CT · 1.1 · Grupuri anatomice
 
 ## Pornire
 
-Porniți din directorul extras un server local cu `python -m http.server 8248 --bind 127.0.0.1` și deschideți http://127.0.0.1:8248/. Folosiți un browser actual cu DecompressionStream. Pentru un site static păstrați structura directoarelor. Versiunea separată Atlas-CT-s1380.html include toate imaginile s1380 și se deschide fără server. În acel fișier, legătura spre modulele 3D necesită internet.
+Porniți din directorul extras un server local cu `python -m http.server 8248 --bind 127.0.0.1` și deschideți http://127.0.0.1:8248/. Folosiți un browser actual cu DecompressionStream. Pentru un site static păstrați structura directoarelor.
+
+## Grupuri anatomice
+
+- La deschidere este selectat grupul „Plămâni și trahee”. Cele 17 grupuri sunt organizate pe regiuni. Numele grupului deschide o secțiune reprezentativă și setează fereastra. Plus adaugă un grup fără a schimba poziția. Bifa îl elimină. Structurile comune rămân vizibile dacă sunt incluse și în alt grup activ.
+- În „Structuri” folosiți + pentru a personaliza selecția. Alegeți un nume pentru localizare. Căutarea include toate regiunile. „În secțiune” folosește secțiunea axială curentă.
+- Steaua salvează grupul, poziția și fereastra în browserul folosit. Lista „Salvate” permite revenirea și ștergerea. Nu introduceți date personale în numele grupurilor.
+- Banda colorată de sub glisor aproximează intervalul axial al structurii sau selecției. Butonul cu pin revine la reper. Pe telefon, grupurile din regiunea curentă sunt accesibile și prin glisarea orizontală a listei de sub planuri, dacă înălțimea ecranului permite.
+- „Etichete” activează denumirile structurilor vizibile, prioritizând selecția. „Contur” păstrează doar marginile măștilor. Comutatorul de deplasare apare după mărire. Pe desktop tasta / deschide căutarea, iar Space ținut apăsat ascunde temporar măștile.
+- Miniaturile sunt proiecții ilustrative ale măștilor cazului s1380. Grupurile sunt selecții educaționale, fără pretenția de a cuprinde toate structurile unei regiuni.
 
 ## Explorare
 
 - Selectați Cap, Gât, Torace, Abdomen sau Pelvis. Limitele sunt repere de navigare aproximative.
 - Derulați cu rotița sau prin glisare verticală. Selectați o structură din imagine sau căutați după nume în română sau engleză. Comanda / deschide căutarea. Lista „În secțiune” folosește secțiunea axială curentă.
-- „Izolează” limitează suprapunerea la masca selectată. „Doar CT” ascunde măștile. „Reper” indică punctul sincronizat. Mărirea este centrată pe punctul selectat. ↺ readuce regiunea la poziția inițială.
+- „Izolează” limitează suprapunerea la masca selectată. „Doar CT” ascunde măștile. „Reper” indică punctul sincronizat. Mărirea este centrată pe punctul selectat. Resetarea readuce regiunea la poziția inițială.
 - Fereastra cerebrală folosește opțional media a trei secțiuni axiale adiacente, dacă sunt disponibile. HU reprezintă voxelul central. Ferestrele și interpolarea de afișare nu modifică valorile stocate.
-- „3D și module” deschide alt caz, s0050. Folosiți legătura s1380 pentru revenire. Modulele hepatice, pulmonare și ganglionare nu sunt înregistrate pe s1380.
+- „Module 3D” deschide alt caz, s0050. Folosiți legătura s1380 pentru revenire. Modulele hepatice, pulmonare și ganglionare nu sunt înregistrate pe s1380.
 
 ## Date și limite
 
