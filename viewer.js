@@ -225,7 +225,7 @@ function decorate(){
   for(const id of chosen){const b=button($('members'),'',()=>locate(id));b.innerHTML='<i style="background:'+color(id)+'"></i>'+nameOf(id)}
  }
  $('done').textContent=t('Înapoi la CT','Back to CT')
- if(!compact||side.classList.contains('open'))list()
+ if(!inGuide()&&(!compact||side.classList.contains('open')))list()
 }
 function wording(){
  $('lens').innerHTML=icon('search')
@@ -234,7 +234,7 @@ function wording(){
  $('classic').innerHTML=icon('cube')+t('Module 3D','3D modules')
  $('fade').firstChild.textContent=t('Opacitate','Opacity')
  q.placeholder=t('Caută grupuri sau structuri','Search groups or structures')
- $('guide').textContent=t('Banda de sub glisor indică intervalul axial aproximativ al selecției. Butonul cu pin te readuce la reper. Apasă pe numele unui grup pentru a merge la secțiunea recomandată. Cu + combini grupuri sau structuri pe aceeași imagine. Steaua salvează selecția în browser. Apasă pe un punct din CT pentru identificare. Ține apăsat Space pentru CT simplu. ','The band under the slider shows the approximate axial range of the selection. The pin returns to the landmark. Choose a group to jump to its representative slice. Use + to combine groups or structures. Star saves the selection in this browser. Click the scan to identify a structure. Hold Space for CT only. ')+$('guide').textContent
+ $('guide').textContent=t('Raport urmărește secțiunile unui exercițiu de interpretare. Bifează doar ce ai parcurs. Limfatic deschide secțiuni orientative, nu identifică ganglioni și nu stabilește stadii. Abrevierile abdominale sunt locale. Reperele cervicale folosesc consensul Grégoire 2013, iar numerele toracice folosesc harta IASLC. Page Up și Page Down schimbă pasul. Notele nu sunt trimise pe server. ', 'Report guides a reading exercise. Mark only what you reviewed. Lymphatics offers reference slices without detecting nodes or staging. Abdominal codes are local. Neck levels follow Grégoire 2013 and thoracic station numbers follow IASLC. Page Up and Page Down change steps. Notes stay in this tab. ')+t('Banda de sub glisor indică intervalul axial aproximativ al selecției. Butonul cu pin te readuce la reper. Apasă pe numele unui grup pentru a merge la secțiunea recomandată. Cu + combini grupuri sau structuri pe aceeași imagine. Steaua salvează selecția în browser. Apasă pe un punct din CT pentru identificare. Ține apăsat Space pentru CT simplu. ','The band under the slider shows the approximate axial range of the selection. The pin returns to the landmark. Choose a group to jump to its representative slice. Use + to combine groups or structures. Star saves the selection in this browser. Click the scan to identify a structure. Hold Space for CT only. ')+$('guide').textContent
 }
 
 let dragging=false,dragTimer;function dragTick(){dragging=true;clearTimeout(dragTimer);dragTimer=setTimeout(()=>{dragging=false;schedule()},125)}
@@ -416,7 +416,7 @@ document.onkeydown=e=>{
 }
 mobile.onchange=()=>{closeList();layout();refresh()}
 let beforeSpace
-document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!e.target.matches('input,button,select')&&!$('edit').open&&!$('help').open){e.preventDefault();beforeSpace=mode;mode=0;refresh()}})
+document.addEventListener('keydown',e=>{if(!document.querySelector('dialog[open]')&&e.code==='Space'&&!e.repeat&&!e.target.matches('input,button,select')&&!$('edit').open&&!$('help').open){e.preventDefault();beforeSpace=mode;mode=0;refresh()}})
 function restoreSpace(){if(beforeSpace!==undefined){mode=beforeSpace;beforeSpace=undefined;refresh()}}
 document.addEventListener('keyup',e=>{if(e.code==='Space')restoreSpace()});window.addEventListener('blur',restoreSpace)
 function progress(){$('status').textContent=loaded===34?'s1380 · 16 bit · HU':t('Încărcare ','Loading ')+Math.round(loaded/34*100)+'%'}
@@ -445,4 +445,321 @@ async function load(){
  if(loaded<34){$('retry').hidden=false;$('status').textContent=t('Date incomplete','Incomplete data')}
 }
 $('retry').onclick=load
-layout();translate();setGroup(0);load()
+const chapterNames=[
+ ['Context','Context'],['Cap și gât','Head & neck'],['Torace','Chest'],['Abdomen','Abdomen'],['Pelvis','Pelvis'],['Oase și părți moi','Bones & soft tissues'],['Sinteză','Summary']
+]
+const nodeNames=[['Cap și gât','Head & neck'],['Supradiafragmatic','Above diaphragm'],['Subdiafragmatic','Below diaphragm'],['Drenaj limfatic','Lymphatic drainage']]
+const W12=(text)=>text.split('|').map(v=>v.trim())
+function rows12(text,nodal){
+ return text.trim().split('\n').map((line,i)=>{
+  const [chapter,code,title,en,z,windowNo,masks,roHint,enHint]=W12(line)
+  return {id:(nodal?'n':'r')+i,i,nodal,chapter:+chapter,code,title:[title,en],z:+z,w:+windowNo,ids:masks?masks.split(',').map(Number):[],hint:[roHint,enHint]}
+ })
+}
+const reports=rows12(`
+0||Indicație clinică|Clinical question|235|2|10,11,12,13,14,16|Ce întrebare trebuie să clarifice examinarea? Notează contextul cunoscut și limitele datelor disponibile.|What question should the study address? Record the available history and its limitations.
+0||Tehnică și limite|Technique & limitations|235|2|10,11,12,13,14,16|CT educațional reorientat, voxeli de 1,5 mm. Protocolul de contrast nu este confirmat. Menționează artefactele și acoperirea.|Reoriented teaching CT with 1.5 mm voxels. Contrast protocol unconfirmed. Describe coverage and artefacts.
+0||Comparație|Comparison|235|2|10,11,12,13,14,16|Precizează data și sursa comparației dacă există. Cazul din Module 3D aparține altei persoane.|Specify date and source if available. The 3D modules show a different person.
+1||Encefal și spații LCR|Brain & CSF spaces|54|0|90|Parenchim, ventriculi, spații extraaxiale și linie mediană. Detaliul cerebral este limitat pe acest CT de corp.|Review parenchyma, ventricles, extra-axial spaces and midline. Brain detail is limited on this body CT.
+1||Craniu și masiv facial|Skull & face|83|3|91|Calotă, bază de craniu, sinusuri, mastoide și orbite. Regiunea facială este parțial estompată.|Review vault, skull base, sinuses, mastoids and orbits. Facial detail is partly obscured.
+1||Faringe și glande salivare|Pharynx & salivary glands|122|1|91,79|Compară bilateral spațiile profunde, conturul faringelui și lojile parotidiene și submandibulare.|Compare deep neck spaces, pharyngeal contours and parotid and submandibular beds.
+1||Laringe, tiroidă și vase|Larynx, thyroid & vessels|170|1|17,16,57,58,15|Urmărește coloana aerică, tiroida, axele vasculare și părțile moi până la intrarea în torace.|Track the airway, thyroid, vessels and soft tissues to the thoracic inlet.
+1|L0|Ganglioni cervico-faciali|Head & neck nodes|148|1|79,91|Examinează bilateral lanțurile cervicale și grupele profunde. Deschide nivelurile pentru repere separate.|Review cervical chains and deep groups on both sides. Open levels for individual landmarks.
+2||Plămâni și căi aeriene|Lungs & airways|235|2|10,11,12,13,14,16|Parcurge lobii de la apexuri la baze. Urmărește traheea și bronhiile până la periferia vizibilă.|Review each lobe from apices to bases. Follow trachea and bronchi as far as visible.
+2||Pleure și diafragm|Pleura & diaphragm|282|2|11,14,5|Compară pleurele, scizurile, recesurile costofrenice și cupolele diafragmatice.|Compare pleura, fissures, costophrenic recesses and diaphragmatic domes.
+2||Mediastin și hiluri|Mediastinum & hila|232|1|15,16,52,62,53|Spații mediastinale, esofag și raporturile bronhovasculare ale hilurilor.|Review mediastinal spaces, oesophagus and hilar bronchovascular relationships.
+2||Cord și vase mari|Heart & great vessels|251|1|51,52,53,61,62,63|Cord, pericard, aortă, vase pulmonare și vene cave, în limitele fazei disponibile.|Review heart, pericardium, aorta, pulmonary vessels and venae cavae within acquisition limits.
+2||Perete toracic și axile|Chest wall & axillae|208|1|71,72,116|Compară axilele, țesutul mamar inclus și peretele toracic de ambele părți.|Compare axillae, included breast tissue and chest wall on both sides.
+2|L1|Ganglioni supradiafragmatici|Supradiaphragmatic nodes|235|1|16,52,15|Stații mediastinale și hilare, regiuni supraclaviculare, axile și lanțuri mamare interne.|Review mediastinal and hilar stations, supraclavicular regions, axillae and internal mammary chains.
+3||Ficat și căi biliare|Liver & biliary tract|333|1|5,64,63|Parenchim hepatic, vase portale, loja colecistică și căi biliare. Vizibilitatea măștilor este incompletă.|Review liver, portal vessels, gallbladder fossa and bile ducts. Masks are incomplete.
+3||Pancreas și splină|Pancreas & spleen|319|1|7,1,19,64|Cap, corp și coadă pancreatică, regiune peripancreatică, splină și hil splenic.|Review head, body and tail of pancreas, peripancreatic tissues, spleen and splenic hilum.
+3||Rinichi și suprarenale|Kidneys & adrenals|322|1|2,3,8,9|Compară suprarenalele și rinichii. Urmărește sistemele colectoare și ureterele în limita vizibilității.|Compare adrenals and kidneys. Follow collecting systems and ureters where visible.
+3||Tub digestiv și peritoneu|Bowel & peritoneum|352|1|6,18,19,20|Stomac, duoden, anse, colon, mezenter și spații peritoneale. Urmărește continuitatea pe secțiuni succesive.|Review stomach, duodenum, bowel, colon, mesentery and peritoneal spaces on consecutive slices.
+3||Retroperitoneu și vase|Retroperitoneum & vessels|360|1|52,63,88,89|Urmărește aorta, vena cavă inferioară, ramurile vizibile și spațiile retroperitoneale.|Follow the aorta, inferior vena cava, visible branches and retroperitoneal spaces.
+3|L2|Ganglioni abdominali|Abdominal nodes|335|1|52,63,64|Examinează lanțurile din jurul trunchiului celiac, hilurilor, mezenterului și vaselor retroperitoneale.|Review the coeliac, hilar, mesenteric and retroperitoneal chains.
+4||Vezică și organe pelvine|Bladder & pelvic organs|474|1|21,65,66|Vezică, organe genitale interne vizibile, rect, grăsime perirectală și spații pelvine.|Review bladder, visible reproductive organs, rectum, perirectal fat and pelvic spaces.
+4|L2p|Ganglioni pelvini și inghinali|Pelvic & inguinal nodes|440|1|65,66,67,68|Parcurge bilateral lanțurile iliace, obturatorii, presacrate și inghinale.|Review iliac, obturator, presacral and inguinal groups on both sides.
+5||Coloană și canal vertebral|Spine & spinal canal|340|3|26,27,28,29,30,31,32,33,79|Verifică aliniamentul și corpii vertebrali în plan sagital, apoi elementele posterioare pe axial.|Check alignment and vertebral bodies on sagittal views, then posterior elements on axial views.
+5||Schelet și părți moi|Skeleton & soft tissues|468|3|25,75,76,77,78|Parcurge oasele incluse în câmp, apoi schimbă fereastra pentru mușchi și țesut subcutanat.|Review included bones, then switch windows for muscle and subcutaneous tissues.
+6||Concluzii|Impression|235|1||Răspunde întrebării clinice, ordonează constatările după relevanță și precizează incertitudinile. Nu se generează concluzii automat.|Address the clinical question, prioritise findings and state uncertainty. No automated impression.
+`,false)
+const nodes=rows12(`
+0|Ia|Submentonieri|Submental|148|1|91|Între pântecele anterioare ale digastricilor, sub planșeul bucal. Urmărește linia mediană spre hioid.|Between anterior digastric bellies below the mouth floor. Follow the midline to the hyoid.
+0|Ib|Submandibulari|Submandibular|141|1|91|De-a lungul feței interne a mandibulei, în jurul glandelor submandibulare. Compară ambele părți.|Along the inner mandible around the submandibular glands. Compare both sides.
+0|II|Jugulari superiori|Upper jugular|122|1|91,79|De la baza craniului la hioid. Pentru IIa și IIb folosește reperul imagistic al marginii posterioare a jugularei interne.|Skull base to hyoid. For IIa and IIb use the imaging landmark of the posterior internal jugular margin.
+0|III|Jugulari mijlocii|Middle jugular|155|1|57,79|Urmărește jugulara internă între marginile inferioare ale hioidului și cricoidului.|Follow the internal jugular between the inferior borders of hyoid and cricoid.
+0|IV|Jugulari inferiori|Lower jugular|170|1|57,58,17|Sub cricoid, urmărește lanțul jugular inferior spre regiunea supraclaviculară medială. Precizează partea.|Below the cricoid, follow the lower jugular chain towards the medial supraclavicular region. Specify side.
+0|V|Triunghi posterior|Posterior triangle|155|1|79|Între sternocleidomastoidian și trapez. Parcurge regiunile superioară, inferioară și supraclaviculară laterală.|Between sternocleidomastoid and trapezius. Review upper, lower and lateral supraclavicular regions.
+0|VI|Compartiment anterior|Anterior compartment|170|1|16,17,57,58|Caută reperele prelaringiene, pretraheale și paratraheale între axele carotidiene.|Review prelaryngeal, pretracheal and paratracheal spaces between carotid axes.
+0|VIIa|Retrofaringieni|Retropharyngeal|110|1|79,91|Posterior de faringe și anterior de musculatura prevertebrală. Compară spațiile laterale.|Behind the pharynx and in front of prevertebral muscles. Compare lateral spaces.
+0|VIIb|Retrostilieni|Retrostyloid|110|1|91|Urmărește spațiul vascular profund posterior de procesul stiloid, spre baza craniului.|Follow the deep vascular space posterior to the styloid process towards the skull base.
+0|VIII|Parotidieni|Parotid|122|1|91|Parcurge regiunile preauriculare, intra- și periparotidiene până la polul inferior.|Review preauricular, intraparotid and periparotid regions down to the lower pole.
+0|IX|Faciali|Facial|110|1|91|Urmărește obrazul și vasele faciale vizibile. Detaliile superficiale sunt limitate de estompare.|Follow the cheek and visible facial vessels. Surface detail is limited by blurring.
+0|X|Retroauriculari și occipitali|Retroauricular & occipital|110|1|91|Compară țesuturile din spatele urechilor și regiunea occipitală superficială.|Compare soft tissues behind the ears and the superficial occipital region.
+1|1|Cervicali inferiori și supraclaviculari|Low cervical & supraclavicular|178|1|16,55,56,57,58|IASLC. De la marginea inferioară a cricoidului spre clavicule și marginea superioară a manubriului. Nu confunda cu nivelul cervical I.|IASLC. Lower cricoid to clavicles and upper manubrium. Distinct from cervical level I.
+1|2R/L|Paratraheali superiori|Upper paratracheal|190|1|16,15,58|Urmărește ambele laturi ale traheei. Pentru stațiile 2 și 4, limita R/L este marginea stângă a traheei.|Review both sides of trachea. For stations 2 and 4 the R/L boundary is the left tracheal margin.
+1|3A|Prevasculari|Prevascular|202|1|54,59,60,52|Posterior de stern și anterior de vasele mari. Urmărește spațiul până la carină.|Behind sternum and in front of great vessels. Follow this space to the carina.
+1|3P|Retrotraheali|Retrotracheal|196|1|16,15|Posterior de peretele traheal, de la intrarea toracică până la carină.|Behind the tracheal wall, from the thoracic inlet to the carina.
+1|4R|Paratraheali inferiori drepți|Right lower paratracheal|215|1|16,62,52|De la intersecția venei brahiocefalice stângi cu traheea până la marginea inferioară a arcului azygos.|From the left brachiocephalic vein crossing the trachea to the lower edge of the azygos arch.
+1|4L|Paratraheali inferiori stângi|Left lower paratracheal|220|1|16,52|La stânga traheei, medial de ligamentul arterial, între arcul aortic și artera pulmonară stângă.|Left of trachea, medial to the ligamentum arteriosum, between aortic arch and left pulmonary artery.
+1|5|Fereastră aortopulmonară|Subaortic window|225|1|52,16|Sub arc, lateral de ligamentul arterial, deasupra arterei pulmonare stângi. Ligamentul poate fi greu vizibil.|Below the arch, lateral to the ligamentum arteriosum and above the left pulmonary artery. The ligament may be indistinct.
+1|6|Paraaortici toracici|Thoracic para-aortic|215|1|52|Anterior și lateral de aorta ascendentă și arc, între limitele superioară și inferioară ale arcului.|Anterior and lateral to ascending aorta and arch between the upper and lower arch margins.
+1|7|Subcarinali|Subcarinal|240|1|15,52,53|Sub bifurcația traheei, între marginile mediale ale bronhiilor principale. Verifică și planul coronal.|Below the carina, between medial borders of main bronchi. Check the coronal plane.
+1|8|Paraesofagieni|Para-oesophageal|275|1|15,52|De-a lungul esofagului, sub teritoriul subcarinal, spre diafragm.|Along the oesophagus below the subcarinal territory towards the diaphragm.
+1|9|Ligament pulmonar|Pulmonary ligament|282|1|15,52|Sub venele pulmonare inferioare, în ligamentul pulmonar, până la diafragm.|Below the inferior pulmonary veins within the pulmonary ligament down to the diaphragm.
+1|10|Hilari|Hilar|240|1|53,52|Urmărește bronhiile principale și vasele hilare imediat adiacente, bilateral.|Review main bronchi and immediately adjacent hilar vessels bilaterally.
+1|11|Interlobari|Interlobar|246|2|53|Între originile bronhiilor lobare. Compară ramificațiile dreapta și stânga.|Between the origins of lobar bronchi. Compare right and left branching.
+1|12–14|Intrapulmonari|Intrapulmonary|258|2|10,11,12,13,14|Urmărește bronhiile lobare, segmentare și subsegmentare. Detaliul periferic este limitat.|Follow lobar, segmental and subsegmental bronchi. Peripheral detail is limited.
+1|AX|Axilari|Axillary|196|1|71,72|Compară axilele. Raportează poziția față de pectoralul mic, lateral, posterior sau medial.|Compare axillae. Describe position relative to pectoralis minor, lateral, posterior or medial.
+1|IM|Mamari interni|Internal mammary|220|1|116|Urmărește vasele toracice interne parasternal, bilateral. Grup extramediastinal, fără cod IASLC aici.|Follow internal thoracic vessels on both sides of sternum. No IASLC code assigned here.
+2|RC|Retrocrurali|Retrocrural|305|1|52,63|La tranziția toracoabdominală, posterior de pilierii diafragmatici, în jurul hiatusului aortic.|At the thoracoabdominal junction behind the diaphragmatic crura around the aortic hiatus.
+2|CE|Celiaci și perigastrici|Coeliac & perigastric|318|1|6,52,64|Identifică originea trunchiului celiac și urmărește ramurile gastrice, hepatice și splenice.|Identify the coeliac origin and follow gastric, hepatic and splenic branches.
+2|HP|Hil hepatic și pedicul portal|Porta hepatis & portal pedicle|328|1|5,64|De la hilul hepatic urmărește ligamentul hepatoduodenal și vena portă spre pancreas.|Follow the hepatoduodenal ligament and portal vein from the liver hilum towards the pancreas.
+2|PS|Peripancreatici și splenici|Peripancreatic & splenic|319|1|1,7,64|Verifică marginile pancreasului, vasele splenice și hilul splenic.|Review pancreatic margins, splenic vessels and splenic hilum.
+2|PA|Paraaortici și paracavali|Para-aortic & paracaval|342|1|52,63|Separă grupele lateroaortice, interaortocave și paracave. Precizează raportul cu vasele renale.|Distinguish lateral aortic, interaortocaval and paracaval groups. Describe relation to renal vessels.
+2|ME|Mezenterici|Mesenteric|360|1|18,20,52|De la rădăcina mezenterului urmărește pediculii vasculari spre ansele intestinale.|Follow vascular pedicles from the mesenteric root towards bowel loops.
+2|IC|Iliaci comuni|Common iliac|394|1|65,66,67,68|De la bifurcația aortei până la diviziunea arterelor iliace comune. Compară cele două părți.|From aortic bifurcation to division of the common iliac arteries. Compare both sides.
+2|IE|Iliaci externi|External iliac|440|1|65,66,67,68|Urmărește vasele iliace externe de-a lungul peretelui pelvin până la ligamentul inghinal.|Follow external iliac vessels on the pelvic sidewall to the inguinal ligament.
+2|II|Iliaci interni|Internal iliac|433|1|65,66,67,68|Urmărește ramurile iliace interne în profunzimea pelvisului. Măștile vaselor sunt parțiale.|Follow internal iliac branches into the deep pelvis. Vessel masks are partial.
+2|OB|Obturatori|Obturator|458|1|77,78|Examinează fosa obturatorie de-a lungul peretelui lateral al pelvisului, profund de vasele iliace externe.|Review the obturator fossa on the pelvic sidewall deep to the external iliac vessels.
+2|PR|Presacrați și mezorectali|Presacral & mesorectal|449|1|25|Diferențiază spațiul anterior de sacru de grăsimea mezorectală din jurul rectului.|Distinguish the space anterior to sacrum from mesorectal fat around the rectum.
+2|IN|Inghinali|Inguinal|489|1|75,76|Sub ligamentul inghinal, compară țesutul subcutanat și regiunea profundă medial de vena femurală.|Below the inguinal ligament compare subcutaneous tissues and the deep region medial to the femoral vein.
+3|A|Drenaj cervico-facial|Head & neck drainage|141|1|91|Exemplu de traseu din planșeul bucal spre grupele submentoniere sau submandibulare, apoi jugulare profunde. Există variante și drenaj bilateral.|Example from the floor of mouth via submental or submandibular groups to deep cervical nodes. Routes may vary or cross sides.
+3|B|Drenaj pulmonar|Pulmonary drainage|240|1|53,15|Traseu orientativ din grupele intrapulmonare spre hil și apoi mediastin. Nu presupune o succesiune obligatorie.|Typical drainage from intrapulmonary groups to hilum and mediastinum. This is not a mandatory sequence.
+3|C|Trunchiuri lombare și intestinale|Lumbar & intestinal trunks|335|1|52,63|Urmărește regiunea prevertebrală abdominală superioară. Confluența poate forma cisterna chilului, cu anatomie variabilă.|Review the upper abdominal prevertebral region. Confluence may form a variable cisterna chyli.
+3|D|Canal toracic|Thoracic duct|275|1|15,52|De la hiatusul aortic, urmărește mediastinul posterior, apoi ascensiunea spre unghiul venos stâng. Canalul nu este segmentat.|From the aortic hiatus follow the posterior mediastinum and ascent to the left venous angle. The duct is not segmented.
+3|E|Unghiuri venoase|Venous angles|185|1|55,56,57,58|Limfa din jumătatea dreaptă a capului, gâtului și toracelui și din membrul superior drept ajunge de regulă la unghiul venos drept. Canalul toracic se termină de obicei la stânga.|The right head, neck, thorax and upper limb generally drain to the right venous angle. The thoracic duct usually ends on the left.
+`,true)
+
+const el12=(tag,id,parent,txt='')=>{let e=document.createElement(tag);if(id)e.id=id;e.textContent=txt;parent.append(e);return e}
+const head12=document.querySelector('header'),modes=el12('nav','workModes',head12)
+head12.insertBefore(modes,$('regions'))
+const reviewBtn=el12('button','reviewBtn',head12.lastElementChild)
+reviewBtn.parentNode.prepend(reviewBtn)
+const pane=el12('div','navigator',side);side.prepend(pane)
+const progress12=el12('div','runProgress',pane),find12=el12('input','filter12',pane),lanes=el12('div','lanes',pane),index12=el12('div','routeList',pane)
+find12.type='search';find12.autocomplete='off'
+const work=el12('div','work',$('viewer'));$('viewer').insertBefore(work,$('images'))
+const hint12=el12('div','hint12',work),runbar=el12('div','runbar',work)
+const editor=el12('dialog','editor',document.body),preview=el12('dialog','preview',document.body)
+const ctx12={report:0,lymph:0,kind:'report',lane:0,checks:new Set(),records:[],linked:null,notes:null}
+const txt12=a=>a[lang.selectedIndex],inGuide=()=>ctx12.kind!=='atlas',lymph=()=>ctx12.kind==='lymph'
+const rows=()=>lymph()?nodes:reports,here=()=>rows()[ctx12[ctx12.kind]],allRows=[...reports,...nodes]
+const getRegion=r=>txt12((r.nodal?nodeNames:chapterNames)[r.chapter])
+const title12=r=>(r.nodal&&r.chapter<2?r.code+' · ':'')+txt12(r.title)
+const tally=r=>ctx12.records.filter(n=>n.id===r.id)
+const linkSection=r=>r.code==='L2p'?nodes.find(n=>n.code==='IC'):nodes.find(n=>n.chapter===Number(r.code[1]))
+const a11={report:'M6 3h12v18H6zM9 8h6M9 12h6M9 16h4',lymph:'M6 4a2 2 0 1 1-4 0 2 2 0 0 1 4 0M22 4a2 2 0 1 1-4 0 2 2 0 0 1 4 0M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0M14 20a2 2 0 1 1-4 0 2 2 0 0 1 4 0M6 6l4 4m4 0 4-4m-6 9v3',atlas:icons.group,pencil:'M4 16L16 4l4 4L8 20H4zM14 6l4 4',prev:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',arrow:'M3 12h17m-6-6 6 6-6 6',download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',page:'M8 3h10v14H8zM5 7H3v14h11v-2'}
+Object.assign(icons,a11)
+const add12=(parent,k,text,fn,short=false)=>{const b=button(parent,'',fn);tool(b,k,text,short);return b}
+function scope12(){
+ document.body.dataset.workspace=ctx12.kind
+ if(inGuide()){$('shade').classList.remove('show');side.classList.remove('open')}
+}
+function setMode(kind){
+ document.body.classList.remove('full');closeList();ctx12.kind=kind;scope12()
+ if(kind==='atlas'){$('edu').textContent=t('Atlas educațional','Educational atlas');find12.value='';showTags=true;setGroup(0);paint12();return}
+ ctx12.linked=null;visit(here())
+}
+function visit(r,restore=null){
+ closeList();clearGroups();q.value='';find12.value=''
+ ctx12.kind=r.nodal?'lymph':'report';ctx12[ctx12.kind]=r.i;ctx12.lane=r.chapter
+ if(!r.nodal)ctx12.linked=null
+ scope12();axis=0;zoom=1;outline=false;showTags=!r.nodal&&r.chapter!==0;lines=false
+ chosen=new Set(r.ids);mode=r.ids.length?1:0
+ const z=r.z
+ xyz=[144,z<102?100:z<150?82:z<190?108:z<290?115:119,z]
+ win.selectedIndex=r.w
+ if(restore){xyz=restore.pos.slice();axis=restore.axis;win.selectedIndex=restore.win;lines=true}
+ paint12();refresh()
+ const active=index12.querySelector('.current')
+ if(active&&!mobile.matches)active.scrollIntoView({block:'nearest'})
+}
+function setChecked(r){
+ if(ctx12.checks.has(r.id))ctx12.checks.delete(r.id);else ctx12.checks.add(r.id)
+ paint12()
+}
+function sheet12(){
+ document.body.classList.remove('full');side.classList.add('open');$('shade').classList.add('show');$('viewer').inert=mobile.matches
+ index12.querySelector('.current')?.scrollIntoView({block:'nearest'})
+}
+function fromReport(r){
+ ctx12.linked=r.i;visit(linkSection(r))
+}
+function backToReport(){visit(reports[ctx12.linked??ctx12.report])}
+function sectionCode(n){
+ if(!n||n.chapter===3)return null
+ return n.chapter===2&&n.i>=nodes.find(x=>x.code==='IC').i?'L2p':'L'+n.chapter
+}
+function linkedEnd(){
+ return lymph()&&ctx12.linked!==null&&sectionCode(here())===reports[ctx12.linked].code&&sectionCode(nodes[here().i+1])!==sectionCode(here())
+}
+function advance12(delta){if(delta>0&&linkedEnd()){backToReport();return}let r=rows()[here().i+delta];if(r)visit(r);else if(delta>0)lymph()?backToReport():openReview()}
+function drawRoute(){
+ const old=index12.scrollTop;index12.replaceChildren()
+ const query=norm(find12.value.trim())
+ let last=-1
+ for(const r of rows()){
+  if(lymph()&&!query&&r.chapter!==ctx12.lane)continue
+  if(query&&!norm([...r.title,...r.hint,r.code,getRegion(r)].join(' ')).includes(query))continue
+  if(r.chapter!==last){
+   const h=el12('h3','',index12,getRegion(r));last=r.chapter
+   const tmp=rows().filter(x=>x.chapter===r.chapter)
+   el12('span','',h,tmp.filter(x=>ctx12.checks.has(x.id)).length+' / '+tmp.length)
+  }
+  let item=el12('div','',index12);item.className='routeItem'+(r===here()?' current':'')
+  let b=button(item,'',()=>visit(r))
+  const id=r.nodal?r.code:String(r.i+1).padStart(2,'0')
+  el12('span','',b,id).className='code12';el12('span','',b,txt12(r.title))
+  const notes=tally(r).length+(!r.nodal&&r.code?nodes.filter(n=>sectionCode(n)===r.code).reduce((a,n)=>a+tally(n).length,0):0)
+  if(notes)el12('em','',b,'· '+notes).title=t('Cu note','With notes')
+  let done=ctx12.checks.has(r.id),check=button(item,'',()=>setChecked(r))
+  check.className='tick';check.setAttribute('aria-pressed',done)
+  check.title=(done?t('Debifează ','Uncheck '):t('Marchează parcurs ','Mark reviewed '))+txt12(r.title);check.setAttribute('aria-label',check.title)
+  if(done)check.innerHTML=icon('check',15)
+ }
+ if(!index12.children.length)el12('p','',index12,t('Niciun rezultat','No matches'))
+ index12.scrollTop=query?0:old
+}
+function paint12(){
+ modes.replaceChildren()
+ for(const [kind,text] of [['report',t('Raport','Report')],['lymph',t('Limfatic','Lymphatics')],['atlas',t('Atlas','Atlas')]]){
+  const b=add12(modes,kind,text,()=>setMode(kind));b.dataset.kind=kind;mark(b,ctx12.kind===kind)
+ }
+ tool(reviewBtn,'page',t('Schiță','Draft')+' · '+ctx12.records.length)
+ if(!inGuide())return
+ const r=here(),total=rows().length,n=rows().filter(x=>ctx12.checks.has(x.id)).length
+ progress12.replaceChildren()
+ el12('strong','',progress12,lymph()?t('Sistem limfatic','Lymphatic system'):t('Raport pe secțiuni','Report outline'))
+ el12('span','',progress12,n+' / '+total)
+ const track=el12('progress','',progress12);track.max=total;track.value=n
+ find12.placeholder=lymph()?t('Caută nivel, stație sau reper','Find level, station or landmark'):t('Caută o secțiune','Search report sections')
+ lanes.replaceChildren();lanes.hidden=!lymph()
+ if(lymph()){
+  nodeNames.forEach((name,j)=>{
+   const b=button(lanes,txt12(name),()=>{visit(nodes.find(x=>x.chapter===j));if(mobile.matches)sheet12()});mark(b,j===ctx12.lane)
+  })
+  el12('small','',lanes,t('Repere didactice. Ganglionii și ductele nu sunt segmentate.','Teaching landmarks. Nodes and ducts are not segmented.'))
+ }
+ drawRoute()
+ hint12.replaceChildren();runbar.replaceChildren()
+ el12('span','',hint12,txt12(r.hint))
+ if(!r.nodal&&r.code) add12(hint12,'lymph',t('Vezi grupele','View groups'),()=>fromReport(r))
+ if(r.nodal&&ctx12.linked!==null)add12(hint12,'report',t('Înapoi la raport','Back to report'),backToReport)
+ const prior=add12(runbar,'prev',t('Anterior','Previous'),()=>advance12(-1),true);prior.disabled=r.i===0
+ const tick=add12(runbar,'check',ctx12.checks.has(r.id)?t('Parcurs','Reviewed'):t('Bifează','Check'),()=>setChecked(r));mark(tick,ctx12.checks.has(r.id));tick.id='checkStep'
+ const count=tally(r).length
+ const memo=add12(runbar,'pencil',t('Notă','Note')+(count?' · '+count:''),()=>openNote(r));memo.id='memo'
+ const next=add12(runbar,'next',(r.i===total-1||linkedEnd())?(lymph()?t('Raport','Report'):t('Schiță','Draft')):t('Înainte','Next'),()=>advance12(1));next.id='advance'
+ $('done').textContent=t('Înapoi la CT','Back to CT')
+ sync12()
+}
+function sync12(){
+ if(!inGuide())return
+ const r=here(),s=$('selection')
+ s.textContent=title12(r);s.title=title12(r)
+ $('caseInfo').textContent=(r.nodal?(r.chapter===0?t('Grégoire · nivel','Grégoire · level'):r.chapter===1&&!['AX','IM'].includes(r.code)?'IASLC':getRegion(r)):getRegion(r))+'  /  '+(r.i+1)+' · '+rows().length
+ $('home').hidden=false
+ tool($('home'),'pin',t('Reper axial ','Axial landmark ')+(r.z+1),true)
+ tool($('find'),ctx12.kind,lymph()?t('Grupe','Groups'):t('Secțiuni','Sections'))
+ $('memo').disabled=!chunks[xyz[2]>>4]
+ $('edu').textContent=lymph()?t('Repere orientative · Fără detecție ganglionară','Landmarks only · No node detection'):t('Exercițiu de raportare · s1380','Reporting exercise · s1380')
+}
+function modalTitle(d,title){
+ d.replaceChildren();const h=el12('div','',d);h.className='modalTop';el12('h2','',h,title);add12(h,'close',t('Închide','Close'),()=>d.close(),true)
+}
+const lateral=()=>t(['Neprecizat','Dreapta','Stânga','Bilateral','Median'],['Unspecified','Right','Left','Bilateral','Midline'])
+const disclaimer=()=>t('Exercițiu pe cazul s1380. Nu introduce date identificabile. Notele se pierd la reîncărcare.','Practice case s1380. Do not enter identifiers. Notes are lost on reload.')
+function openNote(r,original=null){
+ modalTitle(editor,title12(r))
+ const p=original?.pos||xyz,plane=original?.axis??axis
+ if(r.nodal||![0,6].includes(r.chapter))el12('small','',editor,t('Referință axială ','Axial reference ')+(p[2]+1)+' / 543 · '+titles()[plane])
+ const old=tally(r)
+ if(old.length){
+  const strip=el12('div','',editor);strip.className='existing'
+  old.forEach((n,j)=>mark(button(strip,'#'+(j+1)+' · '+(n.pos[2]+1),()=>openNote(r,n)),n===original))
+  mark(button(strip,t('+ Nouă','+ New'),()=>openNote(r)),!original)
+ }
+ const form=el12('form','',editor)
+ let sideField,measure
+ if(r.nodal&&r.chapter<3){
+  const pair=el12('div','',form);pair.className='pair'
+  const a=el12('label','',pair,t('Lateralitate','Side'))
+  sideField=el12('select','laterality',a);lateral().forEach(x=>sideField.add(new Option(x)));sideField.selectedIndex=original?.side||0
+  measure=el12('input','shortAxis',el12('label','',pair,t('Ax scurt (mm)','Short axis (mm)')))
+  measure.type='number';measure.step='any';measure.min='0.01';measure.placeholder=t('Opțional','Optional');measure.value=original?.mm||''
+ }
+ const box=el12('textarea','observation',el12('label','',form,r.nodal&&r.chapter<3?t('Localizare, morfologie și comparație','Location, morphology and comparison'):t('Observație','Observation')))
+ box.placeholder=txt12(r.hint);box.maxLength=3500;box.value=original?.text||''
+ el12('p','',form,disclaimer()).className='caption'
+ const bottom=el12('div','',form);bottom.className='modalBottom'
+ if(original){const del=add12(bottom,'trash',t('Șterge','Delete'),()=>{if(confirm(t('Ștergi această notă?','Delete this note?'))){ctx12.records.splice(ctx12.records.indexOf(original),1);editor.close();paint12()}});del.type='button'}
+ const save=el12('button','saveNote',bottom,t('Salvează nota','Save note'));save.type='submit'
+ form.onsubmit=e=>{
+  e.preventDefault()
+  if(!box.value.trim()&&!measure?.value){box.setCustomValidity(t('Adaugă o observație sau o valoare.','Add an observation or value.'));box.reportValidity();return}
+  const record={id:r.id,text:box.value.trim(),mm:measure?.value||'',side:sideField?.selectedIndex||0,pos:[...p],axis:plane,win:original?.win??win.selectedIndex}
+  if(original)Object.assign(original,record);else ctx12.records.push(record)
+  editor.close();paint12();message(t('Notă adăugată în schiță','Note saved to draft'))
+ }
+ form.oninput=()=>box.setCustomValidity('')
+ if(!editor.open)editor.showModal()
+}
+function noteText(n,r){return [n.side?lateral()[n.side]:'',n.mm?t('Ax scurt ','Short axis ')+n.mm+' mm':'',n.text,(r.nodal||![0,6].includes(r.chapter))&&'['+t('Axial ','Axial ')+(n.pos[2]+1)+']'].filter(Boolean).join(' · ')}
+function sortedNotes(){
+ const groups=[]
+ for(const r of reports){
+  if(r.chapter===6)groups.push(...nodes.filter(n=>n.chapter===3&&tally(n).length))
+  if(tally(r).length)groups.push(r)
+  if(r.code)for(const n of nodes){
+   if(r.code===sectionCode(n)&&tally(n).length)groups.push(n)
+  }
+ }
+ return groups
+}
+function openReview(){
+ modalTitle(preview,t('Schiță de raport','Report draft'))
+ const draft=[t('EXERCIȚIU CT · s1380 · Fără validare clinică','CT EXERCISE · s1380 · Not clinically validated')]
+ const ordered=sortedNotes()
+ el12('p','',preview,t('Sunt incluse doar notele tale. Bifele indică parcurgerea, fără a presupune rezultate normale.','Only your notes are included. Checkmarks track review and do not imply normal findings.')).className='caption'
+ if(!ordered.length)el12('p','',preview,t('Alege o secțiune și apasă „Notă” pentru a începe.','Choose a section and press Note to begin.'))
+ let last=''
+ for(const r of ordered){
+  let group=r.nodal?t('Sistem limfatic · ','Lymphatics · ')+getRegion(r):getRegion(r)
+  if(last!==group){draft.push('\n'+group.toUpperCase());el12('h3','',preview,group);last=group}
+  el12('b','',preview,title12(r));draft.push(title12(r))
+  for(const n of tally(r)){
+   const row=el12('div','',preview);row.className='noteRow'
+   const text=noteText(n,r);draft.push(text)
+   const link=button(row,text,()=>{preview.close();visit(r,n)});link.title=t('Deschide imaginea','Go to image')
+   add12(row,'pencil',t('Editează','Edit'),()=>{preview.close();visit(r,n);openNote(r,n)},true)
+  }
+ }
+ const bottom=el12('div','',preview);bottom.className='modalBottom'
+ const out=draft.join('\n')
+ const download=add12(bottom,'download',t('Descarcă TXT','Download TXT'),()=>{
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+out],{type:'text/plain;charset=utf-8'}));a.download='Atlas-CT-s1380.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ })
+ const copy=add12(bottom,'page',t('Copiază','Copy'),async()=>{try{await navigator.clipboard.writeText(out);copy.textContent=t('Copiat','Copied')}catch{const area=el12('textarea','',preview);area.value=out;area.select()}})
+ download.disabled=copy.disabled=!ordered.length
+ preview.showModal()
+}
+reviewBtn.onclick=openReview
+find12.oninput=drawRoute
+find12.onkeydown=e=>{if(e.key==='Enter')index12.querySelector('button')?.click()}
+const oldHome12=$('home').onclick,oldFind12=$('find').onclick,oldReset12=$('reset').onclick
+$('home').onclick=()=>inGuide()?visit(here()):oldHome12()
+$('find').onclick=()=>inGuide()?sheet12():oldFind12()
+$('reset').onclick=()=>{if(!inGuide()){oldReset12();return}alpha=.36;$('opacity').value=36;visit(here())}
+const oldDecorate12=decorate
+decorate=function(){oldDecorate12();sync12()}
+lang.onchange=()=>{translate();paint12();refresh()}
+const oldKey12=document.onkeydown
+document.onkeydown=e=>{
+ if(editor.open||preview.open||$('help').open||$('edit').open||e.target.matches('textarea'))return
+ if(e.key==='/'&&inGuide()&&!e.target.matches('input,select')){e.preventDefault();if(mobile.matches)sheet12();document.body.classList.remove('full');find12.focus();return}
+ if(inGuide()&&['PageUp','PageDown'].includes(e.key)&&!e.target.matches('input,select')){e.preventDefault();advance12(e.key==='PageUp'?-1:1);return}
+ oldKey12(e)
+}
+layout();translate();visit(reports[0]);load()
+
