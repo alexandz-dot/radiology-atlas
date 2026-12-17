@@ -1,0 +1,37 @@
+<!doctype html><html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b121a"><title>Atlas CT · Raport și sistem limfatic</title>
+<link rel="stylesheet" href="style.css?v=12">
+<header><strong><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="18" cy="18" r="15" stroke-dasharray="17.7 5.86" transform="rotate(11 18 18)"/><circle cx="18" cy="18" r="9"/><path d="M18 14v8m-4-4h8"/></svg>Atlas <span>CT</span></strong>
+<nav id="regions"></nav><div class="row"><a href="./" target="_blank" rel="noopener" id="classic"></a><select id="lang" aria-label="Limba / Language"><option>RO</option><option>EN</option></select><button id="info" aria-label="Info"></button></div></header>
+<main><div id="shade"></div>
+<aside id="side">
+<div class="row" id="searchbar"><span id="lens"></span><input id="query" type="search" autocomplete="off"><kbd>/</kbd><button id="close"></button></div>
+<div class="row" id="tabs"><button id="groups"></button><button id="structures"></button><button id="saved"></button></div>
+<div id="filters" class="row"><button id="local"></button><button id="all"></button><button id="chosen"></button></div>
+<div id="results"></div>
+<div id="basket"><div class="row"><button id="summary"></button><button id="save"></button><button id="clear"></button></div>
+<div id="members"></div></div>
+<button id="done"></button></aside>
+<div id="viewer">
+<div id="bar" class="row"><div id="headline"><small id="caseInfo"></small><span id="selection"></span></div><button id="home"></button><div class="row" id="views"></div><select id="windowing"></select><button id="expand"></button></div>
+<div id="shortcuts"></div><div id="images"><section><canvas id="ax"></canvas></section><section><canvas id="co"></canvas></section><section><canvas id="sa"></canvas></section></div>
+<div id="range" class="row"><button id="prev">−</button><input id="slide" type="range" min="0"><button id="next">+</button><output id="count"></output></div>
+<div id="actions" class="row"><button id="find"></button><button id="mask"></button><button id="labels"></button><button id="isolate"></button><button id="cross"></button><button id="style"></button><label id="fade"><span></span><input id="opacity" aria-label="Opacitate / Opacity" type="range" min="5" max="85" value="36"></label><button id="reset"></button></div>
+</div></main>
+<footer><span id="status" role="status"></span><button hidden id="retry">↻</button><span id="edu"></span><a href="https://huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite">CT-Lite · CC BY 4.0</a></footer>
+<dialog id="help"><h2>Atlas CT · 1.3</h2><p id="guide"></p><div class="sources"><a href="https://doi.org/10.1007/s13244-011-0066-7">ESR</a> · <a href="https://nrgoncology.org/wp-content/uploads/2025/09/new-neck-node-atlas-manuscript.pdf">Grégoire 2013</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4499584/">IASLC</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9200479/">Kumar et al.</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK513227/">NCBI</a></div><p>Yongcheng Yao · TotalSegmentator-CT-Lite · Wasserthal et al. · <a href="https://doi.org/10.5281/zenodo.10047292">TotalSegmentator</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p><button onclick="this.parentNode.close()">OK</button></dialog>
+<dialog id="edit"><form method="dialog"><h2 id="editTitle"></h2><input id="setname" maxlength="42" required autocomplete="off"><p class="row"><button id="cancel" type="button"></button><button id="confirm"></button></p></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="data.js"></script><script src="viewer.js?v=12"></script><script>
+function readerLink(){
+ const link=$('classic');link.textContent='CT + 3D';link.style.display='flex';link.style.fontSize='12px';link.style.color='var(--mint)';link.title=t('Deschide această poziție în 3D · s1380','Open this position in 3D · s1380')
+ link.href='./?case=s1380&lang='+t('ro','en')+'&at='+xyz.join(',')+'&axis='+axis+'&win='+win.selectedIndex+'&layers='+[...chosen].join(',')+'&focus='+focus
+}
+lang.selectedIndex=new URLSearchParams(location.search).get('lang')==='en'?1:0;translate();readerLink()
+lang.addEventListener('change',readerLink)
+const start=location.hash.slice(1)
+if(['atlas','lymph','report'].includes(start))setMode(start);else{paint12();refresh()}
+const guideRefresh=refresh
+refresh=function(){guideRefresh();readerLink()}
+readerLink()
+const old=document.createElement('a');old.href='detalii/';old.target='_blank';old.rel='noopener';old.textContent='3D · s0050';$('help').querySelector('.sources').append(' · ',old)
+</script></html>

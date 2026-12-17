@@ -1,0 +1,191 @@
+'use strict'
+const clamp=(x,a,b)=>Math.max(a,Math.min(x,b)), $=id=>document.getElementById(id)
+const rawFile=async(url,signal,hash)=>{
+ const r=await fetch(url,{signal})
+ if(!r.ok)throw Error('HTTP '+r.status)
+ const data=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+ if(hash&&crypto.subtle){
+  const digest=await crypto.subtle.digest('SHA-256',data)
+  if(Array.from(new Uint8Array(digest),c=>c.toString(16).padStart(2,'0')).join('')!==hash)throw Error('SHA-256')
+ }
+ return data
+}
+class Volume{
+ constructor(hd,manifest){
+  this.hd=hd;this.size=hd?manifest.size:[288,224,543];this.pitch=hd?manifest.spacing:[1.5,1.5,1.5]
+  this.step=hd?8:16;this.chunkSize=this.size[0]*this.size[1];this.hash=hd?manifest.hashes:hashes
+  this.blocks=[];this.loaded=0;this.controller=new AbortController();this.fail=new Set()
+ }
+ sample(x,y,z){
+  const [w,h,d]=this.size
+  if(x<0||y<0||z<0||x>=w||y>=h||z>=d)return null
+  const b=this.blocks[Math.floor(z/this.step)]
+  if(!b)return null
+  const p=z%this.step*this.chunkSize+y*w+x
+  return {hu:b.hu[p],padding:this.hd&&b.hu[p]===-3024,id:this.hd?(b.m[p>>1]>>(4*(p&1)))&15:b.m[p]}
+ }
+ async block(i){
+  const {size:[w,h,d],step,hd}=this,n=w*h*Math.min(step,d-i*step)
+  const data=await rawFile(hd?'hd/a'+i+'.bin':'data/s1380-'+i+'.bin',this.controller.signal,this.hash[i])
+  if(data.byteLength!==n*(hd?2.5:3))throw Error('Block size')
+  const m=new Uint8Array(data,2*n)
+  let hu
+  if(hd){
+   hu=new Int16Array(n)
+   const a=new Uint8Array(data)
+   for(let p=0,x=0;p<n;p++){
+    let diff=a[p]|a[p+n]<<8
+    if((p&511)===0)x=0
+    x+=(diff>>1)^-(diff&1);hu[p]=x
+   }
+  }else hu=new Int16Array(data,0,n)
+  this.blocks[i]={hu,m};this.loaded++
+ }
+ async run(target,update){
+  if(this.busy)return
+  this.busy=true;this.fail.clear()
+  const pending=this.hash.map((_,i)=>i).filter(i=>!this.blocks[i])
+  const worker=async()=>{
+   while(pending.length&&!this.controller.signal.aborted){
+    const center=Math.floor(target()/this.step)
+    pending.sort((a,b)=>Math.abs(a-center)-Math.abs(b-center))
+    const i=pending.shift()
+    try{await this.block(i)}catch(e){
+     if(this.controller.signal.aborted)return
+     try{await this.block(i)}catch(e){this.fail.add(i)}
+    }
+    if(!this.controller.signal.aborted)update(i)
+   }
+  }
+  await Promise.all([worker(),worker(),worker()])
+  this.busy=false;if(!this.controller.signal.aborted)update(-1)
+ }
+ // Planes are given in radiological order. Screen axes follow physical voxel spacing.
+ slice(axis,idx,ww,wc){
+  const {size:[W,H,D],step,hd,blocks}=this
+  const w=axis===2?H:W,h=axis?D:H,buf=document.createElement('canvas')
+  buf.width=w;buf.height=h
+  const ctx=buf.getContext('2d'),im=ctx.createImageData(w,h),pixels=new Uint32Array(im.data.buffer)
+  const input=new Int16Array(w*h),mask=new Uint8Array(w*h),sizes=new Uint32Array(118),missing=new Uint8Array(h)
+  const factor=255/(ww-1),lo=wc-.5-(ww-1)/2
+  for(let y=0,p=0;y<h;y++){
+   const z=axis?y:idx,b=blocks[Math.floor(z/step)]
+   if(!b){pixels.fill(0xff130f0a,p,p+w);missing[y]=1;p+=w;continue}
+   let q=(z%step)*W*H+(axis===2?idx:(axis?idx:y)*W),stride=axis===2?W:1
+   const {hu,m}=b
+   for(let x=0;x<w;x++,q+=stride,p++){
+    input[p]=hu[q]
+    const g=Math.max(0,Math.min(255,((hu[q]-lo)*factor+.5)|0))
+    pixels[p]=0xff000000|g*65793
+    const id=hd?(m[q>>1]>>((q&1)*4))&15:m[q]
+    mask[p]=id;sizes[id]++
+   }
+  }
+  ctx.putImageData(im,0,0)
+  return {w,h,input,buf,mask,sizes,missing}
+ }
+}
+// Follow the exterior of each voxel cell, then smooth the display path only.
+// Picking and measurements always refer to the unmodified label and HU buffers.
+function contours(frame,enabled){
+ const {w,h,mask,missing}=frame
+ const edges=new Map(),sw=w+1
+ function add(id,u,v){
+  let g=edges.get(id)
+  if(!g)edges.set(id,g=new Map())
+  const prev=g.get(u)
+  if(prev!==undefined)g.set(u,[prev,v]);else g.set(u,v)
+ }
+ for(let y=0,p=0;y<h;y++)for(let x=0;x<w;x++,p++){
+  const id=mask[p];if(!id||!enabled[id])continue
+  const k=p+y
+  if(!y||mask[p-w]!==id)add(id,k,k+1)
+  if(x===w-1||mask[p+1]!==id)add(id,k+1,k+1+sw)
+  if(y===h-1||mask[p+w]!==id)add(id,k+1+sw,k+sw)
+  if(!x||mask[p-1]!==id)add(id,k+sw,k)
+ }
+ const paths=new Map()
+ for(const [id,g] of edges){
+  const path=new Path2D()
+  let anchor=null,best=0
+  for(const start of g.keys()){
+   let u=start,points=[]
+   do{
+    const v=g.get(u)
+    if(v===undefined)break
+    points.push([u%sw,Math.floor(u/sw)])
+    if(Array.isArray(v)){u=v[0];g.set(points.at(-1)[1]*sw+points.at(-1)[0],v[1])}
+    else{g.delete(u);u=v}
+   }while(u!==start)
+   const n=points.length
+   if(n<4)continue
+   let smooth=points.map(([x,y],j)=>{
+    let a=points[(j+n-1)%n],b=points[(j+1)%n]
+    return [.5*x+.25*(a[0]+b[0]),.5*y+.25*(a[1]+b[1])]
+   })
+   if(n>=25){
+    for(let k=0;k<(frame.reformat?6:2);k++){
+     smooth=smooth.map(([x,y],j)=>{
+      const a=smooth[(j+n-1)%n],b=smooth[(j+1)%n]
+      return [.5*x+.25*(a[0]+b[0]),.5*y+.25*(a[1]+b[1])]
+     })
+    }
+   }
+   const mid=(j,d)=>(smooth[j][d]+smooth[(j+1)%n][d])*.5
+   path.moveTo(mid(n-1,0),mid(n-1,1))
+   let cx=0,cy=0
+   for(let j=0;j<n;j++){
+    const [x,y]=smooth[j];cx+=x;cy+=y;path.quadraticCurveTo(x,y,mid(j,0),mid(j,1))
+   }
+   path.closePath()
+   // Anchor in the largest connected region, biased toward its interior.
+   if(n>best){
+    cx/=n;cy/=n
+    let dist=Infinity
+    for(let r=0;r<=Math.min(w,h);r++){
+     for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){
+      if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue
+      const x=Math.floor(cx)+dx,y=Math.floor(cy)+dy,p=y*w+x
+      if(x<0||y<0||x>=w||y>=h||mask[p]!==id)continue
+      let d=dx*dx+dy*dy
+      for(const s of [1,3,6,9])if(mask[p+s]!==id||mask[p-s]!==id||mask[p+s*w]!==id||mask[p-s*w]!==id)d+=40
+      if(d<dist){dist=d;anchor=[x+.5,y+.5]}
+     }
+     if(r*r>dist||r>=48)break
+    }
+    best=n
+   }
+  }
+  paths.set(id,{path,anchor})
+ }
+ return paths
+}
+// Separable cubic reconstruction in HU for magnified views. Clamp to local
+// sample bounds and window last. Never fabricate missing chunks.
+function detail(f,fx,fy,ww,wc){
+ const key=fx+'x'+fy
+ if(f.detail?.key===key)return f.detail.buf
+ const {w,h,input}=f,W=w*fx,H=h*fy
+ const buf=document.createElement('canvas');buf.width=W;buf.height=H
+ const ctx=buf.getContext('2d'),im=ctx.createImageData(W,H),dst=new Uint32Array(im.data.buffer)
+ const tmp=new Float32Array(W*h),factor=255/(ww-1),lo=wc-.5-(ww-1)/2
+ function cubic(a,b,c,d,t){
+  const v=b+.5*t*((c-a)+t*((2*a-5*b+4*c-d)+t*(3*(b-c)+d-a)))
+  return clamp(v,Math.min(b,c),Math.max(b,c))
+ }
+ for(let x=0;x<W;x++){
+  const u=(x+.5)/fx-.5,i=Math.floor(u),t=u-i
+  const a=clamp(i-1,0,w-1),b=clamp(i,0,w-1),c=clamp(i+1,0,w-1),d=clamp(i+2,0,w-1)
+  for(let j=0,p=0;j<h;j++,p+=w)tmp[j*W+x]=cubic(input[p+a],input[p+b],input[p+c],input[p+d],t)
+ }
+ for(let y=0,p=0;y<H;y++){
+  const v=(y+.5)/fy-.5,i=Math.floor(v),t=v-i
+  const a=clamp(i-1,0,h-1)*W,b=clamp(i,0,h-1)*W,c=clamp(i+1,0,h-1)*W,d=clamp(i+2,0,h-1)*W
+  for(let x=0;x<W;x++,p++){
+   const val=cubic(tmp[x+a],tmp[x+b],tmp[x+c],tmp[x+d],t)
+   const g=clamp(((val-lo)*factor+.5)|0,0,255)
+   dst[p]=0xff000000|g*65793
+  }
+ }
+ ctx.putImageData(im,0,0);f.detail={key,buf};return buf
+}
