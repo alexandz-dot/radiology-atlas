@@ -1,0 +1,11 @@
+ready.size>0 1.47 {'usedSize': 1997208, 'totalSize': 5824512, 'embedderHeapUsedSize': 2146584, 'backingStorageSize': 72925581}
+ready.size===36 10.59 {'usedSize': 2282908, 'totalSize': 4775936, 'embedderHeapUsedSize': 1960736, 'backingStorageSize': 121795072}
+[98, 149, 75, '-890 HU', 390, 5]
+ax [19.100000000093132, 39.699999999953434]
+co [32.10000000009313, 43.60000000009313]
+sa [66.30000000004657, 94.20000000018626]
+Buffers 68402880
+refined [320, 320, 640]
+pointsReady 20.67 {'usedSize': 3626416, 'totalSize': 7135232, 'embedderHeapUsedSize': 3279304, 'backingStorageSize': 81058219}
+4096722
+ready.size===36 26.89 {'usedSize': 3953560, 'totalSize': 8503296, 'embedderHeapUsedSize': 2481096, 'backingStorageSize': 164145993}
