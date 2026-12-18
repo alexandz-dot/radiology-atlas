@@ -11,16 +11,17 @@ const rawFile=async(url,signal,hash)=>{
  return data
 }
 class Volume{
- constructor(hd,manifest){
-  this.hd=hd;this.size=hd?manifest.size:[288,224,543];this.pitch=hd?manifest.spacing:[1.5,1.5,1.5]
-  this.step=hd?8:16;this.chunkSize=this.size[0]*this.size[1];this.hash=hd?manifest.hashes:hashes
+ constructor(hd,manifest,isMale=false){
+  this.male=isMale
+  this.hd=hd;this.size=isMale?maleData.size:hd?manifest.size:[288,224,543];this.pitch=hd?manifest.spacing:[1.5,1.5,1.5]
+  this.step=isMale?maleData.step:hd?8:16;this.chunkSize=this.size[0]*this.size[1];this.hash=isMale?maleData.hashes:hd?manifest.hashes:hashes
   this.blocks=[];this.loaded=0;this.controller=new AbortController();this.fail=new Set()
   this.liver=hd?6:5;this.parcels={};this.parcelLoad={};this.useParcels=new Set();this.regions={};this.regionLoad={}
  }
  // Estimated nodal territories: one label box per map, fetched the first time the map opens.
  loadRegions(name){
   const info=nodeRegions[name]
-  if(this.hd||!info)return null
+  if(this.male||this.hd||!info)return null
   return this.regionLoad[name]||=rawFile('regions/s1380-'+name+'.bin',this.controller.signal,info.hash).then(data=>{
    const [,,,w,h,d]=info.box
    if(data.byteLength!==w*h*d)throw Error('Region size')
@@ -74,7 +75,7 @@ class Volume{
  }
  async block(i){
   const {size:[w,h,d],step,hd}=this,n=w*h*Math.min(step,d-i*step)
-  const data=await rawFile(hd?'hd/a'+i+'.bin':'data/s1380-'+i+'.bin',this.controller.signal,this.hash[i])
+  const data=await rawFile(this.male?'male/'+i+'.bin':hd?'hd/a'+i+'.bin':'data/s1380-'+i+'.bin',this.controller.signal,this.hash[i])
   if(data.byteLength!==n*(hd?2.5:3))throw Error('Block size')
   const m=new Uint8Array(data,2*n)
   let hu

@@ -1,35 +1,47 @@
-# Atlas CT · 2.1 · CT și anatomie 3D
+# Atlas CT · 2.2 · CT și anatomie 3D
 
 [Deschide aplicația](https://alexandz-dot.github.io/radiology-atlas/) · [English](https://alexandz-dot.github.io/radiology-atlas/?lang=en) · [Ghid de raport](https://alexandz-dot.github.io/radiology-atlas/guide.html#report)
 
 Instrument de studiu pe cazuri de referință. Fără validare clinică. Nu se folosește pentru diagnostic, stadializare, planificare, măsurători clinice sau decizii terapeutice. Nu introduceți date identificabile. Imaginile de referință pot include patologie.
 
-## Interfața 2.1
+## Interfața 2.2
 
-Fiecare comandă are un singur loc.
+Selectați cazul din antet, apoi regiunea din bara de deasupra imaginii CT.
 
 - **Antet: trei moduri.** **Anatomie** (lista de structuri), **[Segmente](https://alexandz-dot.github.io/radiology-atlas/?module=liver)** (comutator **Ficat** / **Plămâni** în panoul din stânga; plămânii sunt pe s1380) și **[Ganglioni](https://alexandz-dot.github.io/radiology-atlas/?nod=7)** (harta). În dreapta: căutarea rapidă, **Fișă** și **Ajutor**. Ghidurile și schimbarea limbii sunt în **Ajutor**. Pe telefon, modurile apar ca pictograme.
 - **Panoul din stânga** depinde doar de mod. În Anatomie, meniul **Sari la o secțiune cheie** înlocuiește fila Repere. **În secțiune** limitează lista la structurile din imaginea curentă.
 - **Bara de jos, un rând:** Explorează · **Fereastră** (preseturi, lățime, nivel, opacitate și ajustarea prin glisare) · Mută · **Măsoară** (distanță sau ROI) · CT / Contur / Color · Etichete · **Mai mult** (linii de referință, comparare, aspect, model 3D mare, salvarea vizualizării, resetare). Pe telefon, CT / Contur / Color e un singur buton care comută între ele, iar Mută e în Mai mult.
 - Pe imagine apar cel mult 4 etichete, structura selectată prima. Pe desktop, aspectul implicit este CT + model 3D; planurile coronal și sagital se aleg din **Aspect**.
 - **Compară** sau **C** activează separatorul mobil: în stânga CT-ul simplu, în dreapta straturile.
-- **Ctrl / ⌘ K** caută în ambele examinări, în secțiuni cheie, stații ganglionare și ferestre. **G** sau numărul secțiunii deschide saltul la secțiune.
+- **Ctrl / ⌘ K** caută în toate examinările, în secțiuni cheie, stații ganglionare și ferestre. **G** sau numărul secțiunii deschide saltul la secțiune.
 - **B** sau marcajul de lângă numărul secțiunii salvează vizualizarea. Miniaturile apar în **Fișă**, sub „Vizualizări salvate”, separat pe cazuri, doar în fila curentă.
 
 ## Alegerea examinării
 
-Folosiți meniul de lângă siglă. Volumul implicit de abdomen și pelvis și cel de corp întreg sunt două examinări diferite. Fiecare are propriile măști și propria fișă. Nu se combină anatomic.
+**[Feminin](https://alexandz-dot.github.io/radiology-atlas/?case=s1380)** și **[Masculin](https://alexandz-dot.github.io/radiology-atlas/?case=s1397)** deschid două CT-uri independente din [TotalSegmentator-CT-Lite](https://huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite). Câmpurile gender și study_type din [meta.csv](https://huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite/blob/6f14b84ecf8ad7592fd7ad06c57c26d34ee61067/meta.csv) indică f și m, respectiv ct whole body. Ambele includ capul, gâtul, toracele, abdomenul, pelvisul și coapsele proximale, fără acoperirea completă a membrelor inferioare. Cazul s1397 este marcat în metadate cu patologie tumorală osoasă. Niciun caz nu este un etalon de normalitate.
+
+Butoanele de regiune deschid câte o secțiune de referință cu fereastra și straturile potrivite. Schimbarea între **F** și **M** păstrează regiunea sau localizează structura selectată, dacă există și pe celălalt CT. Corespondența este orientativă. Volumele nu sunt înregistrate anatomic între ele. Nu se transferă puncte, măsurători, note ori marcaje de la un caz la altul.
 
 | Caz | Grilă afișată | Pas între centrele voxelilor | Structuri |
 | --- | --- | --- | --- |
-| AMOS 0358, abdomen și pelvis | 512 × 512 × 321 | 0,61914 × 0,61914 × 1,25 mm | 15 |
-| s1380, corp întreg | 288 × 224 × 543 | 1,5 × 1,5 × 1,5 mm | 113 |
+| s1380, feminin | 288 × 224 × 543 | 1,5 × 1,5 × 1,5 mm | 113 |
+| s1397, masculin | 320 × 320 × 547 | 1,5 × 1,5 × 1,5 mm | 115 |
+| [AMOS 0358, serie suplimentară](https://alexandz-dot.github.io/radiology-atlas/?case=amos) | 512 × 512 × 321 | 0,61914 × 0,61914 × 1,25 mm | 15 |
+
+Meniul de lângă selectoarele de caz păstrează seria abdominopelvină AMOS. Din cazul masculin, Segmente și Ganglioni indică explicit când o hartă avansată necesită trecerea la s1380. Modelele acelui caz nu se suprapun pe s1397. Legăturile pot indica o regiune, de exemplu [pelvis masculin](https://alexandz-dot.github.io/radiology-atlas/?case=s1397&region=pelvis). Parametrul region acceptă head, neck, chest, abdomen și pelvis.
+
+### Date s1397
+
+Y. Yao, TotalSegmentator-CT-Lite, derivat din [Wasserthal et al., TotalSegmentator](https://doi.org/10.5281/zenodo.10047292), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Adaptare pentru afișare radiologică prin inversarea axelor x, y și z ale imaginii și măștii, fără reeșantionare. Secțiunile sunt împachetate în blocuri gzip, cu intensități HU int16 și etichete de 8 biți. Suprafețele 3D provin din măștile acestui caz prin extragere, simplificare și netezire. Reperele de navigare și suprafețele sunt orientative.
+
+- Images/s1397.nii.gz, SHA-256 3a1c65375bab90a4387bc468dd6e433d434d5304d346f0b737aa4e3e21941c82
+- Masks/s1397.nii.gz, SHA-256 2e5a786061ce2373581f629dae546d2f82a50e7b97d09faf4197b9a9cd4d3a6f
 
 Pasul axial este cel din fișierele NIfTI publicate. Grosimea și protocolul de achiziție DICOM nu sunt confirmate. Nu se prezintă interpolarea drept o achiziție mai fină. Cazul s0050 este disponibil separat în Ghiduri.
 
 ## Ganglioni pe CT
 
-Apăsați **Ganglioni** și alegeți regiunea. Sunt 58 de intrări cu 76 de poziții de referință, dintre care 18 sunt disponibile pe ambele cazuri. Căutarea include codurile, numele și reperele în română sau engleză. În lista de rezultate, s1380 indică trecerea de la AMOS la cazul de corp întreg.
+Apăsați **Ganglioni** și alegeți regiunea. Sunt 58 de intrări cu 76 de poziții de referință, dintre care 18 sunt disponibile pe s1380 și AMOS 0358. Căutarea include codurile, numele și reperele în română sau engleză. În lista de rezultate, s1380 indică trecerea de la AMOS la cazul de corp întreg.
 
 - [Cap și gât · IIa](https://alexandz-dot.github.io/radiology-atlas/?nod=IIa) — [Grégoire et al.](https://pubmed.ncbi.nlm.nih.gov/24183870/), nivelurile I–X.
 - [Torace · 7](https://alexandz-dot.github.io/radiology-atlas/?nod=7) — [harta IASLC](https://pmc.ncbi.nlm.nih.gov/articles/PMC4499584/). Stațiile 12–14 au un reper bronșic comun. [Axila și lanțul mamar intern](https://alexandz-dot.github.io/radiology-atlas/?nod=AxII) sunt prezentate separat conform [UCLA Radiology](https://www.uclahealth.org/departments/radiology/education/breast-imaging-teaching-resources/screening-mammogram/breast-anatomy).
@@ -41,7 +53,7 @@ Pozițiile au fost alese pe secțiunile axiale ale acestor cazuri și pot ilustr
 
 ### Teritorii estimate pe s1380
 
-Pe cazul de corp întreg, nivelurile cervicale I–VI, stațiile IASLC 1–8 și 10 și toate grupele abdominale și pelvine au și un teritoriu tridimensional. Zona aurie umple teritoriul grupei alese pe orice secțiune și în toate planurile, iar grupele vecine apar cu contur punctat. Derulați pentru a urmări extinderea; sub imagine apare intervalul axial al teritoriului. În afara secțiunii de referință, codurile sunt scrise direct pe teritorii.
+Pe cazul feminin s1380, nivelurile cervicale I–VI, stațiile IASLC 1–8 și 10 și toate grupele abdominale și pelvine au și un teritoriu tridimensional. Zona aurie umple teritoriul grupei alese pe orice secțiune și în toate planurile, iar grupele vecine apar cu contur punctat. Derulați pentru a urmări extinderea; sub imagine apare intervalul axial al teritoriului. În afara secțiunii de referință, codurile sunt scrise direct pe teritorii.
 
 Pe s1380 se poate adăuga o notă oriunde în teritoriu, nu doar pe secțiunea de referință: apăsați în teritoriu, iar sub imagine apare „În teritoriul 4L”. În **Fișă**, secțiunea **Sistem limfatic** listează grupele în ordinea hărții și începe cu un rezumat: grupele notate și ganglionii cu ax scurt ≥ 10 mm. Pragul este orientativ; criteriile diferă pe regiuni.
 
@@ -49,13 +61,13 @@ Teritoriile au fost construite automat prin reguli din măștile deschise ale [T
 
 ## Segmente hepatice Couinaud
 
-Selectați **Ficat**, apoi **Segmente Couinaud**, sau deschideți grupul „Ficat · segmente Couinaud” din **Anatomie**. Segmentele I–VIII apar pe ambele cazuri, în cele trei planuri și pe modelul 3D. Descrierea segmentului selectat apare sub listă. **Ficat întreg** revine la masca inițială.
+Selectați **Ficat**, apoi **Segmente Couinaud**, sau deschideți grupul „Ficat · segmente Couinaud” din **Anatomie**. Segmentele I–VIII apar pe s1380 și AMOS 0358, în cele trei planuri și pe modelul 3D. Descrierea segmentului selectat apare sub listă. **Ficat întreg** revine la masca inițială.
 
 Segmentele provin din modelul `liver_segments` al [TotalSegmentator](https://github.com/wasserth/TotalSegmentator) (Apache-2.0, [lucrarea de referință](https://doi.org/10.1007/978-3-030-32692-0_32)), rulat pe volumele reconstruite din fișierele atlasului. Fiecare voxel al măștii ficatului primește segmentul cel mai apropiat, deci conturul ficatului rămâne cel inițial. Concordanța modelului în interiorul măștii este 98,6 % pentru s1380 și 97,3 % pentru AMOS 0358. Segmentul IV nu este împărțit în IVa și IVb. Limitele sunt o estimare: teritoriile portale reale variază, iar modelul a fost antrenat pe un set mic de date. Segmentarea nu a fost verificată de un radiolog. Scripturile se află în `tools/couinaud`.
 
 ## Segmente bronhopulmonare
 
-Pe cazul de corp întreg, selectați un lob pulmonar și apăsați **Segmente bronhopulmonare**, sau deschideți grupul „Plămâni · segmente bronhopulmonare” din **Anatomie**. Cei cinci lobi se împart în 18 segmente (S1–S10 la dreapta; S1+2, S3–S6, S7+8, S9 și S10 la stânga), în cele trei planuri și pe modelul 3D, cu fereastra pulmonară. **Lobi pulmonari** revine la lobi. Segmentele pot fi afișate împreună cu segmentele Couinaud.
+Pe cazul feminin s1380, selectați un lob pulmonar și apăsați **Segmente bronhopulmonare**, sau deschideți grupul „Plămâni · segmente bronhopulmonare” din **Anatomie**. Cei cinci lobi se împart în 18 segmente (S1–S10 la dreapta; S1+2, S3–S6, S7+8, S9 și S10 la stânga), în cele trei planuri și pe modelul 3D, cu fereastra pulmonară. **Lobi pulmonari** revine la lobi. Segmentele pot fi afișate împreună cu segmentele Couinaud.
 
 Nu există un model deschis pentru segmentele pulmonare, așa că segmentele au fost estimate prin reguli din lobii TotalSegmentator și arborele bronșic (`lung_vessels`). Fiecare segment este o piramidă cu vârful la bronhia lobară, orientată spre poziția anatomică așteptată. Scizurile provin din măștile lobilor, dar planurile intersegmentare sunt aproximative și nu au fost verificate de un radiolog. Scripturile se află în `tools/lungseg`.
 

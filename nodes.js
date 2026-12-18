@@ -77,7 +77,7 @@ const stations=`
 const stationByCode=code=>stations.find(s=>s.code===code)||stations.find(s=>normalize(s.code)===normalize(code||''))
 const stationName=s=>s.code+' · '+txt(s.name)
 // Estimated territory for a station, when the case has one (neck levels and IASLC stations on s1380).
-const regionOf=s=>{const n=!hd&&s&&['neck','chest','abdomen','pelvis'][s.region];return n&&nodeRegions[n]?.extent[s.code]?n:null}
+const regionOf=s=>{const n=!male&&!hd&&s&&['neck','chest','abdomen','pelvis'][s.region];return n&&nodeRegions[n]?.extent[s.code]?n:null}
 const regionViews=[]
 function drawRegion(ctx,m,index,main){
  const name=regionOf(nodal)
@@ -135,7 +135,7 @@ function nodalLayers(s){
 }
 function goStation(s,keepList=false,useHD=hd){
  const target=!!(useHD&&s.point[1])
- if(target!==hd){const prev=returnView;openExam(target);returnView=prev}
+ if(male||target!==hd){const prev=returnView;openExam(target);returnView=prev}
  restore();nodal=s;axis=0;tab=2;markId=-1;picked=0;solo=false;held=false;tags=true;lines=false;overlay=1
  const [z,x,y]=s.point[+hd];pos=[x,y,z]
  zoom=hd?1.64:s.region===0&&z<150?1.48:s.region===1&&s.ref!==4?1.98:1.55
@@ -151,6 +151,7 @@ function centerStationRow(){
  if(d<5||d+b.offsetHeight>r.clientHeight-5)r.scrollTop+=d-(r.clientHeight-b.offsetHeight)/2
 }
 function openNodes(){
+ if(male)return referenceModule("nodes")
  body.classList.remove('immersive')
  if(!nodal)goStation(stationByCode(hd?(pos[2]>208?'OB':'AC'):pos[2]<180?'IIa':pos[2]<300?'7':pos[2]<395?'AC':'OB'),true)
  else{tab=2;query.value='';sync();showList(small.matches);centerStationRow()}
@@ -194,7 +195,7 @@ function nodalInfo(){
  if(s.region>=2)el('p',modal,tr('Codurile sunt prescurtări locale. Fiecare caz are propria fișă și propriile repere.','Codes are local abbreviations. Each study has separate notes and landmarks.'))
  choice('target',tr('Centrează reperul','Center landmark'),stationName(s),()=>{modal.close();goStation(s)})
  const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('nod',s.code);url.searchParams.set('lang',tr('ro','en'))
- if(!hd)url.searchParams.set('case','s1380')
+ url.searchParams.set('case',hd?'amos':'s1380')
  choice('copy',tr('Copiază linkul','Copy link'),url.search,async()=>{try{await navigator.clipboard.writeText(url.href);modal.close();message(tr('Link copiat','Link copied'))}catch{const t=el('textarea',modal);t.value=url.href;t.select()}})
  const [name,href]=nodalRefs[s.ref];choice('book',name,tr('Referință anatomică ↗','Anatomical reference ↗'),href)
 }
