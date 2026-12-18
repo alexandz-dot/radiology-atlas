@@ -261,6 +261,12 @@ dist, idx = ndi.distance_transform_edt(chest == 0, return_indices=True)
 grow = free & (chest == 0) & (dist <= mm(10))
 chest[grow] = chest[tuple(i[grow] for i in idx)]
 
+# Station 7 stays behind the anterior wall of the carina and main bronchi (growth must not wrap round the pulmonary artery).
+k7 = chest_codes.index('7') + 1
+front = ext(trachea[carina - 1], yy, np.min)                 # anterior tracheal wall just above the carina
+for z in range(carina, st7_low + 1):
+    chest[z][(chest[z] == k7) & (yy < front + mm(4))] = 0
+
 # ---- clean up: smooth each region a little, keep sizeable pieces ---------------------------------
 def tidy(vol, codes, allowed, min_mm3=400):
     out = np.zeros_like(vol)
