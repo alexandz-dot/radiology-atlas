@@ -1,4 +1,4 @@
-# Atlas CT · 1.4 · CT și anatomie 3D
+# Atlas CT · 1.5 · CT și anatomie 3D
 
 [Deschide aplicația](https://alexandz-dot.github.io/radiology-atlas/) · [English](https://alexandz-dot.github.io/radiology-atlas/?lang=en) · [Ghid de raport](https://alexandz-dot.github.io/radiology-atlas/guide.html#report)
 
@@ -26,6 +26,12 @@ Apăsați **Ganglioni** și alegeți regiunea. Sunt 58 de intrări cu 76 de pozi
 Săgeata aurie arată orientativ un teritoriu sau un reper anatomic. Apăsați un cod albastru pentru o altă grupă de pe aceeași imagine. După schimbarea planului sau derulare, apăsați numele de sub imagine pentru a reveni. Butonul de informații oferă explicații, bibliografia și un link către poziția de referință. Butonul de fișă de lângă el adaugă o notă la **Sistem limfatic**. Lateralitatea și axul scurt în mm se pot completa manual, opțional. Notele rămân separate pentru fiecare caz, doar în fila curentă.
 
 Pozițiile au fost alese pe secțiunile axiale ale acestor cazuri și pot ilustra o singură parte. Nu reprezintă ganglioni detectați, limite de segmentare sau volume de tratament. Contururile și modelele 3D aparțin structurilor învecinate. Reperele nu au validare clinică.
+
+## Segmente hepatice Couinaud
+
+Selectați **Ficat**, apoi **Segmente Couinaud**, sau deschideți grupul „Ficat · segmente Couinaud” din **Anatomie**. Segmentele I–VIII apar pe ambele cazuri, în cele trei planuri și pe modelul 3D. Descrierea segmentului selectat apare sub listă. **Ficat întreg** revine la masca inițială.
+
+Segmentele provin din modelul `liver_segments` al [TotalSegmentator](https://github.com/wasserth/TotalSegmentator) (Apache-2.0, [lucrarea de referință](https://doi.org/10.1007/978-3-030-32692-0_32)), rulat pe volumele reconstruite din fișierele atlasului. Fiecare voxel al măștii ficatului primește segmentul cel mai apropiat, deci conturul ficatului rămâne cel inițial. Concordanța modelului în interiorul măștii este 98,6 % pentru s1380 și 97,3 % pentru AMOS 0358. Segmentul IV nu este împărțit în IVa și IVb. Limitele sunt o estimare: teritoriile portale reale variază, iar modelul a fost antrenat pe un set mic de date. Segmentarea nu a fost verificată de un radiolog. Scripturile se află în `tools/couinaud`.
 
 ## Vizualizator
 

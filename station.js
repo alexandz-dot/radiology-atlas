@@ -36,8 +36,8 @@ const small=matchMedia('(max-width: 930px)'),noRail=matchMedia('(max-width: 1179
 const hdNames=[['Splină','Spleen'],['Rinichi drept','Right kidney'],['Rinichi stâng','Left kidney'],['Vezică biliară','Gallbladder'],['Esofag','Esophagus'],['Ficat','Liver'],['Stomac','Stomach'],['Aortă','Aorta'],['Venă cavă inferioară','Inferior vena cava'],['Pancreas','Pancreas'],['Suprarenală dreaptă','Right adrenal gland'],['Suprarenală stângă','Left adrenal gland'],['Duoden','Duodenum'],['Vezică urinară','Urinary bladder'],['Uter / prostată','Uterus / prostate']]
 const seq=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i)
 const anatomy=[
- [['Cap și gât','Head & neck',[90,91,17,57,58]],['Torace','Chest',[10,11,12,13,14,16,15,51,61]],['Vase','Vessels',[52,53,54,55,56,59,60,62,63,64,65,66,67,68]],['Abdomen și pelvis','Abdomen & pelvis',[5,4,7,1,2,3,8,9,6,19,18,20,21,22,23,24]],['Coloană','Spine',[79,...seq(25,50).reverse()]],['Schelet','Skeleton',[...seq(69,78),...seq(92,117)]],['Mușchi','Muscles',seq(80,89)]],
- [['Organe abdominale','Abdominal organs',[6,4,1,10,7,13,5]],['Rinichi și suprarenale','Kidneys & adrenals',[2,3,11,12]],['Vase','Vessels',[8,9]],['Pelvis','Pelvis',[14,15]]]
+ [['Cap și gât','Head & neck',[90,91,17,57,58]],['Torace','Chest',[10,11,12,13,14,16,15,51,61]],['Vase','Vessels',[52,53,54,55,56,59,60,62,63,64,65,66,67,68]],['Abdomen și pelvis','Abdomen & pelvis',[5,4,7,1,2,3,8,9,6,19,18,20,21,22,23,24]],['Ficat · segmente Couinaud','Liver · Couinaud segments',seq(120,127)],['Coloană','Spine',[79,...seq(25,50).reverse()]],['Schelet','Skeleton',[...seq(69,78),...seq(92,117)]],['Mușchi','Muscles',seq(80,89)]],
+ [['Organe abdominale','Abdominal organs',[6,4,1,10,7,13,5]],['Ficat · segmente Couinaud','Liver · Couinaud segments',seq(120,127)],['Rinichi și suprarenale','Kidneys & adrenals',[2,3,11,12]],['Vase','Vessels',[8,9]],['Pelvis','Pelvis',[14,15]]]
 ]
 const shades=['#eeab6b','#79cec9','#f68e9d','#ac9bec','#7ac2f8','#f4c565','#8ad2a0','#eca5d2']
 const hdColors=['','#bd98fb','#55dace','#67bcff','#a2d86c','#e9ca9f','#ec916d','#f7b3b0','#ff626d','#8198fb','#ffd06e','#e7e67a','#dda7df','#f396ce','#6bcff2','#dda6bc']
@@ -45,12 +45,13 @@ const bodyColors={1:'#bb96e7',2:'#5dd4c7',3:'#71bcfc',5:'#ef936f',6:'#efa9ae',7:
 const presets=[[95,40,'Cerebrală','Brain'],[400,50,'Țesuturi moi','Soft tissue'],[1500,-500,'Pulmonară','Lung'],[1800,400,'Osoasă','Bone'],[850,180,'Vasculară','Vascular'],[160,60,'Hepatică','Liver']]
 const planeNames=()=>tr(['Axial','Coronal','Sagital'],['Axial','Coronal','Sagittal'])
 const examName=h=>h?tr('Abdomen și pelvis','Abdomen & pelvis'):tr('Corp întreg','Whole body')
-let hd=true,vol,manifest,items,names,colors,ids,shown,solo,picked,pos,axis,windowId,ww,wc,zoom,pan,action,overlay=1,tags=true,lines=false,held=false,alpha=.16,tab=0,measure=null,drag=null,quick=false,stopTimer,playTimer,frame=0,mFrame=0,mFast=false,generation=0,modelKey='',hideTimer
-let modelTags=true,views=[],recs=[[],[]],markId=-1
+let hd=true,vol,manifest,items,names,colors,ids,allIds,shown,solo,picked,pos,axis,windowId,ww,wc,zoom,pan,action,overlay=1,tags=true,lines=false,held=false,alpha=.16,tab=0,measure=null,drag=null,quick=false,stopTimer,playTimer,frame=0,mFrame=0,mFast=false,generation=0,modelKey='',hideTimer
+let segMeshes=false,modelTags=true,views=[],recs=[[],[]],markId=-1
 const model=new Surface($('surface'),id=>locate(id),scheduleModel)
 const active=()=>pos[2-axis],nameOf=id=>names[id]?txt(names[id]):'',caseId=()=>hd?'AMOS 0358':'s1380'
 const noteList=()=>recs[+hd]
-const enabled=()=>solo&&picked?[picked]:ids.filter(i=>shown.has(i))
+const enabled=()=>solo&&picked?[picked]:allIds.filter(i=>shown.has(i))
+const isSegment=id=>id>=120&&id<128,segInfo=()=>couinaud[hd?'amos0358':'s1380']
 const curWindow=()=>windowId<0?tr('Manuală','Custom'):presets[windowId][2+lang]
 function message(s){clearTimeout(hideTimer);$('toast').hidden=false;$('toast').textContent=s;hideTimer=setTimeout(()=>$('toast').hidden=true,2300)}
 function showList(on=true){body.classList.toggle('listed',on);if(!on)query.blur()}
@@ -72,6 +73,8 @@ function openExam(isHD){
   ids.push(id);items[id]=coords;names[id]=[ro,hd?en:english]
   colors[id]=hd?hdColors[id]:(bodyColors[id]||((id>=25&&id<=50)||id>=92?'#e1d3b6':shades[id%8]))
  }
+ couinaud.ids.forEach((id,k)=>{items[id]=segInfo().items[k];names[id]=couinaud.names[k];colors[id]=couinaud.colors[k]})
+ allIds=[...ids,...couinaud.ids];segMeshes=false
  defaults();model.open(vol);renderUI();load()
 }
 function load(){
@@ -93,7 +96,7 @@ function locate(id){
  if(nodal){nodal=null;tab=0;query.value=""}
  restore();picked=id;shown.add(id);if(!overlay)overlay=1
  pos=items[id].slice(0,3);axis=0;markId=-1
- if(!hd)windowTo(id>=25&&id<=50||id>=91||id>=69&&id<=78?3:id===90?0:id>=10&&id<=14?2:1)
+ if(!hd)windowTo(isSegment(id)?1:id>=25&&id<=50||id>=91||id>=69&&id<=78?3:id===90?0:id>=10&&id<=14?2:1)
  showList(false);sync()
 }
 function jump(j){
@@ -173,7 +176,7 @@ function roster(){
    el('small',btn.lastChild,'Axial '+(z+1)+' · '+which.length+tr(' straturi',' layers'))
   })
  }else{
-  el('span',batch,enabled().length+' / '+ids.length+tr(' vizibile',' visible'))
+  el('span',batch,enabled().filter(i=>!isSegment(i)).length+' / '+ids.length+tr(' vizibile',' visible'))
   const all=shown.size===ids.length&&!solo
   button(batch,'',all?tr('Ascunde tot','Hide all'):tr('Arată tot','Show all'),()=>{picked=0;solo=false;shown=new Set(all?[]:ids);if(!overlay&&!all)overlay=1;sync()})
   for(const [a,b,arr] of anatomy[+hd]){
@@ -200,10 +203,28 @@ function roster(){
   el('small',legend,tr('Interval axial ','Axial range ')+(items[picked][3]+1)+'–'+(items[picked][4]+1))
   mark(button(legend,'target',solo?tr('Restabilește','Restore'):tr('Izolează','Isolate'),isolate),solo)
   button(legend,'pin',tr('Localizează','Locate'),()=>locate(picked))
+  if(isSegment(picked))el('p',legend,txt(couinaud.about[picked-120]),'about')
+  if(picked===vol.liver||isSegment(picked))button(legend,'layers',isSegment(picked)?tr('Ficat întreg','Whole liver'):tr('Segmente Couinaud','Couinaud segments'),()=>liverMode(!isSegment(picked)))
  }
 }
 function isolate(){if(!picked)return;solo=!solo;if(!overlay)overlay=1;sync()}
+// Shows the liver whole or as Couinaud segments; the slice and 3D views follow the visible layers.
+function liverMode(on){
+ const segs=couinaud.ids
+ if(on){shown.delete(vol.liver);segs.forEach(i=>shown.add(i));picked=segs[3];solo=false;pos=items[picked].slice(0,3);axis=0}
+ else{segs.forEach(i=>shown.delete(i));shown.add(vol.liver);picked=vol.liver;solo=false}
+ overlay=on?2:1;tab=0;nodal=null;showList(false);sync()
+}
+function segmentState(){
+ const want=enabled().some(isSegment)
+ if(want!==vol.useSegs){vol.useSegs=want;generation++}
+ if(!want)return
+ const v=vol
+ if(!v.segs)v.loadSegments(segInfo()).then(()=>{if(v===vol){generation++;sync()}},e=>{if(v===vol){console.error(e);message(tr('Segmentele nu s-au încărcat.','Segments failed to load.'))}})
+ if(!segMeshes){segMeshes=true;model.extra('couinaud/'+(hd?'amos0358':'s1380')+'.mesh',v).catch(e=>console.error(e))}
+}
 function sync(){
+ segmentState()
  roster()
  Array.from($('planes').children).forEach((b,j)=>mark(b,j===axis))
  for(const b of $('instruments').children)mark(b,b.id===action)
@@ -224,11 +245,13 @@ function scheduleModel(fast=false){
   tool($('large'),enlarged?'collapse':'expand',tr('Extinde sau restrânge','Expand or restore'),true)
   mark($('link'),model.lock)
   $('labels3').hidden=!enlarged;mark(tool($('labels3'),'tag',tr('Etichete 3D','3D labels'),true),modelTags)
+  const pelvic=i=>i>=14&&i<120
   let list=enabled()
-  if(hd&&!axis&&!solo&&list.some(i=>i<14)&&list.some(i=>i>=14)){
-   list=list.filter(i=>pos[2]>=214?i>=14:i<14)
+  if(vol.useSegs)list=list.filter(i=>i!==vol.liver)
+  if(hd&&!axis&&!solo&&list.some(i=>!pelvic(i))&&list.some(pelvic)){
+   list=list.filter(i=>pos[2]>=214?pelvic(i):!pelvic(i))
   }
-  $('orient').textContent=hd?(list.some(i=>i<14)&&list.some(i=>i>=14)?'0358':list[0]>=14?'Pelvis':'Abdomen'):'s1380'
+  $('orient').textContent=hd?(list.some(i=>!pelvic(i))&&list.some(pelvic)?'0358':pelvic(list[0])?'Pelvis':'Abdomen'):'s1380'
   $('solo3').hidden=!picked
   if(picked){tool($('solo3'),'target',solo?tr('Restabilește','Restore'):nameOf(picked)+' · '+tr('Izolează','Isolate'))}
   const msg=model.state==='error'?tr('Model indisponibil','Model unavailable'):model.state!=='ok'?tr('Se încarcă modelul…','Loading model…'):tr('Activează un strat','Show a layer')
@@ -281,7 +304,7 @@ function draw(c,a,main){
  const scale=Math.min(w/(vw*pix[u]),h/(vh*pix[v]))*(main?zoom:1)
  if(main&&zoom>1){cx=pos[u]+.5;cy=pos[v]+.5}
  const sx=pix[u]*scale,sy=pix[v]*scale,ox=w/2-cx*sx+(main?pan[0]:0),oy=h/2-cy*sy+(main?pan[1]:0)
- const key=[hd,a,index,ww,wc,a?generation:!!vol.blocks[Math.floor(index/vol.step)]].join()
+ const key=[hd,a,index,ww,wc,a?generation:!!vol.blocks[Math.floor(index/vol.step)],vol.useSegs&&!!vol.segs].join()
  let f=views[a]
  if(!f||key!==f.key){f=views[a]=vol.slice(a,index,ww,wc);f.key=key;f.reformat=!!a}
  const X=x=>ox+sx*x,Y=y=>oy+sy*y
@@ -294,7 +317,7 @@ function draw(c,a,main){
  if(mode&&(!quick||main)&&(main||picked)){
   const group=main?enabled():[picked],idKey=group.join()
   if(f.group!==idKey){
-   let ok=new Uint8Array(118);group.forEach(id=>ok[id]=1)
+   let ok=new Uint8Array(128);group.forEach(id=>ok[id]=1)
    f.paths=contours(f,ok);f.group=idKey
   }
   ctx.save();ctx.translate(ox,oy);ctx.scale(sx,sy)
@@ -567,6 +590,7 @@ $('info').onclick=()=>{
  ]))el('p',modal,line)
  choice('info','Ji et al. · AMOS 2022','AMOS 0358 · CC BY 4.0 · MedOtter · NIfTI → HU / 3D','https://doi.org/10.5281/zenodo.7262581')
  choice('info','Wasserthal et al. · TotalSegmentator','s1380 · CC BY 4.0 · Y. Yao · NIfTI → HU / 3D','https://doi.org/10.5281/zenodo.10047292')
+ choice('info',tr('Segmente Couinaud · TotalSegmentator','Couinaud segments · TotalSegmentator'),tr('Model liver_segments, Apache-2.0, aliniat la masca ficatului. Estimare, fără verificare clinică.','liver_segments model, Apache-2.0, fitted to the liver mask. An estimate, not clinically verified.'),'https://doi.org/10.1007/978-3-030-32692-0_32')
  const a=el('a',modal,'CC BY 4.0');a.href='https://creativecommons.org/licenses/by/4.0/';a.target='_blank';a.rel='noopener'
 }
 function slider(label,min,max,value,fn){
@@ -652,8 +676,8 @@ async function init(){
     const a=Number(param.get('axis')),wi=Number(param.get('win')),id=Number(param.get('focus'))
     if([0,1,2].includes(a))axis=a
     if(presets[wi])windowTo(wi)
-    if(param.has('layers'))shown=new Set(param.get('layers').split(',').map(Number).filter(x=>ids.includes(x)))
-    if(ids.includes(id)){picked=id;shown.add(id)}
+    if(param.has('layers'))shown=new Set(param.get('layers').split(',').map(Number).filter(x=>allIds.includes(x)))
+    if(allIds.includes(id)){picked=id;shown.add(id)}
     tab=0;sync()
    }
   }

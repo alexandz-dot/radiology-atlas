@@ -15,6 +15,23 @@ class Volume{
   this.hd=hd;this.size=hd?manifest.size:[288,224,543];this.pitch=hd?manifest.spacing:[1.5,1.5,1.5]
   this.step=hd?8:16;this.chunkSize=this.size[0]*this.size[1];this.hash=hd?manifest.hashes:hashes
   this.blocks=[];this.loaded=0;this.controller=new AbortController();this.fail=new Set()
+  this.liver=hd?6:5;this.segs=null;this.useSegs=false
+ }
+ // Couinaud segments live in a separate box around the liver and replace the liver label while shown.
+ segment(x,y,z){
+  const s=this.segs;if(!s)return 0
+  const [x0,y0,z0,w,h,d]=s.box;x-=x0;y-=y0;z-=z0
+  if(x<0||y<0||z<0||x>=w||y>=h||z>=d)return 0
+  const k=s.m[(z*h+y)*w+x];return k?119+k:0
+ }
+ async loadSegments(info){
+  if(this.segs||this.segLoad)return this.segLoad
+  this.segLoad=rawFile('couinaud/'+(this.hd?'amos0358':'s1380')+'.bin',this.controller.signal,info.hash).then(data=>{
+   const [,,,w,h,d]=info.box
+   if(data.byteLength!==w*h*d)throw Error('Segment size')
+   this.segs={box:info.box,m:new Uint8Array(data)}
+  })
+  return this.segLoad
  }
  sample(x,y,z){
   const [w,h,d]=this.size
@@ -22,7 +39,9 @@ class Volume{
   const b=this.blocks[Math.floor(z/this.step)]
   if(!b)return null
   const p=z%this.step*this.chunkSize+y*w+x
-  return {hu:b.hu[p],padding:this.hd&&b.hu[p]===-3024,id:this.hd?(b.m[p>>1]>>(4*(p&1)))&15:b.m[p]}
+  let id=this.hd?(b.m[p>>1]>>(4*(p&1)))&15:b.m[p]
+  if(id===this.liver&&this.useSegs)id=this.segment(x,y,z)||id
+  return {hu:b.hu[p],padding:this.hd&&b.hu[p]===-3024,id}
  }
  async block(i){
   const {size:[w,h,d],step,hd}=this,n=w*h*Math.min(step,d-i*step)
@@ -62,11 +81,11 @@ class Volume{
  }
  // Planes are given in radiological order. Screen axes follow physical voxel spacing.
  slice(axis,idx,ww,wc){
-  const {size:[W,H,D],step,hd,blocks}=this
+  const {size:[W,H,D],step,hd,blocks,liver}=this,segs=this.useSegs&&this.segs
   const w=axis===2?H:W,h=axis?D:H,buf=document.createElement('canvas')
   buf.width=w;buf.height=h
   const ctx=buf.getContext('2d'),im=ctx.createImageData(w,h),pixels=new Uint32Array(im.data.buffer)
-  const input=new Int16Array(w*h),mask=new Uint8Array(w*h),sizes=new Uint32Array(118),missing=new Uint8Array(h)
+  const input=new Int16Array(w*h),mask=new Uint8Array(w*h),sizes=new Uint32Array(128),missing=new Uint8Array(h)
   const factor=255/(ww-1),lo=wc-.5-(ww-1)/2
   for(let y=0,p=0;y<h;y++){
    const z=axis?y:idx,b=blocks[Math.floor(z/step)]
@@ -77,7 +96,8 @@ class Volume{
     input[p]=hu[q]
     const g=Math.max(0,Math.min(255,((hu[q]-lo)*factor+.5)|0))
     pixels[p]=0xff000000|g*65793
-    const id=hd?(m[q>>1]>>((q&1)*4))&15:m[q]
+    let id=hd?(m[q>>1]>>((q&1)*4))&15:m[q]
+    if(segs&&id===liver)id=this.segment(axis===2?idx:x,axis===2?x:axis?idx:y,z)||id
     mask[p]=id;sizes[id]++
    }
   }

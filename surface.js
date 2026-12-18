@@ -35,6 +35,17 @@ class Surface{
   try{buf=await rawFile(vol.hd?'abd.mesh':'body.mesh',vol.controller.signal)}
   catch(e){if(vol!==this.vol)return;this.state='error';this.refresh();return}
   if(vol!==this.vol)return
+  this.parse(buf)
+  this.state='ok';this.refresh()
+ }
+ // Adds meshes from another file of the same format, such as the Couinaud segments.
+ async extra(url,vol){
+  const buf=await rawFile(url,vol.controller.signal)
+  while(this.state==='loading'&&vol===this.vol)await new Promise(r=>setTimeout(r,100))
+  if(vol!==this.vol||this.state!=='ok')return
+  this.parse(buf);this.cache=null;this.refresh()
+ }
+ parse(buf){
   let offset=0
   while(offset<buf.byteLength){
    const [id,n,t]=[0,4,8].map(i=>new DataView(buf).getUint32(offset+i,true));offset+=12
@@ -54,7 +65,6 @@ class Surface{
    for(let i=1;i<tris.length;i++)tris[i]+=tris[i-1]
    this.meshes.set(id,{pos,norm,tris,min,max,n,vtx})
   }
-  this.state='ok';this.refresh()
  }
  render(list,pick,colors,plane,point,fast,msg){
   const c=this.c,ratio=Math.min(fast?.8:2,(fast?540:1280)/Math.max(c.clientWidth,c.clientHeight))

@@ -54,6 +54,7 @@ i{display:inline-block;border-radius:50%;width:9px;height:9px;flex:none}
 #legend button{background:#223445;padding:6px 9px;flex:1;min-height:31px;font-size:12px}
 #legend button.active{background:#19423f;color:var(--a)}
 #legend:empty{display:none}
+#legend .about{width:100%;margin:2px 0 4px;color:#c9d7e4;line-height:1.45}
 #done,#shade{display:none}
 #headbar{padding:9px 10px;gap:6px;border-bottom:1px solid var(--line)}
 #planes{gap:3px;padding:3px;border-radius:9px;background:#080f16}
