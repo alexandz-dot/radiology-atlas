@@ -3,7 +3,7 @@ const param=new URLSearchParams(location.search)
 let lang=param.get('lang')==='en'?1:0
 const tr=(a,b)=>lang?b:a,txt=a=>a[lang],normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 const string=(v,d=2)=>v.toFixed(d).replace('.',tr(',','.'))
-const icons={
+const icons={...studioIcons,
  nodes:'M12 7a2.5 2.5 0 1 1 0-5 2.5 2.5 0 1 1 0 5M5 21a2.5 2.5 0 1 1 0-5 2.5 2.5 0 1 1 0 5M19 21a2.5 2.5 0 1 1 0-5 2.5 2.5 0 1 1 0 5M12 7v4m-7 5v-2q0-3 3-3h8q3 0 3 3v2',
  down:'M6 9l6 6 6-6',right:'M9 5l7 7-7 7',left:'M15 5l-7 7 7 7',minus:'M5 12h14',plus:'M5 12h14M12 5v14',close:'M5 5l14 14M19 5L5 19',
  book:'M12 6C8 3 6 3 2 4v15c4-1 6-1 10 2 4-3 6-3 10-2V4c-4-1-6-1-10 2v15',
@@ -65,8 +65,9 @@ function message(s){clearTimeout(hideTimer);$('toast').hidden=false;$('toast').t
 function showList(on=true){body.classList.toggle('listed',on);if(!on)query.blur()}
 function windowTo(i){windowId=i;[ww,wc]=presets[i]}
 function stop(){if(playTimer){clearInterval(playTimer);playTimer=null;tool($('play'),'play',tr('Redă','Play'),true)}}
-function restore(){clearTimeout(stopTimer);quick=false;zoom=1;pan=[0,0];measure=null;drag=null;action='browse';stop()}
+function restore(){split=0;hidePeek();clearTimeout(stopTimer);quick=false;zoom=1;pan=[0,0];measure=null;drag=null;action='browse';stop()}
 function defaults(){
+ focusMode="";onlyHere=false;returnView=null
  nodal=null
  restore();model.reset();axis=0;pos=hd?[259,292,85]:[144,115,235];picked=0;solo=false;shown=new Set(hd?ids:[10,11,12,13,14,16,51,52])
  windowTo(hd?1:2);tags=true;lines=false;overlay=1;held=false;markId=-1;tab=hd?0:1;query.value='';alpha=.16
@@ -105,13 +106,18 @@ function updateProgress(){
  $('retry').hidden=vol.busy||!vol.fail.size
 }
 function locate(id){
+ if(focusMode&&kindOf(id)!==focusMode)focusMode=''
+ if(tab===3)tab=0
+ if(kindOf(id))parcelKinds[kindOf(id)].parents().forEach(p=>shown.delete(p))
+ for(const k of kinds())if(parcelKinds[k].parents().includes(id))parcelKinds[k].data.ids.forEach(i=>shown.delete(i))
  if(nodal){nodal=null;tab=0;query.value=""}
  restore();picked=id;shown.add(id);if(!overlay)overlay=1
  pos=items[id].slice(0,3);axis=0;markId=-1
  if(!hd)windowTo(kindOf(id)==='lung'?2:isSegment(id)?1:id>=25&&id<=50||id>=91||id>=69&&id<=78?3:id===90?0:id>=10&&id<=14?2:1)
- showList(false);sync()
+ showList(false);sync();revealLayer(id)
 }
 function jump(j){
+ focusMode='';nodal=null;tab=1;onlyHere=false
  const c=cards[+hd][j];restore();axis=0;markId=j;picked=0;solo=false;shown=new Set(c[2].filter(i=>items[i]));windowTo(c[3]);overlay=1;tags=true
  pos=hd?[255,285,c[4]]:[144,c[4]<150?100:116,c[4]]
  showList(false);sync()
@@ -128,11 +134,11 @@ function noteButton(){tool($('notes'),'file',tr('Fișă','Notes')+(noteList().le
 function renderUI(){
  document.documentElement.lang=tr('ro','en')
  const h=$('exam');h.replaceChildren();el('span',h,examName(hd));el('small',h,hd?string(1.25)+' mm':string(1.5,1)+' mm');h.insertAdjacentHTML('beforeend',icon('down',15))
- tool($('nodes'),'nodes',tr('Ganglioni','Nodes'));$('nodes').onclick=openNodes
+ setupStudio()
  tool($('guides'),'book',tr('Ghiduri','Guides'));noteButton();$('language').textContent=tr('RO','EN');$('language').title=tr('English','Română')
  tool($('info'),'info',tr('Ajutor','Help'),true)
  $('browser').replaceChildren()
- ;[tr('Anatomie','Anatomy'),tr('Repere','Landmarks')].forEach((s,i)=>button($('browser'),i?'pin':'layers',s,()=>{nodal=null;tab=i;query.value='';sync()}))
+ ;[tr('Anatomie','Anatomy'),tr('Repere','Landmarks'),tr('Salvate','Saved')].forEach((s,i)=>button($('browser'),['layers','pin','bookmark'][i],s,()=>{showTab(i===2?3:i)}))
  if(!$('searchBox').querySelector('svg'))$('searchBox').insertAdjacentHTML('afterbegin',icon('search'))
  query.placeholder=tr('Caută în atlas','Search atlas');query.setAttribute('aria-label',query.placeholder)
  tool($('done'),'check',tr('Înapoi la CT','Return to CT'))
@@ -148,6 +154,8 @@ function renderUI(){
  for(const [id,k,ro,en] of [['plain','eye','Doar CT','CT only'],['outline','edge','Contur','Outline'],['fill','layers','Color','Fill'],['labels','tag','Etichete','Labels'],['cross','cross','Reper','Crosshair'],['show3','cube','3D','3D']]){
   const b=button($('options'),k,tr(ro,en),()=>{
    if(id==='show3'){big3();return}
+   if(id==='labels'&&split){split=0;tags=true;sync();return}
+   if(id==='plain')split=0
    if(id==='labels'){tags=!tags||!overlay;if(!overlay)overlay=1}
    else if(id==='cross')lines=!lines
    else overlay=['plain','outline','fill'].indexOf(id)
@@ -157,8 +165,9 @@ function renderUI(){
  $('instruments').replaceChildren()
  for(const [id,k,ro,en] of [['list','layers','Listă','List'],['browse','pointer','Explorează','Explore'],['window','contrast','Fereastră','Window'],['pan','pan','Mută','Pan'],['ruler','ruler','Distanță','Length'],['roi','roi','ROI','ROI'],['reset','reset','Reset','Reset']]){
   const b=button($('instruments'),k,tr(ro,en),()=>{
-   if(id==='list'){body.classList.remove('immersive');showList(true);return}
+   if(id==='list'){body.classList.remove('immersive');showList(true);if(picked)revealLayer(picked);return}
    if(id==='reset'){defaults();sync();return}
+   if(['ruler','roi'].includes(id))split=0
    stop();action=action===id?'browse':id;measure=null;sync()
   });b.id=id
  }
@@ -172,10 +181,12 @@ function renderUI(){
 function roster(){
  const r=$('roster'),top=r.scrollTop,term=normalize(query.value.trim()),batch=$('batch')
  r.replaceChildren();batch.replaceChildren()
- Array.from($('browser').children).forEach((b,j)=>mark(b,j===tab))
- body.classList.toggle('nodal',!!nodal);mark($('nodes'),!!nodal)
- query.placeholder=nodal?tr('Cod, grupă sau reper','Code, group or landmark'):tr('Caută în atlas','Search atlas')
+ Array.from($('browser').children).forEach((b,j)=>mark(b,(j===2?3:j)===tab))
+ studioState()
+ body.classList.toggle('nodal',!!nodal);body.classList.toggle('bookmarks',tab===3);mark($('nodes'),!!nodal)
+ query.placeholder=tab===3?tr('Caută în salvate','Search saved views'):nodal?tr('Cod, grupă sau reper','Code, group or landmark'):tr('Caută în atlas','Search atlas')
  query.setAttribute('aria-label',query.placeholder)
+ if(tab===3)return pinRoster(r,batch,term,top)
  if(nodal)return nodalRoster(r,batch,term,top)
  const matches=(a,b)=>!term||normalize(a+' '+b).includes(term)
  if(tab){
@@ -188,25 +199,21 @@ function roster(){
    el('small',btn.lastChild,'Axial '+(z+1)+' · '+which.length+tr(' straturi',' layers'))
   })
  }else{
-  el('span',batch,enabled().filter(i=>!isSegment(i)).length+' / '+ids.length+tr(' vizibile',' visible'))
-  const all=shown.size===ids.length&&!solo
-  button(batch,'',all?tr('Ascunde tot','Hide all'):tr('Arată tot','Show all'),()=>{picked=0;solo=false;shown=new Set(all?[]:ids);if(!overlay&&!all)overlay=1;sync()})
-  for(const [a,b,arr] of anatomy[+hd]){
-   let list=arr.filter(i=>names[i]&&(matches(...names[i])||matches(a,b)))
-   if(!list.length)continue
-   el('h4',r,tr(a,b))
+  anatomyBar(batch,term)
+  for(const [a,b,arr] of layerGroups()){
+   let list=arr.filter(i=>names[i]&&(matches(...names[i])||matches(a,b))&&(!onlyHere||term||inSlice.has(i)))
+   if(!list.length||groupHeader(r,a,b,list,term))continue
    for(const id of list){
     let row=el('div',r,'','line'+(id===picked?' selected':''));row.dataset.id=id
     let label=button(row,'',nameOf(id),()=>locate(id));dot(label,id)
     let on=solo?picked===id:shown.has(id)
     let eye=button(row,on?'eye':'closed',(on?tr('Ascunde ','Hide '):tr('Arată ','Show '))+nameOf(id),()=>{
-     if(solo){shown=new Set([picked]);solo=false}
-     if(shown.has(id)){shown.delete(id);if(id===picked)picked=0}else{shown.add(id);if(!overlay)overlay=1}sync()
+     changeLayers([id],!on)
     },true);eye.classList.toggle('off',!on);eye.setAttribute('aria-pressed',on)
    }
   }
  }
- if(!r.children.length)el('p',r,tr('Niciun rezultat.','No results.'))
+ if(!r.children.length)el('p',r,onlyHere&&!term?tr('Nicio structură etichetată pe această secțiune.','No labeled structures on this slice.'):tr('Niciun rezultat.','No results.'))
  r.scrollTop=term?0:top
  const legend=$('legend');legend.replaceChildren()
  if(picked){
@@ -217,13 +224,14 @@ function roster(){
   button(legend,'pin',tr('Localizează','Locate'),()=>locate(picked))
   const kind=kindOf(picked)
   if(kind){const d=parcelKinds[kind].data;el('p',legend,txt(d.about[d.ids.indexOf(picked)]),'about')}
-  if(picked===vol.liver||kind==='liver')button(legend,'layers',kind?tr('Ficat întreg','Whole liver'):tr('Segmente Couinaud','Couinaud segments'),()=>liverMode(!kind))
-  if(!hd&&(lobes.includes(picked)||kind==='lung'))button(legend,'layers',kind?tr('Lobi pulmonari','Lung lobes'):tr('Segmente bronhopulmonare','Bronchopulmonary segments'),()=>lungMode(!kind))
+  if(!focusMode&&(picked===vol.liver||kind==='liver'))button(legend,'layers',kind?tr('Ficat întreg','Whole liver'):tr('Segmente Couinaud','Couinaud segments'),()=>liverMode(!kind))
+  if(!focusMode&&!hd&&(lobes.includes(picked)||kind==='lung'))button(legend,'layers',kind?tr('Lobi pulmonari','Lung lobes'):tr('Segmente bronhopulmonare','Bronchopulmonary segments'),()=>lungMode(!kind))
  }
 }
 function isolate(){if(!picked)return;solo=!solo;if(!overlay)overlay=1;sync()}
 // Shows the liver whole or as Couinaud segments; the slice and 3D views follow the visible layers.
 function liverMode(on){
+ if(!on)focusMode=''
  const segs=couinaud.ids
  if(on){shown.delete(vol.liver);segs.forEach(i=>shown.add(i));picked=segs[3];solo=false;pos=items[picked].slice(0,3);axis=0}
  else{segs.forEach(i=>shown.delete(i));shown.add(vol.liver);picked=vol.liver;solo=false}
@@ -231,6 +239,7 @@ function liverMode(on){
 }
 // Lobes or bronchopulmonary segments, all five lobes at once; the picked lobe opens on its first segment.
 function lungMode(on){
+ if(!on)focusMode=''
  const segs=lungSegs.ids
  if(on){
   const first=lobes.includes(picked)?segs[lungSegs.parents.indexOf(picked)]:segs[5]
@@ -247,8 +256,8 @@ function segmentState(){
  const v=vol
  for(const k of want){
   const c=parcelKinds[k]
-  if(!v.parcelLoad[k])v.loadParcel(k,c.file()+'.bin',c.info(),c.base,c.parents()).then(()=>{if(v===vol){generation++;sync()}},e=>{if(v===vol){console.error(e);message(tr('Segmentele nu s-au încărcat.','Segments failed to load.'))}})
-  if(!segMeshes[k]){segMeshes[k]=true;model.extra(c.file()+'.mesh',v).catch(e=>console.error(e))}
+  if(!v.parcelLoad[k])v.loadParcel(k,c.file()+'.bin',c.info(),c.base,c.parents()).then(()=>{if(v===vol){generation++;sync()}},e=>{if(v===vol){delete v.parcelLoad[k];console.error(e);message(tr('Segmentele nu s-au încărcat.','Segments failed to load.'))}})
+  if(!segMeshes[k]){segMeshes[k]=true;model.extra(c.file()+'.mesh',v).catch(e=>{if(v===vol){delete segMeshes[k];console.error(e);message(tr('Modelul segmentelor nu s-a încărcat.','Segment model failed to load.'))}})}
  }
 }
 function sync(){
@@ -257,7 +266,7 @@ function sync(){
  Array.from($('planes').children).forEach((b,j)=>mark(b,j===axis))
  for(const b of $('instruments').children)mark(b,b.id===action)
  tool($('expand'),body.classList.contains('immersive')?'collapse':'expand',tr('Extinde sau restrânge','Expand or restore'),true)
- ;['plain','outline','fill'].forEach((k,j)=>mark($(k),j===overlay));mark($('labels'),tags&&overlay);mark($('cross'),lines)
+ ;['plain','outline','fill'].forEach((k,j)=>mark($(k),j===overlay));mark($('labels'),tags&&overlay&&!split);mark($('cross'),lines)
  scan.style.cursor=action==='pan'?'grab':action==='window'?'ew-resize':'crosshair'
  slice.max=vol.size[2-axis]-1
  $('extent').hidden=axis!==0||!picked
@@ -307,10 +316,12 @@ function schedule(){
   $('values').textContent='W '+ww+'   L '+wc+(lines&&hu&&!hu.padding?'   ·   '+hu.hu+' HU':'')
   $('loading').textContent=axis===0&&!hu?(vol.fail.has(Math.floor(pos[2]/vol.step))?tr('Secțiune indisponibilă','Slice unavailable'):tr('Se încarcă…','Loading…')):axis&&vol.loaded!==vol.hash.length?tr('MPR parțial','Partial MPR'):''
   draw(scan,axis,true)
+  studioFrame()
   const rest=[0,1,2].filter(j=>j!==axis)
   for(let k=0;k<2;k++){
    let c=$('aux'+k),a=rest[k]
    tool(c.nextElementSibling,'expand',planeNames()[a]);c.nextElementSibling.onclick=()=>switchAxis(a)
+   c.parentElement.dataset.plane=a
    if(c.clientWidth)draw(c,a,false)
   }
  })
@@ -342,6 +353,8 @@ function draw(c,a,main){
  const img=fine?detail(f,clamp(Math.round(sx*ratio),1,3),clamp(Math.round(sy*ratio),1,4),ww,wc):f.buf
  ctx.drawImage(img,ox,oy,cols*sx,rows*sy)
  const mode=held?0:overlay,labels=[]
+ const boundary=main&&split&&mode&&!measure?Math.round(split*w):0
+ if(boundary){ctx.save();ctx.beginPath();ctx.rect(boundary,0,w-boundary,h);ctx.clip()}
  if(mode&&(!quick||main)&&(main||picked)){
   const group=main?enabled():[picked],idKey=group.join()
   if(f.group!==idKey){
@@ -363,6 +376,7 @@ function draw(c,a,main){
   }
   ctx.restore()
  }
+ if(boundary)ctx.restore()
  if(!main&&nodal&&!held)drawRegion(ctx,c.map,index,false)
  if((!main||lines)&&!held){
   const x=X(pos[u]+.5),y=Y(pos[v]+.5)
@@ -372,9 +386,18 @@ function draw(c,a,main){
  if(main){
   const len=scale*50<Math.min(125,w*.3)?50:scale*20<w*.28?20:10
   $('scale').textContent=len+' mm';$('scale').style.width=len*scale+'px'
+  if(boundary){
+   if(nodal){
+    ctx.save();ctx.beginPath();ctx.rect(boundary,0,w-boundary,h);ctx.clip()
+    drawRegion(ctx,c.map,index,true);ctx.restore()
+   }
+   ctx.fillStyle='#061127aa';ctx.fillRect(boundary-1.5,0,3,h)
+   ctx.fillStyle='#ecf4ff';ctx.fillRect(boundary-.75,0,1.5,h)
+  }else{
   if(nodal&&!held)drawRegion(ctx,c.map,index,true)
   if(nodal)drawStations(ctx,c.map)
   else if(!quick&&!held&&!measure&&labels.length)annotate(ctx,c.map,labels)
+  }
   if(measure&&!held)drawMeasure(ctx,c.map)
  }
  ctx.font=(main?'bold 12':'10')+'px system-ui';ctx.fillStyle='#e7f2ff';ctx.textAlign='center';ctx.shadowColor='#000';ctx.shadowBlur=3
@@ -484,7 +507,10 @@ function setPoint(p){
  if(!p||!vol.sample(...p))return
  pos=p;markId=-1;measure=null
  const id=vol.sample(...p).id;picked=id
- if(id)shown.add(id);else solo=false
+ if(id){
+  if(focusMode&&kindOf(id)!==focusMode)focusMode=''
+  shown.add(id)
+ }else solo=false
  lines=true;sync()
 }
 function dragEnd(e){
@@ -607,12 +633,16 @@ $('info').onclick=()=>{
  sheet(tr('Atlas CT · Ghid rapid','Atlas CT · Quick guide'))
  for(const line of tr([
   'Derulează sau glisează pe CT pentru secțiuni. Alege o etichetă sau apasă pe CT pentru identificare. Selectează un organ din listă sau din model pentru a-l localiza. Trage pentru a roti modelul. Rotița mărește modelul.',
+  'C activează comparația. Trage separatorul pentru a vedea CT-ul simplu în stânga și straturile în dreapta. Esc închide comparația.',
+  'Ctrl / ⌘ K deschide căutarea rapidă. B salvează vizualizarea în fila curentă. G deschide saltul la secțiune. Vizualizările salvate dispar la reîncărcare.',
   'Ține Space pentru CT fără suprapuneri. Tastele 1, 2 și 3 schimbă planul, săgețile schimbă secțiunea, / deschide căutarea, iar Ctrl + rotiță mărește CT. Fereastra se ajustează prin glisare, orizontal pentru lățime și vertical pentru nivel.',
   'Trasează distanța sau raza ROI. ROI afișează media și deviația standard a HU din cercul unui singur plan, la centrele voxelilor. Adaugă rezultatul în fișă cu pictograma documentului.',
   'Contururile și suprafețele sunt netezite vizual. Valorile și identificarea folosesc datele sursă. Modelul abdominal arată separat pelvisul la secțiunile inferioare. Măștile pot fi incomplete. Pasul între secțiuni nu confirmă grosimea de achiziție.',
   'Doar pentru învățare. Fără validare clinică. Nu introduce date identificabile. Descarcă fișa înainte de reîncărcare.'
  ],[
   'Scroll or swipe the CT to browse slices. Click a label or voxel to identify a structure. Select an organ in the list or on the model to locate it. Drag the model to rotate, scroll to zoom.',
+  'C toggles comparison. Drag the divider to see the CT alone on the left and overlays on the right. Esc closes comparison.',
+  'Ctrl / ⌘ K opens quick search. B saves the view in this tab. G jumps to a slice. Saved views are cleared on reload.',
   'Hold Space for a clean CT image. Keys 1–3 change planes, arrows change slices, / opens search and Ctrl + wheel zooms. In Window mode drag horizontally for width, vertically for level.',
   'Drag to measure a length or ROI radius. ROI shows mean and population SD in HU over voxel centres inside a single-plane circle. Use the document icon to add it to your notes.',
   'Contours and surfaces use visual smoothing. Values and picking use source voxels. The abdominal model shows the pelvis separately on lower slices. Labels may be incomplete. Slice spacing does not establish acquisition thickness.',
@@ -647,7 +677,7 @@ $('layout').onclick=()=>{
 }
 $('expand').onclick=()=>{body.classList.toggle('immersive');sync()}
 $('labels3').onclick=()=>{modelTags=!modelTags;scheduleModel()};$('large').onclick=big3;$('solo3').onclick=isolate
-$('fit').onclick=()=>{model.reset();if(model.state==='error')model.open(vol);scheduleModel()}
+$('fit').onclick=()=>{model.reset();if(model.state==='error'){segMeshes={};model.open(vol)}segmentState();scheduleModel()}
 $('link').onclick=()=>{model.lock=!model.lock;scheduleModel()}
 $('minus').onclick=()=>zoomBy(-.2);$('plus').onclick=()=>zoomBy(.2)
 $('prev').onclick=()=>{stop();scrub(active()-1)};$('next').onclick=()=>{stop();scrub(active()+1)}
@@ -663,19 +693,25 @@ $('play').onclick=()=>{
 }
 $('shade').onclick=$('done').onclick=()=>showList(false)
 query.oninput=roster
-query.onkeydown=e=>{if(e.key==='Enter')$('roster').querySelector('button')?.click()}
+query.onkeydown=e=>{if(e.key==='Enter')$('roster').querySelector('.line button,.landmark,.station,.pinCard')?.click()}
 $('retry').onclick=load
 document.addEventListener('keydown',e=>{
  if(modal.open||!vol)return
  if(body.classList.contains('big3')&&e.key!=='Escape')return
+ if(e.target===$('divider')&&e.key.startsWith('Arrow'))return
  if(e.key==='Escape'){
   if(body.classList.contains('big3'))big3()
   else if(body.classList.contains('listed'))showList(false)
+  else if(split){split=0;sync()}
   else if(query.value){query.value='';roster()}
   else{body.classList.remove('immersive');action='browse';stop();measure=null;sync()}
   return
  }
- if(e.target.matches('input:not([type=range]),textarea,select'))return
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();finder();return}
+ if(e.target.matches('input:not([type=range]),textarea,select')||e.ctrlKey||e.altKey||e.metaKey)return
+ if(!e.repeat&&e.key.toLowerCase()==='c'){e.preventDefault();$('compare').click();return}
+ if(!e.repeat&&e.key.toLowerCase()==='b'){e.preventDefault();togglePin();return}
+ if(!e.repeat&&e.key.toLowerCase()==='g'){e.preventDefault();jumpDialog();return}
  if(e.key==='/'){e.preventDefault();body.classList.remove('immersive');showList(small.matches);query.focus();query.select()}
  if(e.code==='Space'&&!e.repeat&&!e.target.matches('button:focus-visible')){held=true;$('tooltip').hidden=true;e.preventDefault();schedule()}
  if(e.key.startsWith('Arrow')){e.preventDefault();stop();scrub(active()+(['ArrowUp','ArrowLeft'].includes(e.key)?-1:1))}
@@ -698,8 +734,9 @@ async function init(){
  try{
   manifest=await (await fetch('hd/manifest.json')).json()
   const target=stationByCode(param.get('nod'))
-  openExam(param.get('case')!=='s1380'&&(!target||!!target.point[1]))
+  openExam(param.get('case')!=='s1380'&&(!target||!!target.point[1])&&(!!target||param.get('module')!=='lung'))
   if(target){goStation(target);return}
+  if(['liver','lung'].includes(param.get('module'))){openFocus(param.get('module'));return}
   if(!hd&&param.has('at')){
    const p=param.get('at').split(',').map(Number)
    if(p.length===3&&p.every((v,i)=>Number.isInteger(v)&&v>=0&&v<vol.size[i])){
@@ -720,7 +757,7 @@ function recordTitle(r){
 }
 function editNote(old=null){
  sheet(tr('Notă pe imagine','Image note'))
- const data=old||{nodal:noteStation()||null,axis,pos:[...pos],picked,windowId,ww,wc,measure:measure?.value?structuredClone(measure):null,shown:[...shown],zoom,pan:[...pan],solo,tags,overlay,lines}
+ const data=old||{focusMode,split,alpha,nodal:noteStation()||null,axis,pos:[...pos],picked,windowId,ww,wc,measure:measure?.value?structuredClone(measure):null,shown:[...shown],zoom,pan:[...pan],solo,tags,overlay,lines}
  el('p',modal,caseId()+' · '+recordTitle(data))
  const menu=el('select',modal);menu.setAttribute('aria-label',tr('Secțiune','Section'))
  sections().forEach((n,j)=>{if(!hd||![1,2].includes(j))menu.add(new Option(n,j))})
@@ -738,7 +775,7 @@ function editNote(old=null){
  },false).className='primary'
 }
 function restoreNote(n){
- modal.close();restore();nodal=n.nodal||null;tab=nodal?2:0;query.value='';pos=n.pos.slice();axis=n.axis;picked=n.picked;ww=n.ww;wc=n.wc;windowId=n.windowId
+ modal.close();restore();split=n.split||0;alpha=n.alpha??alpha;focusMode=n.focusMode||'';onlyHere=false;nodal=n.nodal||null;tab=nodal?2:0;query.value='';pos=n.pos.slice();axis=n.axis;picked=n.picked;ww=n.ww;wc=n.wc;windowId=n.windowId
  shown=new Set(n.shown);zoom=n.zoom;pan=[...n.pan];solo=n.solo;tags=n.tags;overlay=n.overlay;lines=n.lines;measure=structuredClone(n.measure)
  markId=-1;result();sync();if(nodal)centerStationRow()
 }
@@ -752,7 +789,7 @@ function snapshot(){
  const head=caseId()+'   ·   '+planeNames()[axis]+' '+(active()+1)+' / '+vol.size[2-axis]+'   ·   W '+ww+'  L '+wc
  ctx.fillText('Atlas CT   /   '+head,14,26,W/s-28)
  ctx.font='13px system-ui';ctx.fillStyle='#f0f7ff'
- const text=[onReference()&&scan.map?.nodes?.length?stationName(nodal):'',picked?nameOf(picked):'',describe(measure?.value),tr('Exercițiu educațional','Teaching image')].filter(Boolean).join('   ·   ')
+ const text=[split?tr('CT simplu | Straturi','CT only | Layers'):'',onReference()&&scan.map?.nodes?.length?stationName(nodal):'',picked?nameOf(picked):'',describe(measure?.value),tr('Exercițiu educațional','Teaching image')].filter(Boolean).join('   ·   ')
  ctx.fillText(text,14,H/s-46,W/s-28)
  ctx.font='11px system-ui';ctx.fillStyle='#afc0d0'
  ctx.fillText((hd?'Ji et al. · AMOS · doi.org/10.5281/zenodo.7262581':'Y. Yao / Wasserthal et al. · TotalSegmentator · doi.org/10.5281/zenodo.10047292')+' · CC BY 4.0 · '+tr('adaptare','adapted'),14,H/s-27,W/s-28)

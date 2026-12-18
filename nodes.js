@@ -98,7 +98,7 @@ function drawRegion(ctx,m,index,main){
  }
  ctx.restore()
  // Off the reference slice the arrows are gone: name the territories in place instead.
- if(!main||!tags||onReference()||m.w<200)return
+ if(!main||!tags||split||onReference()||m.w<200)return
  ctx.save();ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle'
  for(const [id,{anchor}] of f.paths){
   if(!anchor||f.sizes[id]<(id===k?4:25))continue
@@ -135,7 +135,7 @@ function nodalLayers(s){
 }
 function goStation(s,keepList=false,useHD=hd){
  const target=!!(useHD&&s.point[1])
- if(target!==hd)openExam(target)
+ if(target!==hd){const prev=returnView;openExam(target);returnView=prev}
  restore();nodal=s;axis=0;tab=2;markId=-1;picked=0;solo=false;held=false;tags=true;lines=false;overlay=1
  const [z,x,y]=s.point[+hd];pos=[x,y,z]
  zoom=hd?1.64:s.region===0&&z<150?1.48:s.region===1&&s.ref!==4?1.98:1.55
@@ -203,14 +203,14 @@ function stationBar(){
  if(!nodal){bar.dataset.key='';return}
  const s=nodal,here=onReference(),ready=!!vol.sample(...pos)
  const inside=!here&&noteStation()
- const key=[s.code,hd,lang,here,ready,overlay,tags,!!measure,inside?.code].join()
+ const key=[s.code,hd,lang,here,ready,overlay,tags,!!split,!!measure,inside?.code].join()
  if(bar.dataset.key===key)return
  bar.dataset.key=key;bar.replaceChildren()
  const rows=stations.filter(t=>s.region===t.region),i=rows.indexOf(s)
  const move=d=>goStation(rows[(i+d+rows.length)%rows.length])
  button(bar,'left',tr('Grupa precedentă','Previous group'),()=>move(-1),true)
  const home=el('button',bar,'','nodeHome');home.onclick=()=>goStation(s)
- const visible=here&&overlay&&tags&&!measure
+ const visible=here&&overlay&&tags&&!measure&&!split
  el('b',home,stationName(s))
  const span=regionOf(s)&&nodeRegions[regionOf(s)].extent[s.code]
  el('small',home,(visible?tr('Orientativ','Landmark'):inside?tr('În teritoriul ','Inside ')+inside.code:tr('Revino la reper','Return to landmark'))+' · Axial '+(s.point[+hd][0]+1)+(span?' · '+tr('teritoriu ','territory ')+(span[0]+1)+'–'+(span[1]+1):''))

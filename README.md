@@ -1,8 +1,17 @@
-# Atlas CT · 1.9 · CT și anatomie 3D
+# Atlas CT · 2.0 · CT și anatomie 3D
 
 [Deschide aplicația](https://alexandz-dot.github.io/radiology-atlas/) · [English](https://alexandz-dot.github.io/radiology-atlas/?lang=en) · [Ghid de raport](https://alexandz-dot.github.io/radiology-atlas/guide.html#report)
 
 Instrument de studiu pe cazuri de referință. Fără validare clinică. Nu se folosește pentru diagnostic, stadializare, planificare, măsurători clinice sau decizii terapeutice. Nu introduceți date identificabile. Imaginile de referință pot include patologie.
+
+## Interfața 2.0
+
+- **[Ficat](https://alexandz-dot.github.io/radiology-atlas/?module=liver)** deschide segmentele Couinaud ale cazului selectat. **[Plămâni](https://alexandz-dot.github.io/radiology-atlas/?module=lung)** deschide segmentele bronhopulmonare pe s1380. **[Ganglioni](https://alexandz-dot.github.io/radiology-atlas/?nod=7)** deschide harta. Butonul **Atlas** permite revenirea la vizualizarea inițială după accesarea unui modul. Cazurile sunt independente.
+- **În secțiune** limitează lista la structurile prezente în masca planului curent. Folosiți săgeata pentru a restrânge grupa și ochiul de pe rândul grupei pentru a schimba împreună vizibilitatea structurilor enumerate. Segmentele înlocuiesc masca organului părinte.
+- **Compară** sau **C** activează separatorul mobil. În stânga vedeți imaginea CT, în dreapta aceeași imagine cu straturile active. Etichetele sunt ascunse în timpul comparației. Trageți separatorul sau folosiți săgețile când acesta are focus. Apăsați din nou **Compară** pentru a reveni.
+- **Ctrl / ⌘ K** sau lupa din antet caută în ambele examinări, în repere, stații ganglionare și preseturi de fereastră. Câmpul din panoul lateral filtrează doar lista deschisă.
+- **G** sau apăsarea numărului secțiunii permite saltul la un număr din planul curent. Pe desktop, țineți cursorul peste glisor pentru a previzualiza o secțiune încărcată.
+- **B** sau marcajul de lângă numărul secțiunii salvează vizualizarea. Regăsiți miniaturile în **Salvate**, pe telefon prin **Listă**. Se păstrează poziția, fereastra, planul, straturile și orientarea 3D în memoria filei, separat pentru fiecare caz. Reîncărcarea închide sesiunea. Pentru observații exportabile folosiți **Fișă**.
 
 ## Alegerea examinării
 
