@@ -76,6 +76,41 @@ const stations=`
 })
 const stationByCode=code=>stations.find(s=>s.code===code)||stations.find(s=>normalize(s.code)===normalize(code||''))
 const stationName=s=>s.code+' · '+txt(s.name)
+// Estimated territory for a station, when the case has one (neck levels and IASLC stations on s1380).
+const regionOf=s=>{const n=!hd&&s&&['neck','chest'][s.region];return n&&nodeRegions[n]?.extent[s.code]?n:null}
+const regionViews=[]
+function drawRegion(ctx,m,index,main){
+ const name=regionOf(nodal)
+ if(!name||!overlay||quick&&!main)return
+ if(!vol.regions[name]){if(!vol.regionLoad[name])vol.loadRegions(name)?.then(()=>sync(),()=>{});return}
+ const key=[name,m.a,index].join()
+ let f=regionViews[m.a]
+ if(!f||f.key!==key){f=regionViews[m.a]=vol.regionSlice(name,m.a,index);f.key=key;f.paths=contours(f,new Uint8Array(256).fill(1))}
+ const codes=nodeRegions[name].codes,k=codes.indexOf(nodal.code)+1,lw=1/Math.sqrt(m.sx*m.sy)
+ ctx.save();ctx.translate(m.ox,m.oy);ctx.scale(m.sx,m.sy);ctx.lineJoin='round'
+ ctx.setLineDash([3*lw,2.5*lw]);ctx.strokeStyle='#b1e6ff';ctx.lineWidth=lw;ctx.globalAlpha=.5
+ for(const [id,{path}] of f.paths)if(id!==k)ctx.stroke(path)
+ ctx.setLineDash([])
+ const own=f.paths.get(k)
+ if(own){
+  ctx.globalAlpha=.3;ctx.fillStyle='#ffd27d';ctx.fill(own.path,'evenodd')
+  ctx.globalAlpha=.95;ctx.strokeStyle='#ffd27d';ctx.lineWidth=(main?1.7:1.1)*lw;ctx.stroke(own.path)
+ }
+ ctx.restore()
+ // Off the reference slice the arrows are gone: name the territories in place instead.
+ if(!main||!tags||onReference()||m.w<200)return
+ ctx.save();ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle'
+ for(const [id,{anchor}] of f.paths){
+  if(!anchor||f.sizes[id]<(id===k?4:25))continue
+  const x=m.X(anchor[0]),y=m.Y(anchor[1]),chosen=id===k,code=codes[id-1]
+  if(x<12||y<12||x>m.w-12||y>m.h-12)continue
+  const tw=ctx.measureText(code).width+10
+  ctx.globalAlpha=chosen?1:.8;ctx.beginPath();ctx.roundRect(x-tw/2,y-9,tw,18,6)
+  ctx.fillStyle=chosen?'#ffd27d':'#0d2032d9';ctx.fill()
+  ctx.fillStyle=chosen?'#241805':'#b1e6ff';ctx.fillText(code,x,y+.5)
+ }
+ ctx.restore()
+}
 const onReference=()=>nodal&&axis===0&&nodal.point[+hd]?.[0]===pos[2]
 const nodalGroup=s=>[tr('Niveluri cervicale','Neck levels'),'IASLC',tr('Grupe abdominale','Abdominal groups'),tr('Grupe pelvine','Pelvic groups'),tr('Axilă și sân','Axilla & breast')][s.ref]
 function nodalLayers(s){
@@ -144,6 +179,7 @@ function nodalInfo(){
  el('h4',modal,nodalGroup(s)+' · '+caseId()+' · Axial '+(s.point[+hd][0]+1))
  el('p',modal,txt(s.tips))
  el('p',modal,tr('Săgețile indică orientativ teritorii sau repere anatomice, uneori pe o singură parte. Contururile și modelul 3D aparțin structurilor vecine. Harta nu identifică ganglioni individuali și nu este validată pentru diagnostic sau stadializare.','Arrows indicate approximate territories or landmarks, sometimes on one side only. Contours and 3D meshes show adjacent structures. The map does not detect individual nodes and is not validated for diagnosis or staging.'))
+ if(regionOf(s))el('p',modal,tr('Zona aurie este teritoriul estimat al grupei, construit automat prin reguli din măștile anatomice deschise (TotalSegmentator) după Grégoire 2014 și IASLC 2009. Derulează secțiunile pentru a-i urmări extinderea; contururile punctate sunt grupele vecine. Este o aproximare didactică, nu un contur validat.','The gold area is the estimated territory of the group, built automatically by rules from open anatomical masks (TotalSegmentator) following Grégoire 2014 and IASLC 2009. Scroll through the slices to follow its extent; dotted outlines are neighbouring groups. It is a teaching approximation, not a validated contour.'))
  if(s.region>=2)el('p',modal,tr('Codurile sunt prescurtări locale. Fiecare caz are propria fișă și propriile repere.','Codes are local abbreviations. Each study has separate notes and landmarks.'))
  choice('target',tr('Centrează reperul','Center landmark'),stationName(s),()=>{modal.close();goStation(s)})
  const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('nod',s.code);url.searchParams.set('lang',tr('ro','en'))
@@ -164,7 +200,8 @@ function stationBar(){
  const home=el('button',bar,'','nodeHome');home.onclick=()=>goStation(s)
  const visible=here&&overlay&&tags&&!measure
  el('b',home,stationName(s))
- el('small',home,(visible?tr('Orientativ','Landmark'):tr('Revino la reper','Return to landmark'))+' · Axial '+(s.point[+hd][0]+1))
+ const span=regionOf(s)&&nodeRegions[regionOf(s)].extent[s.code]
+ el('small',home,(visible?tr('Orientativ','Landmark'):tr('Revino la reper','Return to landmark'))+' · Axial '+(s.point[+hd][0]+1)+(span?' · '+tr('teritoriu ','territory ')+(span[0]+1)+'–'+(span[1]+1):''))
  home.title=tr('Centrează reperul','Center landmark')
  button(bar,'right',tr('Grupa următoare','Next group'),()=>move(1),true)
  button(bar,'info',tr('Repere și sursă','Landmarks & source'),nodalInfo,true)

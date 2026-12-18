@@ -15,7 +15,33 @@ class Volume{
   this.hd=hd;this.size=hd?manifest.size:[288,224,543];this.pitch=hd?manifest.spacing:[1.5,1.5,1.5]
   this.step=hd?8:16;this.chunkSize=this.size[0]*this.size[1];this.hash=hd?manifest.hashes:hashes
   this.blocks=[];this.loaded=0;this.controller=new AbortController();this.fail=new Set()
-  this.liver=hd?6:5;this.segs=null;this.useSegs=false
+  this.liver=hd?6:5;this.segs=null;this.useSegs=false;this.regions={};this.regionLoad={}
+ }
+ // Estimated nodal territories: one label box per map, fetched the first time the map opens.
+ loadRegions(name){
+  const info=nodeRegions[name]
+  if(this.hd||!info)return null
+  return this.regionLoad[name]||=rawFile('regions/s1380-'+name+'.bin',this.controller.signal,info.hash).then(data=>{
+   const [,,,w,h,d]=info.box
+   if(data.byteLength!==w*h*d)throw Error('Region size')
+   this.regions[name]={box:info.box,m:new Uint8Array(data)}
+  })
+ }
+ // A frame with the same layout as slice() whose mask holds region labels (1-based codes).
+ regionSlice(name,axis,idx){
+  const r=this.regions[name];if(!r)return null
+  const [W,,D]=this.size,H=this.size[1],[x0,y0,z0,bw,bh,bd]=r.box
+  const w=axis===2?H:W,h=axis?D:H,mask=new Uint8Array(w*h),sizes=new Uint32Array(256)
+  for(let y=0,p=0;y<h;y++){
+   const z=(axis?y:idx)-z0
+   if(z<0||z>=bd){p+=w;continue}
+   for(let x=0;x<w;x++,p++){
+    const vx=(axis===2?idx:x)-x0,vy=(axis===2?x:axis?idx:y)-y0
+    if(vx<0||vy<0||vx>=bw||vy>=bh)continue
+    const k=r.m[(z*bh+vy)*bw+vx];mask[p]=k;sizes[k]++
+   }
+  }
+  return {w,h,mask,sizes,missing:new Uint8Array(h),reformat:!!axis}
  }
  // Couinaud segments live in a separate box around the liver and replace the liver label while shown.
  segment(x,y,z){

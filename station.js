@@ -335,6 +335,7 @@ function draw(c,a,main){
   }
   ctx.restore()
  }
+ if(!main&&nodal&&!held)drawRegion(ctx,c.map,index,false)
  if((!main||lines)&&!held){
   const x=X(pos[u]+.5),y=Y(pos[v]+.5)
   ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,y-5);ctx.moveTo(x,y+5);ctx.lineTo(x,h);ctx.moveTo(0,y);ctx.lineTo(x-5,y);ctx.moveTo(x+5,y);ctx.lineTo(w,y)
@@ -343,6 +344,7 @@ function draw(c,a,main){
  if(main){
   const len=scale*50<Math.min(125,w*.3)?50:scale*20<w*.28?20:10
   $('scale').textContent=len+' mm';$('scale').style.width=len*scale+'px'
+  if(nodal&&!held)drawRegion(ctx,c.map,index,true)
   if(nodal)drawStations(ctx,c.map)
   else if(!quick&&!held&&!measure&&labels.length)annotate(ctx,c.map,labels)
   if(measure&&!held)drawMeasure(ctx,c.map)
