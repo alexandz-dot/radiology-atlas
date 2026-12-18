@@ -1,6 +1,7 @@
 'use strict'
 // Controls share the viewer state. Saved views are kept in memory per volume.
 const studioIcons={
+ segments:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 0v9l7.5 5M12 12l-7.5 5',more:'M5 12h.01M12 12h.01M19 12h.01',globe:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
  compare:'M4 4h16v16H4zM12 2v20M15 7h2m-2 5h2m-2 5h2',arrows:'M8 8l-4 4 4 4m8-8 4 4-4 4',
  atlas:'M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4m0 6v4a1 1 0 0 1-1 1h-4m-6 0H5a1 1 0 0 1-1-1v-4M2 12h20M7 10a5 5 0 0 1 10 0M7 14a5 5 0 0 0 10 0',
  liver:'M3 19C1 17 2 9 4 7c3-3 6-2 10-1l7 1c2 2-1 5-5 6l-4 1c-3 1-4 6-9 5ZM13 6c-2 2 1 6-2 8',
@@ -11,16 +12,15 @@ const studioIcons={
  goto:'M4 12h15m-5-5 5 5-5 5M4 6v12',
  keyboard:'M3 5h18v14H3zM6 9h.1m3 0h.1m3 0h.1m3 0h.1m3 0h.1M6 12h.1m3 0h.1m3 0h.1m3 0h.1m3 0h.1M8 15h8'
 }
-let focusMode='',onlyHere=false,inSlice=new Set(),returnView=null
+let lastFocus='liver',focusMode='',onlyHere=false,inSlice=new Set(),returnView=null
 const folds=new Set(),savedViews=[[],[]],pins=()=>savedViews[+hd]
 const focusName=k=>k==='liver'?tr('Ficat','Liver'):tr('Plămâni','Lungs')
 const focusIds=()=>parcelKinds[focusMode].data.ids
 function setupStudio(){
  splitSetup()
  const setup=(id,k,title,fn,short=false)=>{const b=tool($(id),k,title,short);b.onclick=fn;return b}
- setup('atlas','atlas','Atlas',backToAtlas)
- setup('hepatic','liver',focusName('liver'),()=>openFocus('liver')).title=tr('Segmente Couinaud','Couinaud segments')
- setup('pulmonary','lung',focusName('lung'),()=>openFocus('lung')).title=tr('Segmente bronhopulmonare · s1380','Bronchopulmonary segments · s1380')
+ setup('atlas','atlas',tr('Anatomie','Anatomy'),backToAtlas)
+ setup('hepatic','segments',tr('Segmente','Segments'),()=>openFocus(focusMode||lastFocus)).title=tr('Segmente hepatice și pulmonare','Liver and lung segments')
  setup('nodes','nodes',tr('Ganglioni','Nodes'),()=>{rememberAtlas();openNodes()})
  const find=setup('find','search',tr('Căutare rapidă','Quick search'),finder,true)
  if(!find.querySelector('kbd'))el('kbd',find,'Ctrl K')
@@ -58,6 +58,7 @@ function backToAtlas(){
 }
 function openFocus(k){
  if(focusMode===k&&!nodal){showTab(0);showList(small.matches);revealLayer(picked);return}
+ lastFocus=k
  rememberAtlas()
  const prev=returnView
  if(k==='lung'&&hd){openExam(false);returnView=prev;message(tr('Plămâni · Caz de corp întreg s1380','Lungs · Whole-body study s1380'))}
@@ -70,10 +71,7 @@ function openFocus(k){
 function studioState(){
  if(nodal){focusMode='';onlyHere=false}
  body.classList.toggle('focused',!!focusMode)
- mark($('atlas'),!nodal&&!focusMode);mark($('hepatic'),focusMode==='liver');mark($('pulmonary'),focusMode==='lung')
- const saved=$('browser').lastElementChild
- saved.dataset.count=pins().length
- saved.title=tr('Vizualizări salvate în această filă','Views saved in this tab')+' · '+pins().length
+ mark($('atlas'),!nodal&&!focusMode);mark($('hepatic'),!!focusMode)
  $('searchBox').hidden=tab===3&&!pins().length
 }
 function layerGroups(){
@@ -120,11 +118,21 @@ function anatomyBar(batch,term){
   picked=0;solo=false;shown=new Set(all?[]:set);if(!overlay&&!all)overlay=1;sync()
  })
  if(focusMode){
-  const label=el('div',batch,'','modeTitle')
-  label.innerHTML=icon(focusMode,18)
-  el('b',label,focusMode==='liver'?'Couinaud':tr('Segmente pulmonare','Lung segments'))
-  el('small',label,tr('Estimare','Estimate'))
-  batch.prepend(label)
+  // One switch for both segment sets; the lungs exist only on s1380.
+  const sw=el('div',batch,'','segSwitch')
+  for(const k of ['liver','lung']){
+   const b=button(sw,k,k==='liver'?tr('Ficat','Liver'):tr('Plămâni','Lungs'),()=>{if(k!==focusMode)openFocus(k)})
+   mark(b,k===focusMode)
+   if(k==='lung'&&hd)el('small',b,'s1380')
+  }
+  el('small',sw,tr('Estimare','Estimate'),'estimate')
+  batch.prepend(sw)
+ }else if(!term){
+  // Key slices, formerly a separate tab.
+  const pick=el('select',batch,'','keySlices');pick.setAttribute('aria-label',tr('Secțiuni cheie','Key slices'))
+  pick.add(new Option(tr('Sari la o secțiune cheie…','Jump to a key slice…'),''))
+  cards[+hd].forEach(([a,b,which,wi,z],j)=>pick.add(new Option(tr(a,b)+' · '+(z+1),j)))
+  pick.onchange=()=>{if(pick.value!=='')jump(+pick.value)}
  }
 }
 function captureView(){
@@ -136,7 +144,7 @@ function recall(n){
  if(n.hd!==hd)openExam(n.hd)
  showList(false);alpha=n.alpha;Object.assign(model,n.camera)
  restoreNote(n)
- if(n.tab===1){tab=1;markId=n.markId;sync()}
+ if(n.tab===1){markId=n.markId;sync()}
 }
 // The same slice may be worth saving with different windows or layers.
 function viewKey(){
@@ -158,7 +166,7 @@ function togglePin(){
   ctx.fillStyle='#000';ctx.fillRect(0,0,c.width,c.height)
   ctx.drawImage(scan,(c.width-scan.width*s)/2,(c.height-scan.height*s)/2,scan.width*s,scan.height*s)
   pins().push({...captureView(),key:viewKey(),img:c.toDataURL('image/webp',.8)})
-  message(tr('Adăugat în Salvate · doar în această filă','Added to Saved · this tab only'))
+  message(tr('Salvat în Fișă · doar în această filă','Saved to Notes · this tab only'))
  }
  sync()
 }
@@ -223,7 +231,7 @@ function finder(){
   ['liver',tr('Ficat · Segmente Couinaud','Liver · Couinaud segments'),caseId(),()=>openFocus('liver')],
   ['lung',tr('Plămâni · Segmente','Lungs · Segments'),'s1380',()=>openFocus('lung')],
   ['nodes',tr('Ganglioni','Lymph nodes'),caseId(),()=>{rememberAtlas();openNodes()}],
-  ['bookmark',tr('Salvate','Saved'),caseId(),()=>{body.classList.remove('immersive');showTab(3);showList(small.matches)}],
+  ['bookmark',tr('Vizualizări salvate','Saved views'),caseId(),review],
   ['file',tr('Fișă de studiu','Study notes'),caseId(),review],
   ['layout',tr('Aspect','Layout'),'',()=>$('layout').click()],
   ...presets.map(([w,c,a,b],i)=>['contrast',tr(a,b),'W '+w+' / L '+c,()=>{windowTo(i);schedule()},a+' '+b]),

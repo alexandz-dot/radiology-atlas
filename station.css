@@ -576,3 +576,41 @@ dialog:has(.finderInput){width:min(540px,94vw);padding:15px}
  .listed aside:not(:has(.station)) #legend:not(:empty){display:flex;max-height:28vh;padding:4px;gap:4px}
  #legend .about{font-size:11px}
 }
+
+/* 2.1 · Tidier layout: one place for each control.
+   Moved, not removed: guides and language → Help; window presets → Window; length/ROI → Measure;
+   lines, compare, reset, layout, large 3D → More; key slices → list menu; saved views → Notes. */
+#guides,#pulmonary,#browser,#preset,#headbar #compare,#ruler,#roi,#reset,#cross,#show3,#view{display:none!important}
+#exam img{flex:none}
+#options{gap:2px}
+#options #plain,#options #outline,#options #fill{flex:.8}
+#options #labels{margin-left:6px}
+#options #more{flex:.7}
+.segSwitch{display:flex;align-items:center;gap:4px;width:100%;margin-bottom:6px}
+.segSwitch button{flex:1;justify-content:center;gap:6px;min-height:34px;border:1px solid #2c3949;border-radius:8px;font-size:13px;background:#141b27;color:#aab6cb}
+.segSwitch button.active{background:#1f3158;color:#c6d9ff;border-color:#3a5590}
+.segSwitch button small{font-size:10px;color:#8796ad;margin-left:2px}
+.segSwitch .estimate{font-size:10px;color:#8796ad;border:1px solid #2c3949;border-radius:6px;padding:3px 6px;flex:none}
+#batch{flex-wrap:wrap}
+.keySlices{width:100%;order:-1;margin-bottom:6px;padding:8px 10px;border:1px solid #2c3949;border-radius:8px;background:#0b121b;color:#c9d7e4;font:inherit;font-size:13px}
+.pinGrid{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+dialog h4{margin-top:14px}
+@media(max-width:930px){
+ #pan{display:none!important}
+ #options #plain,#options #outline,#options #fill{display:none!important}
+ #options #view{display:flex!important}
+ #options #labels{margin-left:0}
+}
+/* Phones: one header row (icons for the modes) and one tool row. */
+@media(max-width:760px) and (min-height:521px),(max-width:599px){
+ header{height:54px;padding:0 8px;flex-wrap:nowrap;align-content:center;gap:4px}
+ #brand,#exam img,#exam small{display:none!important}
+ #modes{order:0;width:auto;margin:0 0 0 2px;gap:2px;flex:none;align-self:center}
+ #modes button,#modes #nodes{flex:none;padding:6px 9px;min-height:38px}
+ #modes button span,#modes #nodes span{display:none!important}
+ #modes button svg,#modes #nodes svg{display:block!important;width:20px;height:20px}
+ #dock{flex-direction:row;padding:2px 4px}
+ #instruments,#options{width:auto;flex:auto;padding:2px 0;border:none!important;background:none}
+ #options{border-left:1px solid #313949!important;padding-left:3px}
+}
+@media(max-width:430px){#language{display:none}#find kbd{display:none}}

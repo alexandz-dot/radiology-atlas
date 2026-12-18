@@ -1,17 +1,20 @@
-# Atlas CT · 2.0 · CT și anatomie 3D
+# Atlas CT · 2.1 · CT și anatomie 3D
 
 [Deschide aplicația](https://alexandz-dot.github.io/radiology-atlas/) · [English](https://alexandz-dot.github.io/radiology-atlas/?lang=en) · [Ghid de raport](https://alexandz-dot.github.io/radiology-atlas/guide.html#report)
 
 Instrument de studiu pe cazuri de referință. Fără validare clinică. Nu se folosește pentru diagnostic, stadializare, planificare, măsurători clinice sau decizii terapeutice. Nu introduceți date identificabile. Imaginile de referință pot include patologie.
 
-## Interfața 2.0
+## Interfața 2.1
 
-- **[Ficat](https://alexandz-dot.github.io/radiology-atlas/?module=liver)** deschide segmentele Couinaud ale cazului selectat. **[Plămâni](https://alexandz-dot.github.io/radiology-atlas/?module=lung)** deschide segmentele bronhopulmonare pe s1380. **[Ganglioni](https://alexandz-dot.github.io/radiology-atlas/?nod=7)** deschide harta. Butonul **Atlas** permite revenirea la vizualizarea inițială după accesarea unui modul. Cazurile sunt independente.
-- **În secțiune** limitează lista la structurile prezente în masca planului curent. Folosiți săgeata pentru a restrânge grupa și ochiul de pe rândul grupei pentru a schimba împreună vizibilitatea structurilor enumerate. Segmentele înlocuiesc masca organului părinte.
-- **Compară** sau **C** activează separatorul mobil. În stânga vedeți imaginea CT, în dreapta aceeași imagine cu straturile active. Etichetele sunt ascunse în timpul comparației. Trageți separatorul sau folosiți săgețile când acesta are focus. Apăsați din nou **Compară** pentru a reveni.
-- **Ctrl / ⌘ K** sau lupa din antet caută în ambele examinări, în repere, stații ganglionare și preseturi de fereastră. Câmpul din panoul lateral filtrează doar lista deschisă.
-- **G** sau apăsarea numărului secțiunii permite saltul la un număr din planul curent. Pe desktop, țineți cursorul peste glisor pentru a previzualiza o secțiune încărcată.
-- **B** sau marcajul de lângă numărul secțiunii salvează vizualizarea. Regăsiți miniaturile în **Salvate**, pe telefon prin **Listă**. Se păstrează poziția, fereastra, planul, straturile și orientarea 3D în memoria filei, separat pentru fiecare caz. Reîncărcarea închide sesiunea. Pentru observații exportabile folosiți **Fișă**.
+Fiecare comandă are un singur loc.
+
+- **Antet: trei moduri.** **Anatomie** (lista de structuri), **[Segmente](https://alexandz-dot.github.io/radiology-atlas/?module=liver)** (comutator **Ficat** / **Plămâni** în panoul din stânga; plămânii sunt pe s1380) și **[Ganglioni](https://alexandz-dot.github.io/radiology-atlas/?nod=7)** (harta). În dreapta: căutarea rapidă, **Fișă** și **Ajutor**. Ghidurile și schimbarea limbii sunt în **Ajutor**. Pe telefon, modurile apar ca pictograme.
+- **Panoul din stânga** depinde doar de mod. În Anatomie, meniul **Sari la o secțiune cheie** înlocuiește fila Repere. **În secțiune** limitează lista la structurile din imaginea curentă.
+- **Bara de jos, un rând:** Explorează · **Fereastră** (preseturi, lățime, nivel, opacitate și ajustarea prin glisare) · Mută · **Măsoară** (distanță sau ROI) · CT / Contur / Color · Etichete · **Mai mult** (linii de referință, comparare, aspect, model 3D mare, salvarea vizualizării, resetare). Pe telefon, CT / Contur / Color e un singur buton care comută între ele, iar Mută e în Mai mult.
+- Pe imagine apar cel mult 4 etichete, structura selectată prima. Pe desktop, aspectul implicit este CT + model 3D; planurile coronal și sagital se aleg din **Aspect**.
+- **Compară** sau **C** activează separatorul mobil: în stânga CT-ul simplu, în dreapta straturile.
+- **Ctrl / ⌘ K** caută în ambele examinări, în secțiuni cheie, stații ganglionare și ferestre. **G** sau numărul secțiunii deschide saltul la secțiune.
+- **B** sau marcajul de lângă numărul secțiunii salvează vizualizarea. Miniaturile apar în **Fișă**, sub „Vizualizări salvate”, separat pe cazuri, doar în fila curentă.
 
 ## Alegerea examinării
 
@@ -58,13 +61,13 @@ Nu există un model deschis pentru segmentele pulmonare, așa că segmentele au 
 
 ## Vizualizator
 
-- **Anatomie** caută în română sau engleză. Numele localizează structura, ochiul schimbă vizibilitatea. **Repere** deschide secțiuni cheie cu grupuri și ferestre prestabilite. Pe telefon, deschideți **Listă**.
+- **Anatomie** caută în română sau engleză. Numele localizează structura, ochiul schimbă vizibilitatea. **Sari la o secțiune cheie** deschide secțiuni cu grupuri și ferestre prestabilite. Pe telefon, deschideți **Listă**.
 - Derulați cu rotița, săgețile sau prin glisare verticală pe CT. Apăsați eticheta sau selectați un punct pentru identificarea structurii și sincronizarea planurilor. Tastele 1, 2 și 3 schimbă planul. Țineți Space pe imagine pentru a ascunde adnotările. Folosiți Ctrl/Cmd și rotița pentru zoom.
-- **Contur** și **Color** permit compararea cu imaginea fără adnotări. Apăsați pe denumirea ferestrei pentru preseturi, lățime, nivel și opacitate. Instrumentul **Fereastră** ajustează lățimea pe orizontală și nivelul pe verticală. **Mută** deplasează imaginea.
+- **Contur** și **Color** permit compararea cu imaginea fără adnotări. **Fereastră** deschide preseturile, lățimea, nivelul și opacitatea; „Ajustează prin glisare” modifică lățimea pe orizontală și nivelul pe verticală. **Mută** deplasează imaginea.
 - **Model 3D** folosește suprafețe din măștile aceluiași caz. Rotiți prin tragere, măriți cu rotița. Alegeți o structură pentru salt la secțiunea sa de referință. Puteți izola structura, extinde modelul și comuta planul de referință. Pe telefon și tabletă, apăsați 3D. În modul axial, la selecția completă, modelul AMOS comută între abdomen și pelvis după poziție. Pentru ambele regiuni simultan alegeți planul coronal sau sagital.
-- **Distanță** măsoară între centrele voxelilor în planul curent pe baza pasului pe cele două axe. **ROI** trasează un cerc cu centrul în primul punct și raza până la al doilea. Sunt afișate media, deviația standard a populației și numărul voxelilor cu centrul în cerc. Măsurătorile folosesc grila sursă, indiferent de zoom, interpolare și fereastră. Valorile de umplere AMOS de −3024 sunt excluse din citire și invalidează o regiune care le intersectează. Pe MPR așteptați încărcarea integrală.
+- **Măsoară → Distanță** măsoară între centrele voxelilor în planul curent pe baza pasului pe cele două axe. **Măsoară → ROI** trasează un cerc cu centrul în primul punct și raza până la al doilea. Sunt afișate media, deviația standard a populației și numărul voxelilor cu centrul în cerc. Măsurătorile folosesc grila sursă, indiferent de zoom, interpolare și fereastră. Valorile de umplere AMOS de −3024 sunt excluse din citire și invalidează o regiune care le intersectează. Pe MPR așteptați încărcarea integrală.
 - **Fișă** păstrează în memorie observațiile, marcajul și poziția. Selectați pictograma de lângă rezultat pentru a include o măsurătoare. Selectați nota pentru revenire. Exportați TXT înainte de închiderea sau reîncărcarea filei. Opțiunea PNG salvează vizualizarea CT a secțiunii, cu atribuire. Nu se trimit note pe server.
-- **Ghiduri** deschide în filă separată parcursul de raport, sistemul limfatic și selecțiile avansate s1380. **CT + 3D** din ghid deschide aceeași poziție s1380 cu planul, fereastra și straturile active. Fișele și schița ghidului sunt separate. Poziția se transmite prin parametri numerici în adresă, fără notele scrise.
+- **Ajutor → Ghiduri** deschide în filă separată parcursul de raport, sistemul limfatic și selecțiile avansate s1380. **CT + 3D** din ghid deschide aceeași poziție s1380 cu planul, fereastra și straturile active. Fișele și schița ghidului sunt separate. Poziția se transmite prin parametri numerici în adresă, fără notele scrise.
 
 ## Proveniență și procesare
 

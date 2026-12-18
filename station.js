@@ -70,7 +70,7 @@ function defaults(){
  focusMode="";onlyHere=false;returnView=null
  nodal=null
  restore();model.reset();axis=0;pos=hd?[259,292,85]:[144,115,235];picked=0;solo=false;shown=new Set(hd?ids:[10,11,12,13,14,16,51,52])
- windowTo(hd?1:2);tags=true;lines=false;overlay=1;held=false;markId=-1;tab=hd?0:1;query.value='';alpha=.16
+ windowTo(hd?1:2);tags=true;lines=false;overlay=1;held=false;markId=-1;tab=0;query.value='';alpha=.16
 }
 function openExam(isHD){
  modal.close();showList(false);vol?.controller.abort();hd=isHD;views=[];generation++;modelKey=''
@@ -117,7 +117,7 @@ function locate(id){
  showList(false);sync();revealLayer(id)
 }
 function jump(j){
- focusMode='';nodal=null;tab=1;onlyHere=false
+ focusMode='';nodal=null;tab=0;onlyHere=false
  const c=cards[+hd][j];restore();axis=0;markId=j;picked=0;solo=false;shown=new Set(c[2].filter(i=>items[i]));windowTo(c[3]);overlay=1;tags=true
  pos=hd?[255,285,c[4]]:[144,c[4]<150?100:116,c[4]]
  showList(false);sync()
@@ -151,9 +151,11 @@ function renderUI(){
  const perspectives=$('views3');perspectives.replaceChildren()
  ;[tr('Anterior','Front'),tr('Posterior','Back'),tr('Lateral','Side')].forEach((s,i)=>button(perspectives,'',s,()=>{model.az=[0,Math.PI,Math.PI/2][i];model.el=0;scheduleModel()}))
  $('options').replaceChildren()
- for(const [id,k,ro,en] of [['plain','eye','Doar CT','CT only'],['outline','edge','Contur','Outline'],['fill','layers','Color','Fill'],['labels','tag','Etichete','Labels'],['cross','cross','Reper','Crosshair'],['show3','cube','3D','3D']]){
+ for(const [id,k,ro,en] of [['plain','eye','CT','CT'],['outline','edge','Contur','Outline'],['fill','layers','Color','Fill'],['view',['eye','edge','layers'][overlay],[tr('CT','CT'),tr('Contur','Outline'),tr('Color','Fill')][overlay],[tr('CT','CT'),tr('Contur','Outline'),tr('Color','Fill')][overlay]],['labels','tag','Etichete','Labels'],['cross','cross','Linii','Lines'],['more','more','Mai mult','More'],['show3','cube','3D','3D']]){
   const b=button($('options'),k,tr(ro,en),()=>{
    if(id==='show3'){big3();return}
+   if(id==='more'){moreSheet();return}
+   if(id==='view'){split=0;overlay=(overlay+1)%3;sync();return}
    if(id==='labels'&&split){split=0;tags=true;sync();return}
    if(id==='plain')split=0
    if(id==='labels'){tags=!tags||!overlay;if(!overlay)overlay=1}
@@ -163,10 +165,12 @@ function renderUI(){
   });b.id=id
  }
  $('instruments').replaceChildren()
- for(const [id,k,ro,en] of [['list','layers','Listă','List'],['browse','pointer','Explorează','Explore'],['window','contrast','Fereastră','Window'],['pan','pan','Mută','Pan'],['ruler','ruler','Distanță','Length'],['roi','roi','ROI','ROI'],['reset','reset','Reset','Reset']]){
+ for(const [id,k,ro,en] of [['list','layers','Listă','List'],['browse','pointer','Explorează','Explore'],['window','contrast','Fereastră','Window'],['pan','pan','Mută','Pan'],['measure','ruler','Măsoară','Measure'],['ruler','ruler','Distanță','Length'],['roi','roi','ROI','ROI'],['reset','reset','Reset','Reset']]){
   const b=button($('instruments'),k,tr(ro,en),()=>{
    if(id==='list'){body.classList.remove('immersive');showList(true);if(picked)revealLayer(picked);return}
    if(id==='reset'){defaults();sync();return}
+   if(id==='window'){windowSheet();return}
+   if(id==='measure'){measureSheet();return}
    if(['ruler','roi'].includes(id))split=0
    stop();action=action===id?'browse':id;measure=null;sync()
   });b.id=id
@@ -264,7 +268,8 @@ function sync(){
  segmentState()
  roster()
  Array.from($('planes').children).forEach((b,j)=>mark(b,j===axis))
- for(const b of $('instruments').children)mark(b,b.id===action)
+ for(const b of $('instruments').children)mark(b,b.id===action||b.id==='measure'&&['ruler','roi'].includes(action))
+ const view=$('view');if(view){tool(view,['eye','edge','layers'][overlay],[tr('CT','CT'),tr('Contur','Outline'),tr('Color','Fill')][overlay]);view.title=tr('Afișare: ','Display: ')+view.textContent}
  tool($('expand'),body.classList.contains('immersive')?'collapse':'expand',tr('Extinde sau restrânge','Expand or restore'),true)
  ;['plain','outline','fill'].forEach((k,j)=>mark($(k),j===overlay));mark($('labels'),tags&&overlay&&!split);mark($('cross'),lines)
  scan.style.cursor=action==='pan'?'grab':action==='window'?'ew-resize':'crosshair'
@@ -408,7 +413,7 @@ function draw(c,a,main){
 function annotate(ctx,map,all){
  const {w,h}=map
  if(h<170)return
- const n=h<260?2:w<480?4:w<640||h<340?6:8
+ const n=h<260?2:w<480?3:4
  ctx.font='550 '+(w<480?11:12)+'px system-ui';ctx.textAlign='center'
  const best=all.sort((a,b)=>b.rank-a.rank).slice(0,n).sort((a,b)=>a.y-b.y)
  if(map.a&&w>535&&h>360){
@@ -630,7 +635,12 @@ $('guides').onclick=()=>{
 }
 $('language').onclick=()=>{lang=1-lang;renderUI();result()}
 $('info').onclick=()=>{
- sheet(tr('Atlas CT · Ghid rapid','Atlas CT · Quick guide'))
+ sheet(tr('Ajutor și ghiduri','Help & guides'))
+ el('h4',modal,tr('Ghiduri','Guides'))
+ for(const [hash,k,r,e,sub,eng] of [['report','file','Raport pe secțiuni','Report outline','25 de pași','25 steps'],['lymph','layers','Sistem limfatic','Lymphatic system','45 de repere','45 landmarks'],['atlas','book','Grupuri anatomice','Anatomical groups','Selecții personalizate','Custom sets']])choice(k,tr(r,e),'s1380 · '+tr(sub,eng),'guide.html?lang='+tr('ro','en')+'#'+hash)
+ choice('cube',tr('Module de anatomie','Anatomy modules'),'s0050 · '+tr('Caz separat','Separate study'),'detalii/')
+ choice('globe',tr('English','Română'),tr('Schimbă limba','Change language'),()=>{modal.close();$('language').click()})
+ el('h4',modal,tr('Utilizare','How to use'))
  for(const line of tr([
   'Derulează sau glisează pe CT pentru secțiuni. Alege o etichetă sau apasă pe CT pentru identificare. Selectează un organ din listă sau din model pentru a-l localiza. Trage pentru a roti modelul. Rotița mărește modelul.',
   'C activează comparația. Trage separatorul pentru a vedea CT-ul simplu în stânga și straturile în dreapta. Esc închide comparația.',
@@ -665,6 +675,28 @@ $('preset').onclick=()=>{
  slider(tr('Nivel','Level'),-1024,3071,wc,n=>{wc=n;windowId=-1})
  slider(tr('Culoare %','Fill %'),5,85,Math.round(alpha*100),n=>{alpha=n/100;overlay=2;sync()})
  presets.forEach(([w,c,a,b],i)=>choice('contrast',tr(a,b),'W '+w+'   L '+c,()=>{windowTo(i);modal.close();schedule()},i===windowId))
+}
+// Window: presets, sliders and the drag tool share one sheet (the header button is gone).
+function windowSheet(){
+ $('preset').onclick()
+ const drag=choice('contrast',tr('Ajustează prin glisare pe imagine','Adjust by dragging on the image'),tr('Orizontal: lățime · vertical: nivel','Horizontal: width · vertical: level'),()=>{modal.close();stop();action=action==='window'?'browse':'window';measure=null;split=0;sync()},action==='window')
+ modal.querySelector('.sheetTitle')?.after(drag)
+}
+function measureSheet(){
+ sheet(tr('Măsoară','Measure'))
+ for(const [id,k,ro,en,cro,cen] of [['ruler','ruler','Distanță','Length','Trage între două puncte','Drag between two points'],['roi','roi','ROI circular','Circular ROI','Media și deviația HU','Mean and SD in HU']])
+  choice(k,tr(ro,en),tr(cro,cen),()=>{modal.close();stop();split=0;action=action===id?'browse':id;measure=null;sync()},action===id)
+ if(['ruler','roi'].includes(action))choice('close',tr('Oprește măsurarea','Stop measuring'),'',()=>{modal.close();action='browse';measure=null;sync()})
+}
+function moreSheet(){
+ sheet(tr('Mai mult','More'))
+ choice('cross',tr('Linii de referință','Reference lines'),tr('Arată poziția celorlalte planuri','Show where the other planes cut'),()=>{modal.close();lines=!lines;sync()},lines)
+ choice('compare',tr('Compară CT cu straturile','Compare CT with layers'),'C',()=>{modal.close();$('compare').click()},!!split)
+ if(small.matches)choice('pan',tr('Mută imaginea','Pan image'),'',()=>{modal.close();stop();action=action==='pan'?'browse':'pan';sync()},action==='pan')
+ if(!small.matches)choice('layout',tr('Aspect','Layout'),tr('CT, model 3D și planuri','CT, 3D model and planes'),()=>{modal.close();$('layout').click()})
+ choice('cube',tr('Model 3D mare','Large 3D model'),'',()=>{modal.close();big3()})
+ choice('bookmark',tr('Salvează vizualizarea','Save view'),'B',()=>{modal.close();togglePin()})
+ choice('reset',tr('Resetează vizualizarea','Reset view'),'',()=>{modal.close();defaults();sync()})
 }
 $('layout').onclick=()=>{
  sheet(tr('Aspect','Layout'))
@@ -731,6 +763,7 @@ $('surface').addEventListener('pointermove',e=>{
 $('surface').addEventListener('pointerleave',()=>modelTip.hidden=true)
 $('surface').addEventListener('pointerdown',()=>modelTip.hidden=true)
 async function init(){
+ if(!body.matches('.mpr,.modelOnly,.immersive'))body.classList.add('modelOnly')
  try{
   manifest=await (await fetch('hd/manifest.json')).json()
   const target=stationByCode(param.get('nod'))
@@ -815,6 +848,19 @@ function review(){
  const add=button(actions,'plus',tr('Adaugă secțiunea','Add this slice'),()=>editNote());add.className='primary'
  const photo=button(actions,'save',tr('Imagine PNG','Save PNG'),snapshot)
  photo.disabled=add.disabled=!vol.sample(...pos)||!!(axis&&vol.loaded!==vol.hash.length)
+ // Saved views live here too: the drawer no longer has a separate tab for them.
+ if(pins().length){
+  el('h4',modal,tr('Vizualizări salvate','Saved views')+' · '+pins().length)
+  const grid=el('div',modal,'','pinGrid')
+  for(const n of [...pins()].reverse()){
+   const title=n.nodal?stationName(n.nodal):nameOf(n.picked)||(n.markId>=0?txt(cards[+hd][n.markId]):examName(hd))
+   const row=el('div',grid,'','pinRow')
+   const b=el('button',row,'','pinCard');b.onclick=()=>{modal.close();recall(n)}
+   const img=el('img',b);img.src=n.img;img.alt=''
+   const t=el('div',b,title);el('small',t,planeNames()[n.axis]+' '+(n.pos[2-n.axis]+1))
+   button(row,'trash',tr('Elimină','Remove'),()=>{pins().splice(pins().indexOf(n),1);sync();review()},true)
+  }
+ }
  const out=['Atlas CT · '+caseId()+' · '+tr('Exercițiu fără validare clinică','Study exercise, not clinically validated')]
  sections().forEach((title,i)=>{
   let notes=noteList().filter(n=>n.section===i)
