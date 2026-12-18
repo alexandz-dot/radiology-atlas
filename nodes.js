@@ -77,7 +77,7 @@ const stations=`
 const stationByCode=code=>stations.find(s=>s.code===code)||stations.find(s=>normalize(s.code)===normalize(code||''))
 const stationName=s=>s.code+' · '+txt(s.name)
 // Estimated territory for a station, when the case has one (neck levels and IASLC stations on s1380).
-const regionOf=s=>{const n=!hd&&s&&['neck','chest'][s.region];return n&&nodeRegions[n]?.extent[s.code]?n:null}
+const regionOf=s=>{const n=!hd&&s&&['neck','chest','abdomen','pelvis'][s.region];return n&&nodeRegions[n]?.extent[s.code]?n:null}
 const regionViews=[]
 function drawRegion(ctx,m,index,main){
  const name=regionOf(nodal)
@@ -190,7 +190,7 @@ function nodalInfo(){
  el('h4',modal,nodalGroup(s)+' · '+caseId()+' · Axial '+(s.point[+hd][0]+1))
  el('p',modal,txt(s.tips))
  el('p',modal,tr('Săgețile indică orientativ teritorii sau repere anatomice, uneori pe o singură parte. Contururile și modelul 3D aparțin structurilor vecine. Harta nu identifică ganglioni individuali și nu este validată pentru diagnostic sau stadializare.','Arrows indicate approximate territories or landmarks, sometimes on one side only. Contours and 3D meshes show adjacent structures. The map does not detect individual nodes and is not validated for diagnosis or staging.'))
- if(regionOf(s))el('p',modal,tr('Zona aurie este teritoriul estimat al grupei, construit automat prin reguli din măștile anatomice deschise (TotalSegmentator) după Grégoire 2014 și IASLC 2009. Derulează secțiunile pentru a-i urmări extinderea; contururile punctate sunt grupele vecine. Este o aproximare didactică, nu un contur validat.','The gold area is the estimated territory of the group, built automatically by rules from open anatomical masks (TotalSegmentator) following Grégoire 2014 and IASLC 2009. Scroll through the slices to follow its extent; dotted outlines are neighbouring groups. It is a teaching approximation, not a validated contour.'))
+ if(regionOf(s))el('p',modal,tr('Zona aurie este teritoriul estimat al grupei, construit automat prin reguli din măștile anatomice deschise (TotalSegmentator), după reperele din referința de mai jos. Derulează secțiunile pentru a-i urmări extinderea; contururile punctate sunt grupele vecine. Este o aproximare didactică, nu un contur validat.','The gold area is the estimated territory of the group, built automatically by rules from open anatomical masks (TotalSegmentator), following the landmarks in the reference below. Scroll through the slices to follow its extent; dotted outlines are neighbouring groups. It is a teaching approximation, not a validated contour.'))
  if(s.region>=2)el('p',modal,tr('Codurile sunt prescurtări locale. Fiecare caz are propria fișă și propriile repere.','Codes are local abbreviations. Each study has separate notes and landmarks.'))
  choice('target',tr('Centrează reperul','Center landmark'),stationName(s),()=>{modal.close();goStation(s)})
  const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('nod',s.code);url.searchParams.set('lang',tr('ro','en'))

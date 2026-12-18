@@ -4,7 +4,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 info = json.load(open('nodes/codes.json'))
 out = {}
 os.makedirs(os.path.join(ROOT, 'regions'), exist_ok=True)
-for name in ('neck', 'chest'):
+for name in ('neck', 'chest', 'abdomen', 'pelvis'):
     v = np.load(f'nodes/regions_{name}.npy').astype(np.uint8)
     z, y, x = np.nonzero(v)
     z0, y0, x0 = z.min(), y.min(), x.min()

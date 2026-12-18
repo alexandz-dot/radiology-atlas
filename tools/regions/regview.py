@@ -4,6 +4,7 @@ import nibabel as nib
 hu=np.asarray(nib.load('vol/s1380.nii.gz').dataobj).transpose(2,1,0)
 which=sys.argv[1]
 if which=='lung': R=np.load('nodes/lung_segments.npy'); codes=json.load(open('nodes/lung_segments.json'))['codes']
+elif False: pass
 else: R=np.load(f'nodes/regions_{which}.npy'); codes=json.load(open('nodes/codes.json'))[which]
 plane=sys.argv[6] if len(sys.argv)>6 else 'axial'
 if plane=='coronal': hu=hu.transpose(1,0,2); R=R.transpose(1,0,2)   # index = y, rows = z

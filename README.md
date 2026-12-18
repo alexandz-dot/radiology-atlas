@@ -1,4 +1,4 @@
-# Atlas CT · 1.8 · CT și anatomie 3D
+# Atlas CT · 1.9 · CT și anatomie 3D
 
 [Deschide aplicația](https://alexandz-dot.github.io/radiology-atlas/) · [English](https://alexandz-dot.github.io/radiology-atlas/?lang=en) · [Ghid de raport](https://alexandz-dot.github.io/radiology-atlas/guide.html#report)
 
@@ -29,11 +29,11 @@ Pozițiile au fost alese pe secțiunile axiale ale acestor cazuri și pot ilustr
 
 ### Teritorii estimate pe s1380
 
-Pe cazul de corp întreg, nivelurile cervicale I–VI și stațiile IASLC 1–8 și 10 au și un teritoriu tridimensional. Zona aurie umple teritoriul grupei alese pe orice secțiune și în toate planurile, iar grupele vecine apar cu contur punctat. Derulați pentru a urmări extinderea; sub imagine apare intervalul axial al teritoriului. În afara secțiunii de referință, codurile sunt scrise direct pe teritorii.
+Pe cazul de corp întreg, nivelurile cervicale I–VI, stațiile IASLC 1–8 și 10 și toate grupele abdominale și pelvine au și un teritoriu tridimensional. Zona aurie umple teritoriul grupei alese pe orice secțiune și în toate planurile, iar grupele vecine apar cu contur punctat. Derulați pentru a urmări extinderea; sub imagine apare intervalul axial al teritoriului. În afara secțiunii de referință, codurile sunt scrise direct pe teritorii.
 
 Pe s1380 se poate adăuga o notă oriunde în teritoriu, nu doar pe secțiunea de referință: apăsați în teritoriu, iar sub imagine apare „În teritoriul 4L”. În **Fișă**, secțiunea **Sistem limfatic** listează grupele în ordinea hărții și începe cu un rezumat: grupele notate și ganglionii cu ax scurt ≥ 10 mm. Pragul este orientativ; criteriile diferă pe regiuni.
 
-Teritoriile au fost construite automat prin reguli din măștile deschise ale [TotalSegmentator](https://github.com/wasserth/TotalSegmentator): repere osoase, vasculare, musculare și ale căilor aeriene, după Grégoire 2014 și IASLC 2009. Ele cuprind doar grăsimea și țesutul moale din afara organelor, vaselor și mușchilor segmentați. Sunt aproximări didactice, nu contururi validate, și nu au fost verificate de un radiolog. Scripturile se află în `tools/regions`.
+Teritoriile au fost construite automat prin reguli din măștile deschise ale [TotalSegmentator](https://github.com/wasserth/TotalSegmentator): repere osoase, vasculare, musculare și ale căilor aeriene, după Grégoire 2014, IASLC 2009 și reperele vasculare și osoase ale grupelor abdominopelvine. Ele cuprind doar grăsimea și țesutul moale din afara organelor, vaselor și mușchilor segmentați. Sunt aproximări didactice, nu contururi validate, și nu au fost verificate de un radiolog. Scripturile se află în `tools/regions`.
 
 ## Segmente hepatice Couinaud
 
