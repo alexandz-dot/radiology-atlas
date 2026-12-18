@@ -90,8 +90,9 @@ function changeLayers(group,on){
  sync()
 }
 function groupHeader(r,a,b,list,term){
- const key=[hd,focusMode,a].join(),closed=folds.has(key)&&!term
+ const key=foldKey(a),closed=folds.has(key)&&!term
  const h=el('div',r,'','groupHead')
+ h.classList.toggle('open',!closed)
  const toggle=button(h,closed?'right':'down',tr(a,b),()=>{
   if(term){query.value='';folds.delete(key)}
   else if(closed)folds.delete(key);else folds.add(key)
@@ -124,7 +125,7 @@ function anatomyBar(batch,term){
   el('small',sw,tr('Estimare','Estimate'),'estimate')
   batch.prepend(sw)
  }else if(!term){
-  // Key slices, formerly a separate tab.
+  // Compact list on narrow screens.
   const pick=el('select',batch,'','keySlices');pick.setAttribute('aria-label',tr('Secțiuni cheie','Key slices'))
   pick.add(new Option(tr('Sari la o secțiune cheie…','Jump to a key slice…'),''))
   cards[studyIndex()].forEach(([a,b,which,wi,z],j)=>pick.add(new Option(tr(a,b)+' · '+(z+1),j)))
@@ -222,6 +223,7 @@ function finder(){
  const extraRows=i=>i===2?maleData.entries:i===0?structures:hdNames.map(([a,b],j)=>[j+1,a,b])
  const moves=[
   ['atlas','Atlas',caseId(),backToAtlas],
+  ['school',tr('Test de anatomie','Anatomy quiz'),caseId(),startQuiz,'quiz'],
   ['liver',tr('Ficat · Segmente Couinaud','Liver · Couinaud segments'),male?'s1380':caseId(),()=>openFocus('liver')],
   ['lung',tr('Plămâni · Segmente','Lungs · Segments'),'s1380',()=>openFocus('lung')],
   ['nodes',tr('Ganglioni','Lymph nodes'),male?'s1380':caseId(),()=>{rememberAtlas();openNodes()}],
@@ -283,7 +285,7 @@ function finder(){
 function revealLayer(id){
  if(tab!==0||!items[id])return
  const g=layerGroups().find(x=>x[2].includes(id))
- if(g&&folds.delete([hd,focusMode,g[0]].join()))roster()
+ if(g&&folds.delete(foldKey(g[0])))roster()
  $('roster').querySelector('[data-id="'+id+'"]')?.scrollIntoView({block:'nearest'})
 }
 let peekTimer

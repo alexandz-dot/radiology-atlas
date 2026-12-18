@@ -41,7 +41,7 @@ const anatomy=[
 ]
 const shades=['#eeab6b','#79cec9','#f68e9d','#ac9bec','#7ac2f8','#f4c565','#8ad2a0','#eca5d2']
 const hdColors=['','#bd98fb','#55dace','#67bcff','#a2d86c','#e9ca9f','#ec916d','#f7b3b0','#ff626d','#8198fb','#ffd06e','#e7e67a','#dda7df','#f396ce','#6bcff2','#dda6bc']
-const bodyColors={1:'#bb96e7',2:'#5dd4c7',3:'#71bcfc',5:'#ef936f',6:'#efa9ae',7:'#ffcd6c',10:'#50cfc3',11:'#9c90ec',12:'#62baf0',13:'#f6c373',14:'#6ad394',16:'#f6cb90',51:'#ee8089',52:'#ff6974',53:'#83b5fa',62:'#7ba8fa',63:'#83a3ff',90:'#e599af',91:'#dcd4c1'}
+const bodyColors={1:'#bb96e7',2:'#5dd4c7',3:'#71bcfc',5:'#ef936f',6:'#efa9ae',7:'#ffcd6c',10:'#45dec7',11:'#9c90ec',12:'#63bafa',13:'#f6c373',14:'#6ad394',16:'#f6cb90',51:'#ee8089',52:'#ff6974',53:'#83b5fa',62:'#7ba8fa',63:'#83a3ff',90:'#e599af',91:'#dcd4c1'}
 const presets=[[95,40,'Cerebrală','Brain'],[400,50,'Țesuturi moi','Soft tissue'],[1500,-500,'Pulmonară','Lung'],[1800,400,'Osoasă','Bone'],[850,180,'Vasculară','Vascular'],[160,60,'Hepatică','Liver']]
 const planeNames=()=>tr(['Axial','Coronal','Sagital'],['Axial','Coronal','Sagittal'])
 const examName=h=>studyTitle(h?1:male?2:0)
@@ -88,7 +88,7 @@ function openExam(isHD,isMale=false){
   data.ids.forEach((id,k)=>{items[id]=info().items[k];names[id]=data.names[k];colors[id]=data.colors[k]})
   allIds.push(...data.ids)
  }
- defaults();model.open(vol);renderUI();load()
+ startGroups();defaults();model.open(vol);renderUI();load()
 }
 function load(){
  const current=vol
@@ -119,8 +119,9 @@ function locate(id){
 function jump(j){
  focusMode='';nodal=null;tab=0;onlyHere=false
  const c=cards[studyIndex()][j];restore();axis=0;markId=j;picked=0;solo=false;shown=new Set(c[2].filter(i=>items[i]));windowTo(c[3]);overlay=1;tags=true
- pos=centerFor(c[4])
- showList(false);sync()
+ pos=centerFor(c[4]);query.value='';returnView=null;lines=false
+ for(const [a,,group] of anatomy[+hd])if(group.some(id=>shown.has(id)))folds.delete(foldKey(a))
+ showList(false);sync();if(shown.size)revealLayer([...shown][0])
 }
 function switchAxis(i){if(axis===i)return;restore();axis=i;sync()}
 function scrub(n,fast=true){
@@ -180,9 +181,10 @@ function renderUI(){
  tool($('retry'),'reset',tr('Reîncearcă','Retry'))
  $('source').href=hd?'https://doi.org/10.5281/zenodo.7262581':'https://huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite'
  $('source').textContent=(hd?'AMOS':'CT-Lite')+' · CC BY 4.0'
- updateProgress();sync()
+ prepareAtlas();updateProgress();sync()
 }
 function roster(){
+ layerTitle()
  const r=$('roster'),top=r.scrollTop,term=normalize(query.value.trim()),batch=$('batch')
  r.replaceChildren();batch.replaceChildren()
  Array.from($('browser').children).forEach((b,j)=>mark(b,(j===2?3:j)===tab))
@@ -199,7 +201,7 @@ function roster(){
   cards[studyIndex()].forEach(([a,b,which,wi,z,img],j)=>{
    if(!matches(a,b))return
    let btn=button(r,'',tr(a,b),()=>jump(j));btn.className='landmark';mark(btn,markId===j)
-   const pic=el('img',btn);pic.src='data:image/webp;base64,'+img;pic.alt='';btn.prepend(pic)
+   if(img){const pic=el('img',btn);pic.src='data:image/webp;base64,'+img;pic.alt='';btn.prepend(pic)}
    el('small',btn.lastChild,'Axial '+(z+1)+' · '+which.length+tr(' straturi',' layers'))
   })
  }else{
@@ -323,7 +325,7 @@ function schedule(){
   $('values').textContent='W '+ww+'   L '+wc+(lines&&hu&&!hu.padding?'   ·   '+hu.hu+' HU':'')
   $('loading').textContent=axis===0&&!hu?(vol.fail.has(Math.floor(pos[2]/vol.step))?tr('Secțiune indisponibilă','Slice unavailable'):tr('Se încarcă…','Loading…')):axis&&vol.loaded!==vol.hash.length?tr('MPR parțial','Partial MPR'):''
   draw(scan,axis,true)
-  studioFrame()
+  studioFrame();atlasFrame()
   const rest=[0,1,2].filter(j=>j!==axis)
   for(let k=0;k<2;k++){
    let c=$('aux'+k),a=rest[k]
@@ -449,10 +451,10 @@ function annotate(ctx,map,all){
  for(let j=0;j<2;j++){
   const pts=groups[j].sort((a,b)=>a.x-b.x),width=w/pts.length
   for(let l=0;l<pts.length;l++){
-   let p=pts[l],title=nameOf(p.id),tw=Math.min(width-8,ctx.measureText(title).width+18),th=w<480?24:26
+   let p=pts[l],title=nameOf(p.id),tw=Math.min(width-10,ctx.measureText(title).width+26),th=w<480?24:28
    let x=clamp(p.x,l*width+tw/2+5,(l+1)*width-tw/2-5)
    let y=j?h-(h<300?43:58):(h<300?58:76)
-   if(h>490){if(j)y=Math.min(y,Math.max(h*.79,p.y+65));else y=Math.max(y,Math.min(h*.18,p.y-55))}
+   if(h>410){const pad=w<480?Math.min(126,Math.max(58,(h-w*.66)*.36)):55;y=j?h-pad:pad}
    const col=colors[p.id],edge=y+(j?-1:1)*th/2
    ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(x,edge+(j?-1:1)*12);ctx.lineTo(x,edge)
    ctx.lineWidth=3.1;ctx.strokeStyle='#0009';ctx.stroke();ctx.lineWidth=1.15;ctx.strokeStyle=col;ctx.stroke()
@@ -461,8 +463,8 @@ function annotate(ctx,map,all){
   }
  }
  for(const {x,y,tw,th,p,col,title} of tags){
-  ctx.beginPath();ctx.roundRect(x-tw/2,y-th/2,tw,th,6);ctx.fillStyle=p.id===picked?'#effafc':'#0a111bf5';ctx.fill()
-  ctx.strokeStyle=col+'bb';ctx.lineWidth=1;ctx.stroke();ctx.fillStyle=p.id===picked?'#0c1820':'#eef7ff';ctx.fillText(title,x,y+4,tw-12)
+  ctx.beginPath();ctx.roundRect(x-tw/2,y-th/2,tw,th,6);ctx.fillStyle=p.id===picked?'#effafc':'#09141ef7';ctx.fill()
+  ctx.strokeStyle=col+'99';ctx.lineWidth=1;ctx.stroke();ctx.beginPath();ctx.arc(x-tw/2+11,y,3,0,Math.PI*2);ctx.fillStyle=col;ctx.fill();ctx.fillStyle=p.id===picked?'#0c1820':'#eef7ff';ctx.fillText(title,x+5,y+4,tw-22)
   map.boxes.push({x,y,tw,th,p})
  }
 }
@@ -692,6 +694,9 @@ function measureSheet(){
 }
 function moreSheet(){
  sheet(tr('Mai mult','More'))
+ choice('school',tr('Test de anatomie','Anatomy quiz'),txt(zones[currentZone()].slice(1,3)),startQuiz)
+ choice('stack',tr('Secțiuni cheie','Key slices'),caseId(),allMarks)
+ choice('book',tr('Ghiduri și module','Guides & modules'),'',()=>$('guides').click())
  choice('cross',tr('Linii de referință','Reference lines'),tr('Arată poziția celorlalte planuri','Show where the other planes cut'),()=>{modal.close();lines=!lines;sync()},lines)
  choice('compare',tr('Compară CT cu straturile','Compare CT with layers'),'C',()=>{modal.close();$('compare').click()},!!split)
  if(small.matches)choice('pan',tr('Mută imaginea','Pan image'),'',()=>{modal.close();stop();action=action==='pan'?'browse':'pan';sync()},action==='pan')

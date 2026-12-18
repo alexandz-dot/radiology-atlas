@@ -1,17 +1,21 @@
-# Atlas CT · 2.2 · CT și anatomie 3D
+# Atlas CT · 2.3 · CT și anatomie 3D
 
 [Deschide aplicația](https://alexandz-dot.github.io/radiology-atlas/) · [English](https://alexandz-dot.github.io/radiology-atlas/?lang=en) · [Ghid de raport](https://alexandz-dot.github.io/radiology-atlas/guide.html#report)
 
 Instrument de studiu pe cazuri de referință. Fără validare clinică. Nu se folosește pentru diagnostic, stadializare, planificare, măsurători clinice sau decizii terapeutice. Nu introduceți date identificabile. Imaginile de referință pot include patologie.
 
-## Interfața 2.2
+## Interfața 2.3
+
+Pe ecrane mari, **Secțiuni cheie** afișează miniaturi din regiunea curentă. Folosiți **Toate** pentru lista completă. Pe telefon, lista și modelul 3D se deschid din bara de deasupra imaginii. În lista de straturi se pot restrânge sau extinde toate grupele deodată. Lista filtrată după secțiune ține cont de planul curent.
+
+**Test de anatomie** propune până la cinci structuri din regiunea activă, pe imagini axiale din cazul curent. Răspunsurile sunt comparate cu măștile disponibile, care pot fi incomplete sau inexacte. La final, fiecare întrebare deschide imaginea în atlas. Scorul este temporar. Testul nu evaluează competența clinică.
 
 Selectați cazul din antet, apoi regiunea din bara de deasupra imaginii CT.
 
-- **Antet: trei moduri.** **Anatomie** (lista de structuri), **[Segmente](https://alexandz-dot.github.io/radiology-atlas/?module=liver)** (comutator **Ficat** / **Plămâni** în panoul din stânga; plămânii sunt pe s1380) și **[Ganglioni](https://alexandz-dot.github.io/radiology-atlas/?nod=7)** (harta). În dreapta: căutarea rapidă, **Fișă** și **Ajutor**. Ghidurile și schimbarea limbii sunt în **Ajutor**. Pe telefon, modurile apar ca pictograme.
-- **Panoul din stânga** depinde doar de mod. În Anatomie, meniul **Sari la o secțiune cheie** înlocuiește fila Repere. **În secțiune** limitează lista la structurile din imaginea curentă.
+- **Antet: trei moduri.** **Anatomie** (lista de structuri), **[Segmente](https://alexandz-dot.github.io/radiology-atlas/?module=liver)** (comutator **Ficat** / **Plămâni** în panoul din stânga; plămânii sunt pe s1380) și **[Ganglioni](https://alexandz-dot.github.io/radiology-atlas/?nod=7)** (harta). În dreapta: căutarea rapidă, **Fișă** și **Ajutor**. Ghidurile sunt disponibile în **Mai mult** și în **Ajutor**, unde se poate schimba și limba interfeței. Pe telefon, modurile apar ca pictograme.
+- **Panoul din stânga** permite căutarea în modul activ. În Segmente și Ganglioni, panoul de sub modelul 3D arată detalii despre reperul selectat și permite parcurgerea reperelor în ordine. **În secțiune** limitează lista la structurile din imaginea curentă.
 - **Bara de jos, un rând:** Explorează · **Fereastră** (preseturi, lățime, nivel, opacitate și ajustarea prin glisare) · Mută · **Măsoară** (distanță sau ROI) · CT / Contur / Color · Etichete · **Mai mult** (linii de referință, comparare, aspect, model 3D mare, salvarea vizualizării, resetare). Pe telefon, CT / Contur / Color e un singur buton care comută între ele, iar Mută e în Mai mult.
-- Pe imagine apar cel mult 4 etichete, structura selectată prima. Pe desktop, aspectul implicit este CT + model 3D; planurile coronal și sagital se aleg din **Aspect**.
+- Pe imagine apar cel mult 4 etichete, structura selectată prima. Pe desktop, aspectul implicit este CT + model 3D; alegeți planul din bara de deasupra imaginii sau **Aspect** pentru afișare simultană.
 - **Compară** sau **C** activează separatorul mobil: în stânga CT-ul simplu, în dreapta straturile.
 - **Ctrl / ⌘ K** caută în toate examinările, în secțiuni cheie, stații ganglionare și ferestre. **G** sau numărul secțiunii deschide saltul la secțiune.
 - **B** sau marcajul de lângă numărul secțiunii salvează vizualizarea. Miniaturile apar în **Fișă**, sub „Vizualizări salvate”, separat pe cazuri, doar în fila curentă.
