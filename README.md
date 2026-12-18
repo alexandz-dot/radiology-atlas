@@ -54,20 +54,22 @@ Reconstrucția folosește raporturile fizice și, la mărire, interpolare cubic�
 - Verificarea punctelor de navigare pentru 15 și 113 structuri în măștile corespunzătoare. Comparație independentă a distanțelor și statisticilor ROI pe cele trei planuri.
 - Vizualizare în Chromium cu ferestre desktop, tabletă și telefon simulate. Fără validare pe dispozitive medicale sau telefoane fizice.
 
-## Ghidurile s1380
-
 ## Pornire
 
 Porniți din directorul extras un server local cu `python -m http.server 8248 --bind 127.0.0.1` și deschideți http://127.0.0.1:8248/. Folosiți un browser actual cu DecompressionStream. Pentru un site static păstrați structura directoarelor.
 
-## Exercițiu de raportare
+## Ghidurile s1380
+
+[Ghidurile](https://alexandz-dot.github.io/radiology-atlas/guide.html) se deschid în filă separată, pe cazul de corp întreg s1380. Cuprind exercițiul de raportare, grupurile anatomice și explorarea pe regiuni.
+
+### Exercițiu de raportare
 
 - „Raport” deschide 25 de secțiuni de la context, tehnică și comparație până la concluzii. Selectați o secțiune sau navigați cu Page Up și Page Down. Pe telefon deschideți „Secțiuni”. Bifa înregistrează doar progresul.
 - În secțiunile ganglionare, „Vezi grupele” deschide regiunea corespunzătoare. „Înapoi la raport” readuce secțiunea de pornire. În „Limfatic” aveți acces direct la 40 de grupe sau regiuni și 5 repere pentru drenaj. Căutarea include toate regiunile. Nivelurile cervicale urmează convenția Grégoire 2013, stațiile pulmonare și mediastinale folosesc IASLC. Abrevierile abdominale și pelvine sunt interne. Sursele se găsesc în panoul de informații.
 - Secțiunile sunt orientative. Culorile arată structuri vecine segmentate. Ganglionii și ductele nu sunt segmentate. Atlasul nu detectează leziuni, nu măsoară automat și nu face stadializare.
 - „Notă” adaugă text la pasul curent. Pentru grupe ganglionare se pot introduce lateralitatea și axul scurt în mm. „Schiță” ordonează notele pe regiuni. Selectați o notă pentru a reveni la poziția memorată sau creionul pentru modificare și ștergere. Exportați TXT înainte de reîncărcare sau închiderea filei. Notele și progresul sunt temporare. Nu introduceți date identificabile. Exclusiv educațional, fără validare clinică.
 
-## Grupuri anatomice
+### Grupuri anatomice
 
 - În modul Atlas este selectat grupul „Plămâni și trahee”. Cele 17 grupuri sunt organizate pe regiuni. Numele grupului deschide o secțiune reprezentativă și setează fereastra. Plus adaugă un grup fără a schimba poziția. Bifa îl elimină. Structurile comune rămân vizibile dacă sunt incluse și în alt grup activ.
 - În „Structuri” folosiți + pentru a personaliza selecția. Alegeți un nume pentru localizare. Căutarea include toate regiunile. „În secțiune” folosește secțiunea axială curentă.
@@ -76,7 +78,7 @@ Porniți din directorul extras un server local cu `python -m http.server 8248 --
 - „Etichete” activează denumirile structurilor vizibile, prioritizând selecția. „Contur” păstrează doar marginile măștilor. Comutatorul de deplasare apare după mărire. Pe desktop tasta / deschide căutarea, iar Space ținut apăsat ascunde temporar măștile.
 - Miniaturile sunt proiecții ilustrative ale măștilor cazului s1380. Grupurile sunt selecții educaționale, fără pretenția de a cuprinde toate structurile unei regiuni.
 
-## Explorare
+### Explorare
 
 - Selectați Cap, Gât, Torace, Abdomen sau Pelvis. Limitele sunt repere de navigare aproximative.
 - Derulați cu rotița sau prin glisare verticală. Selectați o structură din imagine sau căutați după nume în română sau engleză. Comanda / deschide căutarea. Lista „În secțiune” folosește secțiunea axială curentă.

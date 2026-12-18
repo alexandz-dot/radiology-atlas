@@ -270,8 +270,8 @@ dialog .row{justify-content:flex-end;flex-wrap:wrap}
  #nodeBar button{min-height:38px;min-width:32px}
  .nodeHome b{font-size:12px}.nodeHome small{font-size:10px}
 }
-@media(max-width:530px){#brand,#exam span{display:none}#exam{flex:none}}
-@media(max-width:365px){#nodes svg,#exam svg{display:none}}
+@media(max-width:530px){#brand{display:none}#nodes span{display:none}#nodes{padding:6px 8px}#exam{flex:0 1 auto;min-width:0}#exam span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}}
+@media(max-width:365px){#exam svg{display:none}}
 @media(max-height:540px){.nodal #batch{display:flex;gap:2px;padding:3px 6px}.nodal #batch button{font-size:11px;flex:auto}.stationHint{display:none}.nodal #legend{display:none}}
 @media(min-width:600px) and (max-height:520px) and (max-width:930px){
  .nodal #primary{margin-bottom:79px}
