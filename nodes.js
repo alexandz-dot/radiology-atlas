@@ -111,6 +111,17 @@ function drawRegion(ctx,m,index,main){
  }
  ctx.restore()
 }
+// Station whose territory holds a voxel, from the same map as the open station.
+function territoryAt(x,y,z){
+ const name=regionOf(nodal),r=name&&vol.regions[name]
+ if(!r)return null
+ const [x0,y0,z0,w,h,d]=r.box;x-=x0;y-=y0;z-=z0
+ if(x<0||y<0||z<0||x>=w||y>=h||z>=d)return null
+ const k=r.m[(z*h+y)*w+x],code=k&&nodeRegions[name].codes[k-1]
+ return code?stations.find(s=>s.region===nodal.region&&s.code===code)||null:null
+}
+// A note on the node map belongs to the reference landmark, or to the territory under the crosshair.
+const noteStation=()=>nodal&&(onReference()?nodal:territoryAt(...pos))
 const onReference=()=>nodal&&axis===0&&nodal.point[+hd]?.[0]===pos[2]
 const nodalGroup=s=>[tr('Niveluri cervicale','Neck levels'),'IASLC',tr('Grupe abdominale','Abdominal groups'),tr('Grupe pelvine','Pelvic groups'),tr('Axilă și sân','Axilla & breast')][s.ref]
 function nodalLayers(s){
@@ -191,7 +202,8 @@ function stationBar(){
  const bar=$('nodeBar');bar.hidden=!nodal
  if(!nodal){bar.dataset.key='';return}
  const s=nodal,here=onReference(),ready=!!vol.sample(...pos)
- const key=[s.code,hd,lang,here,ready,overlay,tags,!!measure].join()
+ const inside=!here&&noteStation()
+ const key=[s.code,hd,lang,here,ready,overlay,tags,!!measure,inside?.code].join()
  if(bar.dataset.key===key)return
  bar.dataset.key=key;bar.replaceChildren()
  const rows=stations.filter(t=>s.region===t.region),i=rows.indexOf(s)
@@ -201,11 +213,11 @@ function stationBar(){
  const visible=here&&overlay&&tags&&!measure
  el('b',home,stationName(s))
  const span=regionOf(s)&&nodeRegions[regionOf(s)].extent[s.code]
- el('small',home,(visible?tr('Orientativ','Landmark'):tr('Revino la reper','Return to landmark'))+' · Axial '+(s.point[+hd][0]+1)+(span?' · '+tr('teritoriu ','territory ')+(span[0]+1)+'–'+(span[1]+1):''))
+ el('small',home,(visible?tr('Orientativ','Landmark'):inside?tr('În teritoriul ','Inside ')+inside.code:tr('Revino la reper','Return to landmark'))+' · Axial '+(s.point[+hd][0]+1)+(span?' · '+tr('teritoriu ','territory ')+(span[0]+1)+'–'+(span[1]+1):''))
  home.title=tr('Centrează reperul','Center landmark')
  button(bar,'right',tr('Grupa următoare','Next group'),()=>move(1),true)
  button(bar,'info',tr('Repere și sursă','Landmarks & source'),nodalInfo,true)
- const add=button(bar,'file',tr('Adaugă în fișă','Add to notes'),()=>editNote(),true);add.disabled=!here||!ready
+ const add=button(bar,'file',tr('Adaugă în fișă','Add to notes'),()=>editNote(),true);add.disabled=!(here||inside)||!ready
  button(bar,'close',tr('Închide harta','Close map'),()=>{nodal=null;tab=0;query.value='';sync()},true)
 }
 // Lay out short codes in screen space, recomputing after each pan or zoom.

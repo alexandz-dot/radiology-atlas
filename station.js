@@ -720,7 +720,7 @@ function recordTitle(r){
 }
 function editNote(old=null){
  sheet(tr('Notă pe imagine','Image note'))
- const data=old||{nodal:onReference()?nodal:null,axis,pos:[...pos],picked,windowId,ww,wc,measure:measure?.value?structuredClone(measure):null,shown:[...shown],zoom,pan:[...pan],solo,tags,overlay,lines}
+ const data=old||{nodal:noteStation()||null,axis,pos:[...pos],picked,windowId,ww,wc,measure:measure?.value?structuredClone(measure):null,shown:[...shown],zoom,pan:[...pan],solo,tags,overlay,lines}
  el('p',modal,caseId()+' · '+recordTitle(data))
  const menu=el('select',modal);menu.setAttribute('aria-label',tr('Secțiune','Section'))
  sections().forEach((n,j)=>{if(!hd||![1,2].includes(j))menu.add(new Option(n,j))})
@@ -759,6 +759,18 @@ function snapshot(){
  ctx.fillText('creativecommons.org/licenses/by/4.0/ · '+tr('Fără validare clinică','Not clinically validated'),14,H/s-11)
  const a=document.createElement('a');a.download='Atlas-'+caseId().replace(' ','-')+'-'+planeNames()[axis]+'-'+(active()+1)+'.png';a.href=c.toDataURL();a.click()
 }
+// Lymph node notes in map order (neck, chest, abdomen, pelvis), with a short summary above them.
+function nodeSummary(notes,out){
+ const rank=n=>n.nodal?stations.findIndex(s=>s.code===n.nodal.code&&s.region===n.nodal.region):1e4
+ notes=[...notes].sort((a,b)=>rank(a)-rank(b))
+ const coded=notes.filter(n=>n.nodal),codes=[...new Set(coded.map(n=>n.nodal.code))]
+ const large=coded.filter(n=>+n.short>=10).map(n=>n.nodal.code+(n.side?' '+nodeSides()[n.side].toLowerCase():'')+' '+n.short.replace('.',tr(',','.'))+' mm')
+ const lines=[]
+ if(codes.length)lines.push(tr('Grupe notate: ','Groups noted: ')+codes.join(', '))
+ if(coded.some(n=>n.short))lines.push(tr('Ax scurt ≥ 10 mm: ','Short axis ≥ 10 mm: ')+(large.join('; ')||tr('niciunul','none'))+tr(' (prag orientativ; criteriile diferă pe regiuni)',' (rough threshold; criteria vary by region)'))
+ if(lines.length){const box=el('div',modal,'','summary');lines.forEach(l=>el('small',box,l));out.push(...lines)}
+ return notes
+}
 function review(){
  sheet(tr('Fișă de studiu','Study notes')+' · '+caseId())
  el('p',modal,tr('Selectează o notă pentru a reveni la imagine. Descarcă înainte de reîncărcare. Nu introduce date identificabile.','Select a note to return to its image. Download before reloading. Do not enter identifiers.'))
@@ -768,9 +780,10 @@ function review(){
  photo.disabled=add.disabled=!vol.sample(...pos)||!!(axis&&vol.loaded!==vol.hash.length)
  const out=['Atlas CT · '+caseId()+' · '+tr('Exercițiu fără validare clinică','Study exercise, not clinically validated')]
  sections().forEach((title,i)=>{
-  const notes=noteList().filter(n=>n.section===i)
+  let notes=noteList().filter(n=>n.section===i)
   if(!notes.length)return
   el('h4',modal,title);out.push('\n'+title.toUpperCase())
+  if(i===5)notes=nodeSummary(notes,out)
   for(const n of notes){
    const row=el('div',modal,'','memo row'),text=recordTitle(n)
    const b=el('button',row);b.onclick=()=>restoreNote(n)
