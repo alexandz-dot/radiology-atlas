@@ -4,6 +4,7 @@ let lang=param.get('lang')==='en'?1:0
 const tr=(a,b)=>lang?b:a,txt=a=>a[lang],normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 const string=(v,d=2)=>v.toFixed(d).replace('.',tr(',','.'))
 const icons={
+ nodes:'M12 7a2.5 2.5 0 1 1 0-5 2.5 2.5 0 1 1 0 5M5 21a2.5 2.5 0 1 1 0-5 2.5 2.5 0 1 1 0 5M19 21a2.5 2.5 0 1 1 0-5 2.5 2.5 0 1 1 0 5M12 7v4m-7 5v-2q0-3 3-3h8q3 0 3 3v2',
  down:'M6 9l6 6 6-6',right:'M9 5l7 7-7 7',left:'M15 5l-7 7 7 7',minus:'M5 12h14',plus:'M5 12h14M12 5v14',close:'M5 5l14 14M19 5L5 19',
  book:'M12 6C8 3 6 3 2 4v15c4-1 6-1 10 2 4-3 6-3 10-2V4c-4-1-6-1-10 2v15',
  file:'M14 3H5v18h14V8zM14 3v5h5M9 12h6m-6 4h6',info:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 16v-5m0-3v.1',
@@ -57,6 +58,7 @@ function windowTo(i){windowId=i;[ww,wc]=presets[i]}
 function stop(){if(playTimer){clearInterval(playTimer);playTimer=null;tool($('play'),'play',tr('Redă','Play'),true)}}
 function restore(){clearTimeout(stopTimer);quick=false;zoom=1;pan=[0,0];measure=null;drag=null;action='browse';stop()}
 function defaults(){
+ nodal=null
  restore();model.reset();axis=0;pos=hd?[259,292,85]:[144,115,235];picked=0;solo=false;shown=new Set(hd?ids:[10,11,12,13,14,16,51,52])
  windowTo(hd?1:2);tags=true;lines=false;overlay=1;held=false;markId=-1;tab=hd?0:1;query.value='';alpha=.16
 }
@@ -88,6 +90,7 @@ function updateProgress(){
  $('retry').hidden=vol.busy||!vol.fail.size
 }
 function locate(id){
+ if(nodal){nodal=null;tab=0;query.value=""}
  restore();picked=id;shown.add(id);if(!overlay)overlay=1
  pos=items[id].slice(0,3);axis=0;markId=-1
  if(!hd)windowTo(id>=25&&id<=50||id>=91||id>=69&&id<=78?3:id===90?0:id>=10&&id<=14?2:1)
@@ -110,10 +113,11 @@ function noteButton(){tool($('notes'),'file',tr('Fișă','Notes')+(noteList().le
 function renderUI(){
  document.documentElement.lang=tr('ro','en')
  const h=$('exam');h.replaceChildren();el('span',h,examName(hd));el('small',h,hd?string(1.25)+' mm':string(1.5,1)+' mm');h.insertAdjacentHTML('beforeend',icon('down',15))
+ tool($('nodes'),'nodes',tr('Ganglioni','Nodes'));$('nodes').onclick=openNodes
  tool($('guides'),'book',tr('Ghiduri','Guides'));noteButton();$('language').textContent=tr('RO','EN');$('language').title=tr('English','Română')
  tool($('info'),'info',tr('Ajutor','Help'),true)
  $('browser').replaceChildren()
- ;[tr('Anatomie','Anatomy'),tr('Repere','Landmarks')].forEach((s,i)=>button($('browser'),i?'pin':'layers',s,()=>{tab=i;query.value='';roster()}))
+ ;[tr('Anatomie','Anatomy'),tr('Repere','Landmarks')].forEach((s,i)=>button($('browser'),i?'pin':'layers',s,()=>{nodal=null;tab=i;query.value='';sync()}))
  if(!$('searchBox').querySelector('svg'))$('searchBox').insertAdjacentHTML('afterbegin',icon('search'))
  query.placeholder=tr('Caută în atlas','Search atlas');query.setAttribute('aria-label',query.placeholder)
  tool($('done'),'check',tr('Înapoi la CT','Return to CT'))
@@ -154,6 +158,10 @@ function roster(){
  const r=$('roster'),top=r.scrollTop,term=normalize(query.value.trim()),batch=$('batch')
  r.replaceChildren();batch.replaceChildren()
  Array.from($('browser').children).forEach((b,j)=>mark(b,j===tab))
+ body.classList.toggle('nodal',!!nodal);mark($('nodes'),!!nodal)
+ query.placeholder=nodal?tr('Cod, grupă sau reper','Code, group or landmark'):tr('Caută în atlas','Search atlas')
+ query.setAttribute('aria-label',query.placeholder)
+ if(nodal)return nodalRoster(r,batch,term,top)
  const matches=(a,b)=>!term||normalize(a+' '+b).includes(term)
  if(tab){
   el('span',batch,tr('Secțiuni cheie','Key slices'))
@@ -231,6 +239,7 @@ function scheduleModel(fast=false){
 function schedule(){
  if(!measure)$('result').hidden=true
  if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(!vol)return
+  stationBar()
   const key=[axis,active(),model.lock,hd&&pos[2]>=214].join()
   if(key!==modelKey){modelKey=key;scheduleModel()}
   const i=active()
@@ -311,7 +320,8 @@ function draw(c,a,main){
  if(main){
   const len=scale*50<Math.min(125,w*.3)?50:scale*20<w*.28?20:10
   $('scale').textContent=len+' mm';$('scale').style.width=len*scale+'px'
-  if(!quick&&!held&&!measure&&labels.length)annotate(ctx,c.map,labels)
+  if(nodal)drawStations(ctx,c.map)
+  else if(!quick&&!held&&!measure&&labels.length)annotate(ctx,c.map,labels)
   if(measure&&!held)drawMeasure(ctx,c.map)
  }
  ctx.font=(main?'bold 12':'10')+'px system-ui';ctx.fillStyle='#e7f2ff';ctx.textAlign='center';ctx.shadowColor='#000';ctx.shadowBlur=3
@@ -429,6 +439,8 @@ function dragEnd(e){
  const d=drag;drag=null;schedule()
  if(measure&&['roi','ruler'].includes(action)){measure.value=computeMark();result();schedule();return}
  if(d.moved||action!=='browse')return
+ const hit=scan.map?.nodes?.find(o=>Math.abs(e.offsetX-o.u)<o.tw/2+4&&Math.abs(e.offsetY-o.v)<o.th/2+4)
+ if(hit&&onReference()&&overlay&&tags&&!held)return goStation(hit.s)
  const b=scan.map?.boxes.find(o=>Math.abs(e.offsetX-o.x)<o.tw/2+4&&Math.abs(e.offsetY-o.y)<o.th/2+4)
  setPoint(position(scan,b?b.p.x:e.offsetX,b?b.p.y:e.offsetY))
 }
@@ -532,6 +544,7 @@ $('exam').onclick=()=>{
 }
 $('guides').onclick=()=>{
  sheet(tr('Ghiduri și module','Guides & modules'))
+ choice('nodes',tr('Grupe ganglionare pe CT','Nodal groups on CT'),tr('Deschide harta în vizualizator','Open map in viewer'),()=>{modal.close();openNodes()})
  el('p',modal,tr('Se deschid separat pe cazurile de referință. Pozițiile și notele nu se transferă între cazuri.','Opens in a separate tab on the indicated reference case. Positions and notes stay with each case.'))
  for(const [hash,k,r,e,sub,eng] of [['report','file','Raport pe secțiuni','Report outline','25 de pași','25 steps'],['lymph','layers','Sistem limfatic','Lymphatic system','45 de repere','45 landmarks'],['atlas','book','Grupuri anatomice','Anatomical groups','Selecții personalizate','Custom sets']])choice(k,tr(r,e),'s1380 · '+tr(sub,eng),'guide.html?lang='+tr('ro','en')+'#'+hash)
  choice('cube',tr('Module de anatomie','Anatomy modules'),'s0050 · '+tr('Caz separat','Separate study'),'detalii/')
@@ -629,7 +642,9 @@ $('surface').addEventListener('pointerdown',()=>modelTip.hidden=true)
 async function init(){
  try{
   manifest=await (await fetch('hd/manifest.json')).json()
-  openExam(param.get('case')!=='s1380')
+  const target=stationByCode(param.get('nod'))
+  openExam(param.get('case')!=='s1380'&&(!target||!!target.point[1]))
+  if(target){goStation(target);return}
   if(!hd&&param.has('at')){
    const p=param.get('at').split(',').map(Number)
    if(p.length===3&&p.every((v,i)=>Number.isInteger(v)&&v>=0&&v<vol.size[i])){
@@ -646,29 +661,31 @@ async function init(){
 }
 const sections=()=>tr(['Context și tehnică','Cap și gât','Torace','Abdomen','Pelvis','Sistem limfatic','Oase și părți moi','Sinteză'],['Context & technique','Head and neck','Chest','Abdomen','Pelvis','Lymphatic system','Bones & soft tissues','Summary'])
 function recordTitle(r){
- return [planeNames()[r.axis]+' '+(r.pos[2-r.axis]+1),r.picked?nameOf(r.picked):'',describe(r.measure?.value)].filter(Boolean).join(' · ')
+ return [r.nodal?stationName(r.nodal):'',r.side?nodeSides()[r.side]:'',r.short?tr('Ax scurt ','Short axis ')+r.short.replace('.',tr(',','.'))+' mm':'',planeNames()[r.axis]+' '+(r.pos[2-r.axis]+1),r.picked?nameOf(r.picked):'',describe(r.measure?.value)].filter(Boolean).join(' · ')
 }
 function editNote(old=null){
  sheet(tr('Notă pe imagine','Image note'))
- const data=old||{axis,pos:[...pos],picked,windowId,ww,wc,measure:measure?.value?structuredClone(measure):null,shown:[...shown],zoom,pan:[...pan],solo,tags,overlay,lines}
+ const data=old||{nodal:onReference()?nodal:null,axis,pos:[...pos],picked,windowId,ww,wc,measure:measure?.value?structuredClone(measure):null,shown:[...shown],zoom,pan:[...pan],solo,tags,overlay,lines}
  el('p',modal,caseId()+' · '+recordTitle(data))
  const menu=el('select',modal);menu.setAttribute('aria-label',tr('Secțiune','Section'))
  sections().forEach((n,j)=>{if(!hd||![1,2].includes(j))menu.add(new Option(n,j))})
- menu.value=String(old?.section??(hd?(pos[2]>=214?4:3):pos[2]<192?1:pos[2]<294?2:pos[2]<435?3:4))
+ menu.value=String(old?.section??(data.nodal?5:hd?(pos[2]>=214?4:3):pos[2]<192?1:pos[2]<294?2:pos[2]<435?3:4))
+ const readFields=noteFields(data)
  const area=el('textarea',modal);area.maxLength=3500;area.value=old?.text||'';area.placeholder=tr('Observație opțională…','Optional observation…');area.setAttribute('aria-label',area.placeholder)
  el('p',modal,tr('Note de studiu, doar în această filă. Nu include date identificabile.','Study notes stay in this tab. Do not include identifiers.'))
  const bar=el('div',modal,'','row')
  button(bar,'',tr('Anulează','Cancel'),()=>old?review():modal.close())
  button(bar,'check',tr('Salvează','Save'),()=>{
+  if(!readFields())return
   data.text=area.value.trim();data.section=+menu.value
   if(!old)noteList().push(data)
   noteButton();if(old)review();else{modal.close();message(tr('Salvat în fișa cazului','Saved to study notes'))}
  },false).className='primary'
 }
 function restoreNote(n){
- modal.close();restore();pos=n.pos.slice();axis=n.axis;picked=n.picked;ww=n.ww;wc=n.wc;windowId=n.windowId
+ modal.close();restore();nodal=n.nodal||null;tab=nodal?2:0;query.value='';pos=n.pos.slice();axis=n.axis;picked=n.picked;ww=n.ww;wc=n.wc;windowId=n.windowId
  shown=new Set(n.shown);zoom=n.zoom;pan=[...n.pan];solo=n.solo;tags=n.tags;overlay=n.overlay;lines=n.lines;measure=structuredClone(n.measure)
- markId=-1;result();sync()
+ markId=-1;result();sync();if(nodal)centerStationRow()
 }
 function snapshot(){
  if(!vol.sample(...pos)||axis&&vol.loaded!==vol.hash.length)return
@@ -680,7 +697,7 @@ function snapshot(){
  const head=caseId()+'   ·   '+planeNames()[axis]+' '+(active()+1)+' / '+vol.size[2-axis]+'   ·   W '+ww+'  L '+wc
  ctx.fillText('Atlas CT   /   '+head,14,26,W/s-28)
  ctx.font='13px system-ui';ctx.fillStyle='#f0f7ff'
- const text=[picked?nameOf(picked):'',describe(measure?.value),tr('Exercițiu educațional','Teaching image')].filter(Boolean).join('   ·   ')
+ const text=[onReference()&&scan.map?.nodes?.length?stationName(nodal):'',picked?nameOf(picked):'',describe(measure?.value),tr('Exercițiu educațional','Teaching image')].filter(Boolean).join('   ·   ')
  ctx.fillText(text,14,H/s-46,W/s-28)
  ctx.font='11px system-ui';ctx.fillStyle='#afc0d0'
  ctx.fillText((hd?'Ji et al. · AMOS · doi.org/10.5281/zenodo.7262581':'Y. Yao / Wasserthal et al. · TotalSegmentator · doi.org/10.5281/zenodo.10047292')+' · CC BY 4.0 · '+tr('adaptare','adapted'),14,H/s-27,W/s-28)
