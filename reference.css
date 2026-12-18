@@ -1,0 +1,14 @@
+:root{--mint:#c3afff;--a:#c3afff;--bg:#101015;--panel:#181820;--line:#302f3c;--soft:#23232e;--accent:#c3afff;color-scheme:dark}
+body{background:#101015}
+header{background:#16161d;border-color:#302f3c}
+header strong,header strong span{color:#f3f1ff}
+header strong svg,header svg[viewBox="0 0 44 44"]{width:30px;height:30px}
+header button.active,button.active{background:#342c4b;color:#d4c2ff}
+button:focus-visible{outline:2px solid #c2aaff}
+body,body[data-workspace]{--ink:#f2effa;--mint:#c3afff;--a:#c3afff;--bg:#101015;--panel:#181820;--line:#302f3c;--soft:#23232e;--accent:#342a49;--signal:#c7afff;--muted:#a19fb1;--dim:#a4a0b3;background:#101015;font-family:Inter,system-ui,sans-serif}
+body header,body footer,body #runbar{background-color:#16161d;border-color:#32313c}
+body header strong{letter-spacing:-.7px}
+body button.active,body button[aria-pressed=true],body #panelTabs button.active,body #mobileViews button.active,body .entry.selected,body .entry.selected button:last-child,body #workModes button.active{background:#332a48;color:#dacbff;border-color:#53426f}
+body #classic,body .entry.selected b{color:#cfbafa}
+body dialog,body aside,body #panel,body #list,body #rail,body #sidebar,body #toolbar{background-color:#181820;border-color:#302f3c}
+body input,body select{accent-color:#b89cfb}

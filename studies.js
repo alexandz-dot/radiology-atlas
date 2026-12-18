@@ -24,6 +24,7 @@ function centerFor(z){
  return [144,z<150?100:116,z]
 }
 function selectZone(i){
+ body.classList.remove("mapOpen")
  if(hd&&i<3){openExam(false);message(tr('CT feminin · s1380','Female CT · s1380'))}
  const [key,ro,en,at,win,which]=zones[i]
  restore();model.reset();nodal=null;focusMode='';returnView=null;markId=-1;tab=0;query.value=''

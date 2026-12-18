@@ -79,11 +79,8 @@ function atlasFrame(){
  const region=currentZone(),list=cards[studyIndex()],key=[studyIndex(),region,lang].join()
  if(quizKey!==key){
   const q=$('quiz')
-  q.innerHTML=icon('school',23)
-  const label=el('span',q)
-  el('b',label,tr('Test de anatomie','Anatomy quiz'))
-  el('small',label,txt(zones[region].slice(1,3))+' · '+caseId())
-  q.insertAdjacentHTML('beforeend',icon('right',17))
+  tool(q,'school',tr('Test','Quiz'))
+  q.title=tr('Test de anatomie','Anatomy quiz')+' · '+txt(zones[region].slice(1,3))
   quizKey=key
  }
  const context=nodal||focusMode&&kindOf(picked)===focusMode
@@ -144,7 +141,7 @@ function startQuiz(){
   sheet(title)
   const score=results.filter(a=>a.hit).length
   el('h2',modal,tr('Scor','Score')+' · '+score+' / '+results.length)
-  el('p',modal,tr('Alege o structură pentru a o localiza în atlas.','Choose a structure to locate it in the atlas.'))
+  el('p',modal,tr('Alege o structură pentru a o localiza în Voxira.','Choose a structure to locate it in Voxira.'))
   for(const {id,hit,answer} of results){
    const b=choice(hit?'check':'close',nameOf(id),'Axial '+(items[id][2]+1)+(hit?'':tr(' · Ai ales ',' · You chose ')+nameOf(answer)),()=>{
     modal.close();showList(false);body.classList.remove('big3');returnView=null;nodal=null;focusMode='';query.value='';tab=0;onlyHere=false;solo=false;shown=new Set([id]);tags=true;lines=false;overlay=1;locate(id)

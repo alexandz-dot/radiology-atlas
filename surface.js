@@ -157,7 +157,7 @@ class Surface{
     const vec=center.map((v,j)=>j===axis?level-v:((j===0||axis===0&&j===1?x0:y0)-.5)*(span[j]+size*.08))
     const [x,y,z]=vec;ctx.lineTo(w*.5+(x*a+y*b)*k,h*.5+(z*d-(y*a-x*b)*e)*k)
    }
-   ctx.closePath();ctx.fillStyle='#5cfce31b';ctx.fill();ctx.lineWidth=ratio;ctx.strokeStyle='#76fce2c9';ctx.stroke()
+   ctx.closePath();ctx.fillStyle='#d3c3ff25';ctx.fill();ctx.lineWidth=ratio;ctx.strokeStyle='#ccbaffdf';ctx.stroke()
   }
  }
 }
