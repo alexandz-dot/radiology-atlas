@@ -160,11 +160,10 @@
    renderRail()
   }),done)
   flag.className+=' vxFlag'
-  button(rail,'book','Reference',()=>hub('reference'),true).className='vxRef'
+  // 5.0: Reference stays in the step menu and the report stays in the header, so the bar keeps one action per job.
   if(p.key==='tap')oncologyLink(rail,true)
   button(rail,'side',tr('Spațiu de lucru (W)','Workspace (W)'),()=>vxWork.toggle(),true).className='vxWorkBtn'
-  const writing=s.section===0||s.section===7
-  button(rail,writing?'report':'file',writing?tr('Raport','Report'):tr('Formulare','Phrase'),()=>writing?voxiraReport.open(s.section):phrase(p)).className='vxPhrase'
+  if(s.section!==0&&s.section!==7)button(rail,'file',tr('Formulare','Phrase'),()=>phrase(p)).className='vxPhrase'
   button(rail,'more',tr('Toți pașii','All steps'),()=>outline(p),true).className='vxMore'
   button(rail,'close',tr('Închide traseul','Close reading path'),leave,true).className='vxExit'
   storeProgress(p)
@@ -323,7 +322,7 @@
   const language=button(bar,'globe',lang?'RO':'EN',()=>{$('language').click();hub(view)})
   bar.querySelector('button').before(bar.querySelector('.vxVersion'),language)
   const tabs=el('div',root,'','vxTabs')
-  for(const [key,iconName,title] of [['explore','body','Explore'],['read','read','Read'],['nodes','nodes','Nodes'],['reference','book','Reference'],['learn','school','Learn']]){
+  for(const [key,iconName,title] of [['explore','body',tr('Explorează','Explore')],['read','read',tr('Citire','Read')],['nodes','nodes',tr('Ganglioni','Nodes')],['reference','book',tr('Referințe','Reference')],['learn','school',tr('Învață','Learn')]]){
    const b=mark(button(tabs,iconName,title,()=>hub(key)),view===key)
    b.dataset.view=key
   }
@@ -357,13 +356,11 @@
     if(p===plan)b.classList.add('active')
    }
    const actions=el('div',page,'','vxActions')
+   // 5.0: PET/CT and comparisons live in Learn, high-resolution CT in Explore, RECIST in Reference.
    button(actions,'side',tr('Spațiu de lucru','Workspace'),()=>go(()=>vxWork.show('path'))).className='primary'
-   vxPet.links(actions,'read')
-   button(actions,'stack',tr('CT de înaltă rezoluție','High-resolution CT'),()=>window.open('native.html?lang='+tr('ro','en'),'_blank','noopener,noreferrer'))
    button(actions,'atlas',tr('Explorare liberă','Free exploration'),()=>go(leave))
    if(p)button(actions,'check',tr('Progres','Progress')+' · '+position(p),()=>outline(p))
    button(actions,'report',tr('Raport CT','CT report'),()=>voxiraReport.open(p?part(p).section:0))
-   oncologyLink(actions)
    const save=el('label',page,'','wxSave')
    const choice=el('input',save);choice.type='checkbox';choice.checked=remember
    choice.onchange=()=>{
@@ -466,12 +463,13 @@
    }
    search.oninput=filter;scope.onchange=filter
   }else{
-   vxPet.links(el('div',page,'','vxActions'),'learn')
+   // 5.0: the quiz and guides left the side rail, so they lead this page.
+   const actions=el('div',page,'','vxActions')
+   button(actions,'school',tr('Test pe regiunea activă','Quiz on current region'),()=>{modal.close();startQuiz()}).className='primary'
+   button(actions,'book',tr('Ghiduri','Guides'),()=>$('guides').click())
+   vxPet.links(actions,'learn')
    window.vxCases?.mount(page)
    heading(tr('Repere și exemple','Landmarks and examples'),tr('Compară două persoane la repere similare. Miniaturile nu sunt înregistrate anatomic și nu reprezintă un standard de normalitate. Variantele și patologia se deschid la sursa externă.','Compare two people at similar landmarks. Thumbnails are not anatomically registered or certified normal. Variants and pathology open at the external source.'))
-   const actions=el('div',page,'','vxActions')
-   button(actions,'school',tr('Test pe regiunea activă','Quiz on current region'),startQuiz)
-   button(actions,'book',tr('Ghiduri','Guides'),()=>$('guides').click())
    for(const [,title,index,url] of examples){
     const row=el('div',page,'','vxLesson')
     const info=el('div',row);el('strong',info,label(title))
@@ -486,6 +484,11 @@
  }
  // The restore payload is limited to pathway keys, indices and reviewed step IDs.
  const savedKey='voxira.paths.v1'
+ // The module picker opens by itself only on the first visit; the wordmark and Read reopen it.
+ function seen(){
+  try{if(localStorage.getItem('voxira.seen'))return true;localStorage.setItem('voxira.seen','1')}catch{}
+  return false
+ }
  let remember=false
  function storeProgress(){
   if(!remember)return
@@ -512,8 +515,10 @@
  function install(){
   if(studyIndex()!==lastStudy){activePlans[studyIndex()]=null;lastStudy=studyIndex()}
   icons.read='M3 5h4v4H3zM3 15h4v4H3zM11 7h10M11 17h10M4 12h2'
-  const b=tool($('readTool'),'read','Read')
+  const b=tool($('readTool'),'read',tr('Citire','Read'))
   b.hidden=false;b.onclick=()=>hub();b.title=tr('Trasee și module','Paths and modules')
+  tool($('learnTool'),'school',tr('Învață','Learn')).onclick=()=>hub('learn')
+  $('learnTool').title=tr('Teste, ghiduri, PET/CT și comparații','Quizzes, guides, PET/CT and comparisons')
   const home=$('wordmark')
   home.setAttribute('role','button');home.tabIndex=0;home.title=tr('Module Voxira','Voxira modules')
   home.onclick=()=>hub()
@@ -539,7 +544,7 @@
     }
     const plan=plans.find(x=>x.key===param.get('read')),page=param.get('hub')
     if(plan)begin(plan)
-    else if(page!=='off')hub(['explore','nodes','learn','reference'].includes(page)?page:'read')
+    else if(page!=='off'&&(page||!seen()))hub(['explore','nodes','learn','reference'].includes(page)?page:'read')
    })
   }
  }
