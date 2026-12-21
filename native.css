@@ -18,3 +18,14 @@ article input{min-width:0;flex:1}article button{padding:5px 9px}
 footer{padding:7px 15px;font-size:12px}
 @media(max-width:740px){#examples{grid-template-columns:1fr}#launch{margin:1vh auto;padding:15px}header{gap:7px;padding:7px}#state{order:3;flex:1 0 100%}#planes{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1.65fr 1fr}article:first-child{grid-row:1;grid-column:span 2}article div{font-size:10px;gap:3px;padding:3px}article:not(:first-child) span{display:none}#tools{font-size:12px;padding:6px;gap:5px}#tools input{width:58px}#tools button,#tools select{padding:5px}footer{font-size:10px}main:not([hidden]){height:calc(100dvh - 92px)}}
 canvas[hidden]{display:none}button:disabled{opacity:.55;cursor:default}
+/* 5.0 · DICOM import */
+#folder,#file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.pick{display:flex;gap:10px;flex-wrap:wrap}.upload .btn{display:inline-flex;align-items:center;padding:9px 14px;border-radius:10px;background:#2e2843;border:1px solid #5c4d84;color:#e5dcff;cursor:pointer;font-weight:560}
+.upload .btn:hover{background:#46385f}.pick.off .btn{opacity:.45;cursor:not-allowed}
+#drop{border:1px dashed #4a4760;border-radius:12px;padding:14px;text-align:center;margin:14px 0 0;font-size:13px}
+.upload.over #drop{border-color:#b9a3ff;background:#221d33;color:#fff}
+#series:empty{display:none}#series{display:grid;gap:8px;margin-top:14px}#series button{text-align:left;padding:11px 14px}
+#series strong{display:block;color:#d2c3ff}#series small{color:#a8a6bb}
+.upload p.fine{font-size:12px}.upload .error{color:#ffb4b4}
+#state.error{color:#ffb4b4}
+#exTitle{font-size:16px;margin:28px 0 -8px;color:#cfcbe0;font-weight:600}

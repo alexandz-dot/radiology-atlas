@@ -371,7 +371,7 @@
     b.className='vxOption'
    })
    const actions=el('div',page,'','vxActions')
-   button(actions,'stack',tr('CT de înaltă rezoluție · local','High resolution CT · local'),()=>window.open('native.html?lang='+tr('ro','en'),'_blank','noopener,noreferrer')).className='primary'
+   button(actions,'stack',tr('CT propriu (DICOM / NIfTI) · local','Your own CT (DICOM / NIfTI) · local'),()=>window.open('native.html?lang='+tr('ro','en'),'_blank','noopener,noreferrer')).className='primary'
    button(actions,'layers',tr('Cazuri și acoperire','Cases and coverage'),studyMenu)
    button(actions,'search',tr('Caută în atlas','Search atlas'),finder)
    button(actions,'ruler',tr('Măsoară','Measure'),measureSheet)
