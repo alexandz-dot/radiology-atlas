@@ -147,7 +147,7 @@ function voxFrame(){
  const h=$('sectionName'),text=txt(zones[i].slice(1,3))
  if(h.firstChild.textContent!==text){
   h.firstChild.textContent=text
-  h.lastChild.textContent=caseId()+' · '+string(vol.pitch[2],hd?2:1)+' mm'
+  h.lastChild.textContent=caseId()+' · '+string(vol.pitch[2],1)+' mm'
  }
  const show=!body.matches('.immersive,.inspectorOff')
  mark($('sidebarToggle'),show)

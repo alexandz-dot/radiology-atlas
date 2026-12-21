@@ -32,7 +32,7 @@ class Surface{
  async open(vol){
   this.reset();this.meshes.clear();this.cache=null;this.state='loading';this.pick=null;this.vol=vol
   let buf
-  try{buf=vol.male?await Promise.all(maleData.mesh.map((hash,i)=>rawFile('male/mesh'+i+'.bin',vol.controller.signal,hash))):[await rawFile(vol.hd?'abd.mesh':'body.mesh',vol.controller.signal)]}
+  try{buf=vol.male?await Promise.all(maleData.mesh.map((hash,i)=>rawFile('male/mesh'+i+'.bin',vol.controller.signal,hash))):[await rawFile('body.mesh',vol.controller.signal)]}
   catch(e){if(vol!==this.vol)return;this.state='error';this.refresh();return}
   if(vol!==this.vol)return
   buf.forEach(data=>this.parse(data))

@@ -18,7 +18,7 @@ function foldKey(a){return [studyIndex(),onlyHere?'slice':focusMode,a].join()}
 function startGroups(){
  if(visitedCases.has(studyIndex()))return
  visitedCases.add(studyIndex())
- for(const [a,,arr] of anatomy[+hd])if(!arr.includes(hd?6:10))folds.add([studyIndex(),'',a].join())
+ for(const [a,,arr] of anatomy[0])if(!arr.includes(10))folds.add([studyIndex(),'',a].join())
 }
 function layerTitle(){
  const title=$('layerTitle'),fold=$('foldAll')
@@ -115,7 +115,7 @@ function startQuiz(){
  const region=currentZone(),title=tr('Test de anatomie','Anatomy quiz')+' · '+txt(zones[region].slice(1,3))
  const qvol=Object.create(vol)
  qvol.useParcels=new Set()
- const byRegion=hd?[[],[],[],seq(1,13),[14,15]]:[
+ const byRegion=[
   [90,91],[17,55,56,57,58,...seq(44,50),79],
   [10,11,12,13,14,15,16,51,52,53,54,59,60,61,62,71,72,73,74],
   [1,2,3,4,5,6,7,8,9,18,19,20,63,64,86,87,88,89],
@@ -158,7 +158,7 @@ function startQuiz(){
   el('strong',modal,tr('Ce structură este evidențiată?','Which structure is highlighted?'),'prompt')
   const pic=el('canvas',modal,'','question')
   pic.setAttribute('aria-label',tr('Secțiune axială cu structura marcată în turcoaz','Axial slice with the target highlighted in turquoise'))
-  const wi=hd?1:id===90?0:id>=25&&id<=50||id>=91||id>=69&&id<=78?3:id>=10&&id<=14?2:1
+  const wi=id===90?0:id>=25&&id<=50||id>=91||id>=69&&id<=78?3:id>=10&&id<=14?2:1
   const f=qvol.slice(0,z,...presets[wi].slice(0,2))
   const ok=new Uint8Array(256);ok[id]=1
   const outline=contours(f,ok).get(id)
@@ -196,7 +196,7 @@ function startQuiz(){
 
 function studyContext(dest,locateButton){
  const node=nodal
- const entries=node?stations.filter(s=>s.region===node.region&&s.point[+hd]):focusIds()
+ const entries=node?stations.filter(s=>s.region===node.region):focusIds()
  const index=entries.indexOf(node||picked)
  const go=i=>{
   const target=entries[i]

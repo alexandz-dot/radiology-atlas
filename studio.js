@@ -56,8 +56,6 @@ function openFocus(k){
  if(focusMode===k&&!nodal){showTab(0);showList(small.matches);revealLayer(picked);return}
  lastFocus=k
  rememberAtlas()
- const prev=returnView
- if(k==='lung'&&hd){openExam(false);returnView=prev;message(tr('Plămâni · Caz de corp întreg s1380','Lungs · Whole-body study s1380'))}
  body.classList.remove('immersive')
  restore();model.reset();shown=new Set();picked=0;onlyHere=false;query.value='';focusMode=k;lines=false;tags=true;markId=-1
  windowTo(k==='lung'?2:1)
@@ -71,7 +69,7 @@ function studioState(){
  $('searchBox').hidden=tab===3&&!pins().length
 }
 function layerGroups(){
- if(!focusMode)return anatomy[+hd]
+ if(!focusMode)return anatomy[0]
  if(focusMode==='liver')return [['Couinaud','Couinaud',focusIds()]]
  return [12,13,14,10,11].map(p=>[...names[p],lungSegs.ids.filter((id,i)=>lungSegs.parents[i]===p)])
 }
@@ -120,7 +118,6 @@ function anatomyBar(batch,term){
   for(const k of ['liver','lung']){
    const b=button(sw,k,k==='liver'?tr('Ficat','Liver'):tr('Plămâni','Lungs'),()=>{if(k!==focusMode)openFocus(k)})
    mark(b,k===focusMode)
-   if(k==='lung'&&hd)el('small',b,'s1380')
   }
   el('small',sw,tr('Estimare','Estimate'),'estimate')
   batch.prepend(sw)
@@ -133,12 +130,12 @@ function anatomyBar(batch,term){
  }
 }
 function captureView(){
- return {hd,male,split,axis,pos:[...pos],picked,windowId,ww,wc,measure:measure?.value?structuredClone(measure):null,
+ return {male,split,axis,pos:[...pos],picked,windowId,ww,wc,measure:measure?.value?structuredClone(measure):null,
   shown:[...shown],zoom,pan:[...pan],solo,tags,overlay,lines,alpha,nodal,focusMode,markId,tab,
   camera:{az:model.az,el:model.el,mag:model.mag,lock:model.lock}}
 }
 function recall(n){
- if(n.hd!==hd||!!n.male!==male)openExam(n.hd,!!n.male)
+ if(!!n.male!==male)openExam(!!n.male)
  showList(false);alpha=n.alpha;Object.assign(model,n.camera)
  restoreNote(n)
  if(n.tab===1){markId=n.markId;sync()}
@@ -172,7 +169,7 @@ function pinRoster(r,batch,term,top){
  el('span',batch,caseId()+' · '+pins().length)
  button(batch,'plus',tr('Secțiunea curentă','Current slice'),togglePin).disabled=!!pinAt()||$('pinView').disabled
  for(const n of [...pins()].reverse()){
-  const title=n.nodal?stationName(n.nodal):nameOf(n.picked)||(n.markId>=0?txt(cards[studyIndex()][n.markId]):examName(hd))
+  const title=n.nodal?stationName(n.nodal):nameOf(n.picked)||(n.markId>=0?txt(cards[studyIndex()][n.markId]):examName())
   const sub=planeNames()[n.axis]+' '+(n.pos[2-n.axis]+1)+' · W '+n.ww+' / L '+n.wc
   if(!normalize(title+' '+sub).includes(term))continue
   const row=el('div',r,'','pinRow')
@@ -219,8 +216,8 @@ function finder(){
  input.placeholder=tr('Structură, grupă, fereastră sau număr…','Structure, station, window or number…')
  input.setAttribute('aria-label',input.placeholder)
  let current=0
- const alternatives=[0,2,1].filter(i=>i!==studyIndex())
- const extraRows=i=>i===2?maleData.entries:i===0?structures:hdNames.map(([a,b],j)=>[j+1,a,b])
+ const alternatives=studyIds.filter(i=>i!==studyIndex())
+ const extraRows=i=>i===2?maleData.entries:structures
  const moves=[
   ['atlas','Atlas',caseId(),backToAtlas],
   ['school',tr('Test de anatomie','Anatomy quiz'),caseId(),startQuiz,'quiz'],
@@ -237,21 +234,21 @@ function finder(){
    onlyHere=false;tab=0;query.value='';locate(id);revealLayer(id)
   },names[id].join(' ')]),
   ...cards[studyIndex()].map(([a,b,ids,wi,z],i)=>['pin',tr(a,b),'Axial '+(z+1),()=>jump(i),a+' '+b]),
-  ...zones.map(([key,a,b,at],i)=>['atlas',tr(a,b),at[studyIndex()]===null?'s1380':caseId(),()=>selectZone(i),a+' '+b]),
+  ...zones.map(([key,a,b,at],i)=>['atlas',tr(a,b),caseId(),()=>selectZone(i),a+' '+b]),
   ...alternatives.flatMap(i=>[
     ['atlas',studyTitle(i),studies[i],()=>changeStudy(i)],
     ...extraRows(i).map(([id,a,b])=>['layers',tr(a,b),studies[i],()=>{
-     openExam(i===1,i===2);tab=0;locate(id);message(studyTitle(i)+' · '+caseId())
+     openExam(i===2);tab=0;locate(id);message(studyTitle(i)+' · '+caseId())
     },a+' '+b+' '+studyTitle(i)]),
-    ...cards[i].map(([a,b],j)=>['pin',tr(a,b),studies[i],()=>{openExam(i===1,i===2);jump(j);message(studyTitle(i)+' · '+caseId())},a+' '+b])
+    ...cards[i].map(([a,b],j)=>['pin',tr(a,b),studies[i],()=>{openExam(i===2);jump(j);message(studyTitle(i)+' · '+caseId())},a+' '+b])
   ]),
-  ...(male||hd?lungSegs.names.map(([a,b],i)=>['lung',tr(a,b),'s1380',()=>{
+  ...(male?lungSegs.names.map(([a,b],i)=>['lung',tr(a,b),'s1380',()=>{
    const before=captureView();openExam(false);openFocus('lung');locate(lungSegs.ids[i]);returnView=before
   },a+' '+b]):[]),
   ...(male?couinaud.names.map(([a,b],i)=>['liver',tr(a,b),'s1380',()=>{
    const before=captureView();openExam(false);openFocus('liver');locate(couinaud.ids[i]);returnView=before
   },a+' '+b]):[]),
-  ...stations.map(s=>['nodes',stationName(s),txt(territories[s.region])+' · '+(hd&&s.point[1]?caseId():'s1380'),()=>{rememberAtlas();goStation(s)},[...s.name,...territories[s.region]].join(' ')])
+  ...stations.map(s=>['nodes',stationName(s),txt(territories[s.region])+' · '+'s1380',()=>{rememberAtlas();goStation(s)},[...s.name,...territories[s.region]].join(' ')])
  ]
  function select(i){
   if(!results.children.length)return

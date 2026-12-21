@@ -1,10 +1,14 @@
-# Atlas CT · 2.3 · CT și anatomie 3D
+# Voxira 3.5 · CT și anatomie 3D
 
 [Deschide aplicația](https://alexandz-dot.github.io/radiology-atlas/) · [English](https://alexandz-dot.github.io/radiology-atlas/?lang=en) · [Ghid de raport](https://alexandz-dot.github.io/radiology-atlas/guide.html#report)
 
 Instrument de studiu pe cazuri de referință. Fără validare clinică. Nu se folosește pentru diagnostic, stadializare, planificare, măsurători clinice sau decizii terapeutice. Nu introduceți date identificabile. Imaginile de referință pot include patologie.
 
-## Interfața 2.3
+## Interfața
+
+În **Read** selectați CT-ul feminin sau masculin și unul dintre cele opt trasee. Fiecare caz are raport și inventar proprii. **Reference** permite căutarea în română sau engleză și filtrarea după domeniu. Butonul din fișă deschide pasul de lectură asociat în cazul activ.
+
+Tasta **O** deschide inventarul oncologic, iar **R** deschide raportul. Controalele se introduc manual. Exemplul fictiv este separat de caz. Datele introduse se pierd la reîncărcare. Exportați raportul înainte de a închide fila.
 
 Pe ecrane mari, **Secțiuni cheie** afișează miniaturi din regiunea curentă. Folosiți **Toate** pentru lista completă. Pe telefon, lista și modelul 3D se deschid din bara de deasupra imaginii. În lista de straturi se pot restrânge sau extinde toate grupele deodată. Lista filtrată după secțiune ține cont de planul curent.
 
@@ -30,9 +34,8 @@ Butoanele de regiune deschid câte o secțiune de referință cu fereastra și s
 | --- | --- | --- | --- |
 | s1380, feminin | 288 × 224 × 543 | 1,5 × 1,5 × 1,5 mm | 113 |
 | s1397, masculin | 320 × 320 × 547 | 1,5 × 1,5 × 1,5 mm | 115 |
-| [AMOS 0358, serie suplimentară](https://alexandz-dot.github.io/radiology-atlas/?case=amos) | 512 × 512 × 321 | 0,61914 × 0,61914 × 1,25 mm | 15 |
 
-Meniul de lângă selectoarele de caz păstrează seria abdominopelvină AMOS. Din cazul masculin, Segmente și Ganglioni indică explicit când o hartă avansată necesită trecerea la s1380. Modelele acelui caz nu se suprapun pe s1397. Legăturile pot indica o regiune, de exemplu [pelvis masculin](https://alexandz-dot.github.io/radiology-atlas/?case=s1397&region=pelvis). Parametrul region acceptă head, neck, chest, abdomen și pelvis.
+Din cazul masculin, Segmente și Ganglioni indică explicit când o hartă avansată necesită trecerea la s1380. Modelele acelui caz nu se suprapun pe s1397. Legăturile pot indica o regiune, de exemplu [pelvis masculin](https://alexandz-dot.github.io/radiology-atlas/?case=s1397&region=pelvis). Parametrul region acceptă head, neck, chest, abdomen și pelvis.
 
 ### Date s1397
 
@@ -45,7 +48,7 @@ Pasul axial este cel din fișierele NIfTI publicate. Grosimea și protocolul de 
 
 ## Ganglioni pe CT
 
-Apăsați **Ganglioni** și alegeți regiunea. Sunt 58 de intrări cu 76 de poziții de referință, dintre care 18 sunt disponibile pe s1380 și AMOS 0358. Căutarea include codurile, numele și reperele în română sau engleză. În lista de rezultate, s1380 indică trecerea de la AMOS la cazul de corp întreg.
+Apăsați **Ganglioni** și alegeți regiunea. Reperele sunt pe s1380. Căutarea include codurile, numele și reperele în română sau engleză.
 
 - [Cap și gât · IIa](https://alexandz-dot.github.io/radiology-atlas/?nod=IIa) — [Grégoire et al.](https://pubmed.ncbi.nlm.nih.gov/24183870/), nivelurile I–X.
 - [Torace · 7](https://alexandz-dot.github.io/radiology-atlas/?nod=7) — [harta IASLC](https://pmc.ncbi.nlm.nih.gov/articles/PMC4499584/). Stațiile 12–14 au un reper bronșic comun. [Axila și lanțul mamar intern](https://alexandz-dot.github.io/radiology-atlas/?nod=AxII) sunt prezentate separat conform [UCLA Radiology](https://www.uclahealth.org/departments/radiology/education/breast-imaging-teaching-resources/screening-mammogram/breast-anatomy).
@@ -53,7 +56,7 @@ Apăsați **Ganglioni** și alegeți regiunea. Sunt 58 de intrări cu 76 de pozi
 
 Săgeata aurie arată orientativ un teritoriu sau un reper anatomic. Apăsați un cod albastru pentru o altă grupă de pe aceeași imagine. După schimbarea planului sau derulare, apăsați numele de sub imagine pentru a reveni. Butonul de informații oferă explicații, bibliografia și un link către poziția de referință. Butonul de fișă de lângă el adaugă o notă la **Sistem limfatic**. Lateralitatea și axul scurt în mm se pot completa manual, opțional. Notele rămân separate pentru fiecare caz, doar în fila curentă.
 
-Pozițiile au fost alese pe secțiunile axiale ale acestor cazuri și pot ilustra o singură parte. Nu reprezintă ganglioni detectați, limite de segmentare sau volume de tratament. Contururile și modelele 3D aparțin structurilor învecinate. Reperele nu au validare clinică.
+Pozițiile au fost alese pe secțiunile axiale ale cazului s1380 și pot ilustra o singură parte. Nu reprezintă ganglioni detectați, limite de segmentare sau volume de tratament. Contururile și modelele 3D aparțin structurilor învecinate. Reperele nu au validare clinică.
 
 ### Teritorii estimate pe s1380
 
@@ -65,9 +68,9 @@ Teritoriile au fost construite automat prin reguli din măștile deschise ale [T
 
 ## Segmente hepatice Couinaud
 
-Selectați **Ficat**, apoi **Segmente Couinaud**, sau deschideți grupul „Ficat · segmente Couinaud” din **Anatomie**. Segmentele I–VIII apar pe s1380 și AMOS 0358, în cele trei planuri și pe modelul 3D. Descrierea segmentului selectat apare sub listă. **Ficat întreg** revine la masca inițială.
+Selectați **Ficat**, apoi **Segmente Couinaud**, sau deschideți grupul „Ficat · segmente Couinaud” din **Anatomie**. Segmentele I–VIII apar pe s1380, în cele trei planuri și pe modelul 3D. Descrierea segmentului selectat apare sub listă. **Ficat întreg** revine la masca inițială.
 
-Segmentele provin din modelul `liver_segments` al [TotalSegmentator](https://github.com/wasserth/TotalSegmentator) (Apache-2.0, [lucrarea de referință](https://doi.org/10.1007/978-3-030-32692-0_32)), rulat pe volumele reconstruite din fișierele atlasului. Fiecare voxel al măștii ficatului primește segmentul cel mai apropiat, deci conturul ficatului rămâne cel inițial. Concordanța modelului în interiorul măștii este 98,6 % pentru s1380 și 97,3 % pentru AMOS 0358. Segmentul IV nu este împărțit în IVa și IVb. Limitele sunt o estimare: teritoriile portale reale variază, iar modelul a fost antrenat pe un set mic de date. Segmentarea nu a fost verificată de un radiolog. Scripturile se află în `tools/couinaud`.
+Segmentele provin din modelul `liver_segments` al [TotalSegmentator](https://github.com/wasserth/TotalSegmentator) (Apache-2.0, [lucrarea de referință](https://doi.org/10.1007/978-3-030-32692-0_32)), rulat pe volumele reconstruite din fișierele atlasului. Fiecare voxel al măștii ficatului primește segmentul cel mai apropiat, deci conturul ficatului rămâne cel inițial. Concordanța modelului în interiorul măștii este 98,6 % pentru s1380. Segmentul IV nu este împărțit în IVa și IVb. Limitele sunt o estimare: teritoriile portale reale variază, iar modelul a fost antrenat pe un set mic de date. Segmentarea nu a fost verificată de un radiolog. Scripturile se află în `tools/couinaud`.
 
 ## Segmente bronhopulmonare
 
@@ -80,26 +83,18 @@ Nu există un model deschis pentru segmentele pulmonare, așa că segmentele au 
 - **Anatomie** caută în română sau engleză. Numele localizează structura, ochiul schimbă vizibilitatea. **Sari la o secțiune cheie** deschide secțiuni cu grupuri și ferestre prestabilite. Pe telefon, deschideți **Listă**.
 - Derulați cu rotița, săgețile sau prin glisare verticală pe CT. Apăsați eticheta sau selectați un punct pentru identificarea structurii și sincronizarea planurilor. Tastele 1, 2 și 3 schimbă planul. Țineți Space pe imagine pentru a ascunde adnotările. Folosiți Ctrl/Cmd și rotița pentru zoom.
 - **Contur** și **Color** permit compararea cu imaginea fără adnotări. **Fereastră** deschide preseturile, lățimea, nivelul și opacitatea; „Ajustează prin glisare” modifică lățimea pe orizontală și nivelul pe verticală. **Mută** deplasează imaginea.
-- **Model 3D** folosește suprafețe din măștile aceluiași caz. Rotiți prin tragere, măriți cu rotița. Alegeți o structură pentru salt la secțiunea sa de referință. Puteți izola structura, extinde modelul și comuta planul de referință. Pe telefon și tabletă, apăsați 3D. În modul axial, la selecția completă, modelul AMOS comută între abdomen și pelvis după poziție. Pentru ambele regiuni simultan alegeți planul coronal sau sagital.
-- **Măsoară → Distanță** măsoară între centrele voxelilor în planul curent pe baza pasului pe cele două axe. **Măsoară → ROI** trasează un cerc cu centrul în primul punct și raza până la al doilea. Sunt afișate media, deviația standard a populației și numărul voxelilor cu centrul în cerc. Măsurătorile folosesc grila sursă, indiferent de zoom, interpolare și fereastră. Valorile de umplere AMOS de −3024 sunt excluse din citire și invalidează o regiune care le intersectează. Pe MPR așteptați încărcarea integrală.
+- **Model 3D** folosește suprafețe din măștile aceluiași caz. Rotiți prin tragere, măriți cu rotița. Alegeți o structură pentru salt la secțiunea sa de referință. Puteți izola structura, extinde modelul și comuta planul de referință. Pe telefon și tabletă, apăsați 3D.
+- **Măsoară → Distanță** măsoară între centrele voxelilor în planul curent pe baza pasului pe cele două axe. **Măsoară → ROI** trasează un cerc cu centrul în primul punct și raza până la al doilea. Sunt afișate media, deviația standard a populației și numărul voxelilor cu centrul în cerc. Măsurătorile folosesc grila sursă, indiferent de zoom, interpolare și fereastră. Pe MPR așteptați încărcarea integrală.
 - **Fișă** păstrează în memorie observațiile, marcajul și poziția. Selectați pictograma de lângă rezultat pentru a include o măsurătoare. Selectați nota pentru revenire. Exportați TXT înainte de închiderea sau reîncărcarea filei. Opțiunea PNG salvează vizualizarea CT a secțiunii, cu atribuire. Nu se trimit note pe server.
 - **Ajutor → Ghiduri** deschide în filă separată parcursul de raport, sistemul limfatic și selecțiile avansate s1380. **CT + 3D** din ghid deschide aceeași poziție s1380 cu planul, fereastra și straturile active. Fișele și schița ghidului sunt separate. Poziția se transmite prin parametri numerici în adresă, fără notele scrise.
 
 ## Proveniență și procesare
 
-AMOS 0358 provine de la Yuanfeng Ji et al., *AMOS: A Large-Scale Abdominal Multi-Organ Benchmark for Versatile Medical Image Segmentation*, NeurIPS 2022, [Zenodo](https://doi.org/10.5281/zenodo.7262581), prin [MedOtter, AMOS22 CT](https://huggingface.co/datasets/MedOtter/amos22-ct-dataset). Imagine și adnotări sub [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Atlas CT a reorientat datele, convertit valorile în HU, tradus etichetele, realizat miniaturile, generat suprafețele și comprimat volumele. Atribuirea s1380 este mai jos.
-
-- train/imagesTr/amos_0358.nii.gz · SHA-256 7396e93a8c6cedfc662c09ea5b9931e67341a91b0e6f6e808cc17d8a122dc305
-- train/labelsTr/amos_0358.nii.gz · SHA-256 7a5109302b9ad0be158ecfc6bed71641ac4d9bce8ac7ce9ccbd616c3b14e5477
-
-Grile și transformări qform concordante. Am inversat axele y și z pentru afișarea radiologică și am aplicat factorul 1 și interceptul −1024. Fără antete clinice în fișierele livrate. Cele 41 de blocuri gzip conțin până la 8 secțiuni fiecare, diferențe orizontale codificate ZigZag pe 16 biți, octeți inferiori apoi superiori, plus câte două etichete de 4 biți pe octet. La încărcare se verifică dimensiunea și SHA-256 dacă este disponibil Web Crypto. Încărcarea prioritizează poziția curentă. Volumul complet ocupă circa 201 MiB pentru intensități și etichete, plus memoria pentru afișare și model. Dispozitivele cu memorie redusă pot avea dificultăți.
-
-Reconstrucția folosește raporturile fizice și, la mărire, interpolare cubică limitată la valorile locale înainte de aplicarea ferestrei. Etichetele folosesc grila discretă. Contururile se netezesc numai pentru afișare. Suprafețele 3D sunt generate cu VTK din măștile sursă prin filtrare, extragere de izosuprafețe, netezire și reducere a numărului de triunghiuri. Detaliile mici pot dispărea, iar suprafețele nu coincid perfect cu contururile. Adnotările din sursă pot fi incomplete sau inexacte. Clasa AMOS 15 este eticheta comună uter/prostată. Nu se deduce sexul sau diagnosticul.
+Reconstrucția folosește raporturile fizice și, la mărire, interpolare cubică limitată la valorile locale înainte de aplicarea ferestrei. Etichetele folosesc grila discretă. Contururile se netezesc numai pentru afișare. Suprafețele 3D sunt generate cu VTK din măștile sursă prin filtrare, extragere de izosuprafețe, netezire și reducere a numărului de triunghiuri. Detaliile mici pot dispărea, iar suprafețele nu coincid perfect cu contururile. Adnotările din sursă pot fi incomplete sau inexacte.
 
 ## Verificări tehnice
 
-- Verificare integrală după comprimare a intensităților și etichetelor AMOS. Eșantion suplimentar în Chromium de 1.200 de voxeli comparat cu NIfTI.
-- Verificarea punctelor de navigare pentru 15 și 113 structuri în măștile corespunzătoare. Comparație independentă a distanțelor și statisticilor ROI pe cele trei planuri.
+- Testarea celor opt trasee în fiecare caz, a separării rapoartelor și a deschiderii reperelor de referință.
 - Vizualizare în Chromium cu ferestre desktop, tabletă și telefon simulate. Fără validare pe dispozitive medicale sau telefoane fizice.
 
 ## Pornire

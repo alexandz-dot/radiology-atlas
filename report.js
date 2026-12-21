@@ -1,10 +1,10 @@
 'use strict'
-// Voxira 3.4. Per-tab drafts share the existing study notes and their CT coordinates.
+// Voxira 3.5. Per-tab drafts share the existing study notes and their CT coordinates.
 // No information is posted, placed in URLs or saved to browser storage.
 ;(()=>{
  const drafts=studies.map(()=>({fields:{},checked:new Set(),page:null}))
  const draft=()=>drafts[studyIndex()]
- const ids=()=>hd?[0,3,4,5,6,7]:[0,1,2,3,4,5,6,7]
+ const ids=()=>[0,1,2,3,4,5,6,7]
  const current=()=>noteStation()?5:Math.max(1,currentZone())
  const pages=()=>sections().map((t,i)=>i===7?tr('Concluzii','Impression'):t)
  const hints=()=>tr([
@@ -63,7 +63,7 @@
  const designation=()=>tr('Schiță educațională · fără validare clinică','Educational draft · not clinically validated')
  function output(only){
   const selected=only===undefined?populated():[only]
-  return ['Voxira 3.4 · '+caseId()+' · '+designation(),...selected.map(i=>pages()[i].toUpperCase()+'\n'+paragraph(i))].join('\n\n')
+  return ['Voxira 3.5 · '+caseId()+' · '+designation(),...selected.map(i=>pages()[i].toUpperCase()+'\n'+paragraph(i))].join('\n\n')
  }
  function download(text){
   const a=document.createElement('a')
@@ -317,14 +317,14 @@
    select.add(new Option(tr('Alege o grupă pe CT…','Locate a group on CT…'),''))
    for(const [index,name] of territories.entries()){
     const g=el('optgroup',select);g.label=txt(name)
-    for(const s of stations)if(s.region===index&&!male&&(!hd||s.point[1]))g.append(new Option(stationName(s),s.code))
+    for(const s of stations)if(s.region===index&&!male)g.append(new Option(stationName(s),s.code))
     if(!g.children.length)g.remove()
    }
    if(male){
     select.remove()
     el('small',links,tr('Harta ganglionară este pe s1380. Aici poți nota observații pe CT-ul masculin.','The nodal map belongs to s1380. You can add manual notes on the male CT here.'))
    }else{
-    select.onchange=()=>{const s=stationByCode(select.value);if(s)view(()=>{rememberAtlas();body.classList.remove('inspectorOff','immersive');goStation(s,false,hd)})}
+    select.onchange=()=>{const s=stationByCode(select.value);if(s)view(()=>{rememberAtlas();body.classList.remove('inspectorOff','immersive');goStation(s)})}
    }
    button(links,'duet',tr('Compară · s1380','Compare · s1380'),()=>$('pairTool').click())
   }

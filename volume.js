@@ -11,17 +11,17 @@ const rawFile=async(url,signal,hash)=>{
  return data
 }
 class Volume{
- constructor(hd,manifest,isMale=false){
+ constructor(isMale=false){
   this.male=isMale
-  this.hd=hd;this.size=isMale?maleData.size:hd?manifest.size:[288,224,543];this.pitch=hd?manifest.spacing:[1.5,1.5,1.5]
-  this.step=isMale?maleData.step:hd?8:16;this.chunkSize=this.size[0]*this.size[1];this.hash=isMale?maleData.hashes:hd?manifest.hashes:hashes
+  this.size=isMale?maleData.size:[288,224,543];this.pitch=[1.5,1.5,1.5]
+  this.step=isMale?maleData.step:16;this.chunkSize=this.size[0]*this.size[1];this.hash=isMale?maleData.hashes:hashes
   this.blocks=[];this.loaded=0;this.controller=new AbortController();this.fail=new Set()
-  this.liver=hd?6:5;this.parcels={};this.parcelLoad={};this.useParcels=new Set();this.regions={};this.regionLoad={}
+  this.liver=5;this.parcels={};this.parcelLoad={};this.useParcels=new Set();this.regions={};this.regionLoad={}
  }
  // Estimated nodal territories: one label box per map, fetched the first time the map opens.
  loadRegions(name){
   const info=nodeRegions[name]
-  if(this.male||this.hd||!info)return null
+  if(this.male||!info)return null
   return this.regionLoad[name]||=rawFile('regions/s1380-'+name+'.bin',this.controller.signal,info.hash).then(data=>{
    const [,,,w,h,d]=info.box
    if(data.byteLength!==w*h*d)throw Error('Region size')
@@ -69,25 +69,16 @@ class Volume{
   const b=this.blocks[Math.floor(z/this.step)]
   if(!b)return null
   const p=z%this.step*this.chunkSize+y*w+x
-  let id=this.hd?(b.m[p>>1]>>(4*(p&1)))&15:b.m[p]
+  let id=b.m[p]
   if(this.useParcels.size)id=this.segment(x,y,z,this.parcelFor(id))||id
-  return {hu:b.hu[p],padding:this.hd&&b.hu[p]===-3024,id}
+  return {hu:b.hu[p],padding:false,id}
  }
  async block(i){
-  const {size:[w,h,d],step,hd}=this,n=w*h*Math.min(step,d-i*step)
-  const data=await rawFile(this.male?'male/'+i+'.bin':hd?'hd/a'+i+'.bin':'data/s1380-'+i+'.bin',this.controller.signal,this.hash[i])
-  if(data.byteLength!==n*(hd?2.5:3))throw Error('Block size')
+  const {size:[w,h,d],step}=this,n=w*h*Math.min(step,d-i*step)
+  const data=await rawFile(this.male?'male/'+i+'.bin':'data/s1380-'+i+'.bin',this.controller.signal,this.hash[i])
+  if(data.byteLength!==n*3)throw Error('Block size')
   const m=new Uint8Array(data,2*n)
-  let hu
-  if(hd){
-   hu=new Int16Array(n)
-   const a=new Uint8Array(data)
-   for(let p=0,x=0;p<n;p++){
-    let diff=a[p]|a[p+n]<<8
-    if((p&511)===0)x=0
-    x+=(diff>>1)^-(diff&1);hu[p]=x
-   }
-  }else hu=new Int16Array(data,0,n)
+  const hu=new Int16Array(data,0,n)
   this.blocks[i]={hu,m};this.loaded++
  }
  async run(target,update){
@@ -111,7 +102,7 @@ class Volume{
  }
  // Planes are given in radiological order. Screen axes follow physical voxel spacing.
  slice(axis,idx,ww,wc){
-  const {size:[W,H,D],step,hd,blocks}=this,owner=[]
+  const {size:[W,H,D],step,blocks}=this,owner=[]
   for(const k of this.useParcels){const p=this.parcels[k];if(p)p.parents.forEach(i=>owner[i]=p)}
   const w=axis===2?H:W,h=axis?D:H,buf=document.createElement('canvas')
   buf.width=w;buf.height=h
@@ -127,7 +118,7 @@ class Volume{
     input[p]=hu[q]
     const g=Math.max(0,Math.min(255,((hu[q]-lo)*factor+.5)|0))
     pixels[p]=0xff000000|g*65793
-    let id=hd?(m[q>>1]>>((q&1)*4))&15:m[q]
+    let id=m[q]
     if(owner[id])id=this.segment(axis===2?idx:x,axis===2?x:axis?idx:y,z,owner[id])||id
     mask[p]=id;sizes[id]++
    }

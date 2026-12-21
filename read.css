@@ -132,3 +132,34 @@
  #modal:has(.vxHub) .sheetTitle strong{font-size:18px;white-space:nowrap}
  #modal:has(.vxHub) .sheetTitle strong:before{display:none}
 }
+
+/* Study selector and contextual reference */
+.vxStart{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
+.vxStart small,.vxMale{display:block;color:#b9b6c8;font-size:12px;line-height:1.45;margin:4px 0 0}
+.vxMale{margin:-6px 0 14px}
+.vxStart .vxCases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:0;background:#0f0f16;border-radius:12px;border:1px solid #312f3c;padding:4px}
+.vxStart .vxCases button{font-size:13px;font-weight:550;background:transparent;border:1px solid transparent;padding:8px 12px;min-height:38px;gap:9px;color:#b9b6c8;border-radius:8px}
+.vxStart .vxCases button.active{background:#392e51;color:#eee7ff;border-color:#63517f}
+.vxStart .vxCases button:hover{background:#302940}
+.vxStart .vxCases small{font:11px var(--mono);color:inherit;margin:0;opacity:.85}
+.vxStart .vxCases button.active:before{content:'';background:#c9afff;width:6px;height:6px;border-radius:50%}
+.vxStart .vxCases button:not(.active):before{content:'';width:6px}
+.vxPage .vxCards .vxCard{background:#1d1c26;border-color:#302e3c;min-height:84px;padding:8px;gap:13px}
+.vxPage .vxCard.active,.vxPage .vxCard:hover{background:#2b253a;border-color:#746094}
+.vxPage .vxPhoto{width:88px;height:68px}
+.vxPage .vxActions{margin:14px 0 10px}
+.vxFilter{display:grid;grid-template-columns:1fr minmax(140px,25%);gap:8px;margin:15px 0}
+#modal .vxFilter input,#modal .vxFilter select{display:block;width:100%;margin:0;min-width:0;padding:10px 12px;border-radius:10px;color:#ebe8f7;border:1px solid #403d51;background:#101018;font:inherit;font-size:13px}
+#modal .vxFilter input::placeholder{color:#aaa7b7}
+#modal .vxFilter :focus-visible{outline:2px solid #bca4eb}
+#modal .vxRefs .vxJump{display:flex;max-width:100%;font-size:12px;color:#98e6cf;background:#1a3534;padding:8px 12px;margin:6px 0 12px;white-space:normal;text-align:left}
+#modal .vxRetired{color:#ffdaaa}
+@media(max-width:680px){
+ .vxStart{align-items:stretch;flex-direction:column;gap:10px;margin-bottom:12px}
+ .vxStart h2{font-size:19px}
+ .vxStart .vxCases button{font-size:12px;gap:6px;padding:7px 3px}
+ .vxStart small{font-size:11.5px}
+ .vxPage .vxCards .vxCard{gap:7px}
+ .vxPage .vxPhoto{width:100%;height:74px}
+}
+@media(max-width:510px){.vxFilter{grid-template-columns:1fr}.vxRefs summary span{display:block;margin:4px 0 0}}

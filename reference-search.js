@@ -91,11 +91,11 @@
   hits.sort((a,b)=>b.score-a.score)
   return {links,hits:hits.map(r=>r.s),codes,hepatic}
  }
- function toStation(s,allowHD=false){
+ function toStation(s){
   modal.close();showList(false)
   if(!nodal&&!focusMode)rememberAtlas()
   body.classList.remove('inspectorOff','immersive')
-  goStation(s,false,allowHD&&hd&&!!s.point[1])
+  goStation(s)
   panelMode(false)
  }
  const original=finder
@@ -130,8 +130,8 @@
     b.title=p.map(k=>stationName(stationByCode(k))).join(' / ')
    }
    function station(s){
-    const b=button(results,'nodes',stationName(s),()=>toStation(s,true))
-    el('small',b,txt(territories[s.region])+' · '+(hd&&s.point[1]?'AMOS':'s1380'))
+    const b=button(results,'nodes',stationName(s),()=>toStation(s))
+    el('small',b,txt(territories[s.region])+' · '+'s1380')
    }
    if(codes.length===1)station(codes[0])
    links.slice(0,q?5:1).forEach(pair)
@@ -150,7 +150,7 @@
       if(n)locate(couinaud.ids[n-1])
       if(before)returnView=before
      })
-     el('small',c,(n?txt(couinaud.about[n-1])+' · ':'')+(hd?'AMOS':'s1380'))
+     el('small',c,(n?txt(couinaud.about[n-1])+' · ':'')+'s1380')
     }
     if(!id&&/ven/.test(q))el('p',results,tr('Identifică venele și planul portal. Între vena hepatică dreaptă și cea mijlocie, urmărește VIII superior și V inferior.','Identify the veins and portal plane. Between the right and middle hepatic veins, look for VIII above and V below.'))
    }
@@ -175,7 +175,7 @@
   if(!stationByCode(a)||!stationByCode(b)||a===b)return
   dispose?.()
   sheet(tr('Compară grupe ganglionare','Compare nodal groups'))
-  const root=el('div',modal,'','clCompare'),ref=new Volume(false,null),pending=new Map()
+  const root=el('div',modal,'','clCompare'),ref=new Volume(),pending=new Map()
   const chips=el('div',root,'','clExamples clPairs')
   const guideList=el('select',chips)
   guideList.setAttribute('aria-label',tr('Toate comparațiile ghidate','All guided comparisons'))
@@ -209,7 +209,7 @@
   modal.addEventListener('close',closed)
   function request(i){
    if(ref.blocks[i])return
-   if(!hd&&!male&&vol.blocks[i]){ref.blocks[i]=vol.blocks[i];return}
+   if(!male&&vol.blocks[i]){ref.blocks[i]=vol.blocks[i];return}
    if(!pending.has(i))pending.set(i,ref.block(i).finally(()=>pending.delete(i)))
    return pending.get(i)
   }

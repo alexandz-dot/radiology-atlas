@@ -15,8 +15,8 @@
   exam('trauma','CT politraumă|Trauma CT',13,'Verificare sistematică|Systematic review','context critical brain skull spine lungs mediastinum liver pancreas renal bowel pelvic hip bones review summary','aast trauma')
  ]
  const steps={}
- function step(id,section,card,title,prompt,win=1,mode='',amos=null){
-  steps[id]={id,section,card,title,prompt,win,mode,amos}
+ function step(id,section,card,title,prompt,win=1,mode=''){
+  steps[id]={id,section,card,title,prompt,win,mode}
  }
  step('context',0,null,'Context și tehnică|Context and technique','Verifică indicația, acoperirea, fazele disponibile, limitele și comparațiile.|Review indication, coverage, available phases, limitations and prior studies.')
  step('brain',1,4,'Teritorii vasculare|Vascular territories','Compară emisferele și diferențierea cortico-subcorticală. Teritoriile sunt repere de lectură, fără contur dedicat.|Compare hemispheres and grey–white differentiation. Territories are reading prompts without individual masks.',0)
@@ -34,17 +34,17 @@
  step('hila',5,2,'Ganglioni toracici|Thoracic nodes','Parcurge stațiile IASLC, hilurile și axilele. Compară 4R și 10R la vena azygos.|Review IASLC stations, hila and axillae. Compare 4R and 10R at the azygos vein.',1,'4R')
  step('pleura',2,0,'Pleure și diafragm|Pleura and diaphragm','Urmărește pleurele, scizurile și recesurile costofrenice.|Trace pleura, fissures and costophrenic recesses.',2)
  step('ribs',6,3,'Perete toracic|Chest wall','Verifică părțile moi, coastele, sternul și coloana toracică.|Review soft tissues, ribs, sternum and thoracic spine.',3)
- step('liver',3,8,'Ficat și căi biliare|Liver and bile ducts','Localizează segmentul Couinaud, apoi urmărește căile biliare și raporturile vasculare.|Locate the Couinaud segment, then trace bile ducts and vascular relationships.',1,'liver',1)
- step('pancreas',3,9,'Pancreas și splină|Pancreas and spleen','Parcurge pancreasul, canalul pancreatic, splina și hilul splenic.|Review pancreas, pancreatic duct, spleen and splenic hilum.',1,'',3)
- step('renal',3,10,'Rinichi și suprarenale|Kidneys and adrenals','Compară parenchimul renal, sistemele colectoare și suprarenalele.|Compare renal parenchyma, collecting systems and adrenal glands.',1,'',4)
- step('bowel',3,11,'Tub digestiv și peritoneu|Bowel and peritoneum','Urmărește tubul digestiv, mezenterul și spațiile peritoneale.|Trace the gastrointestinal tract, mesentery and peritoneal spaces.',1,'',3)
- step('portal',3,12,'Vase abdominale|Abdominal vessels','Urmărește aorta, ramurile vizibile, vena cavă și sistemul port.|Trace the aorta, visible branches, vena cava and portal system.',4,'',5)
- step('retro',5,12,'Retroperitoneu|Retroperitoneum','Verifică grupele preaortice, lateroaortice, interaortocave și paracave.|Review preaortic, para-aortic, aortocaval and paracaval groups.',1,'AC',5)
- step('bladder',4,15,'Compartiment anterior|Anterior compartment','Parcurge vezica, ureterele distale și spațiul prevezical.|Review bladder, distal ureters and prevesical space.',1,'',6)
- step('pelvic',4,15,'Organe pelvine și rect|Pelvic organs and rectum','Identifică organele prezente în acest caz, rectul, mezorectul și spațiul presacrat.|Identify organs present in this study, rectum, mesorectum and presacral space.',1,'',6)
- step('iliac',4,15,'Axe iliace|Iliac vessels','Urmărește bifurcațiile și axele iliace interne și externe, cât permite seria.|Follow bifurcations and internal and external iliac vessels as coverage allows.',4,'',6)
- step('pelvisNodes',5,15,'Ganglioni pelvini|Pelvic nodes','Verifică lanțurile iliace, obturatoare, mezorectale și inghinale.|Review iliac, obturator, mesorectal and inguinal groups.',1,'OB',6)
- step('hip',6,14,'Bazin osos|Bony pelvis','Urmărește inelul pelvin, sacrul, șoldurile și țesuturile moi.|Review pelvic ring, sacrum, hips and soft tissues.',3,'',6)
+ step('liver',3,8,'Ficat și căi biliare|Liver and bile ducts','Localizează segmentul Couinaud, apoi urmărește căile biliare și raporturile vasculare.|Locate the Couinaud segment, then trace bile ducts and vascular relationships.',1,'liver')
+ step('pancreas',3,9,'Pancreas și splină|Pancreas and spleen','Parcurge pancreasul, canalul pancreatic, splina și hilul splenic.|Review pancreas, pancreatic duct, spleen and splenic hilum.',1,'')
+ step('renal',3,10,'Rinichi și suprarenale|Kidneys and adrenals','Compară parenchimul renal, sistemele colectoare și suprarenalele.|Compare renal parenchyma, collecting systems and adrenal glands.',1,'')
+ step('bowel',3,11,'Tub digestiv și peritoneu|Bowel and peritoneum','Urmărește tubul digestiv, mezenterul și spațiile peritoneale.|Trace the gastrointestinal tract, mesentery and peritoneal spaces.',1,'')
+ step('portal',3,12,'Vase abdominale|Abdominal vessels','Urmărește aorta, ramurile vizibile, vena cavă și sistemul port.|Trace the aorta, visible branches, vena cava and portal system.',4,'')
+ step('retro',5,12,'Retroperitoneu|Retroperitoneum','Verifică grupele preaortice, lateroaortice, interaortocave și paracave.|Review preaortic, para-aortic, aortocaval and paracaval groups.',1,'AC')
+ step('bladder',4,15,'Compartiment anterior|Anterior compartment','Parcurge vezica, ureterele distale și spațiul prevezical.|Review bladder, distal ureters and prevesical space.',1,'')
+ step('pelvic',4,15,'Organe pelvine și rect|Pelvic organs and rectum','Identifică organele prezente în acest caz, rectul, mezorectul și spațiul presacrat.|Identify organs present in this study, rectum, mesorectum and presacral space.',1,'')
+ step('iliac',4,15,'Axe iliace|Iliac vessels','Urmărește bifurcațiile și axele iliace interne și externe, cât permite seria.|Follow bifurcations and internal and external iliac vessels as coverage allows.',4,'')
+ step('pelvisNodes',5,15,'Ganglioni pelvini|Pelvic nodes','Verifică lanțurile iliace, obturatoare, mezorectale și inghinale.|Review iliac, obturator, mesorectal and inguinal groups.',1,'OB')
+ step('hip',6,14,'Bazin osos|Bony pelvis','Urmărește inelul pelvin, sacrul, șoldurile și țesuturile moi.|Review pelvic ring, sacrum, hips and soft tissues.',3,'')
  step('targets',2,null,'Inventarul leziunilor|Lesion inventory','Verifică protocolul, examinarea de bază și localizările urmărite. Identifică separat leziunile țintă și non-țintă.|Check protocol, baseline and tracked sites. Distinguish target and non-target lesions.')
  step('follow',7,null,'Comparație oncologică|Oncology comparison','Verifică aceleași localizări, măsurătorile și eventualele leziuni noi. Selectează criteriile aplicabile în Reference.|Review the same sites, measurements and possible new lesions. Check the applicable criteria in Reference.')
  step('arterial',2,null,'Acoperire și opacifiere|Coverage and opacification','Identifică faza și limitele opacifierii. Aceste volume de studiu nu sunt serii angio-CT dedicate.|Identify phase and opacification limits. These teaching volumes are not dedicated CTA acquisitions.')
@@ -82,7 +82,6 @@
   ['couinaud','Segmente hepatice|Liver segments',8,ra+'abdomen/liver/segmental-anatomy']
  ]
  const routes=studies.map(()=>new Map()),activePlans=studies.map(()=>null)
- const available=p=>!hd||['abdomen','pelvis'].includes(p.key)
  const stateFor=p=>routes[studyIndex()].get(p.key)
  const current=()=>activePlans[studyIndex()]
  const part=p=>steps[p.steps[stateFor(p).index]]
@@ -94,20 +93,18 @@
  const position=p=>count(p)+' / '+p.steps.length
  const onMap=s=>!!s.mode&&s.mode!=='liver'&&s.mode!=='lung'
  function showStep(p,index){
-  if(!available(p))return
   const state=stateFor(p)
   state.index=clamp(index,0,p.steps.length-1)
   const s=part(p)
   modal.close();showList(false)
   body.classList.remove('inspectorOff','immersive')
   let anchor=s.card===null?p.cover:s.card
-  if(hd)anchor=s.amos??(p.key==='pelvis'?6:0)
   if(s.id==='summary'||s.id==='follow'||s.id==='review')anchor=null
   if(anchor!==null){
    jump(anchor)
    if(s.card!==null)windowTo(s.win)
    // Case-specific starting levels, not segmentations or registered points.
-   if(!hd){
+   {
     const levels={brain:[42,54],deep:[54,66],spaces:[65,78],airway:[156,180],neck:[143,166]}
     if(levels[s.id]){
      const z=levels[s.id][+male]
@@ -118,15 +115,14 @@
    if(s.mode&&!male){
     if(onMap(s)){
      const group=stationByCode(s.mode)
-     if(group&&group.point[+hd])goStation(group,false,hd)
-    }else if(!hd||s.mode==='liver')openFocus(s.mode)
+     if(group)goStation(group)
+    }else openFocus(s.mode)
    }
    sync()
   }
   renderRail()
  }
  function begin(p){
-  if(!available(p))return
   if(!stateFor(p))routes[studyIndex()].set(p.key,{index:0,done:new Set()})
   activePlans[studyIndex()]=p
   showStep(p,stateFor(p).index)
@@ -217,7 +213,7 @@
    else{input.maxLength=200;input.autocomplete='off'}
    return input
   }
-  const section=field(tr('În raport','Report section'),sections().map((t,i)=>[t,i]).filter(([,i])=>i>0&&i<7&&(!hd||![1,2].includes(i))))
+  const section=field(tr('În raport','Report section'),sections().map((t,i)=>[t,i]).filter(([,i])=>i>0&&i<7))
   section.value=String(s.section)
   const kind=field(tr('Element observat','Observed finding'),[
    [tr('Alege…','Choose…'),''],[tr('Nodul','Nodule'),'Nodul|Nodule'],[tr('Ganglion','Lymph node'),'Ganglion|Lymph node'],
@@ -227,7 +223,7 @@
   const anatomy=field(tr('Structură sau localizare','Structure or location'))
   const list=el('datalist',box);list.id='vxAnatomy';anatomy.setAttribute('list',list.id)
   const local=noteStation()
-  const labels=[...(local?[stationName(local)]:[]),...Array.from(shown).map(nameOf),...allIds.map(nameOf),...(!male?stations.filter(x=>x.point[+hd]).map(stationName):[])]
+  const labels=[...(local?[stationName(local)]:[]),...Array.from(shown).map(nameOf),...allIds.map(nameOf),...(!male?stations.map(stationName):[])]
   for(const name of new Set(labels.filter(Boolean)))list.append(new Option(name,name))
   anatomy.placeholder=tr('Alege sau scrie…','Select or type…')
   anatomy.value=local?stationName(local):picked?nameOf(picked):''
@@ -320,7 +316,7 @@
   sheet('Voxira')
   const root=el('div',modal,'','vxHub')
   const bar=modal.querySelector('.sheetTitle')
-  el('small',bar,'3.4 · '+caseId(),'vxVersion')
+  el('small',bar,view==='read'?'3.5':'3.5 · '+caseId(),'vxVersion')
   const language=button(bar,'globe',lang?'RO':'EN',()=>{$('language').click();hub(view)})
   bar.querySelector('button').before(bar.querySelector('.vxVersion'),language)
   const tabs=el('div',root,'','vxTabs')
@@ -333,22 +329,26 @@
   const go=fn=>{modal.close();showList(false);fn()}
   const p=current()
   if(view==='read'){
-   heading(tr('Ce examinare parcurgi?','Which examination are you reviewing?'),tr('Alege traseul de lectură. Bifele sunt separate pentru fiecare traseu și caz. Raportul este comun traseelor aceluiași caz.','Choose a reading path. Checks are separate for each path and case. All paths in one case share its report.'))
-   const study=el('div',page,'','vxCases')
-   for(const i of [0,2,1]){
-    const b=mark(button(study,'',i===1?'AMOS · '+string(1.25)+' mm':studyTitle(i)+' · '+studies[i],()=>{if(studyIndex()!==i){changeStudy(i);hub(view)}}),i===studyIndex())
-    b.dataset.study=i
+   const top=el('div',page,'','vxStart')
+   const caption=el('div',top)
+   el('h2',caption,tr('Alege examinarea','Choose an exam'))
+   el('small',caption,tr('Cap–pelvis · pas de 1,5 mm · rapoarte separate','Head to pelvis · 1.5 mm spacing · separate reports'))
+   const study=el('div',top,'','vxCases')
+   study.setAttribute('role','group');study.setAttribute('aria-label',tr('Caz CT','CT case'))
+   for(const i of studyIds){
+    const b=mark(button(study,'',studyTitle(i),()=>{if(studyIndex()!==i){changeStudy(i);hub(view)}}),i===studyIndex())
+    b.dataset.study=i;el('small',b,studies[i])
    }
-   if(male||hd)el('p',page,male?tr('s1397 folosește reperele proprii. Pentru harta ganglionară și segmentele detaliate selectează s1380.','s1397 uses its own landmarks. Select s1380 for nodal maps and detailed segments.'):tr('AMOS acoperă abdomenul și pelvisul. Pentru celelalte trasee selectează un caz cap–pelvis.','AMOS covers the abdomen and pelvis. Select a head-to-pelvis study for other paths.'))
+   if(male)el('small',page,tr('Segmentele detaliate și harta ganglionară sunt disponibile pe s1380.','Detailed segments and the nodal map are on s1380.'),'vxMale')
    const grid=el('div',page,'','vxCards')
    for(const plan of plans){
     const b=el('button',grid,'','vxCard')
-    b.dataset.plan=plan.key;b.disabled=!available(plan)
+    b.dataset.plan=plan.key
     const media=el('div',b,'','vxPhoto')
-    thumbnail(media,hd?(plan.key==='pelvis'?6:0):plan.cover,studyIndex())
+    thumbnail(media,plan.cover,studyIndex())
     const body=el('div',b)
     el('b',body,modeName(plan));el('span',body,label(plan.caption))
-    el('small',body,b.disabled?tr('În afara seriei','Not in study'):stateFor(plan)?tr('Reia · ','Resume · ')+position(plan):plan.steps.length+tr(' pași',' steps'))
+    el('small',body,stateFor(plan)?tr('Reia · ','Resume · ')+position(plan):plan.steps.length+tr(' pași',' steps'))
     b.insertAdjacentHTML('beforeend',icon('right',16))
     b.onclick=()=>begin(plan)
     if(p===plan)b.classList.add('active')
@@ -363,7 +363,6 @@
    heading(tr('Explorează anatomia','Explore anatomy'),tr('Deschide o regiune în cazul activ sau alege un alt CT.','Open a region in the active study or choose another CT.'))
    const grid=el('div',page,'','vxCards')
    zones.forEach((zone,i)=>{
-    if(hd&&i<3)return
     const b=button(grid,'target',txt(zone.slice(1,3)),()=>go(()=>{leave();selectZone(i)}))
     b.className='vxOption'
    })
@@ -389,22 +388,65 @@
    button(actions,'ruler',tr('Distanță și ROI','Length and ROI'),measureSheet)
    button(actions,'duet',tr('Stații ganglionare','Nodal stations'),()=>$('pairTool').click())
    if(p)button(actions,'read',modeName(p),()=>outline(p))
+   const tools=el('div',page,'','vxFilter')
+   const search=el('input',tools)
+   search.type='search';search.autocomplete='off'
+   search.placeholder=tr('Caută ghid, organ sau criteriu…','Search by guideline, organ or criterion…')
+   search.setAttribute('aria-label',search.placeholder)
+   const scope=el('select',tools)
+   scope.setAttribute('aria-label',tr('Domeniu','Topic'))
+   const groups={
+    all:[tr('Toate fișele','All references'),Object.keys(library)],
+    ...(p?{here:[tr('Traseu activ','Active path'),p.refs]}:{}),
+    chest:[tr('Torace','Chest'),['tnm','lung','fleischner','measure','variant']],
+    abdomen:[tr('Abdomen','Abdomen'),['bosniak','liver','incidental']],
+    onc:[tr('Oncologie','Oncology'),['recist','irecist','tnm','liver']],
+    head:[tr('Cap și gât','Head & neck'),['brain','neck']],
+    trauma:[tr('Traumă','Trauma'),['aast','trauma']]
+   }
+   for(const [id,[name]] of Object.entries(groups))scope.add(new Option(name,id))
    const list=el('div',page,'','vxRefs')
    const topics={renal:'bosniak',hila:'tnm',mediastinum:'tnm',cervical:'neck',follow:'irecist',targets:'recist',variant:'variant',lungs:p?.key==='tap'?'recist':'fleischner',liver:p?.key==='trauma'?'aast':'liver',pancreas:p?.key==='trauma'?'aast':'incidental'}
    const related=p?topics[part(p).id]:null
    const keys=[...new Set([related,...(p?.refs||[]),...Object.keys(library)].filter(Boolean))]
    for(const key of keys){
     const item=library[key],d=el('details',list)
+    d.dataset.topic=key
     const h=el('summary',d)
     el('b',h,item.name);el('span',h,label(item.topic))
     if(p?.refs.includes(key))d.className='vxRelated'
     if(key===keys[0])d.open=true
     el('p',d,label(item.limit))
     if(key==='measure')diameters(d)
+    const jumpTo={recist:'targets',irecist:'follow',tnm:'hila',lung:'lungs',fleischner:'lungs',bosniak:'renal',liver:'liver',aast:'critical',incidental:'pancreas',measure:'lungs',trauma:'critical',brain:'brain',neck:'cervical',variant:'variant'}[key]
+    const path=[p,...plans].find(plan=>plan?.steps.includes(jumpTo)&&plan.refs.includes(key))||plans.find(plan=>plan.steps.includes(jumpTo))
+    if(path){
+     const link=button(d,'right',modeName(path)+' · '+label(steps[jumpTo].title),()=>{
+      if(!stateFor(path))routes[studyIndex()].set(path.key,{index:0,done:new Set()})
+      activePlans[studyIndex()]=path
+      showStep(path,path.steps.indexOf(jumpTo))
+     })
+     link.className='vxJump'
+    }
     source(d,tr('Sursa','Source'),item.url)
     const article=examples.find(e=>e[0]===(key==='measure'?'fleischner':key)&&e[3]!==item.url)
     if(article)source(d,tr('Exemple ilustrate','Illustrated examples'),article[3])
    }
+   const empty=el('p',page,tr('Nicio fișă găsită. Încearcă alt termen sau domeniu.','No matches. Try another term or topic.'))
+   empty.hidden=true;empty.setAttribute('role','status')
+   function filter(){
+    const words=normalize(search.value).split(/\s+/).filter(Boolean)
+    const match=[]
+    for(const d of list.children){
+     const key=d.dataset.topic,entry=library[key]
+     const index=normalize([entry.name,entry.topic,entry.limit,key,...Object.values(groups).filter(g=>g[1].includes(key)).map(g=>g[0])].join(' '))
+     d.hidden=!groups[scope.value][1].includes(key)||!words.every(w=>index.includes(w))
+     if(!d.hidden)match.push(d)
+    }
+    empty.hidden=!!match.length
+    if(match.length&&!match.some(d=>d.open))match[0].open=true
+   }
+   search.oninput=filter;scope.onchange=filter
   }else{
    heading(tr('Repere și exemple','Landmarks and examples'),tr('Compară două persoane la repere similare. Miniaturile nu sunt înregistrate anatomic și nu reprezintă un standard de normalitate. Variantele și patologia se deschid la sursa externă.','Compare two people at similar landmarks. Thumbnails are not anatomically registered or certified normal. Variants and pathology open at the external source.'))
    const actions=el('div',page,'','vxActions')
@@ -440,7 +482,7 @@
    initial=false
    requestAnimationFrame(()=>{
     if(!modal.open&&param.has('oncology')&&!param.has('report')&&!param.has('pair')){
-     if(param.get('read')==='tap'&&!hd)begin(plans.find(x=>x.key==='tap'))
+     if(param.get('read')==='tap')begin(plans.find(x=>x.key==='tap'))
      voxiraOncology.open(param.get('oncology')==='demo');return
     }
     if(modal.open||['pair','nod','report','at','module','region','case'].some(k=>param.has(k)))return

@@ -33,19 +33,16 @@ function mark(b,on){b.classList.toggle('active',!!on);b.setAttribute('aria-press
 function dot(p,id){const i=el('i',p);i.style.background=colors[id];p.prepend(i)}
 const modal=$('modal'),query=$('query'),scan=$('scan'),slice=$('slice'),body=document.body
 const small=matchMedia('(max-width: 930px)'),noRail=matchMedia('(max-width: 930px)')
-const hdNames=[['Splină','Spleen'],['Rinichi drept','Right kidney'],['Rinichi stâng','Left kidney'],['Vezică biliară','Gallbladder'],['Esofag','Esophagus'],['Ficat','Liver'],['Stomac','Stomach'],['Aortă','Aorta'],['Venă cavă inferioară','Inferior vena cava'],['Pancreas','Pancreas'],['Suprarenală dreaptă','Right adrenal gland'],['Suprarenală stângă','Left adrenal gland'],['Duoden','Duodenum'],['Vezică urinară','Urinary bladder'],['Uter / prostată','Uterus / prostate']]
 const seq=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i)
 const anatomy=[
  [['Cap și gât','Head & neck',[90,91,17,57,58]],['Torace','Chest',[10,11,12,13,14,16,15,51,61]],['Vase','Vessels',[52,53,54,55,56,59,60,62,63,64,65,66,67,68]],['Abdomen și pelvis','Abdomen & pelvis',[5,4,7,1,2,3,8,9,6,19,18,20,21,22,23,24]],['Ficat · segmente Couinaud','Liver · Couinaud segments',seq(120,127)],['Plămâni · segmente bronhopulmonare','Lungs · bronchopulmonary segments',seq(128,145)],['Coloană','Spine',[79,...seq(25,50).reverse()]],['Schelet','Skeleton',[...seq(69,78),...seq(92,117)]],['Mușchi','Muscles',seq(80,89)]],
- [['Organe abdominale','Abdominal organs',[6,4,1,10,7,13,5]],['Ficat · segmente Couinaud','Liver · Couinaud segments',seq(120,127)],['Rinichi și suprarenale','Kidneys & adrenals',[2,3,11,12]],['Vase','Vessels',[8,9]],['Pelvis','Pelvis',[14,15]]]
 ]
 const shades=['#eeab6b','#79cec9','#f68e9d','#ac9bec','#7ac2f8','#f4c565','#8ad2a0','#eca5d2']
-const hdColors=['','#bd98fb','#55dace','#67bcff','#a2d86c','#e9ca9f','#ec916d','#f7b3b0','#ff626d','#8198fb','#ffd06e','#e7e67a','#dda7df','#f396ce','#6bcff2','#dda6bc']
 const bodyColors={1:'#bb96e7',2:'#5dd4c7',3:'#71bcfc',5:'#ef936f',6:'#efa9ae',7:'#ffcd6c',10:'#45dec7',11:'#9c90ec',12:'#63bafa',13:'#f6c373',14:'#6ad394',16:'#f6cb90',51:'#ee8089',52:'#ff6974',53:'#83b5fa',62:'#7ba8fa',63:'#83a3ff',90:'#e599af',91:'#dcd4c1'}
 const presets=[[95,40,'Cerebrală','Brain'],[400,50,'Țesuturi moi','Soft tissue'],[1500,-500,'Pulmonară','Lung'],[1800,400,'Osoasă','Bone'],[850,180,'Vasculară','Vascular'],[160,60,'Hepatică','Liver']]
 const planeNames=()=>tr(['Axial','Coronal','Sagital'],['Axial','Coronal','Sagittal'])
-const examName=h=>studyTitle(h?1:male?2:0)
-let hd=true,vol,manifest,items,names,colors,ids,allIds,shown,solo,picked,pos,axis,windowId,ww,wc,zoom,pan,action,overlay=1,tags=true,lines=false,held=false,alpha=.16,tab=0,measure=null,drag=null,quick=false,stopTimer,playTimer,frame=0,mFrame=0,mFast=false,generation=0,modelKey='',hideTimer
+const examName=()=>studyTitle(studyIndex())
+let vol,items,names,colors,ids,allIds,shown,solo,picked,pos,axis,windowId,ww,wc,zoom,pan,action,overlay=1,tags=true,lines=false,held=false,alpha=.16,tab=0,measure=null,drag=null,quick=false,stopTimer,playTimer,frame=0,mFrame=0,mFast=false,generation=0,modelKey='',hideTimer
 let segMeshes={},modelTags=true,views=[],recs=[[],[],[]],markId=-1
 const model=new Surface($('surface'),id=>locate(id),scheduleModel)
 const active=()=>pos[2-axis],nameOf=id=>names[id]?txt(names[id]):'',caseId=()=>studies[studyIndex()]
@@ -54,11 +51,11 @@ const enabled=()=>solo&&picked?[picked]:allIds.filter(i=>shown.has(i))
 // Segment sets that replace an organ while shown: Couinaud on both cases, bronchopulmonary on s1380.
 const lobes=[10,11,12,13,14]
 const parcelKinds={
- liver:{data:couinaud,base:119,file:()=>'couinaud/'+(hd?'amos0358':'s1380'),info:()=>couinaud[hd?'amos0358':'s1380'],parents:()=>[vol.liver]},
+ liver:{data:couinaud,base:119,file:()=>'couinaud/'+'s1380',info:()=>couinaud.s1380,parents:()=>[vol.liver]},
  lung:{data:lungSegs,base:127,file:()=>'lungseg/s1380',info:()=>lungSegs.s1380,parents:()=>lobes}
 }
-const kinds=()=>male?[]:hd?['liver']:['liver','lung']
-const kindOf=id=>male?null:id>=120&&id<128?'liver':id>=128&&id<146&&!hd?'lung':null
+const kinds=()=>male?[]:['liver','lung']
+const kindOf=id=>male?null:id>=120&&id<128?'liver':id>=128&&id<146?'lung':null
 const isSegment=id=>!!kindOf(id)
 const curWindow=()=>windowId<0?tr('Manuală','Custom'):presets[windowId][2+lang]
 function message(s){clearTimeout(hideTimer);$('toast').hidden=false;$('toast').textContent=s;hideTimer=setTimeout(()=>$('toast').hidden=true,2300)}
@@ -69,19 +66,19 @@ function restore(){split=0;hidePeek();clearTimeout(stopTimer);quick=false;zoom=1
 function defaults(){
  focusMode="";onlyHere=false;returnView=null
  nodal=null
- restore();model.reset();axis=0;pos=centerFor(hd?85:male?249:235);picked=0;solo=false;shown=new Set(hd?ids:[10,11,12,13,14,16,51,52])
- windowTo(hd?1:2);tags=true;lines=false;overlay=1;held=false;markId=-1;tab=0;query.value='';alpha=.16
+ restore();model.reset();axis=0;pos=centerFor(male?249:235);picked=0;solo=false;shown=new Set([10,11,12,13,14,16,51,52])
+ windowTo(2);tags=true;lines=false;overlay=1;held=false;markId=-1;tab=0;query.value='';alpha=.16
 }
-function openExam(isHD,isMale=false){
+function openExam(isMale=false){
  panelMode(false)
- modal.close();showList(false);vol?.controller.abort();hd=isHD;male=!hd&&isMale;views=[];generation++;modelKey=''
- vol=new Volume(hd,manifest,male)
- const entries=male?maleData.entries:hd?manifest.items.map((v,j)=>[j+1,...hdNames[j],...v]):structures
+ modal.close();showList(false);vol?.controller.abort();male=isMale;views=[];generation++;modelKey=''
+ vol=new Volume(male)
+ const entries=male?maleData.entries:structures
  items={};names={};colors={};ids=[]
  for(const [id,ro,en,...coords] of entries){
   const english=en.replace(/^Rib (left|right) (\d+)$/,(_,side,n)=>'Rib '+n+' '+side).replace(/^Lung /,'').replace('Iliac vena','Iliac vein').replace('Clavicula','Clavicle').replace('Autochthon','Deep back muscles').replace('Hip ','Hip bone ').replace(/^(.+) (left|right)$/,(_,what,side)=>side[0].toUpperCase()+side.slice(1)+' '+what.toLowerCase())
-  ids.push(id);items[id]=coords;names[id]=[ro,hd?en:english]
-  colors[id]=hd?hdColors[id]:(bodyColors[id]||((id>=25&&id<=50)||id>=92?'#e1d3b6':shades[id%8]))
+  ids.push(id);items[id]=coords;names[id]=[ro,english]
+  colors[id]=(bodyColors[id]||((id>=25&&id<=50)||id>=92?'#e1d3b6':shades[id%8]))
  }
  allIds=[...ids];segMeshes={}
  for(const kind of kinds()){
@@ -115,14 +112,14 @@ function locate(id){
  if(nodal){nodal=null;tab=0;query.value=""}
  restore();picked=id;shown.add(id);if(!overlay)overlay=1
  pos=items[id].slice(0,3);axis=0;markId=-1
- if(!hd)windowTo(kindOf(id)==='lung'?2:isSegment(id)?1:id>=25&&id<=50||id>=91||id>=69&&id<=78?3:id===90?0:id>=10&&id<=14?2:1)
+ windowTo(kindOf(id)==='lung'?2:isSegment(id)?1:id>=25&&id<=50||id>=91||id>=69&&id<=78?3:id===90?0:id>=10&&id<=14?2:1)
  showList(false);sync();revealLayer(id)
 }
 function jump(j){
  focusMode='';nodal=null;tab=0;onlyHere=false
  const c=cards[studyIndex()][j];restore();axis=0;markId=j;picked=0;solo=false;shown=new Set(c[2].filter(i=>items[i]));windowTo(c[3]);overlay=1;tags=true
  pos=centerFor(c[4]);query.value='';returnView=null;lines=false
- for(const [a,,group] of anatomy[+hd])if(group.some(id=>shown.has(id)))folds.delete(foldKey(a))
+ for(const [a,,group] of anatomy[0])if(group.some(id=>shown.has(id)))folds.delete(foldKey(a))
  showList(false);sync();if(shown.size)revealLayer([...shown][0])
 }
 function switchAxis(i){if(axis===i)return;restore();axis=i;sync()}
@@ -136,7 +133,7 @@ function scrub(n,fast=true){
 function noteButton(){tool($('notes'),'file',tr('Fișa mea','My notes')+(noteList().length?' · '+noteList().length:''))}
 function renderUI(){
  document.documentElement.lang=tr('ro','en')
- const h=$('exam');h.replaceChildren();el('span',h,examName(hd));el('small',h,hd?string(1.25)+' mm':string(1.5,1)+' mm');h.insertAdjacentHTML('beforeend',icon('down',15))
+ const h=$('exam');h.replaceChildren();el('span',h,examName());el('small',h,string(1.5,1)+' mm');h.insertAdjacentHTML('beforeend',icon('down',15))
  setupStudio()
  tool($('guides'),'book',tr('Ghiduri','Guides'));noteButton();$('language').textContent=tr('RO','EN');$('language').title=tr('English','Română')
  tool($('info'),'info',tr('Ajutor','Help'),true)
@@ -179,10 +176,10 @@ function renderUI(){
   });b.id=id
  }
  $('notice').textContent=tr('Educațional · Fără validare clinică','Educational · Not clinically validated')
- $('geometry').textContent=vol.size.join(' × ')+'   ·   '+string(vol.pitch[0],hd?3:1)+' × '+string(vol.pitch[1],hd?3:1)+' × '+string(vol.pitch[2],hd?2:1)+' mm'
+ $('geometry').textContent=vol.size.join(' × ')+'   ·   '+string(vol.pitch[0],1)+' × '+string(vol.pitch[1],1)+' × '+string(vol.pitch[2],1)+' mm'
  tool($('retry'),'reset',tr('Reîncearcă','Retry'))
- $('source').href=hd?'https://doi.org/10.5281/zenodo.7262581':'https://huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite'
- $('source').textContent=(hd?'AMOS':'CT-Lite')+' · CC BY 4.0'
+ $('source').href='https://huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite'
+ $('source').textContent='CT-Lite'+' · CC BY 4.0'
  prepareAtlas();setupVoxira();updateProgress();sync()
 }
 function roster(){
@@ -233,7 +230,7 @@ function roster(){
   const kind=kindOf(picked)
   if(kind){const d=parcelKinds[kind].data;el('p',legend,txt(d.about[d.ids.indexOf(picked)]),'about')}
   if(!male&&!focusMode&&(picked===vol.liver||kind==='liver'))button(legend,'layers',kind?tr('Ficat întreg','Whole liver'):tr('Segmente Couinaud','Couinaud segments'),()=>liverMode(!kind))
-  if(!male&&!focusMode&&!hd&&(lobes.includes(picked)||kind==='lung'))button(legend,'layers',kind?tr('Lobi pulmonari','Lung lobes'):tr('Segmente bronhopulmonare','Bronchopulmonary segments'),()=>lungMode(!kind))
+  if(!male&&!focusMode&&(lobes.includes(picked)||kind==='lung'))button(legend,'layers',kind?tr('Lobi pulmonari','Lung lobes'):tr('Segmente bronhopulmonare','Bronchopulmonary segments'),()=>lungMode(!kind))
  }
 }
 function isolate(){if(!picked)return;solo=!solo;if(!overlay)overlay=1;sync()}
@@ -293,13 +290,9 @@ function scheduleModel(fast=false){
   tool($('large'),enlarged?'collapse':'expand',tr('Extinde sau restrânge','Expand or restore'),true)
   mark($('link'),model.lock)
   $('labels3').hidden=!enlarged;mark(tool($('labels3'),'tag',tr('Etichete 3D','3D labels'),true),modelTags)
-  const pelvic=i=>i>=14&&i<120
   let list=enabled()
   for(const k of vol.useParcels){const p=parcelKinds[k].parents();list=list.filter(i=>!p.includes(i))}
-  if(hd&&!axis&&!solo&&list.some(i=>!pelvic(i))&&list.some(pelvic)){
-   list=list.filter(i=>pos[2]>=214?pelvic(i):!pelvic(i))
-  }
-  $('orient').textContent=hd?(list.some(i=>!pelvic(i))&&list.some(pelvic)?'0358':pelvic(list[0])?'Pelvis':'Abdomen'):caseId()
+  $('orient').textContent=caseId()
   $('solo3').hidden=!picked
   if(picked){tool($('solo3'),'target',solo?tr('Restabilește','Restore'):nameOf(picked)+' · '+tr('Izolează','Isolate'))}
   const msg=model.state==='error'?tr('Model indisponibil','Model unavailable'):model.state!=='ok'?tr('Se încarcă modelul…','Loading model…'):tr('Activează un strat','Show a layer')
@@ -311,14 +304,14 @@ function schedule(){
  if(!measure)$('result').hidden=true
  if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(!vol)return
   stationBar()
-  const key=[axis,active(),model.lock,hd&&pos[2]>=214].join()
+  const key=[axis,active(),model.lock].join()
   if(key!==modelKey){modelKey=key;scheduleModel()}
   const i=active()
   slice.value=i;slice.style.setProperty('--p',100*i/(vol.size[2-axis]-1)+'%')
   $('count').textContent=(i+1)+' / '+vol.size[2-axis];$('prev').disabled=!i;$('next').disabled=i===vol.size[2-axis]-1
   $('zval').textContent=Math.round(zoom*100)+'%';tool($('preset'),'contrast',curWindow())
   $('minus').disabled=zoom<=.6;$('plus').disabled=zoom>=5
-  const top=caseId()+'  ·  '+string(vol.pitch[2-axis],hd&&axis?3:hd?2:1)+' mm'
+  const top=caseId()+'  ·  '+string(vol.pitch[2-axis],1)+' mm'
   if($('meta').dataset.key!==top+picked+lang+studyIndex()){
    $('meta').dataset.key=top+picked+lang+studyIndex();$('meta').replaceChildren()
    el('b',$('meta'),top);const l=el('span',$('meta'),picked?nameOf(picked):'');if(picked)l.style.color=colors[picked]
@@ -347,8 +340,7 @@ function draw(c,a,main){
  const [u,v,t]=indices(a),pix=vol.pitch,cols=vol.size[u],rows=vol.size[v],index=pos[t]
  let vw=cols,vh=rows,cx=cols/2,cy=rows/2
  if(!a){
-  if(hd){cy=pos[2]>204?257:273;vh=438}
-  else if(male){
+  if(male){
    const cranial=pos[2]<150
    vw=cranial?185:320;vh=cranial?182:240;cy=cranial?144:175
   }
@@ -358,7 +350,7 @@ function draw(c,a,main){
  const scale=Math.min(w/(vw*pix[u]),h/(vh*pix[v]))*(main?zoom:1)
  if(main&&zoom>1){cx=pos[u]+.5;cy=pos[v]+.5}
  const sx=pix[u]*scale,sy=pix[v]*scale,ox=w/2-cx*sx+(main?pan[0]:0),oy=h/2-cy*sy+(main?pan[1]:0)
- const key=[hd,a,index,ww,wc,a?generation:!!vol.blocks[Math.floor(index/vol.step)],[...vol.useParcels].filter(k=>vol.parcels[k]).join('+')].join()
+ const key=[male,a,index,ww,wc,a?generation:!!vol.blocks[Math.floor(index/vol.step)],[...vol.useParcels].filter(k=>vol.parcels[k]).join('+')].join()
  let f=views[a]
  if(!f||key!==f.key){f=views[a]=vol.slice(a,index,ww,wc);f.key=key;f.reformat=!!a}
  const X=x=>ox+sx*x,Y=y=>oy+sy*y
@@ -654,7 +646,7 @@ $('info').onclick=()=>{
   'Ctrl / ⌘ K deschide căutarea rapidă. B salvează vizualizarea în fila curentă. G deschide saltul la secțiune. Vizualizările salvate dispar la reîncărcare.',
   'Ține Space pentru CT fără suprapuneri. Tastele 1, 2 și 3 schimbă planul, săgețile schimbă secțiunea, / deschide căutarea, iar Ctrl + rotiță mărește CT. Fereastra se ajustează prin glisare, orizontal pentru lățime și vertical pentru nivel.',
   'Trasează distanța sau raza ROI. ROI afișează media și deviația standard a HU din cercul unui singur plan, la centrele voxelilor. Adaugă rezultatul în fișă cu pictograma documentului.',
-  'Contururile și suprafețele sunt netezite vizual. Valorile și identificarea folosesc datele sursă. Modelul abdominal arată separat pelvisul la secțiunile inferioare. Măștile pot fi incomplete. Pasul între secțiuni nu confirmă grosimea de achiziție.',
+  'Contururile și suprafețele sunt netezite vizual. Valorile și identificarea folosesc datele sursă. Măștile pot fi incomplete. Pasul între secțiuni nu confirmă grosimea de achiziție.',
   'Doar pentru învățare. Fără validare clinică. Nu introduce date identificabile. Descarcă fișa înainte de reîncărcare.'
  ],[
   'Scroll or swipe the CT to browse slices. Click a label or voxel to identify a structure. Select an organ in the list or on the model to locate it. Drag the model to rotate, scroll to zoom.',
@@ -662,10 +654,9 @@ $('info').onclick=()=>{
   'Ctrl / ⌘ K opens quick search. B saves the view in this tab. G jumps to a slice. Saved views are cleared on reload.',
   'Hold Space for a clean CT image. Keys 1–3 change planes, arrows change slices, / opens search and Ctrl + wheel zooms. In Window mode drag horizontally for width, vertically for level.',
   'Drag to measure a length or ROI radius. ROI shows mean and population SD in HU over voxel centres inside a single-plane circle. Use the document icon to add it to your notes.',
-  'Contours and surfaces use visual smoothing. Values and picking use source voxels. The abdominal model shows the pelvis separately on lower slices. Labels may be incomplete. Slice spacing does not establish acquisition thickness.',
+  'Contours and surfaces use visual smoothing. Values and picking use source voxels. Labels may be incomplete. Slice spacing does not establish acquisition thickness.',
   'For learning only. No clinical validation. Do not enter identifiers. Download your notes before reloading.'
  ]))el('p',modal,line)
- choice('info','Ji et al. · AMOS 2022','AMOS 0358 · CC BY 4.0 · MedOtter · NIfTI → HU / 3D','https://doi.org/10.5281/zenodo.7262581')
  choice('info','Wasserthal et al. · TotalSegmentator','s1380 / s1397 · CC BY 4.0 · Y. Yao · NIfTI → HU / 3D','https://doi.org/10.5281/zenodo.10047292')
  choice('info',tr('Segmente Couinaud · TotalSegmentator','Couinaud segments · TotalSegmentator'),tr('Model liver_segments, Apache-2.0, aliniat la masca ficatului. Estimare, fără verificare clinică.','liver_segments model, Apache-2.0, fitted to the liver mask. An estimate, not clinically verified.'),'https://doi.org/10.1007/978-3-030-32692-0_32')
  choice('info',tr('Segmente bronhopulmonare · s1380','Bronchopulmonary segments · s1380'),tr('Estimare prin reguli din lobii pulmonari și arborele bronșic (TotalSegmentator lung_vessels). Fără verificare clinică.','Rule-based estimate from the lung lobes and the airway tree (TotalSegmentator lung_vessels). Not clinically verified.'),'https://github.com/alexandz-dot/radiology-atlas/tree/main/tools/lungseg')
@@ -774,19 +765,23 @@ $('surface').addEventListener('pointermove',e=>{
 })
 $('surface').addEventListener('pointerleave',()=>modelTip.hidden=true)
 $('surface').addEventListener('pointerdown',()=>modelTip.hidden=true)
-async function init(){
+function init(){
  prepareMale()
  if(!body.matches('.mpr,.modelOnly,.immersive'))body.classList.add('modelOnly')
  try{
-  manifest=await (await fetch('hd/manifest.json')).json()
+  const requested=param.get('case')
+  if(requested&&!['s1380','female','male','s1397'].includes(requested)){
+   for(const key of [...param.keys()])if(key!=='lang')param.delete(key)
+   history.replaceState(null,'',location.pathname+(param.size?'?'+param:''))
+   openExam(false);studyMenu(true);return
+  }
   const target=stationByCode(param.get('nod'))
   const study=param.get('case'),area=zones.findIndex(z=>z[0]===param.get('region'))
-  const amos=['amos','amos0358','hd'].includes(study)
-  openExam(amos&&(!target||!!target.point[1])&&param.get('module')!=='lung',!target&&['male','s1397'].includes(study))
+  openExam(!target&&['male','s1397'].includes(study))
   if(area>=0&&!target)selectZone(area)
   if(target){goStation(target);return}
   if(['liver','lung'].includes(param.get('module'))){openFocus(param.get('module'));return}
-  if(!hd&&param.has('at')){
+  if(param.has('at')){
    const p=param.get('at').split(',').map(Number)
    if(p.length===3&&p.every((v,i)=>Number.isInteger(v)&&v>=0&&v<vol.size[i])){
     pos=p;lines=true
@@ -809,7 +804,7 @@ function editNote(old=null){
  const data=old||{focusMode,split,alpha,nodal:noteStation()||null,axis,pos:[...pos],picked,windowId,ww,wc,measure:measure?.value?structuredClone(measure):null,shown:[...shown],zoom,pan:[...pan],solo,tags,overlay,lines}
  el('p',modal,caseId()+' · '+recordTitle(data))
  const menu=el('select',modal);menu.setAttribute('aria-label',tr('Secțiune','Section'))
- sections().forEach((n,j)=>{if(!hd||![1,2].includes(j))menu.add(new Option(n,j))})
+ sections().forEach((n,j)=>{menu.add(new Option(n,j))})
  menu.value=String(old?.section??(data.nodal?5:Math.max(1,currentZone())))
  const readFields=noteFields(data)
  const area=el('textarea',modal);area.maxLength=3500;area.value=old?.text||'';area.placeholder=tr('Observație opțională…','Optional observation…');area.setAttribute('aria-label',area.placeholder)
@@ -841,7 +836,7 @@ function snapshot(){
  const text=[split?tr('CT simplu | Straturi','CT only | Layers'):'',onReference()&&scan.map?.nodes?.length?stationName(nodal):'',picked?nameOf(picked):'',describe(measure?.value),tr('Exercițiu educațional','Teaching image')].filter(Boolean).join('   ·   ')
  ctx.fillText(text,14,H/s-46,W/s-28)
  ctx.font='11px system-ui';ctx.fillStyle='#afc0d0'
- ctx.fillText((hd?'Ji et al. · AMOS · doi.org/10.5281/zenodo.7262581':'Y. Yao / Wasserthal et al. · TotalSegmentator · doi.org/10.5281/zenodo.10047292')+' · CC BY 4.0 · '+tr('adaptare','adapted'),14,H/s-27,W/s-28)
+ ctx.fillText(('Y. Yao / Wasserthal et al. · TotalSegmentator · doi.org/10.5281/zenodo.10047292')+' · CC BY 4.0 · '+tr('adaptare','adapted'),14,H/s-27,W/s-28)
  ctx.fillText('creativecommons.org/licenses/by/4.0/ · '+tr('Fără validare clinică','Not clinically validated'),14,H/s-11)
  const a=document.createElement('a');a.download='Voxira-'+caseId().replace(' ','-')+'-'+planeNames()[axis]+'-'+(active()+1)+'.png';a.href=c.toDataURL();a.click()
 }
@@ -869,7 +864,7 @@ function review(){
   el('h4',modal,tr('Vizualizări salvate','Saved views')+' · '+pins().length)
   const grid=el('div',modal,'','pinGrid')
   for(const n of [...pins()].reverse()){
-   const title=n.nodal?stationName(n.nodal):nameOf(n.picked)||(n.markId>=0?txt(cards[studyIndex()][n.markId]):examName(hd))
+   const title=n.nodal?stationName(n.nodal):nameOf(n.picked)||(n.markId>=0?txt(cards[studyIndex()][n.markId]):examName())
    const row=el('div',grid,'','pinRow')
    const b=el('button',row,'','pinCard');b.onclick=()=>{modal.close();recall(n)}
    const img=el('img',b);img.src=n.img;img.alt=''
@@ -902,4 +897,4 @@ function review(){
  })
 }
 $('notes').onclick=review
-init()
+document.addEventListener('DOMContentLoaded',init,{once:true})
