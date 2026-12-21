@@ -1,0 +1,467 @@
+{
+ "title": {
+  "ro": "Metastaze hepatice colorectale",
+  "en": "Colorectal liver metastases"
+ },
+ "subtitle": {
+  "ro": "Cinci leziuni bilobare · segmente Couinaud · RECIST 1.1",
+  "en": "Five bilobar lesions · Couinaud segments · RECIST 1.1"
+ },
+ "context": {
+  "ro": "Pacient de 52 de ani cu metastaze hepatice de cancer colorectal, evaluat înaintea rezecției hepatice, fără chimioterapie preoperatorie. CT cu contrast, fază portală. Localizează fiecare leziune pe segmente și alege țintele RECIST.",
+  "en": "52-year-old patient with colorectal liver metastases, assessed before liver resection, no preoperative chemotherapy. Contrast CT, portal venous phase. Place each lesion in its segment and choose RECIST targets."
+ },
+ "footer": {
+  "ro": "Caz educațional · conturări manuale din setul de date",
+  "en": "Teaching case · manual outlines from the dataset"
+ },
+ "ct": "ct.nii.gz",
+ "labels": "labels.nii.gz",
+ "window": [
+  400,
+  50
+ ],
+ "structures": [
+  {
+   "label": 1,
+   "kind": "lesion",
+   "color": "#ff5a5a",
+   "name": {
+    "ro": "Metastaza 1",
+    "en": "Metastasis 1"
+   },
+   "location": {
+    "ro": "Segmentul VII (posterior, superior)",
+    "en": "Segment VII (posterior, superior)"
+   },
+   "measures": {
+    "long": 34.2,
+    "short": 23.4,
+    "volume": 9.6
+   },
+   "center": [
+    66,
+    105,
+    9
+   ]
+  },
+  {
+   "label": 2,
+   "kind": "lesion",
+   "color": "#ff9f43",
+   "name": {
+    "ro": "Metastaza 2",
+    "en": "Metastasis 2"
+   },
+   "location": {
+    "ro": "Segmentul VII, subcapsular lateral",
+    "en": "Segment VII, lateral subcapsular"
+   },
+   "measures": {
+    "long": 32.9,
+    "short": 26.7,
+    "volume": 8.0
+   },
+   "center": [
+    49,
+    125,
+    26
+   ]
+  },
+  {
+   "label": 3,
+   "kind": "lesion",
+   "color": "#feca57",
+   "name": {
+    "ro": "Metastaza 3",
+    "en": "Metastasis 3"
+   },
+   "location": {
+    "ro": "Lobul stâng lateral, segmentul II (la limita cu III)",
+    "en": "Left lateral section, segment II (bordering III)"
+   },
+   "measures": {
+    "long": 18.7,
+    "short": 16.7,
+    "volume": 2.7
+   },
+   "center": [
+    164,
+    45,
+    22
+   ]
+  },
+  {
+   "label": 4,
+   "kind": "lesion",
+   "color": "#48dbfb",
+   "name": {
+    "ro": "Metastaza 4",
+    "en": "Metastasis 4"
+   },
+   "location": {
+    "ro": "Segmentul IVa",
+    "en": "Segment IVa"
+   },
+   "measures": {
+    "long": 22.5,
+    "short": 12.1,
+    "volume": 2.2
+   },
+   "center": [
+    151,
+    44,
+    11
+   ]
+  },
+  {
+   "label": 5,
+   "kind": "lesion",
+   "color": "#a29bfe",
+   "name": {
+    "ro": "Metastaza 5",
+    "en": "Metastasis 5"
+   },
+   "location": {
+    "ro": "Segmentul IVb, lângă ligamentul falciform",
+    "en": "Segment IVb, near the falciform ligament"
+   },
+   "measures": {
+    "long": 14.3,
+    "short": 11.7,
+    "volume": 0.5
+   },
+   "center": [
+    117,
+    49,
+    36
+   ]
+  },
+  {
+   "label": 11,
+   "kind": "anatomy",
+   "color": "#ffffff",
+   "name": {
+    "ro": "Segmentul I",
+    "en": "Segment I"
+   },
+   "center": [
+    151,
+    107,
+    24
+   ]
+  },
+  {
+   "label": 12,
+   "kind": "anatomy",
+   "color": "#ffd166",
+   "name": {
+    "ro": "Segmentul II",
+    "en": "Segment II"
+   },
+   "center": [
+    182,
+    67,
+    15
+   ]
+  },
+  {
+   "label": 13,
+   "kind": "anatomy",
+   "color": "#f78c6b",
+   "name": {
+    "ro": "Segmentul III",
+    "en": "Segment III"
+   },
+   "center": [
+    175,
+    61,
+    28
+   ]
+  },
+  {
+   "label": 14,
+   "kind": "anatomy",
+   "color": "#4cc9f0",
+   "name": {
+    "ro": "Segmentul IV",
+    "en": "Segment IV"
+   },
+   "center": [
+    136,
+    58,
+    25
+   ]
+  },
+  {
+   "label": 15,
+   "kind": "anatomy",
+   "color": "#80ed99",
+   "name": {
+    "ro": "Segmentul V",
+    "en": "Segment V"
+   },
+   "center": [
+    101,
+    86,
+    64
+   ]
+  },
+  {
+   "label": 16,
+   "kind": "anatomy",
+   "color": "#4895ef",
+   "name": {
+    "ro": "Segmentul VI",
+    "en": "Segment VI"
+   },
+   "center": [
+    90,
+    126,
+    67
+   ]
+  },
+  {
+   "label": 17,
+   "kind": "anatomy",
+   "color": "#c77dff",
+   "name": {
+    "ro": "Segmentul VII",
+    "en": "Segment VII"
+   },
+   "center": [
+    85,
+    134,
+    28
+   ]
+  },
+  {
+   "label": 18,
+   "kind": "anatomy",
+   "color": "#ff70a6",
+   "name": {
+    "ro": "Segmentul VIII",
+    "en": "Segment VIII"
+   },
+   "center": [
+    96,
+    77,
+    26
+   ]
+  },
+  {
+   "label": 19,
+   "kind": "anatomy",
+   "color": "#00f5d4",
+   "name": {
+    "ro": "Vene hepatice",
+    "en": "Hepatic veins"
+   },
+   "center": [
+    113,
+    104,
+    29
+   ]
+  },
+  {
+   "label": 20,
+   "kind": "anatomy",
+   "color": "#fee440",
+   "name": {
+    "ro": "Vena portă",
+    "en": "Portal vein"
+   },
+   "center": [
+    124,
+    103,
+    40
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": {
+    "ro": "Metastaza 1 este posterioară și superioară în ficatul drept, deasupra planului venei porte drepte. Ce segment?",
+    "en": "Metastasis 1 is posterior and superior in the right liver, above the right portal vein plane. Which segment?"
+   },
+   "options": [
+    {
+     "ro": "V",
+     "en": "V"
+    },
+    {
+     "ro": "VI",
+     "en": "VI"
+    },
+    {
+     "ro": "VII",
+     "en": "VII"
+    },
+    {
+     "ro": "VIII",
+     "en": "VIII"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "ro": "Sectorul posterior drept (VI și VII) este lateral de vena hepatică dreaptă. Deasupra planului portal drept este VII, dedesubt VI.",
+    "en": "The right posterior sector (VI and VII) lies lateral to the right hepatic vein. Above the right portal plane is VII, below is VI."
+   }
+  },
+  {
+   "q": {
+    "ro": "Ce structură separă sectorul anterior drept (V, VIII) de cel posterior drept (VI, VII)?",
+    "en": "Which structure separates the right anterior sector (V, VIII) from the right posterior sector (VI, VII)?"
+   },
+   "options": [
+    {
+     "ro": "Vena hepatică medie",
+     "en": "Middle hepatic vein"
+    },
+    {
+     "ro": "Vena hepatică dreaptă",
+     "en": "Right hepatic vein"
+    },
+    {
+     "ro": "Ligamentul falciform",
+     "en": "Falciform ligament"
+    },
+    {
+     "ro": "Vena portă principală",
+     "en": "Main portal vein"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "ro": "Vena hepatică dreaptă separă sectoarele drepte. Vena hepatică medie separă ficatul drept de cel stâng (linia Cantlie), iar ligamentul falciform separă IV de II/III.",
+    "en": "The right hepatic vein separates the right sectors. The middle hepatic vein separates right from left liver (Cantlie line), and the falciform ligament separates IV from II/III."
+   }
+  },
+  {
+   "q": {
+    "ro": "Metastaza 5 este anterioară, medial de ligamentul falciform, sub planul portal stâng. Ce segment?",
+    "en": "Metastasis 5 is anterior, medial to the falciform ligament, below the left portal plane. Which segment?"
+   },
+   "options": [
+    {
+     "ro": "III",
+     "en": "III"
+    },
+    {
+     "ro": "IVb",
+     "en": "IVb"
+    },
+    {
+     "ro": "IVa",
+     "en": "IVa"
+    },
+    {
+     "ro": "V",
+     "en": "V"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "ro": "Segmentul IV este între vena hepatică medie și ligamentul falciform. Sub planul portal stâng este IVb, deasupra IVa.",
+    "en": "Segment IV lies between the middle hepatic vein and the falciform ligament. Below the left portal plane is IVb, above is IVa."
+   }
+  },
+  {
+   "q": {
+    "ro": "Câte leziuni-țintă hepatice poți alege după RECIST 1.1?",
+    "en": "How many liver target lesions may you choose under RECIST 1.1?"
+   },
+   "options": [
+    {
+     "ro": "1",
+     "en": "1"
+    },
+    {
+     "ro": "2",
+     "en": "2"
+    },
+    {
+     "ro": "3",
+     "en": "3"
+    },
+    {
+     "ro": "5",
+     "en": "5"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "ro": "Maximum 2 ținte pe organ și 5 în total, măsurabile (ax lung ≥ 10 mm pe CT cu secțiuni ≤ 5 mm). Alege cele mai mari și reproductibile: metastazele 1 și 2. Celelalte rămân leziuni non-țintă.",
+    "en": "At most 2 targets per organ and 5 in total, measurable (long axis ≥ 10 mm on CT with ≤ 5 mm slices). Pick the largest, reproducible ones: metastases 1 and 2. The others stay non-target lesions."
+   }
+  },
+  {
+   "q": {
+    "ro": "Cum descrii distribuția metastazelor?",
+    "en": "How do you describe the distribution of the metastases?"
+   },
+   "options": [
+    {
+     "ro": "Unilobară dreaptă",
+     "en": "Right lobe only"
+    },
+    {
+     "ro": "Unilobară stângă",
+     "en": "Left lobe only"
+    },
+    {
+     "ro": "Bilobară",
+     "en": "Bilobar"
+    },
+    {
+     "ro": "Doar în segmentul I",
+     "en": "Segment I only"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "ro": "Leziunile sunt în VII (ficatul drept) și în IV și II/III (ficatul stâng), deci bilobare. Contează pentru planificarea rezecției și a volumului hepatic restant.",
+    "en": "Lesions are in VII (right liver) and in IV and II/III (left liver), so bilobar. This matters for resection planning and the future liver remnant."
+   }
+  }
+ ],
+ "report": {
+  "ro": "TEHNICĂ:\nCT abdomen superior cu substanță de contrast, fază portală.\nCONSTATĂRI:\nCinci leziuni hepatice hipodense, compatibile cu metastaze în contextul clinic, distribuție bilobară:\n1. Segmentul VII, superior: aproximativ 3,4 cm (țintă).\n2. Segmentul VII, subcapsular lateral: aproximativ 3,3 cm (țintă).\n3. Segmentul II, la limita cu III: aproximativ 1,8 cm.\n4. Segmentul IVa: aproximativ 2,2 cm.\n5. Segmentul IVb, lângă ligamentul falciform: aproximativ 1,4 cm.\nRaportul fiecărei leziuni cu venele hepatice și ramurile portale se descrie pentru planificarea rezecției.\nCONCLUZIE:\nCinci metastaze hepatice bilobare (VII ×2, IVa, IVb, II). Ținte RECIST 1.1: metastazele 1 și 2, suma diametrelor de referință aproximativ 6,7 cm; celelalte trei sunt non-ținte. Pentru planificarea chirurgicală se recomandă evaluarea volumului hepatic restant.",
+  "en": "TECHNIQUE:\nContrast-enhanced upper abdominal CT, portal venous phase.\nFINDINGS:\nFive hypodense liver lesions, consistent with metastases in this clinical setting, bilobar:\n1. Segment VII, superior: about 3.4 cm (target).\n2. Segment VII, lateral subcapsular: about 3.3 cm (target).\n3. Segment II, bordering III: about 1.8 cm.\n4. Segment IVa: about 2.2 cm.\n5. Segment IVb, near the falciform ligament: about 1.4 cm.\nDescribe each lesion's relation to the hepatic veins and portal branches for resection planning.\nIMPRESSION:\nFive bilobar liver metastases (VII ×2, IVa, IVb, II). RECIST 1.1 targets: metastases 1 and 2, baseline sum about 6.7 cm; the other three are non-target lesions. Assess the future liver remnant volume for surgical planning."
+ },
+ "about": {
+  "ro": "Ficatul, tumorile, venele hepatice și vena portă au fost conturate manual în setul de date (CT preoperator). Segmentele Couinaud provin din TotalSegmentator (liver_segments) și sunt aproximative la granițe. Raportul model este scris pentru exercițiu.",
+  "en": "Liver, tumours, hepatic veins and portal vein were outlined manually in the dataset (preoperative CT). Couinaud segments come from TotalSegmentator (liver_segments) and are approximate at the borders. The model report is written for practice."
+ },
+ "source": {
+  "collection": "Colorectal-Liver-Metastases",
+  "subject": "CRLM-CT-1126",
+  "license": "CC BY 4.0",
+  "segmentation": {
+   "ro": "Conturare manuală: ficat, tumori, vene hepatice, venă portă (setul de date) · segmente Couinaud cu TotalSegmentator",
+   "en": "Manual outlines: liver, tumours, hepatic veins, portal vein (dataset) · Couinaud segments with TotalSegmentator"
+  },
+  "processing": {
+   "ro": "Decupat pe abdomenul superior, reeșantionat la 1 × 1 × 2 mm, aer din afara corpului setat la −1024 HU",
+   "en": "Cropped to the upper abdomen, resampled to 1 × 1 × 2 mm, air outside the body set to −1024 HU"
+  },
+  "links": [
+   [
+    "TCIA · Colorectal-Liver-Metastases",
+    "https://doi.org/10.7937/QXK2-QG03"
+   ],
+   [
+    "NCI Imaging Data Commons",
+    "https://portal.imaging.datacommons.cancer.gov/"
+   ],
+   [
+    "TotalSegmentator",
+    "https://github.com/wasserth/TotalSegmentator"
+   ]
+  ],
+  "citation": {
+   "ro": "Simpson AL et al. Preoperative CT and survival data for patients undergoing resection of colorectal liver metastases. Scientific Data 2024 / The Cancer Imaging Archive.",
+   "en": "Simpson AL et al. Preoperative CT and survival data for patients undergoing resection of colorectal liver metastases. Scientific Data 2024 / The Cancer Imaging Archive."
+  }
+ }
+}

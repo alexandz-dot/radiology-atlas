@@ -10,8 +10,9 @@ const sources=[
  ['CT_Philips','6b6ebf958bfe2972f27c3f8dc06bd3763eb7646186bd2e5251f37f9aa7a16971','0.961 × 0.964 × 0.963 mm','Philips Medical · NiiVue']
 ]
 const root='https://raw.githubusercontent.com/neurolabusc/niivue-images/87579783591ae33603452ba48f1e20cc80a860f6/'
-one('h1').textContent=t('CT propriu, local','Your own CT, locally')
-one('#launch>p').textContent=t('Deschide o serie CT DICOM sau un fișier NIfTI în trei planuri sincronizate, cu ferestre, MIP și măsurare. Imaginile rămân pe dispozitiv. Fără segmentări automate și fără utilizare clinică.','Open a DICOM CT series or a NIfTI file in three linked planes, with windows, MIP and measurement. Images stay on this device. No automatic segmentation, not for clinical use.')
+one('h1').textContent=t('Cazuri CT','CT cases')
+one('#launch>p').textContent=t('Trei planuri sincronizate, cu ferestre, MIP și măsurare. Deschide un caz cu patologie reală sau propriul CT. Doar educațional, fără utilizare clinică.','Three linked planes with windows, MIP and measurement. Open a real pathology case or your own CT. Teaching only, not for clinical use.')
+$('ownTitle').textContent=t('CT propriu, local','Your own CT, locally')
 $('exTitle').textContent=t('Sau încearcă un exemplu de înaltă rezoluție','Or try a high-resolution example')
 one('.upload span').textContent=t('Am dreptul să folosesc aceste imagini în scop educațional și înțeleg că textul ars în imagine și reconstrucțiile feței nu pot fi anonimizate automat.','I may use these images for teaching, and I understand that text burned into pixels and facial reconstructions cannot be anonymized automatically.')
 $('folderLabel').textContent=t('Alege dosarul DICOM','Choose DICOM folder')
@@ -149,10 +150,10 @@ $('export').onclick=async()=>{
 $('ruler').textContent=t('Distanță','Distance');$('reset').textContent=t('Închide','Close');$('center').textContent=t('Centru','Center')
 $('width').value=400;$('level').value=50
 const presets=[[400,50],[1500,-500],[1800,400],[95,40]]
-t(['Abdomen','Plămân','Os','Creier','Manual'],['Soft tissue','Lung','Bone','Brain','Custom']).forEach((x,i)=>$('preset').add(new Option(x,i)))
+t(['Țesut moale','Plămân','Os','Creier','Manual'],['Soft tissue','Lung','Bone','Brain','Custom']).forEach((x,i)=>$('preset').add(new Option(x,i)))
 $('preset').onchange=()=>{const p=presets[+$('preset').value];if(p){$('width').value=p[0];$('level').value=p[1];redraw()}}
 for(const id of ['width','level'])$(id).oninput=()=>{$('preset').value=4;redraw()}
-let vol=null,pos=[],busy=false,measure=null,ruler=false,order=[0,1,2],frame=0
+let vol=null,pos=[],busy=false,measure=null,ruler=false,order=[0,1,2],frame=0,overlay=null
 const max=(innerWidth<=930?144:384)*1024*1024
 function parse(bytes){
  if(bytes.byteLength<352)throw Error('NIfTI-1')
@@ -218,7 +219,7 @@ $('slab').onchange=()=>{
 $('ruler').onclick=distance;$('center').onclick=center
 $('reset').onclick=()=>{
  if(ruler)distance()
- vol=null;measure=null;pos=[];planes.replaceChildren();main.hidden=true;start.hidden=false;status.textContent=''
+ vol=null;overlay=null;measure=null;pos=[];planes.replaceChildren();main.hidden=true;start.hidden=false;status.textContent=''
  $('file').value='';$('confirm').checked=false;allow();$('reset').hidden=true;$('export').hidden=true;source=null;$('series').replaceChildren()
 }
 async function load(file,sample){
@@ -283,7 +284,10 @@ function layout(){
   }
   const image=document.createElement('canvas'),W=image.width=vol.shape[u],H=image.height=vol.shape[v],ctx=image.getContext('2d')
   const frame=ctx.createImageData(W,H),pix=new Uint32Array(frame.data.buffer)
-  let last=''
+  // Optional label overlay (teaching cases): same grid as the CT, drawn as fill plus outline.
+  const layer=document.createElement('canvas');layer.width=W;layer.height=H
+  const lctx=layer.getContext('2d'),lframe=lctx.createImageData(W,H),lpix=new Uint32Array(lframe.data.buffer),lab=new Int16Array(W*H)
+  let last='',lastLayer=''
   box.paint=(ww,wc)=>{
    const w=canvas.clientWidth,h=canvas.clientHeight,ratio=Math.min(2,devicePixelRatio)
    if(!w||!h)return
@@ -306,6 +310,21 @@ function layout(){
    const scale=Math.min(w/W/vol.spacing[u],h/H/vol.spacing[v]),sx=scale*vol.spacing[u],sy=scale*vol.spacing[v],x=(w-W*sx)/2,y=(h-H*sy)/2
    canvas.map={x,y,sx,sy}
    c.setTransform(ratio,0,0,ratio,0,0);c.clearRect(0,0,w,h);c.imageSmoothingQuality='high';c.drawImage(image,x,y,W*sx,H*sy)
+   if(overlay?.show){
+    const lkey=[pos[k],overlay.version].join()
+    if(lastLayer!==lkey){
+     const j=vol.index(pos)-pos[u]*vol.step[u]-pos[v]*vol.step[v]
+     for(let b=0,n=0;b<H;b++)for(let a=0,ix=j+b*vol.step[v];a<W;a++,ix+=vol.step[u])lab[n++]=overlay.vol.value(ix)
+     for(let b=0,n=0;b<H;b++)for(let a=0;a<W;a++,n++){
+      const l=lab[n],rgb=l>0&&overlay.colors[l]
+      if(!rgb){lpix[n]=0;continue}
+      const edge=a===0||b===0||a===W-1||b===H-1||lab[n-1]!==l||lab[n+1]!==l||lab[n-W]!==l||lab[n+W]!==l
+      lpix[n]=(edge?0xff000000:(overlay.fill??0x38)<<24)|rgb
+     }
+     lctx.putImageData(lframe,0,0);lastLayer=lkey
+    }
+    c.imageSmoothingEnabled=false;c.drawImage(layer,x,y,W*sx,H*sy);c.imageSmoothingEnabled=true
+   }
    const X=p=>x+(p[u]+.5)*sx,Y=p=>y+(p[v]+.5)*sy
    c.strokeStyle='#94e5da99';c.beginPath();c.moveTo(X(pos),0);c.lineTo(X(pos),h);c.moveTo(0,Y(pos));c.lineTo(w,Y(pos));c.stroke()
    c.font='bold 12px system-ui';c.fillStyle='#ffde8a'
@@ -334,4 +353,14 @@ function redraw(){
  })
 }
 new ResizeObserver(redraw).observe(planes)
+// Used by patho.js: open a prepared volume, move the cursor, set the overlay and window.
+window.vxMPR={
+ parse,unpack,
+ open(v,text){if(ruler)distance();vol=v;source=null;overlay=null;$('export').hidden=true;show(text)},
+ go(p){pos=p.map((n,i)=>clamp(Math.round(n),vol.shape[i]));measure=null;redraw()},
+ overlay(o){overlay=o;redraw()},
+ window(w,l){$('width').value=w;$('level').value=l;$('preset').value=presets.findIndex(p=>p[0]===w&&p[1]===l);if($('preset').value==='')$('preset').value=4;redraw()},
+ pos:()=>pos.slice(),
+ close(){$('reset').onclick()}
+}
 })()

@@ -1,0 +1,422 @@
+{
+ "title": {
+  "ro": "Cancer pulmonar cu adenopatii mediastinale",
+  "en": "Lung cancer with mediastinal nodes"
+ },
+ "subtitle": {
+  "ro": "Masă perihilară stângă · stațiile 7 și 4L · TNM 9",
+  "en": "Left perihilar mass · stations 7 and 4L · TNM 9"
+ },
+ "context": {
+  "ro": "Femeie, 58 de ani. CT cu contrast, fază portală, din examinarea PET/CT de stadializare inițială pentru cancer pulmonar. Secțiuni de 2,5 mm. Citește toracele și stabilește T și N.",
+  "en": "Woman, 58. Contrast CT, portal venous phase, from the staging PET/CT for lung cancer. 2.5 mm slices. Read the chest and assign T and N."
+ },
+ "footer": {
+  "ro": "Caz educațional · conturări din setul de date, rafinate pe CT",
+  "en": "Teaching case · dataset outlines refined on CT"
+ },
+ "ct": "ct.nii.gz",
+ "labels": "labels.nii.gz",
+ "window": [
+  400,
+  50
+ ],
+ "structures": [
+  {
+   "label": 1,
+   "kind": "lesion",
+   "color": "#ff5a5a",
+   "name": {
+    "ro": "Tumora primară",
+    "en": "Primary tumour"
+   },
+   "location": {
+    "ro": "Lobul superior stâng, perihilar",
+    "en": "Left upper lobe, perihilar"
+   },
+   "measures": {
+    "long": 60.5,
+    "short": 35.8,
+    "volume": 43.0
+   },
+   "center": [
+    239,
+    172,
+    49
+   ]
+  },
+  {
+   "label": 2,
+   "kind": "lesion",
+   "color": "#58e08a",
+   "name": {
+    "ro": "Adenopatie subcarinală",
+    "en": "Subcarinal node"
+   },
+   "location": {
+    "ro": "Stația 7",
+    "en": "Station 7"
+   },
+   "measures": {
+    "long": 58.7,
+    "short": 26.2,
+    "volume": 24.4
+   },
+   "center": [
+    168,
+    198,
+    42
+   ]
+  },
+  {
+   "label": 3,
+   "kind": "lesion",
+   "color": "#5aa8ff",
+   "name": {
+    "ro": "Adenopatie paratraheală stângă inferioară",
+    "en": "Left lower paratracheal node"
+   },
+   "location": {
+    "ro": "Stația 4L",
+    "en": "Station 4L"
+   },
+   "measures": {
+    "long": 33.9,
+    "short": 26.7,
+    "volume": 14.9
+   },
+   "center": [
+    180,
+    189,
+    27
+   ]
+  },
+  {
+   "label": 11,
+   "kind": "anatomy",
+   "color": "#b49cff",
+   "name": {
+    "ro": "Lob superior stâng",
+    "en": "Left upper lobe"
+   },
+   "center": [
+    242,
+    168,
+    32
+   ]
+  },
+  {
+   "label": 12,
+   "kind": "anatomy",
+   "color": "#7cc7ff",
+   "name": {
+    "ro": "Lob inferior stâng",
+    "en": "Left lower lobe"
+   },
+   "center": [
+    241,
+    217,
+    58
+   ]
+  },
+  {
+   "label": 13,
+   "kind": "anatomy",
+   "color": "#ffc46b",
+   "name": {
+    "ro": "Lob superior drept",
+    "en": "Right upper lobe"
+   },
+   "center": [
+    102,
+    173,
+    33
+   ]
+  },
+  {
+   "label": 14,
+   "kind": "anatomy",
+   "color": "#7de3b0",
+   "name": {
+    "ro": "Lob mijlociu",
+    "en": "Middle lobe"
+   },
+   "center": [
+    97,
+    125,
+    61
+   ]
+  },
+  {
+   "label": 15,
+   "kind": "anatomy",
+   "color": "#ff9ac1",
+   "name": {
+    "ro": "Lob inferior drept",
+    "en": "Right lower lobe"
+   },
+   "center": [
+    98,
+    204,
+    67
+   ]
+  },
+  {
+   "label": 16,
+   "kind": "anatomy",
+   "color": "#fff176",
+   "name": {
+    "ro": "Trahee",
+    "en": "Trachea"
+   },
+   "center": [
+    161,
+    187,
+    24
+   ]
+  },
+  {
+   "label": 17,
+   "kind": "anatomy",
+   "color": "#ff7ad9",
+   "name": {
+    "ro": "Aortă",
+    "en": "Aorta"
+   },
+   "center": [
+    177,
+    167,
+    51
+   ]
+  },
+  {
+   "label": 18,
+   "kind": "anatomy",
+   "color": "#ffa45c",
+   "name": {
+    "ro": "Esofag",
+    "en": "Oesophagus"
+   },
+   "center": [
+    171,
+    195,
+    63
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": {
+    "ro": "În ce lob se află tumora primară?",
+    "en": "Which lobe holds the primary tumour?"
+   },
+   "options": [
+    {
+     "ro": "Lobul superior drept",
+     "en": "Right upper lobe"
+    },
+    {
+     "ro": "Lobul superior stâng",
+     "en": "Left upper lobe"
+    },
+    {
+     "ro": "Lobul inferior stâng",
+     "en": "Left lower lobe"
+    },
+    {
+     "ro": "Lobul mijlociu",
+     "en": "Middle lobe"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "ro": "Masa este perihilară stângă, anterior de scizura oblică, în lobul superior stâng. Activează „Repere anatomice” ca să vezi lobii conturați automat.",
+    "en": "The mass is left perihilar, anterior to the oblique fissure, in the left upper lobe. Turn on Anatomy to see the automatically outlined lobes."
+   }
+  },
+  {
+   "q": {
+    "ro": "Axul lung al tumorii este de aproximativ 6 cm. Ce categorie T rezultă doar din dimensiune (TNM ediția 9)?",
+    "en": "The tumour's long axis is about 6 cm. Which T category follows from size alone (TNM 9th edition)?"
+   },
+   "options": [
+    {
+     "ro": "T1c",
+     "en": "T1c"
+    },
+    {
+     "ro": "T2b",
+     "en": "T2b"
+    },
+    {
+     "ro": "T3",
+     "en": "T3"
+    },
+    {
+     "ro": "T4",
+     "en": "T4"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "ro": "Peste 5 cm și cel mult 7 cm înseamnă T3. Categoria finală mai depinde de invazia structurilor vecine și de nodulii separați, pe care trebuie să-i cauți separat.",
+    "en": "More than 5 cm and up to 7 cm is T3. The final category also depends on invasion of adjacent structures and separate nodules, which you must look for."
+   }
+  },
+  {
+   "q": {
+    "ro": "Ganglionul de sub carină, între bronhiile principale, aparține stației:",
+    "en": "The node below the carina, between the main bronchi, belongs to station:"
+   },
+   "options": [
+    {
+     "ro": "4R",
+     "en": "4R"
+    },
+    {
+     "ro": "5",
+     "en": "5"
+    },
+    {
+     "ro": "7",
+     "en": "7"
+    },
+    {
+     "ro": "10L",
+     "en": "10L"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "ro": "Stația 7 (subcarinală) se află sub carină, între bronhiile principale. Este o stație N2 indiferent de partea tumorii.",
+    "en": "Station 7 (subcarinal) lies below the carina, between the main bronchi. It is an N2 station whatever the tumour side."
+   }
+  },
+  {
+   "q": {
+    "ro": "Ganglionul paratraheal stâng, medial de crosa aortei și deasupra arterei pulmonare stângi, este:",
+    "en": "The left paratracheal node, medial to the aortic arch and above the left pulmonary artery, is:"
+   },
+   "options": [
+    {
+     "ro": "2L",
+     "en": "2L"
+    },
+    {
+     "ro": "4L",
+     "en": "4L"
+    },
+    {
+     "ro": "5",
+     "en": "5"
+    },
+    {
+     "ro": "6",
+     "en": "6"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "ro": "4L: la stânga traheei, între marginea superioară a crosei aortei și marginea superioară a arterei pulmonare stângi, medial de ligamentul arterial. Stația 5 ar fi lateral de ligament, în fereastra aorto-pulmonară.",
+    "en": "4L: left of the trachea, between the upper margin of the aortic arch and the upper rim of the left pulmonary artery, medial to the ligamentum arteriosum. Station 5 would be lateral to the ligament, in the aortopulmonary window."
+   }
+  },
+  {
+   "q": {
+    "ro": "Adenopatii în stațiile 4L și 7, de aceeași parte cu tumora. Ce categorie N (ediția 9)?",
+    "en": "Nodes in stations 4L and 7, ipsilateral to the tumour. Which N category (9th edition)?"
+   },
+   "options": [
+    {
+     "ro": "N1",
+     "en": "N1"
+    },
+    {
+     "ro": "N2a",
+     "en": "N2a"
+    },
+    {
+     "ro": "N2b",
+     "en": "N2b"
+    },
+    {
+     "ro": "N3",
+     "en": "N3"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "ro": "Ediția 9 împarte N2: N2a înseamnă o singură stație N2, N2b mai multe stații N2. Aici sunt două (4L și 7), deci N2b. N3 ar cere ganglioni contralaterali mediastinali sau hilari ori supraclaviculari.",
+    "en": "The 9th edition splits N2: N2a is a single N2 station, N2b several. Here there are two (4L and 7), so N2b. N3 would need contralateral mediastinal or hilar nodes, or supraclavicular nodes."
+   }
+  },
+  {
+   "q": {
+    "ro": "Pe CT, de la ce ax scurt considerăm de obicei un ganglion mediastinal mărit?",
+    "en": "On CT, from what short axis is a mediastinal node usually called enlarged?"
+   },
+   "options": [
+    {
+     "ro": "5 mm",
+     "en": "5 mm"
+    },
+    {
+     "ro": "10 mm",
+     "en": "10 mm"
+    },
+    {
+     "ro": "15 mm",
+     "en": "15 mm"
+    },
+    {
+     "ro": "20 mm",
+     "en": "20 mm"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "ro": "Pragul uzual este 10 mm ax scurt. Dimensiunea are sensibilitate limitată: PET/CT și confirmarea prin EBUS schimbă adesea stadiul.",
+    "en": "The usual threshold is a 10 mm short axis. Size has limited sensitivity: PET/CT and EBUS sampling often change the stage."
+   }
+  }
+ ],
+ "report": {
+  "ro": "TEHNICĂ:\nCT torace cu substanță de contrast, fază portală, secțiuni de 2,5 mm (componenta CT a examinării PET/CT).\nCONSTATĂRI:\nMasă perihilară în lobul superior stâng, de aproximativ 6,0 × 3,6 cm în plan axial, în contact cu hilul stâng.\nAdenopatie subcarinală (stația 7), ax scurt aproximativ 2,6 cm.\nAdenopatie paratraheală stângă inferioară (stația 4L), ax scurt aproximativ 2,7 cm.\nFără alte leziuni conturate în setul de date pe volumul inclus. Restul parenchimului pulmonar și pleurele se evaluează separat.\nCONCLUZIE:\nTumoră pulmonară lob superior stâng, cT3 după dimensiune; adenopatii mediastinale ipsilaterale în două stații (4L, 7): cN2b (TNM ediția 9). Stadiul M nu se poate stabili pe acest volum. Recomandare: corelare cu PET/CT și confirmare ganglionară (EBUS) înainte de tratament.",
+  "en": "TECHNIQUE:\nContrast-enhanced chest CT, portal venous phase, 2.5 mm slices (CT part of the PET/CT study).\nFINDINGS:\nPerihilar mass in the left upper lobe, about 6.0 × 3.6 cm axially, abutting the left hilum.\nSubcarinal node (station 7), short axis about 2.6 cm.\nLeft lower paratracheal node (station 4L), short axis about 2.7 cm.\nNo other lesion outlined in the dataset within this volume. The rest of the lungs and the pleura are assessed separately.\nIMPRESSION:\nLeft upper lobe lung tumour, cT3 by size; ipsilateral mediastinal nodes in two stations (4L, 7): cN2b (TNM 9th edition). M cannot be assessed on this volume. Correlate with PET/CT and sample the nodes (EBUS) before treatment."
+ },
+ "about": {
+  "ro": "Leziunile au fost conturate de experți pe PET (avide FDG) în setul de date; aici conturul a fost rafinat automat pe CT (praguri de densitate), iar lobii, traheea, aorta și esofagul provin din TotalSegmentator. Raportul model este scris pentru exercițiu, nu este raportul clinic original.",
+  "en": "Lesions were outlined by experts on PET (FDG-avid) in the dataset; here the outline was refined automatically on CT (density thresholds), and lobes, trachea, aorta and oesophagus come from TotalSegmentator. The model report is written for practice; it is not the original clinical report."
+ },
+ "source": {
+  "collection": "FDG-PET-CT-Lesions",
+  "subject": "PETCT_efd619ecbf",
+  "license": "CC BY 4.0",
+  "segmentation": {
+   "ro": "Conturare manuală a leziunilor avide FDG (setul de date) · lobi și organe cu TotalSegmentator",
+   "en": "Manual outlines of FDG-avid lesions (dataset) · lobes and organs with TotalSegmentator"
+  },
+  "processing": {
+   "ro": "Decupat pe torace, reeșantionat la 1 × 1 × 2,5 mm, aer din afara corpului setat la −1024 HU",
+   "en": "Cropped to the chest, resampled to 1 × 1 × 2.5 mm, air outside the body set to −1024 HU"
+  },
+  "links": [
+   [
+    "TCIA · FDG-PET-CT-Lesions",
+    "https://doi.org/10.7937/gkr0-xv29"
+   ],
+   [
+    "NCI Imaging Data Commons",
+    "https://portal.imaging.datacommons.cancer.gov/"
+   ],
+   [
+    "TotalSegmentator",
+    "https://github.com/wasserth/TotalSegmentator"
+   ]
+  ],
+  "citation": {
+   "ro": "Gatidis S, Kuestner T. A whole-body FDG-PET/CT dataset with manually annotated tumor lesions (FDG-PET-CT-Lesions). The Cancer Imaging Archive, 2022. Wasserthal J et al. TotalSegmentator. Radiology: AI 2023.",
+   "en": "Gatidis S, Kuestner T. A whole-body FDG-PET/CT dataset with manually annotated tumor lesions (FDG-PET-CT-Lesions). The Cancer Imaging Archive, 2022. Wasserthal J et al. TotalSegmentator. Radiology: AI 2023."
+  }
+ }
+}

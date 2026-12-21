@@ -1,0 +1,339 @@
+{
+ "title": {
+  "ro": "Masă renală solidă",
+  "en": "Solid renal mass"
+ },
+ "subtitle": {
+  "ro": "Rinichi stâng · stadiu T · RENAL · nefrectomie parțială",
+  "en": "Left kidney · T stage · RENAL · partial nephrectomy"
+ },
+ "context": {
+  "ro": "Femeie, 53 de ani, nefumătoare, cu o masă renală evaluată preoperator. CT cu contrast, fază arterială, secțiuni de 2,5 mm. Descrie masa, stabilește T și componentele R și E din scorul RENAL.",
+  "en": "Woman, 53, never-smoker, with a renal mass assessed before surgery. Contrast CT, arterial phase, 2.5 mm slices. Describe the mass, assign T and the R and E components of the RENAL score."
+ },
+ "footer": {
+  "ro": "Caz educațional · conturări manuale din setul de date",
+  "en": "Teaching case · manual outlines from the dataset"
+ },
+ "ct": "ct.nii.gz",
+ "labels": "labels.nii.gz",
+ "window": [
+  400,
+  50
+ ],
+ "structures": [
+  {
+   "label": 1,
+   "kind": "lesion",
+   "color": "#ff5a5a",
+   "name": {
+    "ro": "Masă renală",
+    "en": "Renal mass"
+   },
+   "location": {
+    "ro": "Rinichi stâng, jumătatea superioară, lateral, în mare parte exofitică",
+    "en": "Left kidney, upper half, lateral, mostly exophytic"
+   },
+   "measures": {
+    "long": 52.2,
+    "short": 37.5,
+    "volume": 43.1
+   },
+   "center": [
+    258,
+    166,
+    32
+   ]
+  },
+  {
+   "label": 11,
+   "kind": "anatomy",
+   "color": "#7cc7ff",
+   "name": {
+    "ro": "Rinichi stâng",
+    "en": "Left kidney"
+   },
+   "center": [
+    234,
+    161,
+    42
+   ]
+  },
+  {
+   "label": 12,
+   "kind": "anatomy",
+   "color": "#80ed99",
+   "name": {
+    "ro": "Rinichi drept",
+    "en": "Right kidney"
+   },
+   "center": [
+    112,
+    166,
+    38
+   ]
+  },
+  {
+   "label": 13,
+   "kind": "anatomy",
+   "color": "#ff7ad9",
+   "name": {
+    "ro": "Aortă",
+    "en": "Aorta"
+   },
+   "center": [
+    184,
+    134,
+    28
+   ]
+  },
+  {
+   "label": 14,
+   "kind": "anatomy",
+   "color": "#4895ef",
+   "name": {
+    "ro": "Vena cavă inferioară",
+    "en": "Inferior vena cava"
+   },
+   "center": [
+    154,
+    132,
+    27
+   ]
+  },
+  {
+   "label": 15,
+   "kind": "anatomy",
+   "color": "#c77dff",
+   "name": {
+    "ro": "Splină",
+    "en": "Spleen"
+   },
+   "center": [
+    271,
+    151,
+    12
+   ]
+  },
+  {
+   "label": 16,
+   "kind": "anatomy",
+   "color": "#ffd166",
+   "name": {
+    "ro": "Ficat",
+    "en": "Liver"
+   },
+   "center": [
+    98,
+    116,
+    16
+   ]
+  },
+  {
+   "label": 17,
+   "kind": "anatomy",
+   "color": "#fee440",
+   "name": {
+    "ro": "Suprarenala stângă",
+    "en": "Left adrenal"
+   },
+   "center": [
+    204,
+    153,
+    16
+   ]
+  },
+  {
+   "label": 18,
+   "kind": "anatomy",
+   "color": "#f78c6b",
+   "name": {
+    "ro": "Suprarenala dreaptă",
+    "en": "Right adrenal"
+   },
+   "center": [
+    142,
+    159,
+    14
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": {
+    "ro": "Masa are aspect solid, cu priză de contrast heterogenă în faza arterială (media aproximativ 140 HU). Se aplică clasificarea Bosniak?",
+    "en": "The mass is solid, with heterogeneous arterial enhancement (mean about 140 HU). Does the Bosniak classification apply?"
+   },
+   "options": [
+    {
+     "ro": "Da, Bosniak IV",
+     "en": "Yes, Bosniak IV"
+    },
+    {
+     "ro": "Da, Bosniak IIF",
+     "en": "Yes, Bosniak IIF"
+    },
+    {
+     "ro": "Nu, Bosniak este pentru mase chistice",
+     "en": "No, Bosniak is for cystic masses"
+    },
+    {
+     "ro": "Nu, doar la ecografie",
+     "en": "No, ultrasound only"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "ro": "Bosniak (versiunea 2019) clasifică masele chistice. O masă solidă cu priză de contrast la adult este suspectă de carcinom renal până la proba contrarie. Priza intensă și heterogenă în faza arterială sugerează subtipul cu celule clare.",
+    "en": "Bosniak (2019 version) classifies cystic masses. A solid enhancing mass in an adult is suspicious for renal cell carcinoma until proven otherwise. Intense, heterogeneous arterial enhancement suggests the clear cell subtype."
+   }
+  },
+  {
+   "q": {
+    "ro": "Diametrul maxim este de aproximativ 5,2 cm, limitat la rinichi. Ce categorie T?",
+    "en": "The maximum diameter is about 5.2 cm, confined to the kidney. Which T category?"
+   },
+   "options": [
+    {
+     "ro": "T1a",
+     "en": "T1a"
+    },
+    {
+     "ro": "T1b",
+     "en": "T1b"
+    },
+    {
+     "ro": "T2a",
+     "en": "T2a"
+    },
+    {
+     "ro": "T3a",
+     "en": "T3a"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "ro": "T1a ≤ 4 cm, T1b > 4 și ≤ 7 cm, T2 > 7 cm, toate limitate la rinichi. T3a ar cere extensie în grăsimea perirenală sau sinusală ori în vena renală.",
+    "en": "T1a ≤ 4 cm, T1b > 4 and ≤ 7 cm, T2 > 7 cm, all confined to the kidney. T3a would need spread into perirenal or sinus fat or into the renal vein."
+   }
+  },
+  {
+   "q": {
+    "ro": "Scorul RENAL, componenta R (diametrul maxim 5,2 cm):",
+    "en": "RENAL score, R component (maximum diameter 5.2 cm):"
+   },
+   "options": [
+    {
+     "ro": "1 punct",
+     "en": "1 point"
+    },
+    {
+     "ro": "2 puncte",
+     "en": "2 points"
+    },
+    {
+     "ro": "3 puncte",
+     "en": "3 points"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "ro": "R: ≤ 4 cm = 1, > 4 și < 7 cm = 2, ≥ 7 cm = 3.",
+    "en": "R: ≤ 4 cm = 1, > 4 and < 7 cm = 2, ≥ 7 cm = 3."
+   }
+  },
+  {
+   "q": {
+    "ro": "Aproximativ trei sferturi din volumul masei sunt în afara conturului renal. Componenta E:",
+    "en": "About three quarters of the mass lies outside the renal contour. E component:"
+   },
+   "options": [
+    {
+     "ro": "1 punct (≥ 50% exofitică)",
+     "en": "1 point (≥ 50% exophytic)"
+    },
+    {
+     "ro": "2 puncte (< 50% exofitică)",
+     "en": "2 points (< 50% exophytic)"
+    },
+    {
+     "ro": "3 puncte (complet endofitică)",
+     "en": "3 points (entirely endophytic)"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "ro": "Masele predominant exofitice sunt mai ușor de rezecat parțial. Componenta exofitică a fost estimată automat din conturări; verifică pe imagini.",
+    "en": "Mainly exophytic masses are easier to resect partially. The exophytic share was estimated automatically from the outlines; check it on the images."
+   }
+  },
+  {
+   "q": {
+    "ro": "Pentru o masă cT1b, cu rinichi controlateral normal, când este tehnic fezabil, se preferă:",
+    "en": "For a cT1b mass with a normal contralateral kidney, when technically feasible, the preferred option is:"
+   },
+   "options": [
+    {
+     "ro": "Nefrectomie radicală",
+     "en": "Radical nephrectomy"
+    },
+    {
+     "ro": "Nefrectomie parțială",
+     "en": "Partial nephrectomy"
+    },
+    {
+     "ro": "Doar supraveghere",
+     "en": "Surveillance only"
+    },
+    {
+     "ro": "Chimioterapie",
+     "en": "Chemotherapy"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "ro": "Ghidurile (de exemplu EAU) recomandă nefrectomia parțială pentru T1 când e fezabilă, pentru a păstra funcția renală. La această pacientă s-a efectuat nefrectomie parțială robotică; histologia a arătat carcinom cu celule clare, ISUP 3.",
+    "en": "Guidelines (for example EAU) favour partial nephrectomy for T1 when feasible, to preserve renal function. This patient had a robotic partial nephrectomy; histology showed clear cell carcinoma, ISUP grade 3."
+   }
+  }
+ ],
+ "report": {
+  "ro": "TEHNICĂ:\nCT abdomen cu substanță de contrast, fază arterială, secțiuni de 2,5 mm.\nCONSTATĂRI:\nMasă solidă la nivelul rinichiului stâng, în jumătatea superioară, lateral, de aproximativ 5,2 × 3,7 cm în plan axial, cu priză de contrast heterogenă (media aproximativ 140 HU în faza arterială), predominant exofitică (aproximativ trei sferturi în afara conturului renal).\nRinichiul drept fără leziuni conturate.\nCONCLUZIE:\nMasă renală stângă solidă, suspectă de carcinom renal (aspect sugestiv pentru subtipul cu celule clare), cT1b. Scor RENAL parțial: R = 2, E = 1; N, A și L se evaluează pe secțiunile complete, inclusiv în faza nefrografică. De corelat: vena renală, grăsimea perirenală, ganglionii retroperitoneali și suprarenala stângă.",
+  "en": "TECHNIQUE:\nContrast-enhanced abdominal CT, arterial phase, 2.5 mm slices.\nFINDINGS:\nSolid mass in the left kidney, upper half, lateral, about 5.2 × 3.7 cm axially, with heterogeneous enhancement (mean about 140 HU in the arterial phase), mainly exophytic (about three quarters outside the renal contour).\nNo outlined lesion in the right kidney.\nIMPRESSION:\nSolid left renal mass, suspicious for renal cell carcinoma (appearance suggestive of the clear cell subtype), cT1b. Partial RENAL score: R = 2, E = 1; assess N, A and L on the full slices, including the nephrographic phase. Also check: renal vein, perirenal fat, retroperitoneal nodes and left adrenal."
+ },
+ "about": {
+  "ro": "Rinichii și masa au fost conturate manual în setul de date (KiTS19). Celelalte organe provin din TotalSegmentator. Datele clinice (vârstă, histologie, intervenție) sunt din tabelul clinic public al colecției. Raportul model este scris pentru exercițiu.",
+  "en": "Kidneys and mass were outlined manually in the dataset (KiTS19). The other organs come from TotalSegmentator. Clinical data (age, histology, surgery) come from the collection's public clinical table. The model report is written for practice."
+ },
+ "source": {
+  "collection": "C4KC-KiTS",
+  "subject": "KiTS-00016",
+  "license": "CC BY 3.0",
+  "segmentation": {
+   "ro": "Conturare manuală: rinichi și tumoră (KiTS19) · alte organe cu TotalSegmentator",
+   "en": "Manual outlines: kidneys and tumour (KiTS19) · other organs with TotalSegmentator"
+  },
+  "processing": {
+   "ro": "Decupat pe rinichi, reeșantionat la 1 × 1 × 2,5 mm, aer din afara corpului setat la −1024 HU",
+   "en": "Cropped to the kidneys, resampled to 1 × 1 × 2.5 mm, air outside the body set to −1024 HU"
+  },
+  "links": [
+   [
+    "TCIA · C4KC-KiTS",
+    "https://doi.org/10.7937/TCIA.2019.IX49E8NX"
+   ],
+   [
+    "NCI Imaging Data Commons",
+    "https://portal.imaging.datacommons.cancer.gov/"
+   ],
+   [
+    "TotalSegmentator",
+    "https://github.com/wasserth/TotalSegmentator"
+   ]
+  ],
+  "citation": {
+   "ro": "Heller N et al. The KiTS19 challenge data: 300 kidney tumor cases with clinical context, CT semantic segmentations, and surgical outcomes. arXiv:1904.00445, 2019. The Cancer Imaging Archive.",
+   "en": "Heller N et al. The KiTS19 challenge data: 300 kidney tumor cases with clinical context, CT semantic segmentations, and surgical outcomes. arXiv:1904.00445, 2019. The Cancer Imaging Archive."
+  }
+ }
+}

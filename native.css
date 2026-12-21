@@ -29,3 +29,25 @@ canvas[hidden]{display:none}button:disabled{opacity:.55;cursor:default}
 .upload p.fine{font-size:12px}.upload .error{color:#ffb4b4}
 #state.error{color:#ffb4b4}
 #exTitle{font-size:16px;margin:28px 0 -8px;color:#cfcbe0;font-weight:600}
+/* 5.0 · Pathology cases */
+#launch h2,#ownTitle{font-size:19px;margin:30px 0 4px;color:#e9e4ff}#cases .lead{margin-top:0}
+.caseGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 6px}
+.caseCard{text-align:left;padding:16px 18px;border-radius:14px;background:#1d1a2b;border:1px solid #433a62;display:flex;flex-direction:column;gap:5px}
+.caseCard strong{font-size:16px;color:#e0d4ff}.caseCard span{color:#c9c6da;font-size:13px}.caseCard small{color:#93d9c8;font-size:11.5px}
+body.case main:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 370px;grid-template-rows:auto minmax(0,1fr) auto}
+body.case #tools,body.case footer{grid-column:1/-1}body.case #planes{grid-column:1;grid-row:2}
+#casePanel{grid-column:2;grid-row:2;overflow:auto;background:#14151d;border-left:1px solid #2f3040;padding:14px 16px;font-size:13.5px}
+.cpHead h2{font-size:18px;margin:0 0 6px;color:#ece6ff}.cpHead p{margin:0 0 12px;color:#c4c2d4;line-height:1.5}
+.cpTabs{display:flex;gap:4px;margin-bottom:12px;flex-wrap:wrap}.cpTabs button{padding:6px 11px;font-size:13px}
+.cpToggles{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:6px}.cpToggles label{display:flex;gap:6px;align-items:center}
+#casePanel h3{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:#9c98b5;margin:14px 0 6px}
+.cpItem{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;margin-bottom:6px;border-left:4px solid var(--c);background:#1b1c27;padding:8px 10px}
+.cpItem.on{background:#2c2542;border-color:var(--c)}.cpItem span{color:#c9c6da}.cpItem small{color:#a8e1d3;font-family:ui-monospace,monospace;font-size:11.5px}
+.cpNote{font-size:12px;color:#9d9bb0}.cpQ{margin-bottom:16px}.cpQ>strong{display:block;margin-bottom:7px;line-height:1.45}
+.cpQ button{display:block;width:100%;text-align:left;margin-bottom:5px;padding:7px 10px}.cpQ button.right{background:#17402f;border-color:#3fae7c}.cpQ button.wrong{background:#4a1f27;border-color:#c25563}
+.cpQ button:disabled{opacity:1;cursor:default}.cpExplain{background:#1c1d29;border-radius:9px;padding:8px 10px;line-height:1.5}.cpScore{font-weight:600;color:#d9ccff}
+#casePanel textarea{width:100%;background:#0f1016;color:inherit;border:1px solid #3b3a4e;border-radius:9px;padding:8px;font:inherit;margin-bottom:8px}
+#casePanel button.primary{background:#5b46a0;border-color:#7d66c8}.cpReport{background:#101118;border:1px solid #33324a;border-radius:10px;padding:4px 12px;margin:10px 0;line-height:1.5}
+.cpReport h4{margin:12px 0 2px;font-size:12.5px;letter-spacing:.5px;color:#cbbcff}.cpReport p{margin:3px 0}
+#casePanel dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:12.5px}#casePanel dt{color:#9d9bb0}#casePanel dd{margin:0}#casePanel a{display:block;margin:4px 0}
+@media(max-width:740px){.caseGrid{grid-template-columns:1fr}body.case main:not([hidden]){display:flex;height:auto}body.case #planes{height:72dvh;flex:none}#casePanel{border-left:0;border-top:1px solid #2f3040;max-height:none}}

@@ -1,0 +1,528 @@
+{
+ "title": {
+  "ro": "Limfom mediastinal voluminos",
+  "en": "Bulky mediastinal lymphoma"
+ },
+ "subtitle": {
+  "ro": "Mediastin și axile · stadiu Lugano · boală voluminoasă · răspuns",
+  "en": "Mediastinum and axillae · Lugano stage · bulky disease · response"
+ },
+ "context": {
+  "ro": "Femeie, 19 ani, cu limfom confirmat histologic (subtipul nu este precizat în setul de date). Vezi componenta CT a PET/CT-ului de stadializare: cu contrast, secțiuni de 2,5 mm, brațele pe lângă corp. La PET nu există leziuni avide FDG sub diafragm. Identifică grupele ganglionare, măsoară masa și stabilește stadiul.",
+  "en": "Woman, 19, with histologically confirmed lymphoma (the subtype is not given in the dataset). You see the CT part of the staging PET/CT: contrast-enhanced, 2.5 mm slices, arms down. PET shows no FDG-avid lesions below the diaphragm. Identify the nodal groups, measure the mass and assign the stage."
+ },
+ "footer": {
+  "ro": "Caz educațional · conturări din setul de date, rafinate pe CT",
+  "en": "Teaching case · dataset outlines refined on CT"
+ },
+ "ct": "ct.nii.gz",
+ "labels": "labels.nii.gz",
+ "window": [
+  400,
+  50
+ ],
+ "structures": [
+  {
+   "label": 1,
+   "kind": "lesion",
+   "color": "#ff5a5a",
+   "name": {
+    "ro": "Masă mediastinală anterioară",
+    "en": "Anterior mediastinal mass"
+   },
+   "location": {
+    "ro": "Mediastin anterior (prevascular), retrosternal, de la crosa aortei până la nivelul cordului",
+    "en": "Anterior (prevascular) mediastinum, retrosternal, from the aortic arch down to the heart"
+   },
+   "measures": {
+    "long": 106.2,
+    "short": 60.0,
+    "volume": 220.7
+   },
+   "center": [
+    181,
+    210,
+    64
+   ]
+  },
+  {
+   "label": 2,
+   "kind": "lesion",
+   "color": "#ffa94d",
+   "name": {
+    "ro": "Componentă mediastinală stângă",
+    "en": "Left mediastinal component"
+   },
+   "location": {
+    "ro": "Mediastin stâng, lateral de crosa aortei, spre lobul superior stâng",
+    "en": "Left mediastinum, lateral to the aortic arch, towards the left upper lobe"
+   },
+   "measures": {
+    "long": 81.8,
+    "short": 42.7,
+    "volume": 92.8
+   },
+   "center": [
+    232,
+    242,
+    52
+   ]
+  },
+  {
+   "label": 3,
+   "kind": "lesion",
+   "color": "#ffe066",
+   "name": {
+    "ro": "Ganglion prevascular",
+    "en": "Prevascular node"
+   },
+   "location": {
+    "ro": "Mediastin anterior, anterior de vasele mari",
+    "en": "Anterior mediastinum, in front of the great vessels"
+   },
+   "measures": {
+    "long": 30.2,
+    "short": 26.0,
+    "volume": 3.5
+   },
+   "center": [
+    229,
+    209,
+    55
+   ]
+  },
+  {
+   "label": 4,
+   "kind": "lesion",
+   "color": "#69db7c",
+   "name": {
+    "ro": "Ganglion cardiofrenic anterior",
+    "en": "Anterior cardiophrenic node"
+   },
+   "location": {
+    "ro": "Grăsimea pericardică anterioară, deasupra diafragmului",
+    "en": "Anterior pericardial fat, above the diaphragm"
+   },
+   "measures": {
+    "long": 35.7,
+    "short": 15.1,
+    "volume": 7.4
+   },
+   "center": [
+    192,
+    205,
+    98
+   ]
+  },
+  {
+   "label": 5,
+   "kind": "lesion",
+   "color": "#4dabf7",
+   "name": {
+    "ro": "Adenopatie axilară dreaptă",
+    "en": "Right axillary node"
+   },
+   "location": {
+    "ro": "Axila dreaptă",
+    "en": "Right axilla"
+   },
+   "measures": {
+    "long": 50.7,
+    "short": 47.9,
+    "volume": 39.3
+   },
+   "center": [
+    83,
+    222,
+    55
+   ]
+  },
+  {
+   "label": 6,
+   "kind": "lesion",
+   "color": "#b197fc",
+   "name": {
+    "ro": "Adenopatie axilară stângă",
+    "en": "Left axillary node"
+   },
+   "location": {
+    "ro": "Axila stângă",
+    "en": "Left axilla"
+   },
+   "measures": {
+    "long": 58.0,
+    "short": 31.9,
+    "volume": 68.5
+   },
+   "center": [
+    314,
+    234,
+    51
+   ]
+  },
+  {
+   "label": 7,
+   "kind": "lesion",
+   "color": "#f783ac",
+   "name": {
+    "ro": "Ganglion axilar stâng apical",
+    "en": "Left apical axillary node"
+   },
+   "location": {
+    "ro": "Axila stângă, nivel apical, sub claviculă",
+    "en": "Left axilla, apical level, below the clavicle"
+   },
+   "measures": {
+    "long": 21.1,
+    "short": 17.5,
+    "volume": 2.4
+   },
+   "center": [
+    270,
+    240,
+    25
+   ]
+  },
+  {
+   "label": 11,
+   "kind": "anatomy",
+   "color": "#adb5bd",
+   "name": {
+    "ro": "Trahee",
+    "en": "Trachea"
+   },
+   "center": [
+    190,
+    241,
+    41
+   ]
+  },
+  {
+   "label": 12,
+   "kind": "anatomy",
+   "color": "#ff7ad9",
+   "name": {
+    "ro": "Aortă",
+    "en": "Aorta"
+   },
+   "center": [
+    210,
+    252,
+    71
+   ]
+  },
+  {
+   "label": 13,
+   "kind": "anatomy",
+   "color": "#4895ef",
+   "name": {
+    "ro": "Vena cavă superioară",
+    "en": "Superior vena cava"
+   },
+   "center": [
+    168,
+    245,
+    59
+   ]
+  },
+  {
+   "label": 14,
+   "kind": "anatomy",
+   "color": "#e9c46a",
+   "name": {
+    "ro": "Cord",
+    "en": "Heart"
+   },
+   "center": [
+    218,
+    235,
+    85
+   ]
+  },
+  {
+   "label": 15,
+   "kind": "anatomy",
+   "color": "#80ed99",
+   "name": {
+    "ro": "Tiroidă",
+    "en": "Thyroid"
+   },
+   "center": [
+    185,
+    206,
+    22
+   ]
+  },
+  {
+   "label": 16,
+   "kind": "anatomy",
+   "color": "#c77dff",
+   "name": {
+    "ro": "Splină",
+    "en": "Spleen"
+   },
+   "center": [
+    291,
+    283,
+    110
+   ]
+  },
+  {
+   "label": 17,
+   "kind": "anatomy",
+   "color": "#ffd166",
+   "name": {
+    "ro": "Ficat",
+    "en": "Liver"
+   },
+   "center": [
+    177,
+    244,
+    111
+   ]
+  },
+  {
+   "label": 18,
+   "kind": "anatomy",
+   "color": "#94d2bd",
+   "name": {
+    "ro": "Esofag",
+    "en": "Oesophagus"
+   },
+   "center": [
+    206,
+    265,
+    63
+   ]
+  },
+  {
+   "label": 19,
+   "kind": "anatomy",
+   "color": "#f1faee",
+   "name": {
+    "ro": "Stern",
+    "en": "Sternum"
+   },
+   "center": [
+    197,
+    194,
+    66
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": {
+    "ro": "PET/CT nu arată boală sub diafragm și nici în organe la distanță. Toate grupele ganglionare sunt deasupra diafragmului. Ce stadiu Lugano are pacienta?",
+    "en": "PET/CT shows no disease below the diaphragm and none in distant organs. All nodal groups lie above the diaphragm. What is the Lugano stage?"
+   },
+   "options": [
+    {
+     "ro": "Stadiul I",
+     "en": "Stage I"
+    },
+    {
+     "ro": "Stadiul II",
+     "en": "Stage II"
+    },
+    {
+     "ro": "Stadiul III",
+     "en": "Stage III"
+    },
+    {
+     "ro": "Stadiul IV",
+     "en": "Stage IV"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "ro": "Două sau mai multe regiuni ganglionare de aceeași parte a diafragmului înseamnă stadiul II. Aici sunt implicate mediastinul și ambele axile. Stadiul III cere ganglioni de ambele părți ale diafragmului; stadiul IV, boală extranodală necontiguă.",
+    "en": "Two or more nodal regions on the same side of the diaphragm mean stage II. Here the mediastinum and both axillae are involved. Stage III needs nodes on both sides of the diaphragm; stage IV, non-contiguous extranodal disease."
+   }
+  },
+  {
+   "q": {
+    "ro": "Cel mai mare diametru axial al masei mediastinale este de aproximativ 10,6 cm. Cum o descrii, dacă histologia este limfom Hodgkin?",
+    "en": "The largest axial diameter of the mediastinal mass is about 10.6 cm. How do you describe it if the histology is Hodgkin lymphoma?"
+   },
+   "options": [
+    {
+     "ro": "Nu are importanță, se raportează doar stadiul",
+     "en": "It does not matter, only the stage is reported"
+    },
+    {
+     "ro": "Boală voluminoasă (bulky): o masă de cel puțin 10 cm",
+     "en": "Bulky disease: a single mass of at least 10 cm"
+    },
+    {
+     "ro": "Bulky doar dacă depășește 15 cm",
+     "en": "Bulky only above 15 cm"
+    },
+    {
+     "ro": "Se notează cu sufixul X și devine stadiul III",
+     "en": "It takes the X suffix and becomes stage III"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "ro": "În clasificarea Lugano, la limfomul Hodgkin o masă de 10 cm sau mai mare (ori peste o treime din diametrul toracic) este boală voluminoasă. Sufixul X nu se mai folosește. În schimb, se raportează cel mai mare diametru.",
+    "en": "In the Lugano classification, in Hodgkin lymphoma a mass of 10 cm or more (or over one third of the thoracic diameter) is bulky disease. The X suffix is no longer used. Instead, the largest diameter is reported."
+   }
+  },
+  {
+   "q": {
+    "ro": "Cum este încadrat, după Lugano, stadiul II cu masă voluminoasă?",
+    "en": "According to Lugano, how is stage II with bulky disease classified?"
+   },
+   "options": [
+    {
+     "ro": "Mereu boală limitată",
+     "en": "Always limited disease"
+    },
+    {
+     "ro": "Mereu stadiul IV",
+     "en": "Always stage IV"
+    },
+    {
+     "ro": "Limitată sau avansată, după histologie și factorii de prognostic",
+     "en": "Limited or advanced, depending on histology and prognostic factors"
+    },
+    {
+     "ro": "Nu se încadrează până la biopsia osoasă",
+     "en": "Not classified until a bone marrow biopsy"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "ro": "Lugano precizează că stadiul II bulky poate fi tratat ca boală limitată sau avansată, în funcție de histologie și de factorii de prognostic. De aceea dimensiunea masei trebuie raportată explicit.",
+    "en": "Lugano states that bulky stage II may be treated as limited or advanced disease, depending on histology and prognostic factors. That is why the mass size must be reported explicitly."
+   }
+  },
+  {
+   "q": {
+    "ro": "Conturarea PET din setul de date include și o mare parte din sternul adiacent masei. Dacă se confirmă extensia directă în stern, cum se modifică stadiul?",
+    "en": "The PET outline in the dataset also covers much of the sternum next to the mass. If direct spread into the sternum is confirmed, how does the stage change?"
+   },
+   "options": [
+    {
+     "ro": "Devine stadiul IV",
+     "en": "It becomes stage IV"
+    },
+    {
+     "ro": "Rămâne stadiul II, cu sufixul E (IIE)",
+     "en": "It stays stage II, with the E suffix (IIE)"
+    },
+    {
+     "ro": "Devine stadiul III",
+     "en": "It becomes stage III"
+    },
+    {
+     "ro": "Stadiul nu se mai poate stabili",
+     "en": "The stage can no longer be set"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "ro": "Extensia extranodală prin contiguitate de la o masă ganglionară se notează cu E și nu urcă stadiul la IV. Stadiul IV înseamnă afectare extranodală necontiguă sau difuză. Captarea sternală trebuie confirmată pe PET (efectul de volum parțial poate imita extensia).",
+    "en": "Extranodal spread by contiguity from a nodal mass takes the E suffix and does not raise the stage to IV. Stage IV means non-contiguous or diffuse extranodal disease. The sternal uptake must be confirmed on PET (partial volume can mimic spread)."
+   }
+  },
+  {
+   "q": {
+    "ro": "Pentru evaluarea răspunsului pe CT, câte leziuni țintă (cele mai mari) se măsoară după Lugano?",
+    "en": "For CT response assessment, how many target lesions (the largest) are measured under Lugano?"
+   },
+   "options": [
+    {
+     "ro": "2",
+     "en": "2"
+    },
+    {
+     "ro": "5",
+     "en": "5"
+    },
+    {
+     "ro": "6",
+     "en": "6"
+    },
+    {
+     "ro": "Toate leziunile",
+     "en": "All lesions"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "ro": "Lugano folosește până la 6 ganglioni sau mase dominante, măsurate în două diametre perpendiculare. Se calculează suma produselor diametrelor (SPD). Ganglionii țintă trebuie să aibă diametrul lung peste 1,5 cm.",
+    "en": "Lugano uses up to 6 dominant nodes or masses, measured in two perpendicular diameters. The sum of the products of the diameters (SPD) is calculated. Target nodes must have a long axis over 1.5 cm."
+   }
+  },
+  {
+   "q": {
+    "ro": "La PET/CT de la jumătatea tratamentului, masa reziduală are captare egală cu cea a mediastinului (scor Deauville 2). Ce înseamnă?",
+    "en": "On the interim PET/CT, the residual mass shows uptake equal to the mediastinum (Deauville score 2). What does it mean?"
+   },
+   "options": [
+    {
+     "ro": "Răspuns metabolic complet",
+     "en": "Complete metabolic response"
+    },
+    {
+     "ro": "Boală stabilă",
+     "en": "Stable disease"
+    },
+    {
+     "ro": "Progresie",
+     "en": "Progression"
+    },
+    {
+     "ro": "Nu se poate interpreta cât timp masa e vizibilă pe CT",
+     "en": "Cannot be read while the mass is visible on CT"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "ro": "Scorurile Deauville 1–3 înseamnă, de regulă, răspuns metabolic complet, chiar dacă pe CT persistă o masă reziduală. Masele mediastinale mari lasă des țesut fibrotic rezidual fără boală activă.",
+    "en": "Deauville scores 1–3 usually mean a complete metabolic response, even if a residual mass persists on CT. Large mediastinal masses often leave residual fibrotic tissue without active disease."
+   }
+  }
+ ],
+ "report": {
+  "ro": "TEHNICĂ:\nCT torace cu substanță de contrast, secțiuni de 2,5 mm (componenta CT a examinării PET/CT de stadializare).\nCONSTATĂRI:\nMasă mediastinală anterioară (prevasculară), voluminoasă, de aproximativ 10,6 × 6,0 cm în plan axial (volum aproximativ 220 mL), cu o componentă care se extinde în mediastinul stâng, lateral de crosa aortei (aproximativ 8,2 × 4,3 cm).\nGanglion prevascular de aproximativ 3,0 × 2,6 cm și ganglion cardiofrenic anterior de aproximativ 3,6 × 1,5 cm.\nAdenopatii axilare bilaterale: dreapta aproximativ 5,1 × 4,8 cm, stânga aproximativ 5,8 × 3,2 cm, plus un ganglion axilar stâng apical de aproximativ 2,1 × 1,8 cm.\nConturarea PET din setul de date include și sternul adiacent masei; extensia sternală se confirmă pe PET.\nFără leziuni conturate sub diafragm în setul de date.\nRaportul masei cu trahea, vena cavă superioară și pericardul se descrie pe imaginile complete.\nCONCLUZIE:\nLimfom cu afectare ganglionară supradiafragmatică (mediastin, ambele axile): stadiul Lugano II, cu boală voluminoasă (masă mediastinală de 10,6 cm). Posibilă extensie contiguă în stern (IIE), de confirmat pe PET. Se recomandă măsurarea a până la 6 leziuni țintă pentru evaluarea răspunsului.",
+  "en": "TECHNIQUE:\nContrast-enhanced chest CT, 2.5 mm slices (CT part of the staging PET/CT).\nFINDINGS:\nBulky anterior (prevascular) mediastinal mass, about 10.6 × 6.0 cm axially (volume about 220 mL), with a component extending into the left mediastinum, lateral to the aortic arch (about 8.2 × 4.3 cm).\nPrevascular node of about 3.0 × 2.6 cm and anterior cardiophrenic node of about 3.6 × 1.5 cm.\nBilateral axillary nodes: right about 5.1 × 4.8 cm, left about 5.8 × 3.2 cm, plus a left apical axillary node of about 2.1 × 1.8 cm.\nThe PET outline in the dataset also covers the sternum next to the mass; sternal spread is confirmed on PET.\nNo lesions outlined below the diaphragm in the dataset.\nThe relation of the mass to the trachea, superior vena cava and pericardium is described on the full images.\nIMPRESSION:\nLymphoma with supradiaphragmatic nodal disease (mediastinum, both axillae): Lugano stage II, bulky (10.6 cm mediastinal mass). Possible contiguous spread into the sternum (IIE), to be confirmed on PET. Measure up to 6 target lesions for response assessment."
+ },
+ "about": {
+  "ro": "Leziunile au fost conturate de experți pe PET (avide FDG) în setul de date; aici conturul a fost rafinat automat pe CT (praguri de densitate), iar sternul a fost scos din conturul masei și afișat separat. Organele și vasele provin din TotalSegmentator. Raportul model este scris pentru exercițiu, nu este raportul clinic original.",
+  "en": "Lesions were outlined by experts on PET (FDG-avid) in the dataset; here the outline was refined automatically on CT (density thresholds), and the sternum was removed from the mass outline and shown separately. Organs and vessels come from TotalSegmentator. The model report is written for practice; it is not the original clinical report."
+ },
+ "source": {
+  "collection": "FDG-PET-CT-Lesions",
+  "subject": "PETCT_aa27cb9156",
+  "license": "CC BY 4.0",
+  "segmentation": {
+   "ro": "Conturare manuală a leziunilor avide FDG (setul de date) · organe și vase cu TotalSegmentator",
+   "en": "Manual outlines of FDG-avid lesions (dataset) · organs and vessels with TotalSegmentator"
+  },
+  "processing": {
+   "ro": "Decupat pe torace și axile, reeșantionat la 1 × 1 × 2,5 mm, aer din afara corpului setat la −1024 HU",
+   "en": "Cropped to the chest and axillae, resampled to 1 × 1 × 2.5 mm, air outside the body set to −1024 HU"
+  },
+  "links": [
+   [
+    "TCIA · FDG-PET-CT-Lesions",
+    "https://doi.org/10.7937/gkr0-xv29"
+   ],
+   [
+    "NCI Imaging Data Commons",
+    "https://portal.imaging.datacommons.cancer.gov/"
+   ],
+   [
+    "TotalSegmentator",
+    "https://github.com/wasserth/TotalSegmentator"
+   ]
+  ],
+  "citation": {
+   "ro": "Gatidis S, Kuestner T. A whole-body FDG-PET/CT dataset with manually annotated tumor lesions (FDG-PET-CT-Lesions). The Cancer Imaging Archive, 2022. Cheson BD et al. Recommendations for initial evaluation, staging, and response assessment of Hodgkin and non-Hodgkin lymphoma: the Lugano classification. J Clin Oncol 2014. Wasserthal J et al. TotalSegmentator. Radiology: AI 2023.",
+   "en": "Gatidis S, Kuestner T. A whole-body FDG-PET/CT dataset with manually annotated tumor lesions (FDG-PET-CT-Lesions). The Cancer Imaging Archive, 2022. Cheson BD et al. Recommendations for initial evaluation, staging, and response assessment of Hodgkin and non-Hodgkin lymphoma: the Lugano classification. J Clin Oncol 2014. Wasserthal J et al. TotalSegmentator. Radiology: AI 2023."
+  }
+ }
+}

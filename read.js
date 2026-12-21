@@ -459,6 +459,7 @@
    const actions=el('div',page,'','vxActions')
    button(actions,'school',tr('Test pe regiunea activă','Quiz on current region'),()=>{modal.close();startQuiz()}).className='primary'
    button(actions,'book',tr('Ghiduri','Guides'),()=>$('guides').click())
+   button(actions,'stack',tr('Cazuri cu patologie · plămân, ficat, limfom, rinichi','Pathology cases · lung, liver, lymphoma, kidney'),()=>window.open('native.html?lang='+tr('ro','en'),'_blank','noopener,noreferrer'))
    vxPet.links(actions,'learn')
    window.vxCases?.mount(page)
    heading(tr('Repere și exemple','Landmarks and examples'),tr('Compară două persoane la repere similare. Miniaturile nu sunt înregistrate anatomic și nu reprezintă un standard de normalitate. Variantele și patologia se deschid la sursa externă.','Compare two people at similar landmarks. Thumbnails are not anatomically registered or certified normal. Variants and pathology open at the external source.'))
