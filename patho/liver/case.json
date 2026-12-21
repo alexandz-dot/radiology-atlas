@@ -463,5 +463,82 @@
    "ro": "Simpson AL et al. Preoperative CT and survival data for patients undergoing resection of colorectal liver metastases. Scientific Data 2024 / The Cancer Imaging Archive.",
    "en": "Simpson AL et al. Preoperative CT and survival data for patients undergoing resection of colorectal liver metastases. Scientific Data 2024 / The Cancer Imaging Archive."
   }
- }
+ },
+ "checklist": [
+  {
+   "label": {
+    "ro": "Numărul de leziuni: cinci",
+    "en": "Number of lesions: five"
+   },
+   "any": [
+    "\\b5 (leziun|metasta|noduli|lesion)",
+    "cinci",
+    "\\bfive\\b"
+   ]
+  },
+  {
+   "label": {
+    "ro": "Distribuție în ambii lobi",
+    "en": "Both lobes involved"
+   },
+   "any": [
+    "bilobar",
+    "ambii lobi",
+    "both lobes",
+    "lob(ul)? (drept|stang).*(lob(ul)? )?(stang|drept)"
+   ]
+  },
+  {
+   "label": {
+    "ro": "Segmentul VII",
+    "en": "Segment VII"
+   },
+   "any": [
+    "\\bVII\\b",
+    "segment\\w* 7\\b"
+   ]
+  },
+  {
+   "label": {
+    "ro": "Segmentele II/III",
+    "en": "Segments II/III"
+   },
+   "any": [
+    "\\bII ?/ ?III\\b",
+    "\\bIII\\b",
+    "segment\\w* (2|3)\\b"
+   ]
+  },
+  {
+   "label": {
+    "ro": "Segmentul IV (IVa/IVb)",
+    "en": "Segment IV (IVa/IVb)"
+   },
+   "any": [
+    "\\bIV ?[ab]?\\b",
+    "segment\\w* 4"
+   ]
+  },
+  {
+   "label": {
+    "ro": "Leziuni țintă RECIST (maximum 2 pe organ)",
+    "en": "RECIST target lesions (at most 2 per organ)"
+   },
+   "any": [
+    "tint",
+    "target",
+    "RECIST"
+   ]
+  },
+  {
+   "label": {
+    "ro": "Suma diametrelor țintă (aproximativ 6,7 cm)",
+    "en": "Sum of target diameters (about 6.7 cm)"
+   },
+   "any": [
+    "(?<![\\d,.])6[,.][6-8]\\s*cm",
+    "(?<![\\d,.])6[6-8]\\s*mm"
+   ]
+  }
+ ]
 }

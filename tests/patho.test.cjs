@@ -17,4 +17,8 @@ for(const id of ids)test('case '+id,()=>{
  assert.ok(c.questions.length>=5)
  for(const q of c.questions)assert.ok(both(q.q)&&both(q.explain)&&q.options.every(both)&&q.answer>=0&&q.answer<q.options.length)
  assert.ok(c.source.license&&c.source.links.length)
+ // the model report must cover its own checklist, in both languages
+ const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+ assert.ok(c.checklist.length>=5)
+ for(const l of ['ro','en'])for(const i of c.checklist){assert.ok(both(i.label));assert.ok(i.any.some(r=>new RegExp(r,'iu').test(norm(c.report[l]))),id+' '+l+' '+i.label.en)}
 })

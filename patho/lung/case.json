@@ -418,5 +418,84 @@
    "ro": "Gatidis S, Kuestner T. A whole-body FDG-PET/CT dataset with manually annotated tumor lesions (FDG-PET-CT-Lesions). The Cancer Imaging Archive, 2022. Wasserthal J et al. TotalSegmentator. Radiology: AI 2023.",
    "en": "Gatidis S, Kuestner T. A whole-body FDG-PET/CT dataset with manually annotated tumor lesions (FDG-PET-CT-Lesions). The Cancer Imaging Archive, 2022. Wasserthal J et al. TotalSegmentator. Radiology: AI 2023."
   }
- }
+ },
+ "checklist": [
+  {
+   "label": {
+    "ro": "Localizarea tumorii: lobul superior stâng",
+    "en": "Tumour site: left upper lobe"
+   },
+   "any": [
+    "lob(ul)? superior stang",
+    "\\bLSS\\b",
+    "left upper lobe",
+    "\\bLUL\\b"
+   ]
+  },
+  {
+   "label": {
+    "ro": "Dimensiunea tumorii (aproximativ 6 cm)",
+    "en": "Tumour size (about 6 cm)"
+   },
+   "any": [
+    "(?<![\\d,.])(5[,.]9|6([,.][01])?)\\s*(×|x|cm)",
+    "(?<![\\d,.])(59|60|61)\\s*(×|x|mm)"
+   ]
+  },
+  {
+   "label": {
+    "ro": "Stația 7 (subcarinală)",
+    "en": "Station 7 (subcarinal)"
+   },
+   "any": [
+    "subcarinal",
+    "statia 7",
+    "station 7",
+    "\\b7\\b.*(ganglion|adenopat|node)",
+    "(ganglion|adenopat|node).*\\b7\\b"
+   ]
+  },
+  {
+   "label": {
+    "ro": "Stația 4L (paratraheală stângă inferioară)",
+    "en": "Station 4L (left lower paratracheal)"
+   },
+   "any": [
+    "\\b4 ?L\\b",
+    "paratraheal\\w* stang",
+    "left (lower )?paratracheal"
+   ]
+  },
+  {
+   "label": {
+    "ro": "Stadiul T: T3",
+    "en": "T stage: T3"
+   },
+   "any": [
+    "\\bc?T3\\b"
+   ]
+  },
+  {
+   "label": {
+    "ro": "Stadiul N: N2 (N2b, TNM 9)",
+    "en": "N stage: N2 (N2b, TNM 9)"
+   },
+   "any": [
+    "\\bc?N2b?\\b"
+   ]
+  },
+  {
+   "label": {
+    "ro": "Recomandare: confirmare ganglionară (EBUS) sau PET/CT",
+    "en": "Next step: nodal sampling (EBUS) or PET/CT"
+   },
+   "any": [
+    "EBUS",
+    "PET",
+    "biopsi",
+    "punct",
+    "sampl"
+   ]
+  }
+ ]
 }

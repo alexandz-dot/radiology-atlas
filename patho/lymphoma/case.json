@@ -524,5 +524,83 @@
    "ro": "Gatidis S, Kuestner T. A whole-body FDG-PET/CT dataset with manually annotated tumor lesions (FDG-PET-CT-Lesions). The Cancer Imaging Archive, 2022. Cheson BD et al. Recommendations for initial evaluation, staging, and response assessment of Hodgkin and non-Hodgkin lymphoma: the Lugano classification. J Clin Oncol 2014. Wasserthal J et al. TotalSegmentator. Radiology: AI 2023.",
    "en": "Gatidis S, Kuestner T. A whole-body FDG-PET/CT dataset with manually annotated tumor lesions (FDG-PET-CT-Lesions). The Cancer Imaging Archive, 2022. Cheson BD et al. Recommendations for initial evaluation, staging, and response assessment of Hodgkin and non-Hodgkin lymphoma: the Lugano classification. J Clin Oncol 2014. Wasserthal J et al. TotalSegmentator. Radiology: AI 2023."
   }
- }
+ },
+ "checklist": [
+  {
+   "label": {
+    "ro": "Masa mediastinală anterioară",
+    "en": "Anterior mediastinal mass"
+   },
+   "any": [
+    "mediastin"
+   ]
+  },
+  {
+   "label": {
+    "ro": "Dimensiunea masei (aproximativ 10,6 cm)",
+    "en": "Mass size (about 10.6 cm)"
+   },
+   "any": [
+    "(?<![\\d,.])10[,.][5-7]\\s*(×|x|cm)",
+    "(?<![\\d,.])10[5-7]\\s*(×|x|mm)",
+    "(?<![\\d,.])11\\s*cm"
+   ]
+  },
+  {
+   "label": {
+    "ro": "Boală voluminoasă (bulky)",
+    "en": "Bulky disease"
+   },
+   "any": [
+    "voluminoas",
+    "bulky"
+   ]
+  },
+  {
+   "label": {
+    "ro": "Adenopatii axilare bilaterale",
+    "en": "Bilateral axillary nodes"
+   },
+   "any": [
+    "axil\\w* bilateral",
+    "bilateral\\w* axil",
+    "ambele axil",
+    "both axill",
+    "axil\\w*.*(dreapt|right).*(stang|left)",
+    "axil\\w*.*(stang|left).*(dreapt|right)"
+   ]
+  },
+  {
+   "label": {
+    "ro": "Stadiul Lugano II",
+    "en": "Lugano stage II"
+   },
+   "any": [
+    "stadi\\w* II\\b",
+    "stage II\\b",
+    "\\bII ?(E|bulky|X)?\\b.*lugano",
+    "lugano.*\\bII\\b"
+   ]
+  },
+  {
+   "label": {
+    "ro": "Fără boală sub diafragm",
+    "en": "No disease below the diaphragm"
+   },
+   "any": [
+    "diafragm",
+    "diaphragm",
+    "supradiafragm"
+   ]
+  },
+  {
+   "label": {
+    "ro": "Sternul adiacent (de confirmat pe PET)",
+    "en": "Adjacent sternum (to confirm on PET)"
+   },
+   "any": [
+    "stern"
+   ]
+  }
+ ]
 }

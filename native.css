@@ -53,3 +53,5 @@ body.case #tools,body.case footer{grid-column:1/-1}body.case #planes{grid-column
 .cpReport h4{margin:12px 0 2px;font-size:12.5px;letter-spacing:.5px;color:#cbbcff}.cpReport p{margin:3px 0}
 #casePanel dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:12.5px}#casePanel dt{color:#9d9bb0}#casePanel dd{margin:0}#casePanel a{display:block;margin:4px 0}
 @media(max-width:740px){.caseGrid{grid-template-columns:1fr}body.case main:not([hidden]){display:flex;height:auto}body.case #planes{height:72dvh;flex:none}#casePanel{border-left:0;border-top:1px solid #2f3040;max-height:none}}
+.cpRow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.cpRow button:disabled{opacity:.5;cursor:default}
+.cpCheck{background:#101118;border:1px solid #33324a;border-radius:10px;padding:10px 12px;margin:6px 0 10px}.cpCheck ul{list-style:none;padding:0;margin:8px 0}.cpCheck li{padding:3px 0;line-height:1.4}.cpCheck li.ok{color:#9be3c4}.cpCheck li.miss{color:#c9c6da}.cpCheck small{color:#9a98ad;line-height:1.4;display:block}

@@ -111,8 +111,21 @@ function render(tab){
  }else if(tab==='report'){
   el('p',body,t('Scrie întâi raportul tău, apoi compară-l cu modelul.','Write your own report first, then compare with the model.'),'cpNote')
   const area=el('textarea',body);area.rows=7;area.maxLength=6000;area.value=state.draft||'';area.placeholder=t('Raportul meu…','My report…')
-  area.oninput=()=>state.draft=area.value
-  const show=el('button',body,state.reveal?t('Ascunde modelul','Hide model'):t('Arată raportul model','Show model report'))
+  area.oninput=()=>{state.draft=area.value;check.disabled=area.value.trim().length<20}
+  // 5.1: rule-based feedback, looks for the key findings of the model report; it does not grade wording.
+  const row=el('div',body,null,'cpRow')
+  const check=el('button',row,t('Verifică raportul meu','Check my report'));check.disabled=(state.draft||'').trim().length<20
+  check.onclick=()=>{state.checked=true;render('report')}
+  if(state.checked&&current.checklist){
+   const text=(state.draft||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+   const hits=current.checklist.map(i=>i.any.some(r=>new RegExp(r,'iu').test(text)))
+   const box=el('div',body,null,'cpCheck')
+   el('strong',box,t('Elemente cheie găsite: ','Key findings covered: ')+hits.filter(Boolean).length+' / '+hits.length)
+   const ul=el('ul',box)
+   current.checklist.forEach((i,k)=>{const li=el('li',ul,(hits[k]?'✓ ':'○ ')+L(i.label));li.className=hits[k]?'ok':'miss'})
+   el('small',box,t('Verificarea caută localizări, măsurători și stadii din raportul model. Nu evaluează formularea; compară și cu modelul.','The check looks for sites, measurements and stages from the model report. It does not grade wording; compare with the model too.'))
+  }
+  const show=el('button',row,state.reveal?t('Ascunde modelul','Hide model'):t('Arată raportul model','Show model report'))
   show.className='primary';show.onclick=()=>{state.reveal=!state.reveal;render('report')}
   if(state.reveal){
    const pre=el('div',body,null,'cpReport')
