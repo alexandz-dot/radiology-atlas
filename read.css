@@ -163,3 +163,13 @@
  .vxPage .vxPhoto{width:100%;height:74px}
 }
 @media(max-width:510px){.vxFilter{grid-template-columns:1fr}.vxRefs summary span{display:block;margin:4px 0 0}}
+/* 5.0 · One rail entry per job: Compare lives in Nodes, Quiz and Guides in Learn */
+#modes #pairTool,#modes #quiz,#modes #guides{display:none!important}
+/* 5.0 · Second pass. Pan and CT-vs-layers comparison live in More (and on the C key),
+   one display button cycles CT, outline and fill as on phones, the header's
+   expand button replaces Panel, and saved views open from More or the slice bookmark. */
+#instruments #pan,#headbar #compare,#modes #bookmarks,#modes #sidebarToggle{display:none!important}
+#options #plain,#options #outline,#options #fill{display:none!important}
+#options #view{display:flex!important}
+body.working .vxRail .vxFlag{display:none}
+@media(hover:hover){#views3{opacity:0;transition:opacity .2s}#model:hover #views3,#views3:focus-within{opacity:1}}

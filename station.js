@@ -698,7 +698,7 @@ function moreSheet(){
  choice('book',tr('Ghiduri și module','Guides & modules'),'',()=>$('guides').click())
  choice('cross',tr('Linii de referință','Reference lines'),tr('Arată poziția celorlalte planuri','Show where the other planes cut'),()=>{modal.close();lines=!lines;sync()},lines)
  choice('compare',tr('Compară CT cu straturile','Compare CT with layers'),'C',()=>{modal.close();$('compare').click()},!!split)
- if(small.matches)choice('pan',tr('Mută imaginea','Pan image'),'',()=>{modal.close();stop();action=action==='pan'?'browse':'pan';sync()},action==='pan')
+ choice('pan',tr('Mută imaginea','Pan image'),'',()=>{modal.close();stop();action=action==='pan'?'browse':'pan';sync()},action==='pan')
  if(!small.matches)choice('layout',tr('Aspect','Layout'),tr('CT, model 3D și planuri','CT, 3D model and planes'),()=>{modal.close();$('layout').click()})
  choice('cube',tr('Model 3D mare','Large 3D model'),'',()=>{modal.close();big3()})
  choice('bookmark',tr('Salvează vizualizarea','Save view'),'B',()=>{modal.close();togglePin()})

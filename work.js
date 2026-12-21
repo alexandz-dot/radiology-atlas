@@ -62,9 +62,6 @@
     head(line,read.modeName(p));el('small',line,read.position(p))
     const meter=el('progress',pane);meter.max=p.steps.length;meter.value=state.done.size
     info(pane,s.prompt)
-    const tools=row(pane)
-    ctl(tools,'Criterii|Criteria',()=>{toolKey='';show('ref')},'book')
-    ctl(tools,'Redactare|Write',()=>show('write'),'file')
     for(const [i,id] of p.steps.entries()){
      const item=el('div',pane,'','wxStep')
      const c=el('input',item);c.type='checkbox';c.checked=state.done.has(i);c.setAttribute('aria-label',t(read.steps[id].title))
@@ -301,8 +298,9 @@
  function floats(){
   dock.replaceChildren()
   const control=(icon,name,fn,active)=>mark(button(dock,icon,t(name),fn,true),active)
-  control('side','Spațiu de lucru · W|Workspace · W',toggle,open&&!focus&&!body.matches('.immersive,.inspectorOff'))
-  for(const [kind,k,title] of [['ruler','ruler','Distanță|Distance'],['roi','roi','ROI|ROI']]){
+  // 5.0: outside radiologist mode the reading bar already has Workspace and the dock has Measure.
+  if(!focus&&!read.current())control('side','Spațiu de lucru · W|Workspace · W',toggle,open&&!body.matches('.immersive,.inspectorOff'))
+  if(focus)for(const [kind,k,title] of [['ruler','ruler','Distanță|Distance'],['roi','roi','ROI|ROI']]){
    control(k,title,()=>{stop();measure=null;split=0;action=action===kind?'browse':kind;sync()},action===kind)
   }
   control(focus?'collapse':'expand',focus?'Înapoi · F|Return · F':'Mod radiolog · F|Radiologist mode · F',clean,focus)
@@ -311,7 +309,7 @@
   if(!vol)return
   const study=studyIndex()
   if(study!==lastStudy){siteFilter='';toolKey='';currentGroup='';lastStudy=study;if(open)render()}
-  const next=[study,lang,action,open,focus,body.matches('.immersive,.inspectorOff')].join()
+  const next=[study,lang,action,open,focus,body.matches('.immersive,.inspectorOff'),!!read.current()].join()
   if(next!==last){last=next;floats()}
   const sig=[axis,active(),picked,solo,lang,nodal?.code,quick,!!views[axis]?.sizes?.[picked]].join()
   if(pane.dataset.sig!==sig){
