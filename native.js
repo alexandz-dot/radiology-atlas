@@ -10,14 +10,140 @@ const sources=[
  ['CT_Philips','6b6ebf958bfe2972f27c3f8dc06bd3763eb7646186bd2e5251f37f9aa7a16971','0.961 × 0.964 × 0.963 mm','Philips Medical · NiiVue']
 ]
 const root='https://raw.githubusercontent.com/neurolabusc/niivue-images/87579783591ae33603452ba48f1e20cc80a860f6/'
-one('h1').textContent=t('CT de înaltă rezoluție','High-resolution CT')
-one('#launch>p').textContent=t('Exemple externe NIfTI · 16 biți. Deschide un volum pentru a explora trei planuri sincronizate. Studiile sunt separate de atlas, fără segmentări transferate.','External 16-bit NIfTI examples. Explore a volume in three linked planes. Separate from the atlas, with no transferred segmentations.')
-one('.upload span').textContent=t('Confirm că fișierul local este un CT educațional dezidentificat, fără date de pacient.','I confirm this local file is a de-identified teaching CT with no patient identifiers.')
-one('.upload p').textContent=t('Doar local. NIfTI-1 .nii / .nii.gz, 3D, 16 biți, axe ortogonale aliniate, unități mm.','Local only. NIfTI-1 .nii / .nii.gz, 3D, 16 bit, axis-aligned orthogonal data in mm.')
+one('h1').textContent=t('CT propriu, local','Your own CT, locally')
+one('#launch>p').textContent=t('Deschide o serie CT DICOM sau un fișier NIfTI în trei planuri sincronizate, cu ferestre, MIP și măsurare. Imaginile rămân pe dispozitiv. Fără segmentări automate și fără utilizare clinică.','Open a DICOM CT series or a NIfTI file in three linked planes, with windows, MIP and measurement. Images stay on this device. No automatic segmentation, not for clinical use.')
+$('exTitle').textContent=t('Sau încearcă un exemplu de înaltă rezoluție','Or try a high-resolution example')
+one('.upload span').textContent=t('Am dreptul să folosesc aceste imagini în scop educațional și înțeleg că textul ars în imagine și reconstrucțiile feței nu pot fi anonimizate automat.','I may use these images for teaching, and I understand that text burned into pixels and facial reconstructions cannot be anonymized automatically.')
+$('folderLabel').textContent=t('Alege dosarul DICOM','Choose DICOM folder')
+$('fileLabel').textContent=t('Alege fișiere (DICOM sau NIfTI)','Choose files (DICOM or NIfTI)')
+$('drop').textContent=t('sau trage aici dosarul sau fișierele','or drop the folder or files here')
+one('.upload .fine').textContent=t('Totul rulează în browser: nimic nu se încarcă pe server. Din DICOM se citesc doar geometria și pixelii; numele, ID-urile, datele și instituția nu sunt citite, afișate sau salvate. Acceptă CT necomprimat, o imagine per fișier, sau NIfTI-1 de 16 biți.','Everything runs in the browser: nothing is uploaded. Only geometry and pixels are read from DICOM; names, IDs, dates and institution are never read, shown or saved. Accepts uncompressed single-frame CT, or 16-bit NIfTI-1.')
 one('summary').textContent=t('Surse și limitări','Sources and limitations')
 one('details p').textContent=t('Exemple preluate la cerere de pe GitHub. Pasul este cel al grilei NIfTI și nu stabilește grosimea de achiziție. Se preferă sform, apoi qform. Verifică orientarea și calibrarea în sursă. Fără utilizare clinică.','Examples fetched on demand from GitHub. NIfTI grid spacing does not establish acquisition thickness. Uses sform, then qform. Verify orientation and calibration at source. Not for clinical use.')
-$('confirm').onchange=()=>{$('file').disabled=!$('confirm').checked}
-$('file').onchange=()=>{const f=$('file').files[0];if(f&&$('confirm').checked)load(f)}
+const upload=one('.upload')
+function allow(){
+ const ok=$('confirm').checked
+ $('file').disabled=$('folder').disabled=!ok;one('.pick').classList.toggle('off',!ok)
+}
+$('confirm').onchange=allow;allow()
+for(const id of ['file','folder'])$(id).onchange=()=>{const list=[...$(id).files];$(id).value='';if(list.length&&$('confirm').checked)open(list)}
+upload.ondragover=e=>{e.preventDefault();upload.classList.add('over')}
+upload.ondragleave=()=>upload.classList.remove('over')
+upload.ondrop=async e=>{
+ e.preventDefault();upload.classList.remove('over')
+ if(!$('confirm').checked){say(t('Bifează mai întâi confirmarea.','Tick the confirmation first.'),true);return}
+ const entries=[...e.dataTransfer.items].map(i=>i.webkitGetAsEntry?.()).filter(Boolean)
+ open(entries.length?await walk(entries):[...e.dataTransfer.files])
+}
+// Folders dropped on the page are read recursively, at most 5000 files.
+async function walk(entries){
+ const files=[]
+ async function visit(entry){
+  if(files.length>=5000)return
+  if(entry.isFile)files.push(await new Promise((ok,no)=>entry.file(ok,no)))
+  else if(entry.isDirectory){
+   const reader=entry.createReader()
+   while(true){
+    const batch=await new Promise((ok,no)=>reader.readEntries(ok,no))
+    if(!batch.length)break
+    for(const x of batch)await visit(x)
+   }
+  }
+ }
+ for(const e of entries)await visit(e)
+ return files
+}
+function say(text,error=false){status.textContent=text;status.classList.toggle('error',error)}
+const reasons={
+ notdicom:['Nu este DICOM','Not DICOM'],
+ compressed:['DICOM comprimat (JPEG, JPEG 2000 sau RLE). Exportă necomprimat din PACS sau convertește cu dcm2niix în NIfTI.','Compressed DICOM (JPEG, JPEG 2000 or RLE). Export uncompressed from PACS or convert to NIfTI with dcm2niix.'],
+ syntax:['Codare DICOM nesuportată (big endian sau deflate).','Unsupported DICOM encoding (big endian or deflate).'],
+ modality:['Nu este CT. Sunt acceptate doar serii CT.','Not CT. Only CT series are accepted.'],
+ secondary:['Captură secundară (screenshot). Respinsă: poate conține text ars în imagine.','Secondary capture (screenshot). Rejected: it may hold burned-in text.'],
+ multiframe:['DICOM multi-frame (Enhanced CT). Convertește cu dcm2niix în NIfTI.','Multi-frame DICOM (Enhanced CT). Convert to NIfTI with dcm2niix.'],
+ photometric:['Imagine color sau MONOCHROME1, nesuportată.','Colour or MONOCHROME1 image, not supported.'],
+ bits:['Doar imagini de 16 biți.','16-bit images only.'],
+ size:['Dimensiune de imagine neobișnuită.','Unusual image size.'],
+ truncated:['Fișier incomplet.','Truncated file.'],
+ nopixels:['Fișier fără imagine.','File without image data.'],
+ structure:['Structură DICOM invalidă.','Invalid DICOM structure.'],
+ geometry:['Lipsesc poziția, orientarea sau spațierea pixelilor.','Missing position, orientation or pixel spacing.'],
+ oblique:['Orientare oblică. Convertește cu dcm2niix.','Oblique orientation. Convert with dcm2niix.'],
+ tilt:['Înclinare de gantry. Convertește cu dcm2niix, care o corectează.','Gantry tilt. Convert with dcm2niix, which corrects it.'],
+ gaps:['Secțiuni lipsă sau spațiere neuniformă. Alege dosarul complet al seriei.','Missing slices or uneven spacing. Choose the complete series folder.'],
+ duplicates:['Poziții duplicate: probabil mai multe faze în aceeași serie.','Duplicate positions: probably several phases in one series.'],
+ few:['Prea puține secțiuni (minimum 3).','Too few slices (at least 3).']
+}
+const why=code=>(reasons[code]||[code,code])[en?1:0]
+let source=null
+async function open(files){
+ if(busy)return
+ $('series').replaceChildren()
+ const nii=files.length===1&&/\.nii(\.gz)?$/i.test(files[0].name)
+ if(nii)return load(files[0])
+ busy=true;say(t('Citesc fișierele…','Reading files…'))
+ try{
+  let total=0
+  const groups=new Map(),skipped={}
+  for(const [i,f] of files.entries()){
+   if(/\.nii(\.gz)?$/i.test(f.name)){skipped.nifti=(skipped.nifti||0)+1;continue}
+   if(f.size<132||f.size>64*1024*1024){skipped.notdicom=(skipped.notdicom||0)+1;continue}
+   total+=f.size
+   if(total>max)throw Error(t('Seria depășește memoria disponibilă în browser.','The series exceeds the memory available to the browser.'))
+   const buffer=await f.arrayBuffer()
+   let code=''
+   try{
+    const header=vxDicom.parse(buffer)
+    code=vxDicom.check(header)
+    if(!code){
+     const k=vxDicom.groupKey(header)
+     if(!groups.has(k))groups.set(k,[])
+     groups.get(k).push({header,buffer})
+    }
+   }catch(e){code=e.code||'structure'}
+   if(code)skipped[code]=(skipped[code]||0)+1
+   if(i%40===0)say(t('Citesc fișierele… ','Reading files… ')+(i+1)+' / '+files.length)
+  }
+  const list=[...groups.values()].sort((a,b)=>b.length-a.length)
+  if(!list.length){
+   const main=Object.entries(skipped).sort((a,b)=>b[1]-a[1]).find(([k])=>k!=='notdicom')
+   throw Error(main?why(main[0]):t('Nu am găsit imagini DICOM CT.','No CT DICOM images found.'))
+  }
+  const note=Object.entries(skipped).filter(([k])=>k!=='notdicom'&&k!=='nifti').map(([k,n])=>n+' × '+why(k)).join(' · ')
+  if(list.length===1)return build(list[0],note)
+  say(t('Am găsit ','Found ')+list.length+t(' serii CT. Alege una.',' CT series. Choose one.'))
+  list.forEach((g,i)=>{
+   const h=g[0].header,b=document.createElement('button')
+   const name=document.createElement('strong');name.textContent=t('Seria ','Series ')+(i+1)+' · '+g.length+t(' imagini',' images')
+   const info=document.createElement('small');info.textContent=h.cols+' × '+h.rows+' · '+h.spacing.map(x=>+x.toFixed(3)).join(' × ')+' mm'
+   b.append(name,info);b.onclick=()=>{$('series').replaceChildren();build(g,note)}
+   $('series').append(b)
+  })
+ }catch(e){say(t('Nu s-a deschis · ','Could not open · ')+e.message,true)}
+ finally{busy=false}
+}
+function build(group,note){
+ try{
+  vol=vxDicom.build(group);source=vol
+  say(t('CT local','Local CT')+' · '+vol.shape.join(' × ')+' · '+vol.spacing.map(x=>+x.toFixed(3)).join(' × ')+' mm'+(vol.clipped?t(' · valori tăiate: ',' · clipped values: ')+vol.clipped:''))
+  show(t('Doar educațional · datele de identificare din DICOM nu au fost citite · clic pentru sincronizare · rotiță pentru secțiuni.','Teaching only · DICOM identifiers were not read · click to link planes · scroll to browse.')+(note?' · '+t('Ignorate: ','Skipped: ')+note:''))
+  $('export').hidden=false
+ }catch(e){vol=null;say(t('Nu s-a deschis · ','Could not open · ')+why(e.code||e.message),true)}
+}
+function show(text){
+ start.hidden=true;main.hidden=false;$('reset').hidden=false
+ one('footer').textContent=text
+ $('width').value=400;$('level').value=50;$('preset').value=0;$('slab').value=0;$('ruler').disabled=false
+ order=[0,1,2];center();layout()
+}
+$('export').textContent=t('Exportă NIfTI anonimizat','Export anonymized NIfTI')
+$('export').title=t('Doar voxeli și geometrie, fără antet DICOM','Voxels and geometry only, no DICOM header')
+$('export').onclick=async()=>{
+ if(!source)return
+ const blob=new Blob([await new Response(vxDicom.nifti(source).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()])
+ const a=document.createElement('a');a.download='voxira-ct-'+new Date().toISOString().slice(0,10)+'.nii.gz'
+ a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
 $('ruler').textContent=t('Distanță','Distance');$('reset').textContent=t('Închide','Close');$('center').textContent=t('Centru','Center')
 $('width').value=400;$('level').value=50
 const presets=[[400,50],[1500,-500],[1800,400],[95,40]]
@@ -91,7 +217,7 @@ $('ruler').onclick=distance;$('center').onclick=center
 $('reset').onclick=()=>{
  if(ruler)distance()
  vol=null;measure=null;pos=[];planes.replaceChildren();main.hidden=true;start.hidden=false;status.textContent=''
- $('file').value='';$('confirm').checked=false;$('file').disabled=true;$('reset').hidden=true
+ $('file').value='';$('confirm').checked=false;allow();$('reset').hidden=true;$('export').hidden=true;source=null;$('series').replaceChildren()
 }
 async function load(file,sample){
  if(busy)return
@@ -109,12 +235,10 @@ async function load(file,sample){
   }
   vol=parse(await unpack(file))
   status.textContent=(sample?sample[0]:'NIfTI')+' · '+vol.shape.join(' × ')+' · '+vol.spacing.map(x=>+x.toFixed(4)).join(' × ')+' mm'
-  start.hidden=true;main.hidden=false;$('reset').hidden=false
-  one('footer').textContent=t('Doar educațional · clic pentru sincronizare · rotiță pentru secțiuni · verifică orientarea și calibrarea.','Teaching only · click to link planes · scroll to browse · verify orientation and calibration.')+(sample?' · '+sample[3]:'')
-  $('width').value=400;$('level').value=50;$('preset').value=0;$('slab').value=0;$('ruler').disabled=false
-  order=[0,1,2];center();layout()
+  source=null;$('export').hidden=true
+  show(t('Doar educațional · clic pentru sincronizare · rotiță pentru secțiuni · verifică orientarea și calibrarea.','Teaching only · click to link planes · scroll to browse · verify orientation and calibration.')+(sample?' · '+sample[3]:''))
  }catch(e){status.textContent=t('Nu s-a deschis · ','Could not open · ')+e.message;vol=null}
- finally{busy=false;buttons.forEach(b=>b.disabled=false);$('file').value='';$('file').disabled=!$('confirm').checked}
+ finally{busy=false;buttons.forEach(b=>b.disabled=false);$('file').value='';allow()}
 }
 for(const src of sources){
  const b=document.createElement('button');$('examples').append(b)
