@@ -98,6 +98,14 @@ class Volume{
     if(!this.controller.signal.aborted)update(i)
    }
   }
+  // 5.1: the block under the current slice downloads alone, so the first image does not share bandwidth.
+  if(pending.length&&!this.controller.signal.aborted){
+   const center=Math.floor(target()/this.step)
+   pending.sort((a,b)=>Math.abs(a-center)-Math.abs(b-center))
+   const i=pending.shift()
+   try{await this.block(i)}catch(e){if(!this.controller.signal.aborted)pending.push(i)}
+   if(!this.controller.signal.aborted&&this.blocks[i])update(i)
+  }
   await Promise.all([worker(),worker(),worker()])
   this.busy=false;if(!this.controller.signal.aborted)update(-1)
  }
