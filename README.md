@@ -1,6 +1,10 @@
-# Voxira 4.1 Preview · CT și anatomie 3D
+# Voxira 4.2 Preview · CT și anatomie 3D
 
 [Deschide aplicația](https://alexandz-dot.github.io/radiology-atlas/) · [English](https://alexandz-dot.github.io/radiology-atlas/?lang=en) · [Ghid de raport](https://alexandz-dot.github.io/radiology-atlas/guide.html#report)
+
+[PET/CT și comparații](https://alexandz-dot.github.io/radiology-atlas/?pet=1) · [Criterii](https://alexandz-dot.github.io/radiology-atlas/?pet=criteria) · [Raport fictiv](https://alexandz-dot.github.io/radiology-atlas/?pet=report) · [CT normal și patologic](https://alexandz-dot.github.io/radiology-atlas/?compare=brain)
+
+Exemple statice din Wikimedia Commons, încărcate la cerere. Sursele și licențele sunt afișate pentru fiecare imagine. Comparațiile sunt între cazuri diferite. Exercițiile sunt separate de rapoartele CT. Nu se importă PET DICOM și nu se calculează SUV din imagini.
 
 Instrument de studiu pe cazuri de referință. Fără validare clinică. Nu se folosește pentru diagnostic, stadializare, planificare, măsurători clinice sau decizii terapeutice. Nu introduceți date identificabile. Imaginile de referință pot include patologie.
 

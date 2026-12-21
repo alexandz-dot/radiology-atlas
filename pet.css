@@ -1,0 +1,63 @@
+#modal:has(.pet42){width:min(1060px,96vw);max-height:94dvh;padding:clamp(12px,2vw,24px);background:#15151e}
+#modal:has(.pet42) .sheetTitle{margin:0 0 12px}
+.vxActions button.petLink{background:#1b3d3c;color:#8fe8d3;border-color:#27635d}
+.pet42{color:#eceaf4;font-size:14px;line-height:1.5;overflow-wrap:anywhere;--mint:#8be2ce;--line:#393847}
+.pet42 [hidden]{display:none}
+.pet42 *{min-width:0}
+.pet42 h2{color:#f3f2f8;font-size:clamp(18px,2vw,23px);line-height:1.28;letter-spacing:-.4px;margin:12px 0 6px}
+.pet42 p{font-size:14px;line-height:1.5;color:#c0bdcf;margin:6px 0 14px}
+.pet42 small,.pet42 a{font-size:12px;line-height:1.45;color:#aca9c1}
+.pet42 a{color:#cdb4fa;text-decoration:underline;text-underline-offset:3px}
+.ptNav,.ptRow,.ptBar,.ptCredit,.ptTick{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ptNav{border-block:1px solid var(--line);padding:10px 0;margin-bottom:16px}
+.ptNav button:first-child{margin-right:auto}
+.pet42 button{background:#292836;color:#d4d1e4;border:1px solid var(--line);padding:7px 12px;font-size:13px;border-radius:10px;min-height:36px;justify-content:center;white-space:normal;height:auto}
+.pet42 button.active,.pet42 button.primary,.pet42 button:hover{background:#ceb7ff;color:#241637;border-color:transparent}
+.pet42 .ptRow button.active{background:#22433f;color:#a6f6e5;border-color:#438179}
+.pet42 button:disabled{opacity:.55}
+.pet42 :focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.ptRow{margin:8px 0 14px}
+.ptRow strong{margin-left:auto;color:var(--mint)}
+.ptLoad{background:radial-gradient(ellipse at center,#282437,#191924);text-align:center;padding:35px 10px 26px;border:1px dashed #514566;border-radius:15px;margin-bottom:12px}
+.ptLoad small,.ptFoot{display:block;margin-top:12px}
+.ptGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ptCard,.ptBox,.ptSection,.ptReveal{background:#20202b;border-radius:14px;border:1px solid var(--line)}
+.ptBar,.ptCredit{padding:9px 13px;justify-content:space-between}
+.ptBar{min-height:54px;color:var(--mint)}
+.ptCard:nth-child(2) .ptBar{color:#ddc3ff}
+.ptFrame{display:grid;place-items:center;background:#050508;min-height:145px}
+.ptFrame img{display:block;width:100%;height:clamp(220px,36vh,430px);object-fit:contain;cursor:zoom-in}
+.ptZoom{grid-column:1/-1}
+.ptZoom img{height:65dvh;cursor:zoom-out}
+.ptBox,.ptReveal{padding:16px}
+.pet42 .ptBox>small,.ptReveal small{color:var(--mint);font-weight:600;letter-spacing:.65px}
+.ptReveal{margin:12px 0}
+.ptReveal summary{cursor:pointer;color:#dbc3ff;font-weight:600}
+.ptReveal[open] summary{margin-bottom:14px}
+.pet42 .ptPhrase{border-left:2px solid var(--mint);padding:4px 12px;color:#f5f4ff;margin-bottom:4px}
+.ptBox input:not([type=checkbox]){width:100%;background:#15151c;border:1px solid #525267;border-radius:8px;padding:10px 12px;font-size:16px;color:#fff;display:block;margin-top:4px}
+.ptTick{align-items:flex-start;flex-wrap:nowrap;gap:12px;cursor:pointer;margin:14px 0}
+.ptTick input[type=checkbox]{accent-color:var(--mint);width:18px;height:18px;flex:none;margin:2px 0}
+.ptSection{padding:12px 15px;margin:6px 0;color:#cfccdf}
+.ptSection strong{display:block;color:white;margin-bottom:2px}
+.ptSection:has(:checked){border-color:#47776e}
+.ptResult{padding:14px;color:#abf4e3;background:#1a3535;border-radius:10px;margin-bottom:12px}
+.ptBox .ptRow button{min-width:42px}
+.ptBox>a{display:inline-block;margin-top:12px}
+@media(max-width:720px){
+ .ptGrid{grid-template-columns:1fr;gap:8px}
+ .ptNav{display:grid;grid-template-columns:1fr 1fr}
+ .ptNav button:first-child{margin:0}
+ .pet42 button{min-height:40px;padding:6px 8px;font-size:12px}
+ .ptFrame img{height:30dvh}
+ .ptZoom img{height:56dvh}
+ .ptRow{gap:6px}
+ .ptRow button{flex:1 1 28%}
+ .ptBar,.ptCredit{padding:6px 10px}
+ .ptBox,.ptReveal{padding:12px}
+ .ptBox .ptGrid{grid-template-columns:1fr 1fr}
+}
+.ptNeuro{grid-template-columns:1fr;margin-top:12px}
+.ptNeuro .ptFrame img{height:auto;max-height:32dvh}
+.ptNeuro .ptZoom .ptFrame{overflow-x:auto;display:block}
+.ptNeuro .ptZoom img{max-height:none;min-width:735px}

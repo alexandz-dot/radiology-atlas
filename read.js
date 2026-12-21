@@ -319,7 +319,7 @@
   sheet('Voxira')
   const root=el('div',modal,'','vxHub')
   const bar=modal.querySelector('.sheetTitle')
-  el('small',bar,view==='read'?'4.1 Preview':'4.1 · '+caseId(),'vxVersion')
+  el('small',bar,view==='read'?'4.2 Preview':'4.2 · '+caseId(),'vxVersion')
   const language=button(bar,'globe',lang?'RO':'EN',()=>{$('language').click();hub(view)})
   bar.querySelector('button').before(bar.querySelector('.vxVersion'),language)
   const tabs=el('div',root,'','vxTabs')
@@ -358,6 +358,7 @@
    }
    const actions=el('div',page,'','vxActions')
    button(actions,'side',tr('Spațiu de lucru','Workspace'),()=>go(()=>vxWork.show('path'))).className='primary'
+   vxPet.links(actions,'read')
    button(actions,'stack',tr('CT de înaltă rezoluție','High-resolution CT'),()=>window.open('native.html?lang='+tr('ro','en'),'_blank','noopener,noreferrer'))
    button(actions,'atlas',tr('Explorare liberă','Free exploration'),()=>go(leave))
    if(p)button(actions,'check',tr('Progres','Progress')+' · '+position(p),()=>outline(p))
@@ -400,6 +401,7 @@
    heading('Reference',tr('Fișe de orientare și surse originale. Verifică ediția și criteriile complete înainte de utilizare. Fără încadrare automată.','Orientation cards and primary sources. Check editions and full criteria before use. No automatic classification.'))
    const actions=el('div',page,'','vxActions')
    oncologyLink(actions)
+   button(actions,'book','PET/CT · Deauville & PERCIST',()=>vxPet.open('criteria','reference'))
    button(actions,'ruler',tr('Distanță și ROI','Length and ROI'),measureSheet)
    button(actions,'duet',tr('Stații ganglionare','Nodal stations'),()=>$('pairTool').click())
    if(p)button(actions,'read',modeName(p),()=>outline(p))
@@ -464,6 +466,7 @@
    }
    search.oninput=filter;scope.onchange=filter
   }else{
+   vxPet.links(el('div',page,'','vxActions'),'learn')
    window.vxCases?.mount(page)
    heading(tr('Repere și exemple','Landmarks and examples'),tr('Compară două persoane la repere similare. Miniaturile nu sunt înregistrate anatomic și nu reprezintă un standard de normalitate. Variantele și patologia se deschid la sursa externă.','Compare two people at similar landmarks. Thumbnails are not anatomically registered or certified normal. Variants and pathology open at the external source.'))
    const actions=el('div',page,'','vxActions')
@@ -526,6 +529,9 @@
      voxiraOncology.open(param.get('oncology')==='demo');return
     }
     if(modal.open||['pair','nod','report','at','module','region','case'].some(k=>param.has(k)))return
+    if(param.has('pet')||param.has('compare')){
+     vxPet.open(param.get('compare')||param.get('pet'));return
+    }
     if(param.has('desk')){
      const plan=plans.find(x=>x.key===param.get('read'))
      if(plan)begin(plan)

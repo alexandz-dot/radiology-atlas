@@ -1,5 +1,5 @@
 'use strict'
-// Voxira 4.1 Preview. Per-tab drafts share the existing study notes and their CT coordinates.
+// Voxira 4.2 Preview. Per-tab drafts share the existing study notes and their CT coordinates.
 // No information is posted, placed in URLs or saved to browser storage.
 ;(()=>{
  const drafts=studies.map(()=>({fields:{},checked:new Set(),page:null}))
@@ -63,7 +63,7 @@
  const designation=()=>tr('Schiță educațională · fără validare clinică','Educational draft · not clinically validated')
  function output(only){
   const selected=only===undefined?populated():[only]
-  return ['Voxira 4.1 Preview · '+caseId()+' · '+designation(),...selected.map(i=>pages()[i].toUpperCase()+'\n'+paragraph(i))].join('\n\n')
+  return ['Voxira 4.2 Preview · '+caseId()+' · '+designation(),...selected.map(i=>pages()[i].toUpperCase()+'\n'+paragraph(i))].join('\n\n')
  }
  function download(text){
   const a=document.createElement('a')
