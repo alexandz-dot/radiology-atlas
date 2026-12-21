@@ -47,8 +47,8 @@ test('Reads geometry and steps over identifiers and sequences',()=>{
  assert.ok(!JSON.stringify(h).includes('SECRET'))
  assert.equal(groupKey(h),groupKey(parse(slice({z:-3}))))
 })
-test('Rejects compressed pixel data',()=>{
- assert.throws(()=>parse(slice({z:0,ts:'1.2.840.10008.1.2.4.70'})),e=>e.code==='compressed')
+test('Rejects lossy JPEG pixel data',()=>{
+ assert.throws(()=>parse(slice({z:0,ts:'1.2.840.10008.1.2.4.50'})),e=>e.code==='compressed')
 })
 test('Display order: left, posterior, inferior, with HU applied',()=>{
  const v=build(series({}))
@@ -72,4 +72,41 @@ test('NIfTI export has an axis-aligned sform and no header text',async()=>{
  assert.equal(buf.length,352+16*16*4*2)
  assert.deepEqual([0,1,2].map(r=>buf.readFloatLE(280+r*16+r*4)),[-1,-2,3])
  assert.ok(!buf.toString('latin1').includes('SECRET'))
+})
+
+// Small JPEG lossless encoder (fixed 5-bit codes for the 17 categories) to exercise the decoder.
+function encode(img,rows,cols,{predictor=1,pt=0,restart=0,precision=16}={}){
+ const out=[0xff,0xd8]
+ const seg=(m,body)=>out.push(0xff,m,(body.length+2)>>8,(body.length+2)&255,...body)
+ seg(0xc4,[0x00,0,0,0,0,17,0,0,0,0,0,0,0,0,0,0,0,...Array.from({length:17},(_,i)=>i)])
+ seg(0xc3,[precision,rows>>8,rows&255,cols>>8,cols&255,1,1,0x11,0])
+ if(restart)seg(0xdd,[restart>>8,restart&255])
+ seg(0xda,[1,1,0x00,predictor,0,pt])
+ let acc=0,n=0,rst=0
+ const put=(v,k)=>{for(let b=k-1;b>=0;b--){acc=acc<<1|(v>>b&1);if(++n===8){out.push(acc);if(acc===0xff)out.push(0);acc=0;n=0}}}
+ const flush=()=>{if(n)put((1<<(8-n))-1,8-n)}
+ const s=img.map(v=>v>>pt),init=1<<(precision-pt-1)
+ let left=restart||Infinity,fresh=true,firstRow=-1
+ for(let y=0,i=0;y<rows;y++)for(let x=0;x<cols;x++,i++){
+  if(left===0){flush();out.push(0xff,0xd0+(rst++&7));left=restart;fresh=true}
+  left--
+  let p
+  if(fresh){p=init;fresh=false;firstRow=y}
+  else if(y===firstRow)p=s[i-1]
+  else if(x===0)p=s[i-cols]
+  else{const a=s[i-1],b=s[i-cols],c=s[i-cols-1];p=[0,a,b,c,a+b-c,a+(b-c>>1),b+(a-c>>1),a+b>>1][predictor]}
+  let d=(s[i]-p)&0xffff;if(d>=32768)d-=65536
+  if(d===-32768){put(16,5);continue}
+  const cat=d===0?0:32-Math.clz32(Math.abs(d))
+  put(cat,5);if(cat)put(d>0?d:d+(1<<cat)-1,cat)
+ }
+ flush();out.push(0xff,0xd9)
+ return Uint8Array.from(out)
+}
+test('JPEG lossless: all predictors, point transform and restart intervals',()=>{
+ const rows=9,cols=11,img=Array.from({length:rows*cols},(_,i)=>(i*2654435761>>>7)&0xfffe)
+ for(let predictor=1;predictor<=7;predictor++)for(const restart of [0,5,cols])for(const pt of [0,1]){
+  const got=ctx.vxDicom.jpegLossless(encode(img,rows,cols,{predictor,pt,restart}),rows,cols)
+  assert.deepEqual(Array.from(got),img.map(v=>v>>pt<<pt),'predictor '+predictor+' restart '+restart+' pt '+pt)
+ }
 })

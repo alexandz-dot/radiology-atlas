@@ -17,7 +17,7 @@ one('.upload span').textContent=t('Am dreptul să folosesc aceste imagini în sc
 $('folderLabel').textContent=t('Alege dosarul DICOM','Choose DICOM folder')
 $('fileLabel').textContent=t('Alege fișiere (DICOM sau NIfTI)','Choose files (DICOM or NIfTI)')
 $('drop').textContent=t('sau trage aici dosarul sau fișierele','or drop the folder or files here')
-one('.upload .fine').textContent=t('Totul rulează în browser: nimic nu se încarcă pe server. Din DICOM se citesc doar geometria și pixelii; numele, ID-urile, datele și instituția nu sunt citite, afișate sau salvate. Acceptă CT necomprimat, o imagine per fișier, sau NIfTI-1 de 16 biți.','Everything runs in the browser: nothing is uploaded. Only geometry and pixels are read from DICOM; names, IDs, dates and institution are never read, shown or saved. Accepts uncompressed single-frame CT, or 16-bit NIfTI-1.')
+one('.upload .fine').textContent=t('Totul rulează în browser: nimic nu se încarcă pe server. Din DICOM se citesc doar geometria și pixelii; numele, ID-urile, datele și instituția nu sunt citite, afișate sau salvate. Acceptă CT necomprimat, JPEG lossless sau RLE, o imagine per fișier, sau NIfTI-1 de 16 biți.','Everything runs in the browser: nothing is uploaded. Only geometry and pixels are read from DICOM; names, IDs, dates and institution are never read, shown or saved. Accepts single-frame CT, uncompressed, JPEG lossless or RLE, or 16-bit NIfTI-1.')
 one('summary').textContent=t('Surse și limitări','Sources and limitations')
 one('details p').textContent=t('Exemple preluate la cerere de pe GitHub. Pasul este cel al grilei NIfTI și nu stabilește grosimea de achiziție. Se preferă sform, apoi qform. Verifică orientarea și calibrarea în sursă. Fără utilizare clinică.','Examples fetched on demand from GitHub. NIfTI grid spacing does not establish acquisition thickness. Uses sform, then qform. Verify orientation and calibration at source. Not for clinical use.')
 const upload=one('.upload')
@@ -56,7 +56,7 @@ async function walk(entries){
 function say(text,error=false){status.textContent=text;status.classList.toggle('error',error)}
 const reasons={
  notdicom:['Nu este DICOM','Not DICOM'],
- compressed:['DICOM comprimat (JPEG, JPEG 2000 sau RLE). Exportă necomprimat din PACS sau convertește cu dcm2niix în NIfTI.','Compressed DICOM (JPEG, JPEG 2000 or RLE). Export uncompressed from PACS or convert to NIfTI with dcm2niix.'],
+ compressed:['DICOM comprimat cu pierderi, JPEG 2000 sau JPEG-LS. Exportă necomprimat sau JPEG lossless din PACS, ori convertește cu dcm2niix în NIfTI.','Lossy, JPEG 2000 or JPEG-LS compressed DICOM. Export uncompressed or JPEG lossless from PACS, or convert to NIfTI with dcm2niix.'],
  syntax:['Codare DICOM nesuportată (big endian sau deflate).','Unsupported DICOM encoding (big endian or deflate).'],
  modality:['Nu este CT. Sunt acceptate doar serii CT.','Not CT. Only CT series are accepted.'],
  secondary:['Captură secundară (screenshot). Respinsă: poate conține text ars în imagine.','Secondary capture (screenshot). Rejected: it may hold burned-in text.'],
@@ -88,21 +88,23 @@ async function open(files){
   for(const [i,f] of files.entries()){
    if(/\.nii(\.gz)?$/i.test(f.name)){skipped.nifti=(skipped.nifti||0)+1;continue}
    if(f.size<132||f.size>64*1024*1024){skipped.notdicom=(skipped.notdicom||0)+1;continue}
-   total+=f.size
-   if(total>max)throw Error(t('Seria depășește memoria disponibilă în browser.','The series exceeds the memory available to the browser.'))
    const buffer=await f.arrayBuffer()
    let code=''
    try{
     const header=vxDicom.parse(buffer)
     code=vxDicom.check(header)
     if(!code){
+     // Decode now (JPEG lossless, RLE or plain) and keep only the 16-bit samples.
+     const bytes=vxDicom.pixels(header,buffer)
+     total+=bytes.length
+     if(total>max)throw Error(t('Seria depășește memoria disponibilă în browser.','The series exceeds the memory available to the browser.'))
      const k=vxDicom.groupKey(header)
      if(!groups.has(k))groups.set(k,[])
-     groups.get(k).push({header,buffer})
+     groups.get(k).push({header,bytes})
     }
-   }catch(e){code=e.code||'structure'}
+   }catch(e){if(!e.code)throw e;code=e.code}
    if(code)skipped[code]=(skipped[code]||0)+1
-   if(i%40===0)say(t('Citesc fișierele… ','Reading files… ')+(i+1)+' / '+files.length)
+   if(i%20===0){say(t('Citesc fișierele… ','Reading files… ')+(i+1)+' / '+files.length);await new Promise(r=>setTimeout(r))}
   }
   const list=[...groups.values()].sort((a,b)=>b.length-a.length)
   if(!list.length){
