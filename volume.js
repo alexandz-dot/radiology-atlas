@@ -1,7 +1,8 @@
 'use strict'
 const clamp=(x,a,b)=>Math.max(a,Math.min(x,b)), $=id=>document.getElementById(id)
 const rawFile=async(url,signal,hash)=>{
- const r=await fetch(url,{signal})
+ // 5.1: the hash in the query names this exact content, so the service worker may keep it offline.
+ const r=await fetch(hash?url+'?h='+hash.slice(0,16):url,{signal})
  if(!r.ok)throw Error('HTTP '+r.status)
  const data=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
  if(hash&&crypto.subtle){

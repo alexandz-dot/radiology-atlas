@@ -179,7 +179,7 @@
   if(![0,7].includes(part(p).section))button(actions,'file',tr('Formulare','Phrase'),()=>phrase(p)).className='primary'
   button(actions,'report',tr('Raport','Report'),()=>voxiraReport.open(part(p).section))
   button(actions,'target',tr('Recentrează pasul','Recenter step'),()=>showStep(p,state.index))
-  button(actions,'book','Reference',()=>hub('reference'))
+  button(actions,'book',tr('Referințe','Reference'),()=>hub('reference'))
   button(actions,'close',tr('Închide traseul','End path'),()=>{leave();modal.close()})
   if(male)el('p',wrap,tr('Pe s1397, pașii folosesc anatomia proprie. Hărțile ganglionare și segmentele detaliate sunt pe s1380.','On s1397, steps use its own anatomy. Nodal maps and detailed segments are on s1380.'))
   p.steps.forEach((k,i)=>{
@@ -314,11 +314,17 @@
    result.textContent=tr('Media ','Mean ')+String(mean).replace('.',tr(',','.'))+' mm → '+Math.round(mean)+' mm'
   }
  }
+ const pathoCases=[
+  ['lung','Cancer pulmonar și ganglioni','Lung cancer and nodes','Stațiile 7 și 4L · TNM 9','Stations 7 and 4L · TNM 9'],
+  ['lymphoma','Limfom mediastinal','Mediastinal lymphoma','Lugano · boală voluminoasă','Lugano · bulky disease'],
+  ['liver','Metastaze hepatice','Liver metastases','Couinaud · RECIST 1.1','Couinaud · RECIST 1.1'],
+  ['kidney','Masă renală','Renal mass','Stadiu T · scor RENAL','T stage · RENAL score']
+ ]
  function hub(view='read'){
   sheet('Voxira')
   const root=el('div',modal,'','vxHub')
   const bar=modal.querySelector('.sheetTitle')
-  el('small',bar,view==='read'?'4.2 Preview':'4.2 · '+caseId(),'vxVersion')
+  el('small',bar,view==='read'?'':caseId(),'vxVersion')
   const language=button(bar,'globe',lang?'RO':'EN',()=>{$('language').click();hub(view)})
   bar.querySelector('button').before(bar.querySelector('.vxVersion'),language)
   const tabs=el('div',root,'','vxTabs')
@@ -355,6 +361,24 @@
     b.onclick=()=>begin(plan)
     if(p===plan)b.classList.add('active')
    }
+   // 5.1: real pathology cases sit on the start page, not only under Learn.
+   const caseHead=el('div',page,'','vxStart')
+   const caseCaption=el('div',caseHead)
+   el('h2',caseCaption,tr('Cazuri cu patologie','Pathology cases'))
+   el('small',caseCaption,tr('CT reale · leziuni conturate · întrebări și raport model','Real CTs · outlined lesions · questions and model report'))
+   const caseGrid=el('div',page,'','vxCards')
+   for(const [id,ro,en,dro,den] of pathoCases){
+    const b=el('button',caseGrid,'','vxCard')
+    b.dataset.case=id
+    const media=el('div',b,'','vxPhoto')
+    const img=el('img',media);img.alt='';img.loading='lazy';img.src='patho/'+id+'/thumb.webp'
+    const body=el('div',b)
+    el('b',body,tr(ro,en));el('span',body,tr(dro,den))
+    const done=localStorage.getItem('voxira.case.'+id)
+    el('small',body,done?tr('Rezolvat · ','Solved · ')+done:tr('Caz real · CT','Real case · CT'))
+    b.insertAdjacentHTML('beforeend',icon('right',16))
+    b.onclick=()=>{location.href='native.html?case='+id+'&lang='+tr('ro','en')}
+   }
    const actions=el('div',page,'','vxActions')
    // 5.0: PET/CT and comparisons live in Learn, high-resolution CT in Explore, RECIST in Reference.
    button(actions,'side',tr('Spațiu de lucru','Workspace'),()=>go(()=>vxWork.show('path'))).className='primary'
@@ -387,7 +411,7 @@
    button(actions,'duet',tr('Compară','Compare'),()=>$('pairTool').click())
    button(actions,'report',tr('Sistem limfatic','Lymphatic system'),()=>voxiraReport.open(5))
   }else if(view==='reference'){
-   heading('Reference',tr('Fișe de orientare și surse originale. Verifică ediția și criteriile complete înainte de utilizare. Fără încadrare automată.','Orientation cards and primary sources. Check editions and full criteria before use. No automatic classification.'))
+   heading(tr('Referințe','Reference'),tr('Fișe de orientare și surse originale. Verifică ediția și criteriile complete înainte de utilizare. Fără încadrare automată.','Orientation cards and primary sources. Check editions and full criteria before use. No automatic classification.'))
    const actions=el('div',page,'','vxActions')
    oncologyLink(actions)
    button(actions,'book','PET/CT · Deauville & PERCIST',()=>vxPet.open('criteria','reference'))
@@ -543,3 +567,5 @@
  setupVoxira=function(){setup();install()}
  if(vol)install()
 })()
+// 5.1: offline copy of the app and of the CT data already opened (see sw.js).
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))

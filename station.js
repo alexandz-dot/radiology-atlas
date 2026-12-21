@@ -86,7 +86,7 @@ function openExam(isMale=false){
   data.ids.forEach((id,k)=>{items[id]=info().items[k];names[id]=data.names[k];colors[id]=data.colors[k]})
   allIds.push(...data.ids)
  }
- startGroups();defaults();model.open(vol);renderUI();load()
+ startGroups();defaults();openModel();renderUI();load()
 }
 function load(){
  const current=vol
@@ -257,6 +257,12 @@ function lungMode(on){
  }
  solo=false;overlay=on?2:1;tab=0;nodal=null;showList(false);sync()
 }
+// 5.1: the 3D model (3.4 MB) loads only once its panel is on screen; on phones it is hidden by default.
+var modelWait=null
+function openModel(){
+ if($('surface').getClientRects().length){modelWait=null;model.open(vol)}else modelWait=vol
+}
+new IntersectionObserver(es=>{if(es.at(-1).isIntersecting&&modelWait&&modelWait===vol){modelWait=null;segMeshes={};model.open(vol);segmentState();scheduleModel()}}).observe($('surface'))
 function segmentState(){
  const on=enabled(),want=new Set(kinds().filter(k=>on.some(i=>kindOf(i)===k)))
  if([...want].join()!==[...vol.useParcels].join()){vol.useParcels=want;generation++}
@@ -264,7 +270,7 @@ function segmentState(){
  for(const k of want){
   const c=parcelKinds[k]
   if(!v.parcelLoad[k])v.loadParcel(k,c.file()+'.bin',c.info(),c.base,c.parents()).then(()=>{if(v===vol){generation++;sync()}},e=>{if(v===vol){delete v.parcelLoad[k];console.error(e);message(tr('Segmentele nu s-au încărcat.','Segments failed to load.'))}})
-  if(!segMeshes[k]){segMeshes[k]=true;model.extra(c.file()+'.mesh',v).catch(e=>{if(v===vol){delete segMeshes[k];console.error(e);message(tr('Modelul segmentelor nu s-a încărcat.','Segment model failed to load.'))}})}
+  if(!segMeshes[k]&&model.vol===v){segMeshes[k]=true;model.extra(c.file()+'.mesh',v).catch(e=>{if(v===vol){delete segMeshes[k];console.error(e);message(tr('Modelul segmentelor nu s-a încărcat.','Segment model failed to load.'))}})}
  }
 }
 function sync(){

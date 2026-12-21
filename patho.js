@@ -25,7 +25,10 @@ async function cards(){
  index=await Promise.all(LIST.map(id=>json('patho/'+id+'/case.json').then(c=>({...c,id})).catch(()=>null)))
  for(const c of index.filter(Boolean)){
   const b=el('button',grid,null,'caseCard')
+  const img=el('img',b);img.alt='';img.src='patho/'+c.id+'/thumb.webp'
+  const done=localStorage.getItem('voxira.case.'+c.id)
   el('strong',b,L(c.title));el('span',b,L(c.subtitle));el('small',b,c.source.collection+' · '+c.source.license)
+  if(done)el('em',b,t('Rezolvat · ','Solved · ')+done)
   b.onclick=()=>open(c.id)
  }
 }
@@ -102,6 +105,8 @@ function render(tab){
   })
   const done=Object.keys(state.answers).length
   if(done)el('p',body,t('Scor: ','Score: ')+score+' / '+done,'cpScore')
+  // 5.1: a finished quiz is remembered on this device (unless local saving is off) and shown on the start page.
+  if(done===current.questions.length&&!localStorage.getItem('voxira.local.off'))try{localStorage.setItem('voxira.case.'+current.id,score+' / '+done)}catch{}
   if(done)el('button',body,t('Reia întrebările','Reset questions')).onclick=()=>{state.answers={};render('quiz')}
  }else if(tab==='report'){
   el('p',body,t('Scrie întâi raportul tău, apoi compară-l cu modelul.','Write your own report first, then compare with the model.'),'cpNote')

@@ -182,3 +182,4 @@ body.working .vxRail .vxFlag{display:none}
 #modal .localBox .localSwitch{display:flex;align-items:center;gap:8px;margin:6px 11px}
 #modal .localBox .localSwitch input{width:16px;height:16px;accent-color:#baa8ff}
 #modal .localBox .localActions{display:flex;gap:6px;flex-wrap:wrap;margin:6px 11px 10px}
+.vxCards+.vxStart{margin-top:24px}
