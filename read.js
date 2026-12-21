@@ -361,15 +361,7 @@
    button(actions,'atlas',tr('Explorare liberă','Free exploration'),()=>go(leave))
    if(p)button(actions,'check',tr('Progres','Progress')+' · '+position(p),()=>outline(p))
    button(actions,'report',tr('Raport CT','CT report'),()=>voxiraReport.open(p?part(p).section:0))
-   const save=el('label',page,'','wxSave')
-   const choice=el('input',save);choice.type='checkbox';choice.checked=remember
-   choice.onchange=()=>{
-    remember=choice.checked
-    if(remember)storeProgress()
-    else try{localStorage.removeItem(savedKey)}catch{message(tr('Verifică stocarea locală','Check local storage'))}
-    choice.checked=remember
-   }
-   el('span',save,tr('Reține local doar pașii și bifele. Rapoartele și măsurătorile se pierd la reîncărcare.','Remember steps and checks locally. Reloading clears reports and measurements.'))
+   vxLocal.panel(page,()=>hub(view))
    el('small',page,tr('Exerciții pe cazuri de studiu, fără validare clinică. Angio-CT și politraumă nu au achiziții dedicate.','Teaching cases only, not clinically validated. No dedicated CTA or trauma acquisitions.'),'vxNote')
   }else if(view==='explore'){
    heading(tr('Explorează anatomia','Explore anatomy'),tr('Deschide o regiune în cazul activ sau alege un alt CT.','Open a region in the active study or choose another CT.'))
@@ -489,19 +481,18 @@
   try{if(localStorage.getItem('voxira.seen'))return true;localStorage.setItem('voxira.seen','1')}catch{}
   return false
  }
- let remember=false
+ // Paths follow the same local-saving switch as notes and reports (persist.js).
  function storeProgress(){
-  if(!remember)return
+  if(!window.vxLocal?.enabled())return
   try{
    const data={}
    for(const i of studyIds)data[studies[i]]=Object.fromEntries([...routes[i]].map(([key,v])=>[key,[v.index,[...v.done]]]))
    localStorage.setItem(savedKey,JSON.stringify(data))
-  }catch{remember=false;message(tr('Salvare indisponibilă','Storage unavailable'))}
+  }catch{message(tr('Salvare indisponibilă','Storage unavailable'))}
  }
  try{
   const data=JSON.parse(localStorage.getItem(savedKey))
-  if(data&&typeof data==='object'){
-   remember=true
+  if(data&&typeof data==='object'&&localStorage.getItem('voxira.local.off')!=='1'){
    for(const i of studyIds)for(const p of plans){
     const row=data[studies[i]]?.[p.key]
     const ok=n=>Number.isInteger(n)&&n>=0&&n<p.steps.length

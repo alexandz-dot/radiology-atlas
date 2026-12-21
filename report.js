@@ -1,6 +1,6 @@
 'use strict'
 // Voxira 4.2 Preview. Per-tab drafts share the existing study notes and their CT coordinates.
-// No information is posted, placed in URLs or saved to browser storage.
+// Nothing is posted or placed in URLs. persist.js may keep drafts in this browser when local saving is on.
 ;(()=>{
  const drafts=studies.map(()=>({fields:{},checked:new Set(),page:null}))
  const draft=()=>drafts[studyIndex()]
@@ -217,7 +217,7 @@
   const bar=el('div',dock,'','rpLine')
   button(bar,'expand',tr('Editor','Editor'),()=>openReport(i))
   button(bar,'eye',tr('Previzualizare','Preview'),()=>openReport(i,true))
-  el('small',dock,tr('Doar în această filă. Exportă înainte de reîncărcare. Exercițiu fără date identificabile.','This tab only. Export before reloading. Educational use without identifiers.'))
+  el('small',dock,(vxLocal.enabled()?tr('Salvat în acest browser. Exercițiu fără date identificabile.','Saved in this browser. Educational use without identifiers.'):tr('Doar în această filă. Exportă înainte de reîncărcare. Exercițiu fără date identificabile.','This tab only. Export before reloading. Educational use without identifiers.')))
   sync()
  }
  function makeFields(parent,i,change){
@@ -257,7 +257,7 @@
   const footer=el('div',modal,'','rpFooter')
   const notice=el('div',footer,'','rpNotice')
   el('strong',notice,designation())
-  el('span',notice,tr('Doar în această filă. Exportă înainte de reîncărcare. Fără date identificabile.','This tab only. Export before reloading. No identifiers.'))
+  el('span',notice,(vxLocal.enabled()?tr('Salvat în acest browser. Fără date identificabile.','Saved in this browser. No identifiers.'):tr('Doar în această filă. Exportă înainte de reîncărcare. Fără date identificabile.','This tab only. Export before reloading. No identifiers.')))
   const feedback=el('div',main,'','rpFeedback')
   feedback.setAttribute('role','status')
   const tabs=new Map()
@@ -389,6 +389,7 @@
  }
  // Only the explicit insert action can append text. Keep the existing case and notes.
  window.voxiraReport=Object.freeze({
+  drafts,
   open(page){openReport(page)},
   closeDock,
   insert(study,page,text,inline=false){
