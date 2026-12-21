@@ -1,0 +1,125 @@
+/* Report workspace */
+#report,#notes{display:flex;flex:none;gap:7px;min-height:39px;align-items:center;border-radius:11px}
+#report{padding:7px 15px;color:#271a3c;background:#cdb6ff;font-weight:650}
+#report:hover{background:#e2d4ff}
+#notes{color:#c8c3d6;background:#24232c;border:1px solid #373640;padding:6px 12px}
+#notes:hover{background:#343240}
+@media(min-width:931px) and (max-width:1180px){
+ #notes span{display:none}
+ #find{min-width:135px}
+ #report,#notes{padding:6px 9px}
+}
+@media(max-width:930px){
+ #report,#notes{min-height:34px;padding:6px;min-width:33px}
+ #notes span{display:none}
+}
+@media(max-width:600px){#report span{display:none}}
+@media(max-width:440px){header{gap:3px;padding-inline:6px}#wordmark{padding-right:5px;margin:0}}
+@media(max-width:360px){#wordmark strong{display:none}#wordmark{border:0;padding:0}}
+#modal:has(.rpPanel){width:min(975px,96vw);max-width:96vw;max-height:94dvh;padding:0;overscroll-behavior:contain}
+#modal:has(.rpPanel) .sheetTitle{margin:0;padding:16px 21px;gap:12px;border-bottom:1px solid #33313e;background:#1a1921}
+#modal:has(.rpPanel) .sheetTitle strong{font-size:20px;letter-spacing:-.6px}
+.rpBadge,.rpCheck,.rpToggle,.rpLine,.rpLinks,.rpFooter,.rpMemo,.rpPrevious{display:flex;align-items:center;gap:8px}
+.rpBadge{font:12px var(--mono);color:#c4b8da;border-radius:7px;border:1px solid #433a55;padding:5px 8px}
+.rpToggle{margin-left:auto;background:#111018;padding:3px;border-radius:11px;gap:3px}
+#modal .rpToggle button{padding:5px 14px;min-height:31px;font-size:12px}
+#modal .rpToggle button.active{background:#3c3053;color:#e3d6fc}
+.rpPanel{display:grid;grid-template-columns:235px minmax(0,1fr);background:#191820}
+.rpRail{background:#131219;border-right:1px solid #32303c;padding:22px 12px 15px}
+.rpCount{display:block;color:#b5b1c2;font-size:12px;font-weight:550;margin:0 10px 11px}
+.rpTrack{height:4px;background:#302e3a;border-radius:8px;margin:0 10px 21px;overflow:hidden}
+.rpTrack div{height:100%;background:#76dbbf}
+.rpSections{display:grid;gap:4px}
+.rpSections button{gap:10px;justify-content:start;padding:9px 10px;min-height:45px;color:#c2bfcf;text-align:left;white-space:normal}
+.rpSections button b{font:11px var(--mono);color:#918d9f}
+.rpSections button.active{color:#e1d3ff;background:#352a4b}
+.rpSections button.active b{color:#d5b9ff}
+.rpSections button small{margin-left:auto;color:#bf9cf9;font-size:11px}
+.rpSections button small.done{font-size:15px;color:#76dbbf}
+.rpRail .rpChoose{display:none}
+.rpEditor{padding:23px 26px;min-width:0;min-height:min(480px,59dvh);max-height:clamp(335px,64dvh,780px);overflow:auto}
+.rpLine{justify-content:space-between;flex-wrap:wrap}
+.rpTitle{font-size:21px;line-height:1.28;letter-spacing:-.55px;color:#faf8ff}
+.rpCheck{font-size:12px;color:#c0bbce;cursor:pointer;gap:6px}
+.rpCheck:has(input:checked){color:#84d7c3}
+#modal .rpCheck input{accent-color:#7edbc5;width:16px;height:16px;margin:0;cursor:pointer}
+.rpHint{font-size:13px;color:#bbb5c9;line-height:1.55;margin-top:8px}
+.rpLinks{margin:15px 0;flex-wrap:wrap}
+.rpLinks button,.rpAdd{color:#d6c3ff;border:1px solid #4b405e;background:#2c253b;border-radius:9px;min-height:35px;font-size:12px}
+.rpLinks button:hover,.rpAdd:hover{background:#3f3058}
+#modal .rpLinks select{margin:0;width:150px;flex:1;min-width:170px;text-overflow:ellipsis;font-size:13px;padding:8px;background:#13121b;border-color:#494152}
+.rpFields{display:grid;gap:13px;margin:20px 0}
+.rpFields label,.rpPrevious label{display:block;color:#d9d5e5;font-size:13px;font-weight:550}
+#modal .rpFields textarea,#modal .rpPrevious input{display:block;border-radius:11px;margin:7px 0 0;background:#111016;border:1px solid #393643;padding:12px 14px;line-height:1.5;color:#f8f6ff;font-size:14px;font-weight:400;width:100%}
+#modal .rpFields textarea{height:146px;min-height:96px}
+#modal .rpFields textarea.rpCompact{height:61px;min-height:48px}
+#modal .rpFields textarea:focus,#modal .rpPrevious input:focus{outline:2px solid #b49ae7;outline-offset:1px}
+.rpPrevious{margin:10px 0 16px;justify-content:space-between;gap:14px}
+.rpPrevious>*{flex:1;min-width:0}
+.rpPrevious span{color:#cfbafa;font-size:12px;line-height:1.5}
+.rpLinked{border-top:1px solid #373540;padding:16px 0 2px}
+.rpLinked .rpLine strong{font-size:13px;color:#dcd8e9;font-weight:600}
+#modal .rpLinked p,.rpPaper p{font-size:12px;line-height:1.5;color:#aba6ba;margin:10px 0 0}
+.rpRegion{display:block;margin:16px 0 7px;font-size:12px;font-weight:600;color:#86d9c9}
+.rpMemo{background:#23222d;border:1px solid #393643;border-radius:11px;padding:4px;margin:6px 0;gap:1px}
+.rpMemo button:first-child{flex:1;justify-content:start;text-align:left;color:#e0d7fa;font-size:12.5px;line-height:1.55;white-space:normal;overflow-wrap:anywhere}
+.rpMemo button svg{flex:none}
+.rpMemo small{display:block;color:#beb9cf;font-size:12px;white-space:pre-wrap}
+.rpPaper>strong{font-size:16px}
+.rpPaper .rpLine{margin:16px 0 4px;border-top:1px solid #393645;padding-top:10px}
+.rpPaper .rpLine button:first-child{font-size:14px;color:#d3bcff;padding-left:4px}
+.rpText{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.7;color:#e2dfed}
+.rpFeedback:not(:empty){position:sticky;top:0;padding:8px 12px;margin:0 0 12px;background:#213630;color:#9be7ce;border-radius:8px;font-size:13px}
+.rpFooter{padding:15px 21px;border-top:1px solid #34313c;justify-content:flex-end;flex-wrap:wrap}
+.rpFooter button{min-height:38px;white-space:normal}
+.rpFooter button.primary{font-weight:650;padding:7px 16px}
+.rpNotice{flex:1;display:grid;gap:3px;min-width:150px;font-size:11.5px;color:#aaa5ba;line-height:1.4}
+.rpNotice strong{font-weight:600;color:#c8c2d7}
+@media(max-width:730px){
+ .rpPanel{grid-template-columns:100%}
+ .rpRail{padding:12px 15px;border-right:0;border-bottom:1px solid #31303a;display:grid;grid-template-columns:auto minmax(50px,1fr);align-items:center;gap:8px 14px}
+ .rpTrack,.rpCount{margin:0}
+ .rpSections{display:none}
+ #modal .rpRail .rpChoose{display:block;grid-column:span 2;margin:0;padding:7px 9px;background:#24202e;border-color:#403850}
+ #modal:has(.rpPanel) .sheetTitle{gap:8px;padding:10px 14px;flex-wrap:wrap}
+ #modal:has(.rpPanel) .sheetTitle strong{font-size:17px}
+ .rpEditor{padding:17px 15px;min-height:0;max-height:none;overflow:visible}
+ .rpTitle{font-size:18px}
+ .rpFooter{padding:12px 14px;gap:6px}
+ .rpNotice{flex-basis:100%}
+ .rpFields{margin:14px 0}
+ #modal .rpFields textarea{height:105px}
+ #modal .rpFields .rpCompact{height:54px}
+ .rpLine{gap:6px}
+ .rpMemo button{padding:5px}
+ .rpToggle{gap:2px}
+ #modal .rpToggle button{padding:5px 9px}
+ .rpFeedback:not(:empty){z-index:1}
+}
+@media(max-width:505px){
+ .rpToggle{order:5;flex:1 0 100%}
+ .rpToggle button{flex:1}
+ #modal:has(.rpPanel) .sheetTitle>button{margin-left:auto}
+ .rpFooter button{font-size:12px}
+ .rpLinks button{padding-inline:7px}
+}
+#modal .sheetTitle .rpSide{margin-left:auto;color:#dfcafa;background:#2c263a;padding:6px 12px;font-size:12px}
+#modal .sheetTitle .rpSide+.rpToggle{margin-left:0}
+@media(max-width:930px){#modal .rpSide{display:none}#modal .sheetTitle .rpSide+.rpToggle{margin-left:auto}}
+@media(min-width:931px){
+ #inspector.rpWriting>#library,#inspector.rpWriting>#companion{display:none!important}
+ .rpDock{display:flex;flex-direction:column;gap:14px;min-height:0;overflow:auto;padding:17px;background:#191820;height:100%}
+ .rpDock>*{flex:none}
+ .rpDock .rpLine>strong{font-size:18px;letter-spacing:-.4px}
+ .rpDock .rpBadge{margin-right:auto}
+ .rpDock .rpHint,.rpDock .rpFields{margin:0}
+ .rpDock select,.rpDock textarea{display:block;width:100%;border:1px solid #443e53;background:#121118;color:#eee9f7;padding:10px;border-radius:10px;font:14px/1.5 system-ui,sans-serif}
+ .rpDock textarea{min-height:150px;resize:vertical;margin-top:8px}
+ .rpDock textarea.rpCompact{min-height:65px}
+ .rpDock .rpAdd{min-height:39px}
+ .rpDockNotes:empty{display:none}
+ .rpDock>.rpLine:last-of-type{margin-top:auto;border-top:1px solid #353240;padding-top:12px}
+ .rpDock>.rpLine:last-of-type button{color:#d2bef7;padding-inline:5px}
+ .rpDock>small{font-size:11.5px;line-height:1.55;color:#b1aabe}
+ .rpDock .rpCheck input{accent-color:#85d4be;width:16px;height:16px}
+}
