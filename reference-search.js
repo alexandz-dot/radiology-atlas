@@ -177,6 +177,7 @@
   sheet(tr('Compară grupe ganglionare','Compare nodal groups'))
   const root=el('div',modal,'','clCompare'),ref=new Volume(),pending=new Map()
   const chips=el('div',root,'','clExamples clPairs')
+  const full=button(chips,'expand',tr('Ecran complet','Full screen'),()=>{mark(full,root.classList.toggle('wxWide'))})
   const guideList=el('select',chips)
   guideList.setAttribute('aria-label',tr('Toate comparațiile ghidate','All guided comparisons'))
   guideList.append(new Option(tr('Toate · ','All · ')+pairs.length,''))

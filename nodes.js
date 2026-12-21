@@ -88,8 +88,8 @@ function drawRegion(ctx,m,index,main){
  if(!f||f.key!==key){f=regionViews[m.a]=vol.regionSlice(name,m.a,index);f.key=key;f.paths=contours(f,new Uint8Array(256).fill(1))}
  const codes=nodeRegions[name].codes,k=codes.indexOf(nodal.code)+1,lw=1/Math.sqrt(m.sx*m.sy)
  ctx.save();ctx.translate(m.ox,m.oy);ctx.scale(m.sx,m.sy);ctx.lineJoin='round'
- ctx.setLineDash([3*lw,2.5*lw]);ctx.strokeStyle='#b1e6ff';ctx.lineWidth=lw;ctx.globalAlpha=.5
- for(const [id,{path}] of f.paths)if(id!==k)ctx.stroke(path)
+ ctx.setLineDash([3*lw,2.5*lw]);ctx.strokeStyle='#b1e6ff';ctx.lineWidth=lw;ctx.globalAlpha=.72
+ for(const [id,{path}] of f.paths)if(id!==k){ctx.strokeStyle=window.vxWork?.tint(codes[id-1])||'#b1e6ff';ctx.stroke(path)}
  ctx.setLineDash([])
  const own=f.paths.get(k)
  if(own){

@@ -164,9 +164,10 @@
   lines.push(tr('Fără încadrare globală automată.','No automatic overall response.'))
   return lines.join('\n')
  }
- function openInventory(demo=false){
+ function openInventory(demo=false,immune){
   const study=studyIndex()
   const data=demo?sample():cases[study]
+  if(typeof immune==='boolean')data.immune=immune
   function render(focusLast=false){
    if(study!==studyIndex())return
    sheet(tr('Urmărire oncologică','Oncology follow-up'))

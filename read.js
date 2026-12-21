@@ -65,7 +65,7 @@
  ref('tnm','TNM · IASLC 9','Stadializare toracică • hartă ganglionară|Thoracic staging • nodal map','Selectează schema specifică tumorii. Un cod de stație nu stabilește singur categoria N.|Choose the tumour-specific scheme. A station code alone does not establish the N category.','https://www.iaslc.org/research-education/publications-resources-guidelines/staging-cards-thoracic-oncology-9th-edition')
  ref('lung','Lung-RADS · v2022','Screening pulmonar CT|CT lung screening','Verifică examinarea anterioară și eligibilitatea în program. Nu folosi pentru noduli descoperiți incidental.|Check priors and screening eligibility. Not for incidentally detected nodules.',acr+'Lung-RADS')
  ref('fleischner','Fleischner · 2017','Noduli pulmonari incidentali la CT|Incidental pulmonary nodules on CT','În afara screeningului. Nu aplica la persoane sub 35 de ani, imunodeprimate sau cu cancer cunoscut.|Outside screening. Excludes patients under 35, immunocompromised patients and those with known cancer.','https://pubmed.ncbi.nlm.nih.gov/28240562/')
- ref('bosniak','Bosniak · v2019','Mase renale chistice • CT și IRM|Cystic renal masses • CT and MRI','Verifică protocolul și captarea de contrast. Exclude cauzele infecțioase, inflamatorii și vasculare înaintea clasificării.|Check protocol and enhancement. Exclude infectious, inflammatory and vascular causes before classification.','https://pubmed.ncbi.nlm.nih.gov/33861647/')
+ ref('bosniak','Bosniak · v2019','Mase renale chistice • CT și IRM|Cystic renal masses • CT and MRI','Verifică protocolul și captarea de contrast. Exclude cauzele infecțioase, inflamatorii și vasculare înaintea clasificării.|Check protocol and enhancement. Exclude infectious, inflammatory and vascular causes before classification.','https://pmc.ncbi.nlm.nih.gov/articles/PMC6677285/')
  ref('liver','LI-RADS · CT/MRI v2018','Diagnostic • populații cu risc de carcinom hepatocelular|Diagnosis • populations at risk of hepatocellular carcinoma','Verifică eligibilitatea și fazele disponibile. Evaluarea răspunsului după tratament are algoritmi separați.|Check eligibility and available phases. Treatment response uses separate algorithms.',acr+'LI-RADS')
  ref('aast','AAST · OIS','Traumă • revizii specifice organului|Trauma • organ-specific revisions','Verifică ediția pentru organul evaluat, inclusiv rinichi 2025, pancreas 2024 și ficat sau splină 2018. Fără gradare automată.|Check the organ revision, including kidney 2025, pancreas 2024 and liver or spleen 2018. No automatic grading.','https://www.aast.org/resources/trauma-tools/organ-injury-scale.html')
  ref('incidental','ACR · Incidental Findings','Recomandări separate pentru fiecare organ|Organ-specific recommendations','Selectează documentul corespunzător organului și verifică anul, contextul, includerile și excluderile.|Select the organ-specific paper and check year, setting, inclusion and exclusion criteria.','https://www.acr.org/clinical-resources/clinical-tools-and-reference/Incidental-Findings')
@@ -128,7 +128,7 @@
   showStep(p,stateFor(p).index)
  }
  function leave(){
-  activePlans[studyIndex()]=null;rail.hidden=true;rail.replaceChildren();schedule()
+  activePlans[studyIndex()]=null;rail.hidden=true;rail.replaceChildren();window.vxWork?.route(null);schedule()
  }
  function oncologyLink(parent,compact=false){
   const b=button(parent,'target',compact?tr('Inventar','Inventory'):tr('Oncologie · RECIST','Oncology · RECIST'),()=>voxiraOncology.open())
@@ -137,7 +137,7 @@
  function renderRail(){
   const p=current()
   rail.replaceChildren();rail.hidden=!p
-  if(!p)return
+  if(!p){window.vxWork?.route(null);return}
   const s=part(p),state=stateFor(p),i=state.index
   const name=button(rail,'read',modeName(p),()=>hub('read'))
   name.className='vxName'
@@ -162,10 +162,13 @@
   flag.className+=' vxFlag'
   button(rail,'book','Reference',()=>hub('reference'),true).className='vxRef'
   if(p.key==='tap')oncologyLink(rail,true)
+  button(rail,'side',tr('Spațiu de lucru (W)','Workspace (W)'),()=>vxWork.toggle(),true).className='vxWorkBtn'
   const writing=s.section===0||s.section===7
   button(rail,writing?'report':'file',writing?tr('Raport','Report'):tr('Formulare','Phrase'),()=>writing?voxiraReport.open(s.section):phrase(p)).className='vxPhrase'
   button(rail,'more',tr('Toți pașii','All steps'),()=>outline(p),true).className='vxMore'
   button(rail,'close',tr('Închide traseul','Close reading path'),leave,true).className='vxExit'
+  storeProgress(p)
+  window.vxWork?.route(p)
  }
  function outline(p){
   sheet(modeName(p))
@@ -316,7 +319,7 @@
   sheet('Voxira')
   const root=el('div',modal,'','vxHub')
   const bar=modal.querySelector('.sheetTitle')
-  el('small',bar,view==='read'?'3.5':'3.5 · '+caseId(),'vxVersion')
+  el('small',bar,view==='read'?'4.1 Preview':'4.1 · '+caseId(),'vxVersion')
   const language=button(bar,'globe',lang?'RO':'EN',()=>{$('language').click();hub(view)})
   bar.querySelector('button').before(bar.querySelector('.vxVersion'),language)
   const tabs=el('div',root,'','vxTabs')
@@ -354,10 +357,21 @@
     if(p===plan)b.classList.add('active')
    }
    const actions=el('div',page,'','vxActions')
+   button(actions,'side',tr('Spațiu de lucru','Workspace'),()=>go(()=>vxWork.show('path'))).className='primary'
+   button(actions,'stack',tr('CT de înaltă rezoluție','High-resolution CT'),()=>window.open('native.html?lang='+tr('ro','en'),'_blank','noopener,noreferrer'))
    button(actions,'atlas',tr('Explorare liberă','Free exploration'),()=>go(leave))
    if(p)button(actions,'check',tr('Progres','Progress')+' · '+position(p),()=>outline(p))
    button(actions,'report',tr('Raport CT','CT report'),()=>voxiraReport.open(p?part(p).section:0))
    oncologyLink(actions)
+   const save=el('label',page,'','wxSave')
+   const choice=el('input',save);choice.type='checkbox';choice.checked=remember
+   choice.onchange=()=>{
+    remember=choice.checked
+    if(remember)storeProgress()
+    else try{localStorage.removeItem(savedKey)}catch{message(tr('Verifică stocarea locală','Check local storage'))}
+    choice.checked=remember
+   }
+   el('span',save,tr('Reține local doar pașii și bifele. Rapoartele și măsurătorile se pierd la reîncărcare.','Remember steps and checks locally. Reloading clears reports and measurements.'))
    el('small',page,tr('Exerciții pe cazuri de studiu, fără validare clinică. Angio-CT și politraumă nu au achiziții dedicate.','Teaching cases only, not clinically validated. No dedicated CTA or trauma acquisitions.'),'vxNote')
   }else if(view==='explore'){
    heading(tr('Explorează anatomia','Explore anatomy'),tr('Deschide o regiune în cazul activ sau alege un alt CT.','Open a region in the active study or choose another CT.'))
@@ -367,6 +381,7 @@
     b.className='vxOption'
    })
    const actions=el('div',page,'','vxActions')
+   button(actions,'stack',tr('CT de înaltă rezoluție · local','High resolution CT · local'),()=>window.open('native.html?lang='+tr('ro','en'),'_blank','noopener,noreferrer')).className='primary'
    button(actions,'layers',tr('Cazuri și acoperire','Cases and coverage'),studyMenu)
    button(actions,'search',tr('Caută în atlas','Search atlas'),finder)
    button(actions,'ruler',tr('Măsoară','Measure'),measureSheet)
@@ -418,6 +433,7 @@
     if(key===keys[0])d.open=true
     el('p',d,label(item.limit))
     if(key==='measure')diameters(d)
+    if(vxCriteria.keys.includes(key))button(d,'ruler',tr('Exercițiu interactiv','Interactive exercise'),()=>go(()=>vxWork.show('ref',key))).className='wxTry'
     const jumpTo={recist:'targets',irecist:'follow',tnm:'hila',lung:'lungs',fleischner:'lungs',bosniak:'renal',liver:'liver',aast:'critical',incidental:'pancreas',measure:'lungs',trauma:'critical',brain:'brain',neck:'cervical',variant:'variant'}[key]
     const path=[p,...plans].find(plan=>plan?.steps.includes(jumpTo)&&plan.refs.includes(key))||plans.find(plan=>plan.steps.includes(jumpTo))
     if(path){
@@ -448,6 +464,7 @@
    }
    search.oninput=filter;scope.onchange=filter
   }else{
+   window.vxCases?.mount(page)
    heading(tr('Repere și exemple','Landmarks and examples'),tr('Compară două persoane la repere similare. Miniaturile nu sunt înregistrate anatomic și nu reprezintă un standard de normalitate. Variantele și patologia se deschid la sursa externă.','Compare two people at similar landmarks. Thumbnails are not anatomically registered or certified normal. Variants and pathology open at the external source.'))
    const actions=el('div',page,'','vxActions')
    button(actions,'school',tr('Test pe regiunea activă','Quiz on current region'),startQuiz)
@@ -464,6 +481,29 @@
    }
   }
  }
+ // The restore payload is limited to pathway keys, indices and reviewed step IDs.
+ const savedKey='voxira.paths.v1'
+ let remember=false
+ function storeProgress(){
+  if(!remember)return
+  try{
+   const data={}
+   for(const i of studyIds)data[studies[i]]=Object.fromEntries([...routes[i]].map(([key,v])=>[key,[v.index,[...v.done]]]))
+   localStorage.setItem(savedKey,JSON.stringify(data))
+  }catch{remember=false;message(tr('Salvare indisponibilă','Storage unavailable'))}
+ }
+ try{
+  const data=JSON.parse(localStorage.getItem(savedKey))
+  if(data&&typeof data==='object'){
+   remember=true
+   for(const i of studyIds)for(const p of plans){
+    const row=data[studies[i]]?.[p.key]
+    const ok=n=>Number.isInteger(n)&&n>=0&&n<p.steps.length
+    if(Array.isArray(row)&&ok(row[0])&&Array.isArray(row[1]))routes[i].set(p.key,{index:row[0],done:new Set(row[1].filter(ok))})
+   }
+  }
+ }catch{}
+ window.vxRead={library,plans,steps,current,part,stateFor,showStep,renderRail,begin,hub,leave,phrase,position,modeName}
  const setup=setupVoxira
  let initial=true,lastStudy=-1
  function install(){
@@ -486,6 +526,11 @@
      voxiraOncology.open(param.get('oncology')==='demo');return
     }
     if(modal.open||['pair','nod','report','at','module','region','case'].some(k=>param.has(k)))return
+    if(param.has('desk')){
+     const plan=plans.find(x=>x.key===param.get('read'))
+     if(plan)begin(plan)
+     vxWork.show(param.get('desk'),param.get('tool'));return
+    }
     const plan=plans.find(x=>x.key===param.get('read')),page=param.get('hub')
     if(plan)begin(plan)
     else if(page!=='off')hub(['explore','nodes','learn','reference'].includes(page)?page:'read')

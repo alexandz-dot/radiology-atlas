@@ -1,8 +1,20 @@
-# Voxira 3.5 · CT și anatomie 3D
+# Voxira 4.1 Preview · CT și anatomie 3D
 
 [Deschide aplicația](https://alexandz-dot.github.io/radiology-atlas/) · [English](https://alexandz-dot.github.io/radiology-atlas/?lang=en) · [Ghid de raport](https://alexandz-dot.github.io/radiology-atlas/guide.html#report)
 
 Instrument de studiu pe cazuri de referință. Fără validare clinică. Nu se folosește pentru diagnostic, stadializare, planificare, măsurători clinice sau decizii terapeutice. Nu introduceți date identificabile. Imaginile de referință pot include patologie.
+
+## Spațiul de lucru
+
+- **W** deschide panoul contextual. **F** păstrează CT-ul și instrumentele de măsură pe ecran. **Esc** revine la vizualizarea precedentă.
+- [Torace](./?read=chest&desk=path) include pași, căutare în cazul activ, măști vecine pe secțiune, opacități și formulări editabile în română sau engleză. Textul este adăugat în raport doar după verificare.
+- [Ganglioni](./?desk=nodes) folosește măștile estimate și reperele din s1380. Proiecția 3D traversează structurile. Selecțiile după sediu sunt parțiale, fără deducerea drenajului ori a stadiului.
+- [Criterii](./?desk=ref) oferă exerciții limitate la nucleul N pulmonar, nodulul solid unic incidental ori de screening inițial, morfologia unei mase renale chistice, criterii majore LR-5 și profunzimea unei lacerații splenice izolate. Verificați aplicabilitatea, ediția și sursele indicate în fiecare fișă. Nu există validare clinică.
+- [Learn](./?hub=learn) solicită imaginile externe numai după acțiunea utilizatorului. Autorii, licențele și fișierele originale sunt indicate la fiecare imagine. Cazurile nu sunt înregistrate anatomic.
+- [CT de înaltă rezoluție](./native.html) încarcă la cerere exemplele NiiVue CT_Electrodes și CT_Philips de pe GitHub sau citește local un NIfTI-1 tridimensional pe 16 biți, în mm, fără oblicitate. Folosiți exclusiv date educaționale dezidentificate. Nu există import DICOM sau legătură cu dosare clinice. Verificați orientarea și scalarea. Pasul voxelizării nu confirmă grosimea de achiziție. MIP folosește maximul din secțiunile aflate în banda selectată, limitată la capetele volumului. Rigla funcționează numai pe MPR.
+- Reținerea progresului este opțională. Stocarea locală conține identificatori de trasee, poziții și bife pentru cele două cazuri de studiu. Dezactivarea opțiunii șterge progresul stocat. Niciun text de raport sau fișier local nu este inclus.
+
+Testele de calcul se rulează cu `node --test tests/*.cjs`.
 
 ## Interfața
 

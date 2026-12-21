@@ -20,7 +20,9 @@ class Surface{
    if(!drag.moved&&this.pick){
     let id=this.pick[Math.floor(e.offsetY*canvas.height/canvas.clientHeight)*canvas.width+Math.floor(e.offsetX*canvas.width/canvas.clientWidth)]
     const tag=this.boxes?.find(o=>Math.abs(e.offsetX-o.x)<o.tw/2+3&&Math.abs(e.offsetY-o.y)<o.th/2+3)
-    if(tag||id)select(tag?.p.id||id)
+    const marker=this.markers?.find(p=>Math.hypot(p.x-e.offsetX,p.y-e.offsetY)<10)
+    if(marker)goStation(marker.station)
+    else if(tag||id)select(tag?.p.id||id)
    }
    drag=null;refresh()
   }
@@ -72,6 +74,7 @@ class Surface{
   const w=Math.round(c.clientWidth*ratio),h=Math.round(c.clientHeight*ratio)
   if(w!==c.width||h!==c.height){c.width=w;c.height=h}
   const ctx=c.getContext('2d')
+  this.project=null;this.markers=[]
   if(!list.length||this.state!=='ok'){
    this.pick=null;this.cache=null;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h);ctx.scale(ratio,ratio);ctx.font='13px system-ui';ctx.fillStyle='#b8cddd';ctx.textAlign='center';ctx.fillText(msg,c.clientWidth/2,c.clientHeight/2);return
   }
@@ -81,11 +84,24 @@ class Surface{
    let m=this.meshes.get(id);if(!m)continue
    for(let j=0;j<3;j++){lo[j]=Math.min(lo[j],m.min[j]);hi[j]=Math.max(hi[j],m.max[j])}
   }
+  // Fit the camera to the selected nodal region without modifying mesh coordinates.
+  const region=window.vxWork?.fitRegion()
+  if(region){
+   for(let j=0;j<3;j++){
+    lo[j]=(region[j]-7)*this.vol.pitch[j]
+    hi[j]=(region[j]+region[j+3]+7)*this.vol.pitch[j]
+   }
+  }
   const center=lo.map((x,j)=>(x+hi[j])*.5),span=hi.map((x,j)=>x-lo[j])
   const a=Math.cos(this.az),b=Math.sin(this.az),d=Math.cos(this.el),e=Math.sin(this.el)
   const size=Math.max(...span),k=Math.min(w*.85/Math.max(span[0],span[1],size*.36),(h-80*ratio)*.91/Math.max(span[2],span[1],size*.44))*this.mag
   if(!(k>0))return
-  const signature=[w,h,pick,this.az,this.el,this.mag,...list].join()
+  this.project=xyz=>{
+   const [x,y,z]=xyz.map((v,i)=>v*this.vol.pitch[i]-center[i])
+   return [(w*.5+(x*a+y*b)*k)/ratio,(h*.5+(z*d-(y*a-x*b)*e)*k)/ratio]
+  }
+  this.ratio=ratio
+  const signature=[region?.join(':'),w,h,pick,this.az,this.el,this.mag,...list].join()
   if(this.cache?.key!==signature){
   const image=ctx.createImageData(w,h),pixels=new Uint32Array(image.data.buffer)
   const depth=new Float32Array(w*h).fill(-Infinity),hit=this.pick=new Uint8Array(w*h)

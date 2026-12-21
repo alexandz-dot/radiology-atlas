@@ -292,11 +292,12 @@ function scheduleModel(fast=false){
   $('labels3').hidden=!enlarged;mark(tool($('labels3'),'tag',tr('Etichete 3D','3D labels'),true),modelTags)
   let list=enabled()
   for(const k of vol.useParcels){const p=parcelKinds[k].parents();list=list.filter(i=>!p.includes(i))}
-  $('orient').textContent=caseId()
+  $('orient').textContent=caseId()+(nodal&&overlay&&window.vxWork?.mapped()?tr(' · estimare',' · estimate'):'')
   $('solo3').hidden=!picked
   if(picked){tool($('solo3'),'target',solo?tr('Restabilește','Restore'):nameOf(picked)+' · '+tr('Izolează','Isolate'))}
   const msg=model.state==='error'?tr('Model indisponibil','Model unavailable'):model.state!=='ok'?tr('Se încarcă modelul…','Loading model…'):tr('Activează un strat','Show a layer')
   model.render(list,picked,colors,axis,pos,mFast,msg)
+  window.vxWork?.draw3(model,mFast)
   model.boxes=[];if(!mFast&&body.classList.contains('big3')&&modelTags&&model.pick)labelModel()
  })
 }
@@ -304,6 +305,7 @@ function schedule(){
  if(!measure)$('result').hidden=true
  if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(!vol)return
   stationBar()
+  window.vxWork?.update()
   const key=[axis,active(),model.lock].join()
   if(key!==modelKey){modelKey=key;scheduleModel()}
   const i=active()
@@ -359,7 +361,7 @@ function draw(c,a,main){
  const fine=main&&!quick&&!drag&&!f.missing.includes(1)&&(sx*ratio>1.25||sy*ratio>1.25)
  const img=fine?detail(f,clamp(Math.round(sx*ratio),1,3),clamp(Math.round(sy*ratio),1,4),ww,wc):f.buf
  ctx.drawImage(img,ox,oy,cols*sx,rows*sy)
- const mode=held?0:overlay,labels=[]
+ const plain=held||body.classList.contains('wxFocus'),mode=plain?0:overlay,labels=[]
  const boundary=main&&split&&mode&&!measure?Math.round(split*w):0
  if(boundary){ctx.save();ctx.beginPath();ctx.rect(boundary,0,w-boundary,h);ctx.clip()}
  if(mode&&(!quick||main)&&(main||picked)){
@@ -372,9 +374,10 @@ function draw(c,a,main){
   ctx.lineJoin='round';ctx.lineCap='round'
   for(const [id,{path,anchor}] of f.paths){
    const selected=id===picked
+   if(window.vxWork?.opacity(id)===0)continue
    ctx.globalAlpha=selected?.98:picked?.52:.9
    ctx.strokeStyle=colors[id];ctx.lineWidth=(selected?2:main?1.22:.85)/Math.sqrt(sx*sy)
-   if(mode===2||selected){ctx.fillStyle=colors[id];ctx.globalAlpha=selected?.28:alpha;ctx.fill(path,'evenodd');ctx.globalAlpha=selected?.98:picked?.48:.93}
+   if(mode===2||selected){ctx.fillStyle=colors[id];ctx.globalAlpha=window.vxWork?.opacity(id)??(selected?.28:alpha);ctx.fill(path,'evenodd');ctx.globalAlpha=selected?.98:picked?.48:.93}
    ctx.stroke(path)
    if(main&&tags&&anchor&&(f.sizes[id]>=15||selected)){
     let x=X(anchor[0]),y=Y(anchor[1])
@@ -384,8 +387,8 @@ function draw(c,a,main){
   ctx.restore()
  }
  if(boundary)ctx.restore()
- if(!main&&nodal&&!held)drawRegion(ctx,c.map,index,false)
- if((!main||lines)&&!held){
+ if(!main&&nodal&&!plain)drawRegion(ctx,c.map,index,false)
+ if((!main||lines)&&!plain){
   const x=X(pos[u]+.5),y=Y(pos[v]+.5)
   ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,y-5);ctx.moveTo(x,y+5);ctx.lineTo(x,h);ctx.moveTo(0,y);ctx.lineTo(x-5,y);ctx.moveTo(x+5,y);ctx.lineTo(w,y)
   ctx.strokeStyle='#66f2d6c9';ctx.stroke()
@@ -401,8 +404,8 @@ function draw(c,a,main){
    ctx.fillStyle='#061127aa';ctx.fillRect(boundary-1.5,0,3,h)
    ctx.fillStyle='#ecf4ff';ctx.fillRect(boundary-.75,0,1.5,h)
   }else{
-  if(nodal&&!held)drawRegion(ctx,c.map,index,true)
-  if(nodal)drawStations(ctx,c.map)
+  if(nodal&&!plain)drawRegion(ctx,c.map,index,true)
+  if(nodal&&!plain)drawStations(ctx,c.map)
   else if(!quick&&!held&&!measure&&labels.length)annotate(ctx,c.map,labels)
   }
   if(measure&&!held)drawMeasure(ctx,c.map)
@@ -552,7 +555,7 @@ scan.onpointermove=e=>{
   if(measure||e.pointerType==='touch'||action!=='browse'||!p||held){$('tooltip').hidden=true;return}
   const s=vol.sample(...p),tip=$('tooltip')
   if(!s||s.padding){tip.hidden=true;return}
-  tip.hidden=false;tip.textContent=(s.id&&overlay?nameOf(s.id)+' · ':'')+s.hu+' HU'
+  tip.hidden=false;tip.textContent=(s.id&&!body.classList.contains('wxFocus')?nameOf(s.id)+' · ':'')+s.hu+' HU'
   tip.style.left=clamp(e.offsetX+12,2,m.w-tip.offsetWidth-5)+'px';tip.style.top=Math.max(2,e.offsetY-42)+'px';return
  }
  const dx=e.clientX-drag.x,dy=e.clientY-drag.y
@@ -747,7 +750,7 @@ document.addEventListener('keydown',e=>{
  if(!e.repeat&&e.key.toLowerCase()==='c'){e.preventDefault();$('compare').click();return}
  if(!e.repeat&&e.key.toLowerCase()==='b'){e.preventDefault();togglePin();return}
  if(!e.repeat&&e.key.toLowerCase()==='g'){e.preventDefault();jumpDialog();return}
- if(e.key==='/'){e.preventDefault();panelMode(false);body.classList.remove('inspectorOff');body.classList.remove('immersive');showList(small.matches);query.focus();query.select()}
+ if(e.key==='/'){e.preventDefault();window.vxWork?.hide();panelMode(false);body.classList.remove('inspectorOff');body.classList.remove('immersive');showList(small.matches);query.focus();query.select()}
  if(e.code==='Space'&&!e.repeat&&!e.target.matches('button:focus-visible')){held=true;$('tooltip').hidden=true;e.preventDefault();schedule()}
  if(e.key.startsWith('Arrow')){e.preventDefault();stop();scrub(active()+(['ArrowUp','ArrowLeft'].includes(e.key)?-1:1))}
  if(['1','2','3'].includes(e.key))switchAxis(+e.key-1)

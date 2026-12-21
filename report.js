@@ -1,5 +1,5 @@
 'use strict'
-// Voxira 3.5. Per-tab drafts share the existing study notes and their CT coordinates.
+// Voxira 4.1 Preview. Per-tab drafts share the existing study notes and their CT coordinates.
 // No information is posted, placed in URLs or saved to browser storage.
 ;(()=>{
  const drafts=studies.map(()=>({fields:{},checked:new Set(),page:null}))
@@ -63,7 +63,7 @@
  const designation=()=>tr('Schiță educațională · fără validare clinică','Educational draft · not clinically validated')
  function output(only){
   const selected=only===undefined?populated():[only]
-  return ['Voxira 3.5 · '+caseId()+' · '+designation(),...selected.map(i=>pages()[i].toUpperCase()+'\n'+paragraph(i))].join('\n\n')
+  return ['Voxira 4.1 Preview · '+caseId()+' · '+designation(),...selected.map(i=>pages()[i].toUpperCase()+'\n'+paragraph(i))].join('\n\n')
  }
  function download(text){
   const a=document.createElement('a')
@@ -390,12 +390,13 @@
  // Only the explicit insert action can append text. Keep the existing case and notes.
  window.voxiraReport=Object.freeze({
   open(page){openReport(page)},
-  insert(study,page,text){
+  closeDock,
+  insert(study,page,text,inline=false){
    if(study!==studyIndex()||!ids().includes(page)||typeof text!=='string'||!text.trim())return false
    const state=draft(),key=page===0?'c1':page
    const result=[state.fields[key],text.trim()].filter(Boolean).join('\n')
    if(result.length>12000)return false
-   state.fields[key]=result;state.checked.delete(page);openReport(page)
+   state.fields[key]=result;state.checked.delete(page);if(!inline)openReport(page)
    return true
   }
  })
