@@ -1,5 +1,5 @@
 'use strict'
-// Voxira 3.3. Per-tab drafts share the existing study notes and their CT coordinates.
+// Voxira 3.4. Per-tab drafts share the existing study notes and their CT coordinates.
 // No information is posted, placed in URLs or saved to browser storage.
 ;(()=>{
  const drafts=studies.map(()=>({fields:{},checked:new Set(),page:null}))
@@ -63,7 +63,7 @@
  const designation=()=>tr('Schiță educațională · fără validare clinică','Educational draft · not clinically validated')
  function output(only){
   const selected=only===undefined?populated():[only]
-  return ['Voxira 3.3 · '+caseId()+' · '+designation(),...selected.map(i=>pages()[i].toUpperCase()+'\n'+paragraph(i))].join('\n\n')
+  return ['Voxira 3.4 · '+caseId()+' · '+designation(),...selected.map(i=>pages()[i].toUpperCase()+'\n'+paragraph(i))].join('\n\n')
  }
  function download(text){
   const a=document.createElement('a')
@@ -329,6 +329,10 @@
    button(links,'duet',tr('Compară · s1380','Compare · s1380'),()=>$('pairTool').click())
   }
   if(!links.childElementCount)links.remove()
+  if([5,7].includes(i)){
+   const inventory=button(main,'target',tr('Inventar oncologic','Oncology inventory'),()=>voxiraOncology.open())
+   inventory.className='ocLink'
+  }
   const fields=el('div',main,'','rpFields')
   makeFields(fields,i,()=>{check.checked=false;refresh()})
   const notes=ordered(i)

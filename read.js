@@ -134,6 +134,10 @@
  function leave(){
   activePlans[studyIndex()]=null;rail.hidden=true;rail.replaceChildren();schedule()
  }
+ function oncologyLink(parent,compact=false){
+  const b=button(parent,'target',compact?tr('Inventar','Inventory'):tr('Oncologie · RECIST','Oncology · RECIST'),()=>voxiraOncology.open())
+  b.title=tr('Urmărire oncologică (O)','Oncology follow-up (O)');b.className='ocLink'
+ }
  function renderRail(){
   const p=current()
   rail.replaceChildren();rail.hidden=!p
@@ -161,6 +165,7 @@
   }),done)
   flag.className+=' vxFlag'
   button(rail,'book','Reference',()=>hub('reference'),true).className='vxRef'
+  if(p.key==='tap')oncologyLink(rail,true)
   const writing=s.section===0||s.section===7
   button(rail,writing?'report':'file',writing?tr('Raport','Report'):tr('Formulare','Phrase'),()=>writing?voxiraReport.open(s.section):phrase(p)).className='vxPhrase'
   button(rail,'more',tr('Toți pașii','All steps'),()=>outline(p),true).className='vxMore'
@@ -172,6 +177,7 @@
   el('strong',wrap,caseId()+' · '+position(p)+tr(' pași revizuiți',' steps reviewed'))
   el('p',wrap,label(part(p).prompt))
   const actions=el('div',wrap,'','vxActions')
+  if(p.key==='tap')oncologyLink(actions)
   if(![0,7].includes(part(p).section))button(actions,'file',tr('Formulare','Phrase'),()=>phrase(p)).className='primary'
   button(actions,'report',tr('Raport','Report'),()=>voxiraReport.open(part(p).section))
   button(actions,'target',tr('Recentrează pasul','Recenter step'),()=>showStep(p,state.index))
@@ -314,7 +320,7 @@
   sheet('Voxira')
   const root=el('div',modal,'','vxHub')
   const bar=modal.querySelector('.sheetTitle')
-  el('small',bar,'3.3 · '+caseId(),'vxVersion')
+  el('small',bar,'3.4 · '+caseId(),'vxVersion')
   const language=button(bar,'globe',lang?'RO':'EN',()=>{$('language').click();hub(view)})
   bar.querySelector('button').before(bar.querySelector('.vxVersion'),language)
   const tabs=el('div',root,'','vxTabs')
@@ -351,6 +357,7 @@
    button(actions,'atlas',tr('Explorare liberă','Free exploration'),()=>go(leave))
    if(p)button(actions,'check',tr('Progres','Progress')+' · '+position(p),()=>outline(p))
    button(actions,'report',tr('Raport CT','CT report'),()=>voxiraReport.open(p?part(p).section:0))
+   oncologyLink(actions)
    el('small',page,tr('Exerciții pe cazuri de studiu, fără validare clinică. Angio-CT și politraumă nu au achiziții dedicate.','Teaching cases only, not clinically validated. No dedicated CTA or trauma acquisitions.'),'vxNote')
   }else if(view==='explore'){
    heading(tr('Explorează anatomia','Explore anatomy'),tr('Deschide o regiune în cazul activ sau alege un alt CT.','Open a region in the active study or choose another CT.'))
@@ -378,6 +385,7 @@
   }else if(view==='reference'){
    heading('Reference',tr('Fișe de orientare și surse originale. Verifică ediția și criteriile complete înainte de utilizare. Fără încadrare automată.','Orientation cards and primary sources. Check editions and full criteria before use. No automatic classification.'))
    const actions=el('div',page,'','vxActions')
+   oncologyLink(actions)
    button(actions,'ruler',tr('Distanță și ROI','Length and ROI'),measureSheet)
    button(actions,'duet',tr('Stații ganglionare','Nodal stations'),()=>$('pairTool').click())
    if(p)button(actions,'read',modeName(p),()=>outline(p))
@@ -431,6 +439,10 @@
   if(initial){
    initial=false
    requestAnimationFrame(()=>{
+    if(!modal.open&&param.has('oncology')&&!param.has('report')&&!param.has('pair')){
+     if(param.get('read')==='tap'&&!hd)begin(plans.find(x=>x.key==='tap'))
+     voxiraOncology.open(param.get('oncology')==='demo');return
+    }
     if(modal.open||['pair','nod','report','at','module','region','case'].some(k=>param.has(k)))return
     const plan=plans.find(x=>x.key===param.get('read')),page=param.get('hub')
     if(plan)begin(plan)
