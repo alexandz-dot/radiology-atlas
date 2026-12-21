@@ -366,6 +366,9 @@
    const caseCaption=el('div',caseHead)
    el('h2',caseCaption,tr('Cazuri cu patologie','Pathology cases'))
    el('small',caseCaption,tr('CT reale · leziuni conturate · întrebări și raport model','Real CTs · outlined lesions · questions and model report'))
+   let dueNow=0
+   try{const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);dueNow=Object.values(JSON.parse(localStorage.getItem('voxira.review.v1'))||{}).filter(r=>r.due<=day).length}catch{}
+   if(dueNow){const a=el('a',caseHead,dueNow+tr(' de repetat azi',' due for review today'),'vxDue');a.href='native.html?lang='+tr('ro','en')}
    const caseGrid=el('div',page,'','vxCards')
    for(const [id,ro,en,dro,den] of pathoCases){
     const b=el('button',caseGrid,'','vxCard')

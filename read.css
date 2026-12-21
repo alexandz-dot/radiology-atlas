@@ -183,3 +183,4 @@ body.working .vxRail .vxFlag{display:none}
 #modal .localBox .localSwitch input{width:16px;height:16px;accent-color:#baa8ff}
 #modal .localBox .localActions{display:flex;gap:6px;flex-wrap:wrap;margin:6px 11px 10px}
 .vxCards+.vxStart{margin-top:24px}
+.vxDue{align-self:center;padding:6px 12px;border-radius:999px;background:#163a32;border:1px solid #2f7a68;color:#b7f0d9;font-size:12.5px;text-decoration:none;white-space:nowrap}

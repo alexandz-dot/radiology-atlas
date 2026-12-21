@@ -15,6 +15,20 @@ async function volume(url){
  if(!r.ok)throw Error('HTTP '+r.status)
  return vxMPR.parse(await vxMPR.unpack(await r.blob()))
 }
+// 5.1: spaced review. A wrong answer comes back after 1 day; each right answer on review
+// moves it to 3, 7, then 21 days; after that it leaves the list. Stored only on this device.
+const REVIEW='voxira.review.v1',GAPS=[1,3,7,21],DAY=864e5
+const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY)
+function reviews(){try{return JSON.parse(localStorage.getItem(REVIEW))||{}}catch{return {}}}
+function schedule(key,right){
+ if(localStorage.getItem('voxira.local.off'))return
+ const all=reviews(),r=all[key]
+ if(!right)all[key]={box:0,due:today()+GAPS[0]}
+ else if(r){if(r.box+1>=GAPS.length)delete all[key];else all[key]={box:r.box+1,due:today()+GAPS[r.box+1]}}
+ else return
+ try{localStorage.setItem(REVIEW,JSON.stringify(all))}catch{}
+}
+const due=()=>Object.entries(reviews()).filter(([,r])=>r.due<=today()).map(([k])=>k)
 const rgb=hex=>{const n=parseInt(hex.slice(1),16);return (n>>16&255)|(n&0xff00)|(n&255)<<16}
 
 async function cards(){
@@ -31,6 +45,33 @@ async function cards(){
   if(done)el('em',b,t('Rezolvat · ','Solved · ')+done)
   b.onclick=()=>open(c.id)
  }
+ reviewBox(box)
+}
+// Due questions from any case, one at a time, on the launch screen.
+function reviewBox(box){
+ const keys=due().filter(k=>{const [id,i]=k.split(':');return index.find(c=>c?.id===id)?.questions[+i]})
+ if(!keys.length)return
+ const wrap=el('section',null,null,'review');box.querySelector('.caseGrid').before(wrap)
+ const start=()=>{
+  let n=0,right=0
+  const step=()=>{
+   wrap.textContent=''
+   if(n>=keys.length){el('h3',wrap,t('Repetare încheiată','Review done'));el('p',wrap,t('Corecte: ','Correct: ')+right+' / '+keys.length+'. ',null).append(t('Greșelile revin mâine.','Mistakes come back tomorrow.'));return}
+   const [id,i]=keys[n].split(':'),c=index.find(x=>x?.id===id),q=c.questions[+i]
+   el('small',wrap,(n+1)+' / '+keys.length+' · '+L(c.title),'reviewMeta')
+   const qb=el('div',wrap,null,'cpQ');el('strong',qb,L(q.q))
+   q.options.forEach((o,j)=>{const b=el('button',qb,L(o));b.onclick=()=>{
+    const ok=j===q.answer;if(ok)right++;schedule(keys[n],ok)
+    qb.querySelectorAll('button').forEach((x,k)=>{x.disabled=true;if(k===q.answer)x.className='right';else if(k===j)x.className='wrong'})
+    el('p',qb,L(q.explain),'cpExplain')
+    const next=el('button',qb,n+1<keys.length?t('Următoarea','Next'):t('Gata','Done'));next.className='primary';next.onclick=()=>{n++;step()};next.focus()
+   }})
+  }
+  step()
+ }
+ el('h3',wrap,t('De repetat azi','Due for review today'))
+ el('p',wrap,keys.length+' '+(keys.length===1?t('întrebare greșită anterior revine azi.','question you missed before is due today.'):t('întrebări greșite anterior revin azi.','questions you missed before are due today.')))
+ const go=el('button',wrap,t('Începe repetarea','Start review'));go.className='primary';go.onclick=start
 }
 async function open(id){
  const c=index.find(x=>x?.id===id)||{...await json('patho/'+id+'/case.json'),id}
@@ -99,7 +140,7 @@ function render(tab){
    q.options.forEach((o,j)=>{
     const b=el('button',box,L(o))
     if(picked!=null){b.disabled=true;if(j===q.answer)b.className='right';else if(j===picked)b.className='wrong'}
-    b.onclick=()=>{state.answers[i]=j;render('quiz')}
+    b.onclick=()=>{state.answers[i]=j;schedule(current.id+':'+i,j===q.answer);render('quiz')}
    })
    if(picked!=null){el('p',box,L(q.explain),'cpExplain');if(picked===q.answer)score++}
   })
