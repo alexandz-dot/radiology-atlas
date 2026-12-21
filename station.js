@@ -811,14 +811,14 @@ function editNote(old=null){
  menu.value=String(old?.section??(data.nodal?5:Math.max(1,currentZone())))
  const readFields=noteFields(data)
  const area=el('textarea',modal);area.maxLength=3500;area.value=old?.text||'';area.placeholder=tr('Observație opțională…','Optional observation…');area.setAttribute('aria-label',area.placeholder)
- el('p',modal,tr('Note de studiu, doar în această filă. Nu include date identificabile.','Study notes stay in this tab. Do not include identifiers.'))
+ el('p',modal,vxLocal.enabled()?tr('Note de studiu, păstrate în acest browser. Nu include date identificabile.','Study notes, kept in this browser. Do not include identifiers.'):tr('Note de studiu, doar în această filă. Nu include date identificabile.','Study notes stay in this tab. Do not include identifiers.'))
  const bar=el('div',modal,'','row')
  button(bar,'',tr('Anulează','Cancel'),()=>old?review():modal.close())
  button(bar,'check',tr('Salvează','Save'),()=>{
   if(!readFields())return
   data.text=area.value.trim();data.section=+menu.value
   if(!old)noteList().push(data)
-  noteButton();if(old)review();else{modal.close();message(tr('Salvat în fișa cazului','Saved to study notes'))}
+  vxLocal.save();noteButton();if(old)review();else{modal.close();message(tr('Salvat în fișa cazului','Saved to study notes'))}
  },false).className='primary'
 }
 function restoreNote(n){
@@ -857,7 +857,8 @@ function nodeSummary(notes,out){
 }
 function review(){
  sheet(tr('Fișă de studiu','Study notes')+' · '+caseId())
- el('p',modal,tr('Selectează o notă pentru a reveni la imagine. Descarcă înainte de reîncărcare. Nu introduce date identificabile.','Select a note to return to its image. Download before reloading. Do not enter identifiers.'))
+ el('p',modal,tr('Selectează o notă pentru a reveni la imagine. Nu introduce date identificabile.','Select a note to return to its image. Do not enter identifiers.'))
+ vxLocal.panel(modal,review)
  const actions=el('div',modal,'','row')
  const add=button(actions,'plus',tr('Adaugă secțiunea','Add this slice'),()=>editNote());add.className='primary'
  const photo=button(actions,'save',tr('Imagine PNG','Save PNG'),snapshot)

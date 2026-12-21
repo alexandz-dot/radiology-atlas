@@ -173,3 +173,12 @@
 #options #view{display:flex!important}
 body.working .vxRail .vxFlag{display:none}
 @media(hover:hover){#views3{opacity:0;transition:opacity .2s}#model:hover #views3,#views3:focus-within{opacity:1}}
+/* 5.0 · Local saving panel (persist.js) */
+#modal .localBox{margin:10px 0;border:1px solid #34324a;border-radius:10px;background:#18171f;font-size:12px;color:#c3c0d2}
+#modal .localBox summary{display:flex;align-items:center;gap:8px;padding:8px 11px;cursor:pointer;list-style:none;font-weight:560;color:#d9d0ff}
+#modal .localBox summary::-webkit-details-marker{display:none}
+#modal .localBox[open] summary{border-bottom:1px solid #2a2938}
+#modal .localBox p{margin:8px 11px;line-height:1.5}
+#modal .localBox .localSwitch{display:flex;align-items:center;gap:8px;margin:6px 11px}
+#modal .localBox .localSwitch input{width:16px;height:16px;accent-color:#baa8ff}
+#modal .localBox .localActions{display:flex;gap:6px;flex-wrap:wrap;margin:6px 11px 10px}

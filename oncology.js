@@ -182,7 +182,7 @@
    }
    button(top,'school',demo?tr('Înapoi la caz','Back to case'):tr('Exemplu fictiv','Fictional example'),()=>openInventory(!demo)).className='ocDemo'
    button(top,'ruler',tr('Măsoară pe CT','Measure on CT'),()=>{modal.close();measureSheet()}).hidden=demo
-   const info=el('p',wrap,demo?tr('Exemplu simulat, separat de cazul CT. Valorile de aici nu pot fi trimise în raport.','Simulated example, isolated from the CT study. These values cannot be sent to the report.'):tr('Un CT de referință, controale introduse manual. Inventarul se șterge la reîncărcare. Nu introduce date identificabile.','One reference CT, manual follow-ups. Reloading clears the inventory. Do not enter identifiers.'),'ocNote')
+   const info=el('p',wrap,demo?tr('Exemplu simulat, separat de cazul CT. Valorile de aici nu pot fi trimise în raport.','Simulated example, isolated from the CT study. These values cannot be sent to the report.'):(vxLocal.enabled()?tr('Un CT de referință, controale introduse manual. Inventarul rămâne în acest browser. Nu introduce date identificabile.','One reference CT, manual follow-ups. The inventory stays in this browser. Do not enter identifiers.'):tr('Un CT de referință, controale introduse manual. Inventarul se șterge la reîncărcare. Nu introduce date identificabile.','One reference CT, manual follow-ups. Reloading clears the inventory. Do not enter identifiers.')),'ocNote')
    const report=el('div',wrap,'','ocSummary')
    const controls=el('div',wrap,'','ocBar ocTools')
    el('strong',controls,tr('Leziuni','Lesions')+' · '+data.rows.length)
@@ -416,7 +416,7 @@
   }
   render()
  }
- window.voxiraOncology=Object.freeze({open:openInventory})
+ window.voxiraOncology=Object.freeze({open:openInventory,cases,empty})
  const original=result
  result=function(){
   original()
