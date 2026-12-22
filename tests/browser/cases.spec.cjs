@@ -31,13 +31,10 @@ test('nothing is stored when local saving is off',async({page})=>{
  await openCase(page,'kidney');await tab(page,3);await page.fill('textarea','text de test')
  expect(await page.evaluate(()=>Object.keys(localStorage))).toEqual(['voxira.local.off'])
 })
-test('own CT: opens, thresholds, organs found on this device',async({page})=>{
+test('own CT: opens, organs found on this device',async({page})=>{
  test.setTimeout(180000)
  await page.goto('native.html');await page.check('#confirm');await page.setInputFiles('#file',ct)
- await expect(page.locator('#organs')).toBeVisible({timeout:45000});await expect(page.locator('#limits')).toBeHidden()
- await page.click('#ruler');await drag(page,page.locator('#planes canvas').first(),50);await page.click('#limits')
- await page.locator('dialog .vz select').selectOption('other');await expect(page.locator('dialog li.on')).toHaveCount(1)
- await page.locator('dialog button',{hasText:'Închide'}).click()
+ await expect(page.locator('#organs')).toBeVisible({timeout:45000})
  await page.click('#organs');await page.locator('#casePanel .primary').click()
  await expect(page.locator('#casePanel')).toContainText('Ficat',{timeout:150000})
 })

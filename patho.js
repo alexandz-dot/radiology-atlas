@@ -132,7 +132,7 @@ async function open(id){
   vxMPR.open(ct,L(c.footer)+' · '+c.source.collection+' ('+c.source.license+')')
   status.textContent=L(c.title)+' · '+ct.shape.join(' × ')+' · '+ct.spacing.map(x=>+x.toFixed(2)).join(' × ')+' mm'
   vxMPR.window(...c.window)
-  showMarks();vxMPR.onView(visits.length?drawOther:c.atlas?drawAtlas:null);vxMPR.onMeasure(m=>{state.before=state.last;state.last=m.mm;state.fresh=m;render('measure')})
+  showMarks();vxMPR.onView(visits.length?drawOther:c.atlas?drawAtlas:null);vxMPR.onMeasure(m=>{if(!m.roi){state.before=state.last;state.last=m.mm}state.fresh=m;render('measure')})
   paint();render('lesions')
   const first=c.structures.find(s=>s.kind==='lesion')
   if(first)vxMPR.go(first.center)
@@ -201,14 +201,15 @@ function paint(){
 function restoreWork(id){
  let w={};if(!off())try{w=JSON.parse(localStorage.getItem(WORK+id))||{}}catch{}
  const point=x=>Array.isArray(x)&&x.length===3&&x.every(Number.isInteger)
- return {draft:typeof w.draft==='string'?w.draft.slice(0,6000):'',marks:(Array.isArray(w.marks)?w.marks:[]).filter(m=>m&&[0,1,2].includes(m.a)&&point(m.p)&&point(m.q)&&[undefined,0,1].includes(m.v)&&m.mm>0&&typeof m.name==='string').slice(0,30)}
+ return {draft:typeof w.draft==='string'?w.draft.slice(0,6000):'',marks:(Array.isArray(w.marks)?w.marks:[]).filter(m=>m&&[0,1,2].includes(m.a)&&point(m.p)&&point(m.q)&&[undefined,0,1].includes(m.v)&&m.mm>0&&typeof m.name==='string'&&(!m.roi||['avg','sd'].every(k=>Number.isFinite(m.roi[k])))).slice(0,30)}
 }
 function saveWork(){
  if(off()||!current)return
  try{if(state.draft||state.marks.length)localStorage.setItem(WORK+current.id,JSON.stringify({draft:state.draft,marks:state.marks}));else localStorage.removeItem(WORK+current.id)}catch{}
 }
 const planeName=a=>t(['axial','coronal','sagital'],['axial','coronal','sagittal'])[a]
-const markText=m=>(visits.length?visitName(m.v||0)+' · ':'')+m.name+': '+fmt(m.mm)+' mm ('+planeName(m.a)+t(', secțiunea ',', slice ')+(m.p[2-m.a]+1)+')'
+const sizeText=m=>m.roi?fmt(m.roi.avg)+' ± '+fmt(m.roi.sd)+' HU':fmt(m.mm)+' mm'
+const markText=m=>(visits.length?visitName(m.v||0)+' · ':'')+m.name+': '+sizeText(m)+' ('+planeName(m.a)+t(', secțiunea ',', slice ')+(m.p[2-m.a]+1)+')'
 // What each outlined lesion is, so the size thresholds open on the right criterion. The reader can change it.
 const measured={lung:{1:'lung',any:'nodeShort'},lymphoma:{any:'nodeLong'},liver:{any:'other'},kidney:{any:'kidney'},followup:{any:'other'}}
 function measures(body){
@@ -216,29 +217,32 @@ function measures(body){
  el('p',body,t('Trage o linie pe oricare plan, apoi dă-i un nume.','Draw a line on any plane, then name it.'),'cpNote')
  const f=state.fresh
  if(f){
-  const box=el('div',body,null,'cpCheck');el('strong',box,fmt(f.mm)+' mm · '+planeName(f.a))
+  const box=el('div',body,null,'cpCheck');el('strong',box,sizeText(f)+' · '+planeName(f.a))
+  if(f.roi)el('p',box,t('Interval: ','Range: ')+fmt(f.roi.min)+t(' până la ',' to ')+fmt(f.roi.max)+' HU · '+fmt(f.roi.area)+' cm²','cpNote')
   const label=el('label',box,t('Nume','Name'),'cpField'),sel=el('select',label)
   for(const s of current.structures.filter(s=>s.kind==='lesion'))sel.add(new Option(L(s.name),s.label))
   sel.add(new Option(t('Altă măsurătoare','Other measurement'),0))
   if(state.only)sel.value=state.only
   const row=el('div',box,null,'cpRow'),keep=el('button',row,t('Salvează','Save'));keep.className='primary'
   keep.disabled=state.marks.length>=30
-  keep.onclick=()=>{state.marks.push({a:f.a,p:f.p,q:f.q,mm:f.mm,name:sel.selectedOptions[0].text,label:+sel.value,v:state.visit,sum:!!current.structures.find(s=>s.label===+sel.value)?.target});state.fresh=null;vxMPR.ruler(false);showMarks();saveWork();render('measure')}
+  keep.onclick=()=>{state.marks.push({a:f.a,p:f.p,q:f.q,mm:f.mm,...(f.roi?{roi:f.roi}:{}),name:sel.selectedOptions[0].text,label:+sel.value,v:state.visit,sum:!f.roi&&!!current.structures.find(s=>s.label===+sel.value)?.target});state.fresh=null;vxMPR.ruler(false);showMarks();saveWork();render('measure')}
   el('button',row,t('Renunță','Discard')).onclick=()=>{state.fresh=null;showMarks();render('measure')}
+  if(!f.roi){
   const more=el('details',box),guess=()=>(measured[current.id]||{})[sel.value]||(+sel.value&&measured[current.id]?.any)||''
   el('summary',more,t('Praguri pentru această mărime','Thresholds for this size'))
   const limits=vxSizes.mount(more,{mm:f.mm,before:state.before,kind:guess(),lang:+en});sel.onchange=()=>limits.choose(guess())
   more.open=state.limits;more.ontoggle=()=>{state.limits=more.open}
+  }
  }
  if(!state.marks.length)return
  el('h2',body,t('Măsurători salvate','Saved measurements'))
  state.marks.forEach((m,i)=>{
   const item=el('div',body,null,'cpMark'),go=el('button',item,null,'cpItem')
-  el('strong',go,(i+1)+'. '+m.name);el('small',go,fmt(m.mm)+' mm · '+planeName(m.a)+' · '+(m.p[2-m.a]+1)+(visits.length?' · '+visitName(m.v||0):''))
-  const known=m.a===0&&current.structures.find(s=>s.label===m.label),ref=known&&at(known,m.v||0).measures?.long
+  el('strong',go,(i+1)+'. '+m.name);el('small',go,sizeText(m)+' · '+planeName(m.a)+' · '+(m.p[2-m.a]+1)+(visits.length?' · '+visitName(m.v||0):''))
+  const known=m.a===0&&!m.roi&&current.structures.find(s=>s.label===m.label),ref=known&&at(known,m.v||0).measures?.long
   if(ref)el('span',go,t('Ax lung din conturare: ','Long axis from the outline: ')+fmt(ref)+' mm ('+(m.mm>=ref?'+':'−')+fmt(Math.abs(Math.round((m.mm-ref)*10)/10))+')')
-  go.onclick=()=>{const c=m.p.map((x,j)=>j===2-m.a?x:(x+m.q[j])/2);if((m.v||0)!==state.visit)visit(m.v||0,c);else vxMPR.go(c)}
-  const row=el('div',item,null,'cpRow'),l=el('label',row),c=el('input',l);c.type='checkbox';c.checked=!!m.sum;el('span',l,t('în sumă','in sum'))
+  go.onclick=()=>{const c=m.roi?m.p:m.p.map((x,j)=>j===2-m.a?x:(x+m.q[j])/2);if((m.v||0)!==state.visit)visit(m.v||0,c);else vxMPR.go(c)}
+  const row=el('div',item,null,'cpRow'),l=el('label',row),c=el('input',l);c.type='checkbox';c.checked=!!m.sum;el('span',l,t('în sumă','in sum'));if(m.roi)l.remove()
   c.onchange=()=>{m.sum=c.checked;saveWork();render('measure')}
   const del=el('button',row,t('Șterge','Delete'));del.setAttribute('aria-label',t('Șterge măsurătoarea ','Delete measurement ')+(i+1))
   del.onclick=()=>{state.marks.splice(i,1);showMarks();saveWork();render('measure')}

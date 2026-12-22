@@ -19,7 +19,7 @@ document.addEventListener('voxira:volume',()=>{
  go.hidden=!mine
 })
 function frame(){
- document.body.classList.add('organs');go.setAttribute('aria-pressed',true);panel.hidden=false;panel.replaceChildren()
+ document.body.classList.remove('own');document.body.classList.add('organs');go.setAttribute('aria-pressed',true);panel.hidden=false;panel.replaceChildren()
  const head=el('div',panel,null,'cpHead');el('h1',head,t('Organe pe CT','Organs on CT'))
  el('p',head,t('Exercițiu de anatomie, experimental. Conturul este estimat de un model la 6 mm și poate greși, mai ales lângă leziuni, după operații sau pe volume incomplete. Nu este pentru diagnostic sau măsurători.','Anatomy exercise, experimental. A 6 mm model estimates the outlines and can be wrong, especially near lesions, after surgery or on partial volumes. Not for diagnosis or measurement.'))
  return el('div',panel,null,'cpBody')

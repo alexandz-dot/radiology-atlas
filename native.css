@@ -36,8 +36,8 @@ canvas[hidden]{display:none}button:disabled{opacity:.55;cursor:default}
 .caseCard img{grid-row:1/4;width:84px;height:84px;border-radius:9px;object-fit:cover;background:#050508}
 .caseCard em{font-style:normal;color:#b7f0d9;font-size:11.5px}
 .caseCard strong{font-size:16px;color:#e0d4ff}.caseCard span{color:#c9c6da;font-size:13px}.caseCard small{color:#93d9c8;font-size:11.5px}
-body:is(.case,.organs) main:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 370px;grid-template-rows:auto minmax(0,1fr) auto}
-body:is(.case,.organs) #tools,body:is(.case,.organs) footer{grid-column:1/-1}body:is(.case,.organs) #planes{grid-column:1;grid-row:2}
+body:is(.case,.organs,.own) main:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 370px;grid-template-rows:auto minmax(0,1fr) auto}
+body:is(.case,.organs,.own) #tools,body:is(.case,.organs,.own) footer{grid-column:1/-1}body:is(.case,.organs,.own) #planes{grid-column:1;grid-row:2}
 #casePanel{grid-column:2;grid-row:2;overflow:auto;background:#14151d;border-left:1px solid #2f3040;padding:14px 16px;font-size:13.5px}
 .cpHead :is(h1,h2){font-size:18px;margin:0 0 6px;color:#ece6ff}.cpHead p{margin:0 0 12px;color:#c4c2d4;line-height:1.5}
 .cpTabs{display:flex;gap:4px;margin-bottom:12px;flex-wrap:wrap}.cpTabs button{padding:6px 11px;font-size:13px}
@@ -52,7 +52,7 @@ body:is(.case,.organs) #tools,body:is(.case,.organs) footer{grid-column:1/-1}bod
 #casePanel button.primary{background:#5b46a0;border-color:#7d66c8}.cpReport{background:#101118;border:1px solid #33324a;border-radius:10px;padding:4px 12px;margin:10px 0;line-height:1.5}
 #casePanel .cpReport h2{text-transform:none;margin:12px 0 2px;font-size:12.5px;letter-spacing:.5px;color:#cbbcff}.cpReport p{margin:3px 0}
 #casePanel dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:12.5px}#casePanel dt{color:#9d9bb0}#casePanel dd{margin:0}#casePanel a{display:block;margin:4px 0}
-@media(max-width:740px){.caseGrid{grid-template-columns:1fr}body:is(.case,.organs) main:not([hidden]){display:flex;height:auto}body:is(.case,.organs) #planes{height:72dvh;flex:none}#casePanel{border-left:0;border-top:1px solid #2f3040;max-height:none}}
+@media(max-width:740px){.caseGrid{grid-template-columns:1fr}body:is(.case,.organs,.own) main:not([hidden]){display:flex;height:auto}body:is(.case,.organs,.own) #planes{height:72dvh;flex:none}#casePanel{border-left:0;border-top:1px solid #2f3040;max-height:none}}
 .cpRow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.cpRow button:disabled{opacity:.5;cursor:default}
 .cpCheck{background:#101118;border:1px solid #33324a;border-radius:10px;padding:10px 12px;margin:6px 0 10px}.cpCheck ul{list-style:none;padding:0;margin:8px 0}.cpCheck li{padding:3px 0;line-height:1.4}.cpCheck li.ok{color:#9be3c4}.cpCheck li.miss{color:#c9c6da}.cpCheck small{color:#9a98ad;line-height:1.4;display:block}
 .review{background:#16202a;border:1px solid #2d5a52;border-radius:14px;padding:14px 18px;margin:14px 0}.review h3{margin:0 0 6px;font-size:16px;color:#b7f0d9}.review p{margin:4px 0 10px;color:#c9c6da}.review .cpQ{margin-top:8px}.review button.primary{background:#2d6b5d;border-color:#3f8f7c;color:#fff}.reviewMeta{color:#93d9c8}
@@ -106,3 +106,5 @@ dialog::backdrop{background:#050508cc}
 .vzRule li{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;padding:7px 10px;border-radius:8px;border:1px solid transparent;color:#a9a7ba}.vzRule li b{font-weight:600}.vzRule li span{font-size:12px}
 .vzRule li.on{background:#332a49;border-color:#c4adff;color:#f4f3fc}.vzRule li em{margin-left:auto;font-style:normal;font-weight:650;color:#c4adff}
 .vz .vzNear{color:#ffd58a}.vzFoot{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.vzFoot a{font-size:12.5px;color:#c4adff}.vz .vzEnd{border-top:1px solid #34333f;padding-top:12px}
+.zoomBox{display:inline-flex;align-items:center;gap:4px}.zoomBox button{min-width:34px}.zoomBox output{min-width:44px;text-align:center;font-size:12.5px;color:#bdbccf}
+.cpField input,.cpField select{width:100%;min-height:38px}.cpField input{background:#0f1016;border:1px solid #3b3a4e;border-radius:9px;padding:7px 9px}

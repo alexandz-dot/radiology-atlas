@@ -103,4 +103,6 @@ html[data-theme=light]{color-scheme:light}
 :where(html[data-theme=light]) .vz .vzNear:where(:not(#planes article>canvas,.cpOther canvas,#printDoc,:is(#planes article>canvas,.cpOther canvas,#printDoc) *)){color:#493300}
 :where(html[data-theme=light]) .vzFoot a:where(:not(#planes article>canvas,.cpOther canvas,#printDoc,:is(#planes article>canvas,.cpOther canvas,#printDoc) *)){color:#513880}
 :where(html[data-theme=light]) .vz .vzEnd:where(:not(#planes article>canvas,.cpOther canvas,#printDoc,:is(#planes article>canvas,.cpOther canvas,#printDoc) *)){border-top:1px solid #d9d9e1}
+:where(html[data-theme=light]) .zoomBox output:where(:not(#planes article>canvas,.cpOther canvas,#printDoc,:is(#planes article>canvas,.cpOther canvas,#printDoc) *)){color:#474656}
+:where(html[data-theme=light]) .cpField input:where(:not(#planes article>canvas,.cpOther canvas,#printDoc,:is(#planes article>canvas,.cpOther canvas,#printDoc) *)){background:#f1f2f7;border:1px solid #d4d4e1}
 html[data-theme=light] :is(#planes article>canvas,.cpOther canvas,#printDoc){color-scheme:dark;color:#e3e1ee;background:#030406}

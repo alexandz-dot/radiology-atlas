@@ -64,9 +64,17 @@ La deschidere se descarcă numai secțiunile din jurul poziției curente; restul
 
 ### Praguri pentru o măsurătoare
 
-După o distanță trasă pe CT, **Praguri** arată în ce interval de mărime cade valoarea. Butonul apare lângă măsurătoare în atlas, în fila **Măsurători** la cazuri și în bara de sus la CT-ul propriu. Cititorul alege ce a măsurat; la cazuri alegerea pornește de la numele leziunii și se poate schimba. Sunt incluse RECIST 1.1, Lugano 2014, Fleischner 2017, Lung-RADS v2022, LI-RADS v2018 (doar mărimea), T după mărime la plămân (TNM 9), rinichi și pancreas (TNM 8), componenta R din scorul R.E.N.A.L. și pragurile ACR 2015 pentru noduli tiroidieni incidentali. Nodulii pulmonari cer două axe. În atlas, valorile pot trece mai departe în exercițiul interactiv, unde condițiile de aplicare rămân nebifate. Aplicația nu scrie nicio categorie în raport.
+După o distanță trasă pe CT, **Praguri** arată în ce interval de mărime cade valoarea. Butonul apare lângă măsurătoare în atlas, în fila **Măsurători** la cazuri și în panoul **Măsurători și raport** la CT-ul propriu. Cititorul alege ce a măsurat; la cazuri alegerea pornește de la numele leziunii și se poate schimba. Sunt incluse RECIST 1.1, Lugano 2014, Fleischner 2017, Lung-RADS v2022, LI-RADS v2018 (doar mărimea), T după mărime la plămân (TNM 9), rinichi și pancreas (TNM 8), componenta R din scorul R.E.N.A.L. și pragurile ACR 2015 pentru noduli tiroidieni incidentali. Nodulii pulmonari cer două axe. În atlas, valorile pot trece mai departe în exercițiul interactiv, unde condițiile de aplicare rămân nebifate. Aplicația nu scrie nicio categorie în raport.
 
 Regulile sunt în `sizes.js`, în zecimi de milimetru, iar marginile fiecărui interval sunt verificate în `tests/sizes.test.cjs`.
+
+### Unelte pe CT-ul propriu
+
+- **Distanță** și **Densitate**. Densitatea arată media, abaterea standard, intervalul și aria într-un cerc tras din centru spre margine. Valorile sunt marcate HU la DICOM și la cazuri; un fișier NIfTI nu spune ce unitate are.
+- **Mărire** până la 800%: butoanele − și +, Ctrl și rotița sau două degete. Imaginea mărită se mută cu Shift sau cu butonul drept.
+- **Măsurători și raport** (`own.js`): listă cu nume, suma diametrelor alese, praguri de mărime și un text care se poate copia, descărca sau tipări.
+
+Măsurătorile și textul rămân doar în memoria filei și dispar la închiderea CT-ului, pentru că pot descrie un pacient real. Aplicația cere confirmare înainte de închidere. Densitatea și mărirea merg și în cazuri.
 
 ### Caz de urmărire RECIST
 
