@@ -7,6 +7,7 @@
   "ro": "Masă perihilară stângă · stațiile 7 și 4L · TNM 9",
   "en": "Left perihilar mass · stations 7 and 4L · TNM 9"
  },
+ "read": {"ro": "Torace · PET/CT cu FDG, femeie, 58 de ani", "en": "Chest · FDG PET/CT, woman, 58"},
  "context": {
   "ro": "Femeie, 58 de ani. CT cu contrast, fază portală, din examinarea PET/CT de stadializare inițială pentru cancer pulmonar. Secțiuni de 2,5 mm. Citește toracele și stabilește T și N.",
   "en": "Woman, 58. Contrast CT, portal venous phase, from the staging PET/CT for lung cancer. 2.5 mm slices. Read the chest and assign T and N."

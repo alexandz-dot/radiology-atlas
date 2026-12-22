@@ -7,6 +7,7 @@
   "ro": "Cinci leziuni bilobare · segmente Couinaud · RECIST 1.1",
   "en": "Five bilobar lesions · Couinaud segments · RECIST 1.1"
  },
+ "read": {"ro": "Abdomen · CT cu contrast, fază portală, 52 de ani", "en": "Abdomen · contrast CT, portal venous phase, age 52"},
  "context": {
   "ro": "Pacient de 52 de ani cu metastaze hepatice de cancer colorectal, evaluat înaintea rezecției hepatice, fără chimioterapie preoperatorie. CT cu contrast, fază portală. Localizează fiecare leziune pe segmente și alege țintele RECIST.",
   "en": "52-year-old patient with colorectal liver metastases, assessed before liver resection, no preoperative chemotherapy. Contrast CT, portal venous phase. Place each lesion in its segment and choose RECIST targets."

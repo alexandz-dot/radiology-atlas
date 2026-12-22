@@ -52,11 +52,13 @@ async function cards(){
  }
  if(ready.length){
   const go=el('button',extra,t('Examen · ','Exam · ')+vxExam.size(ready)+t(' întrebări · ',' questions · ')+vxExam.size(ready)+' min');go.className='primary'
+  const blind=el('button',extra,t('Citire fără indicii','Blind reading'),'rdStart');blind.onclick=()=>pick()
   go.onclick=()=>vxExam.start(ready,{el,t,L,schedule,open,done:refresh})
   el('small',extra,collection?t('Întrebări amestecate din cazurile colecției. Răspunsurile corecte apar la final.','Mixed questions from the cases in this collection. Answers are shown at the end.'):t('Întrebări amestecate din toate cazurile. Răspunsurile corecte apar la final.','Mixed questions from every case. Answers are shown at the end.'))
  }
  if(!collection){maker(extra,grid,ready);reviewBox(box);vxExam.skills(box,{el,t})}
 }
+const pick=()=>{const b=document.querySelector('.rdStart');if(b&&!b.disabled)vxReader.chooser(document.querySelector('.caseGrid'),index.filter(Boolean),{el,t,L,open},b)}
 function collectionHead(box){
  const n=collection.ids.filter(solved).length,all=collection.ids.length
  el('p',box,t('Listă de cazuri pregătită pentru tine. Rezolvate: ','A list of cases prepared for you. Solved: ')+n+' / '+all+'.','lead')
@@ -118,21 +120,27 @@ function reviewBox(box){
  el('p',wrap,keys.length+' '+(keys.length===1?t('întrebare greșită anterior revine azi.','question you missed before is due today.'):t('întrebări greșite anterior revin azi.','questions you missed before are due today.')))
  const go=el('button',wrap,t('Începe repetarea','Start review'));go.className='primary';go.onclick=start
 }
-async function open(id){
+async function open(id,blind=false){
  const c=index.find(x=>x?.id===id)||{...await json('patho/'+id+'/case.json'),id}
  const status=$('state');status.textContent=t('Se încarcă cazul…','Loading case…')
  try{
   const [ct,lab]=await Promise.all([volume('patho/'+id+'/'+c.ct),volume('patho/'+id+'/'+c.labels)])
   if(ct.shape.join()!==lab.shape.join())throw Error('grid')
-  const more=c.followup?await Promise.all([volume('patho/'+id+'/'+c.followup.ct),volume('patho/'+id+'/'+c.followup.labels)]):null
+  const more=c.followup&&!blind?await Promise.all([volume('patho/'+id+'/'+c.followup.ct),volume('patho/'+id+'/'+c.followup.labels)]):null
   if(more&&more[0].shape.join()!==more[1].shape.join())throw Error('grid')
   current=c;labels=lab;visits=more?[{ct,labels:lab},{ct:more[0],labels:more[1]}]:[]
-  state={show:true,only:0,answers:{},version:0,visit:0,tab:'lesions',...restoreWork(id)}
+  vxReader.stop();state={blind,show:true,only:0,answers:{},version:0,visit:0,tab:'lesions',...restoreWork(id)}
   document.body.classList.add('case')
-  vxMPR.open(ct,L(c.footer)+' · '+c.source.collection+' ('+c.source.license+')')
-  status.textContent=L(c.title)+' · '+ct.shape.join(' × ')+' · '+ct.spacing.map(x=>+x.toFixed(2)).join(' × ')+' mm'
+  // Blind reading: the footer, the source and the address would give the case away.
+  vxMPR.open(ct,blind?t('Doar educațional · sursa și licența imaginilor apar la rezultat.','Teaching only · the image source and licence are shown with the result.'):L(c.footer)+' · '+c.source.collection+' ('+c.source.license+')')
+  status.textContent=(blind?t('Citire fără indicii','Blind reading'):L(c.title))+' · '+ct.shape.join(' × ')+' · '+ct.spacing.map(x=>+x.toFixed(2)).join(' × ')+' mm'
   vxMPR.window(...c.window)
-  showMarks();if(c.pet)vxPetCt.open(id,ct,lab,()=>render(state.tab));else vxPetCt.close()
+  if(!blind)showMarks();if(c.pet)vxPetCt.open(id,ct,lab,()=>render(state.tab));else vxPetCt.close()
+  if(blind){
+   vxReader.start({c,ct,labels:lab,panel,el,t,L,paint,open,leave:()=>{$('reset').click();closing.then(pick)}})
+   vxMPR.onMeasure(null);vxMPR.onView(p=>{vxReader.seen(p);vxPetCt.view(p)})
+   paint();vxReader.render();history.replaceState(null,'',address('read='+(LIST.indexOf(id)+1)));return
+  }
   const side=visits.length?drawOther:c.atlas?drawAtlas:null
   vxMPR.onView((...a)=>{side?.(...a);vxPetCt.view(a[0])});vxMPR.onMeasure(m=>{if(m.suv===null)return;if(!m.roi&&!m.suv){state.before=state.last;state.last=m.mm}state.fresh=m;render('measure')})
   paint();render('lesions')
@@ -192,6 +200,10 @@ function visitBar(parent){
 }
 function paint(){
  const colors={}
+ if(state.blind){
+  for(const s of current.structures){const c=vxReader.colour(s.label);if(s.kind==='lesion'&&c)colors[s.label]=rgb(c)}
+  vxMPR.overlay({vol:labels,colors,show:!vxReader.running(),version:++state.version});return
+ }
  for(const s of current.structures){
   if(state.only&&state.only!==s.label&&s.kind==='lesion')continue
   if(s.kind!=='lesion'&&!state.anatomy)continue
@@ -281,6 +293,7 @@ function printReport(){
  window.print()
 }
 function render(tab){
+ if(state.blind){vxReader.render();return}
  vxDictate.stop();state.tab=tab
  if(current.pet)paint()
  panel.hidden=false;panel.replaceChildren()
@@ -384,10 +397,13 @@ function render(tab){
  }
 }
 const fmt=x=>en?String(x):String(x).replace('.',',')
-document.addEventListener('click',e=>{if(e.target.id==='reset'){document.body.classList.remove('case');vxDictate.stop();vxMPR.onMeasure(null);vxMPR.onView(null);vxPetCt.close();visits=[];panel.hidden=true;current=null;refresh();history.replaceState(null,'',address())}},true)
+let closing=null
+document.addEventListener('click',e=>{if(e.target.id==='reset'){document.body.classList.remove('case');vxDictate.stop();vxMPR.onMeasure(null);vxMPR.onView(null);vxPetCt.close();vxReader.stop();visits=[];panel.hidden=true;current=null;closing=refresh();history.replaceState(null,'',address())}},true)
 cards().then(()=>{
- const q=new URLSearchParams(location.search),id=q.get('case')
+ const q=new URLSearchParams(location.search),id=q.get('case'),blind=LIST[q.get('read')-1]
  if((collection?.ids||LIST).includes(id))open(id)
+ else if((collection?.ids||LIST).includes(blind))open(blind,true)
+ else if(q.has('reading')){history.replaceState(null,'',address());pick()}
  else if(q.has('exam')){history.replaceState(null,'',en?'?lang=en':'?');document.querySelector('.learnRow .primary')?.click()}
 })
 })()

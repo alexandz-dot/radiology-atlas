@@ -7,6 +7,7 @@
   "ro": "Rinichi stâng · stadiu T · RENAL · nefrectomie parțială",
   "en": "Left kidney · T stage · RENAL · partial nephrectomy"
  },
+ "read": {"ro": "Abdomen · CT cu contrast, fază arterială, femeie, 53 de ani", "en": "Abdomen · contrast CT, arterial phase, woman, 53"},
  "context": {
   "ro": "Femeie, 53 de ani, nefumătoare, cu o masă renală evaluată preoperator. CT cu contrast, fază arterială, secțiuni de 2,5 mm. Descrie masa, stabilește T și componentele R și E din scorul RENAL.",
   "en": "Woman, 53, never-smoker, with a renal mass assessed before surgery. Contrast CT, arterial phase, 2.5 mm slices. Describe the mass, assign T and the R and E components of the RENAL score."

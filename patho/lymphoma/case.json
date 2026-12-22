@@ -7,6 +7,7 @@
   "ro": "Mediastin și axile · stadiu Lugano · boală voluminoasă · răspuns",
   "en": "Mediastinum and axillae · Lugano stage · bulky disease · response"
  },
+ "read": {"ro": "Torace și axile · PET/CT cu FDG, femeie, 19 ani", "en": "Chest and axillae · FDG PET/CT, woman, 19"},
  "context": {
   "ro": "Femeie, 19 ani, cu limfom confirmat histologic (subtipul nu este precizat în setul de date). Vezi componenta CT a PET/CT-ului de stadializare: cu contrast, secțiuni de 2,5 mm, brațele ridicate. La PET nu există leziuni avide FDG sub diafragm. Identifică grupele ganglionare, măsoară masa și stabilește stadiul.",
   "en": "Woman, 19, with histologically confirmed lymphoma (the subtype is not given in the dataset). You see the CT part of the staging PET/CT: contrast-enhanced, 2.5 mm slices, arms raised. PET shows no FDG-avid lesions below the diaphragm. Identify the nodal groups, measure the mass and assign the stage."

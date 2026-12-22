@@ -221,17 +221,23 @@ function bar(parent){
  i.oninput=()=>{now.max=+i.value;l.firstChild.textContent=t('Scală SUV 0–','SUV scale 0–')+now.max;send();drawMip()}
 }
 const go=p=>vxMPR.go(p)
+// The anterior projection; a tap goes to the hottest point behind it.
+function mip(parent){
+ const {info}=now,fig=el('figure',parent,null,'cpMip'),c=el('canvas',fig);c.width=now.mip.width;c.height=now.mip.height;c.style.aspectRatio=c.width*info.mip.pixel[0]+'/'+c.height*info.mip.pixel[1]
+ c.setAttribute('role','img');c.setAttribute('aria-label',t('Proiecție PET anterioară (MIP)','Anterior PET projection (MIP)'))
+ el('figcaption',fig,t('MIP. Atinge un focar.','MIP. Tap a focus.'))
+ c.onclick=e=>{const r=c.getBoundingClientRect(),[x,z]=[(e.clientX-r.left)/r.width*c.width,(e.clientY-r.top)/r.height*c.height],s=now.ct.spacing
+  const p=now.pet.ray((x*info.mip.pixel[0]-info.mip.origin[0])/s[0],(z*info.mip.pixel[1]-info.mip.origin[1])/s[2]);if(p&&p.every((n,j)=>n>-.5&&n<now.ct.shape[j]-.5)){if(now.mode==='ct')show('fusion');go(p)}}
+ drawMip()
+}
 function tab(body){
  if(!now.pet){
   el('p',body,t('PET-ul original al acestui pacient, din același examen, suprapus pe CT. Vezi captarea, măsori SUV și afli ce structură se află sub fiecare focar.','This patient’s original PET, from the same study, over the CT. See the uptake, measure SUV and find out which structure lies under each focus.'))
   const b=el('button',body,now.loading?t('Se încarcă…','Loading…'):t('Încarcă PET-ul','Load the PET'));b.className='primary';b.disabled=!!now.loading;b.onclick=()=>show('fusion');return
  }
  const {info}=now
- const grid=el('div',body,null,'cpPet'),fig=el('figure',grid,null,'cpMip'),c=el('canvas',fig);c.width=now.mip.width;c.height=now.mip.height;c.style.aspectRatio=c.width*info.mip.pixel[0]+'/'+c.height*info.mip.pixel[1]
- c.setAttribute('role','img');c.setAttribute('aria-label',t('Proiecție PET anterioară (MIP)','Anterior PET projection (MIP)'))
- el('figcaption',fig,t('MIP. Atinge un focar.','MIP. Tap a focus.'))
- c.onclick=e=>{const r=c.getBoundingClientRect(),[x,z]=[(e.clientX-r.left)/r.width*c.width,(e.clientY-r.top)/r.height*c.height],s=now.ct.spacing
-  const p=now.pet.ray((x*info.mip.pixel[0]-info.mip.origin[0])/s[0],(z*info.mip.pixel[1]-info.mip.origin[1])/s[2]);if(p&&p.every((n,j)=>n>-.5&&n<now.ct.shape[j]-.5)){if(now.mode==='ct')show('fusion');go(p)}}
+ const grid=el('div',body,null,'cpPet')
+ mip(grid)
  // One focus at a time; the outlines stay hidden in this tab, because they give the answer.
  const quiz=el('div',grid,null,'cpFocus');el('h2',quiz,t('Leziune sau capcană?','Lesion or pitfall?'))
  const chips=el('div',quiz,null,'cpChips')
@@ -275,8 +281,9 @@ function drawMip(){
 let seen=''
 function view(pos,force){
  if(!now?.pet||!pos.length)return
- const card=document.querySelector('.cpUnder');if(!card||!force&&seen===pos.join())return
+ if(!force&&seen===pos.join())return
  seen=pos.join();drawMip()
+ const card=document.querySelector('.cpUnder');if(!card)return
  const s=now.pet.point(pos),tissue=near(now.ct,pos),lesion=now.labels.value(now.labels.index(pos)),kind=now.kinds.value(now.kinds.index(now.pet.nearest(pos)))
  const key=under(now.outlines&&lesion>0&&lesion<10,kind,tissue),[name,usual,look,trap]=notes(now.info.tracer,key),words=[t('cel mult cât sângele','no more than blood pool'),t('peste sânge, cel mult cât ficatul','above blood pool, no more than liver'),t('peste ficat','above liver'),t('mult peste ficat','well above liver')]
  card.replaceChildren();el('strong',card,t('Ce e sub reper: ','Under the crosshair: ')+T(name))
@@ -289,5 +296,5 @@ document.addEventListener('keydown',e=>{
  if(!now||e.key.toLowerCase()!=='p'||document.querySelector('dialog[open]')||e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input,textarea,select'))return
  e.preventDefault();const list=MODES.map(m=>m[0]);show(list[(list.indexOf(now.mode)+1)%list.length])
 })
-return {...core,open,close,bar,tab,view,outlines:()=>!!now?.outlines,active:()=>!!now,ready:()=>!!now?.pet,suv:l=>now?.pet&&now.info.lesions[l]}
+return {...core,open,close,bar,tab,mip,view,outlines:()=>!!now?.outlines,active:()=>!!now,ready:()=>!!now?.pet,suv:l=>now?.pet&&now.info.lesions[l]}
 })()
