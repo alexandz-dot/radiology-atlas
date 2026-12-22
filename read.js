@@ -320,6 +320,18 @@
   ['liver','Metastaze hepatice','Liver metastases','Couinaud · RECIST 1.1','Couinaud · RECIST 1.1'],
   ['kidney','Masă renală','Renal mass','Stadiu T · scor RENAL','T stage · RENAL score']
  ]
+ // One list of every key, opened with "?".
+ function keysSheet(){
+  sheet(tr('Scurtături de tastatură','Keyboard shortcuts'))
+  const dl=el('dl',modal,'','vxKeys')
+  for(const [k,ro,enx] of [['1 · 2 · 3','Axial, coronal, sagital','Axial, coronal, sagittal'],['↑ ↓ ← →','Secțiunea anterioară / următoare','Previous / next slice'],['Space','Ascunde contururile cât ții apăsat','Hide outlines while held'],['Ctrl K','Caută orice','Search everything'],['/','Caută în listă','Search the list'],['G','Mergi la secțiune','Go to slice'],['B','Salvează vizualizarea','Save view'],['C','Compară','Compare'],['W','Spațiu de lucru','Workspace'],['F','Doar imaginea','Image only'],['R','Raport CT','CT report'],['O','Inventar oncologic','Oncology inventory'],['Esc','Închide sau revino','Close or go back'],['?','Această listă','This list']]){
+   el('kbd',el('dt',dl),k);el('dd',dl,tr(ro,enx))
+  }
+ }
+ document.addEventListener('keydown',e=>{
+  if(e.key!=='?'||modal.open||e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input:not([type=range]),textarea,select,[contenteditable]'))return
+  e.preventDefault();keysSheet()
+ })
  function hub(view='read'){
   sheet('Voxira')
   const root=el('div',modal,'','vxHub')
@@ -337,6 +349,11 @@
   const go=fn=>{modal.close();showList(false);fn()}
   const p=current()
   if(view==='read'){
+   // 5.2: the three things people come for, before the long lists.
+   const paths=el('div',page,'','vxPaths')
+   if(p)button(paths,'read',tr('Continuă · ','Continue · ')+modeName(p)+' · '+position(p),()=>begin(p)).className='primary'
+   button(paths,'target',tr('Cazuri cu patologie','Pathology cases'),()=>caseHead.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}))
+   button(paths,'school',tr('Examen · 10 întrebări','Exam · 10 questions'),()=>{location.href='native.html?exam=1&lang='+tr('ro','en')})
    const top=el('div',page,'','vxStart')
    const caption=el('div',top)
    el('h2',caption,tr('Alege examinarea','Choose an exam'))
@@ -345,7 +362,7 @@
    study.setAttribute('role','group');study.setAttribute('aria-label',tr('Caz CT','CT case'))
    for(const i of studyIds){
     const b=mark(button(study,'',studyTitle(i),()=>{if(studyIndex()!==i){changeStudy(i);hub(view)}}),i===studyIndex())
-    b.dataset.study=i;el('small',b,studies[i])
+    b.dataset.study=i;b.removeAttribute('aria-label');el('small',b,studies[i])
    }
    if(male)el('small',page,tr('Segmentele detaliate și harta ganglionară sunt disponibile pe s1380.','Detailed segments and the nodal map are on s1380.'),'vxMale')
    const grid=el('div',page,'','vxCards')
@@ -388,6 +405,7 @@
    button(actions,'atlas',tr('Explorare liberă','Free exploration'),()=>go(leave))
    if(p)button(actions,'check',tr('Progres','Progress')+' · '+position(p),()=>outline(p))
    button(actions,'report',tr('Raport CT','CT report'),()=>voxiraReport.open(p?part(p).section:0))
+   button(actions,'info',tr('Scurtături','Shortcuts'),keysSheet)
    vxLocal.panel(page,()=>hub(view))
    el('small',page,tr('Exerciții pe cazuri de studiu, fără validare clinică. Angio-CT și politraumă nu au achiziții dedicate.','Teaching cases only, not clinically validated. No dedicated CTA or trauma acquisitions.'),'vxNote')
   }else if(view==='explore'){

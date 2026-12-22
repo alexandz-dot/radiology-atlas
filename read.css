@@ -23,7 +23,7 @@
 .vxOption{min-height:60px;padding-inline:20px;text-decoration:none}
 .vxCards .vxCard:hover,.vxCards .vxCard.active,.vxOption:hover{background:#2f2841;border-color:#8066ae}
 .vxPhoto{flex:none;display:flex;width:94px;height:74px;border-radius:9px;background:#050508;overflow:hidden}
-.vxPhoto img{width:100%;height:100%;object-fit:contain}
+.vxPhoto img{width:100%;height:100%;object-fit:cover}
 .vxCard b,.vxCard span,.vxCard small{display:block}
 .vxCard b{font-size:15px;font-weight:620;letter-spacing:-.25px}
 .vxCard span{font-size:12px;line-height:1.35;color:#b3b0c1;margin:4px 0 6px;font-weight:400}
@@ -184,3 +184,21 @@ body.working .vxRail .vxFlag{display:none}
 #modal .localBox .localActions{display:flex;gap:6px;flex-wrap:wrap;margin:6px 11px 10px}
 .vxCards+.vxStart{margin-top:24px}
 .vxDue{align-self:center;padding:6px 12px;border-radius:999px;background:#163a32;border:1px solid #2f7a68;color:#b7f0d9;font-size:12.5px;text-decoration:none;white-space:nowrap}
+
+.vxKeys{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;margin:6px 4px 14px;font-size:14px}
+.vxKeys dt{margin:0}.vxKeys dd{margin:0;color:#c9c5d8;align-self:center}
+.vxKeys kbd{display:inline-block;background:#292636;border:1px solid #46415a;border-radius:7px;padding:3px 9px;font:12.5px var(--mono);color:#e0d3ff;white-space:nowrap}
+/* 5.2 · phone: slimmer bands so the CT is the largest thing on the screen */
+@media(max-width:599px) and (min-height:521px){
+ header{height:46px;min-height:46px}
+ #zones{padding:2px 7px}#zones button{min-height:36px;flex-direction:row}#zones button svg{display:none}
+ #headbar{min-height:38px;padding:2px 9px}
+ #transport{min-height:36px;padding:2px 9px}
+ #dock{padding:2px 4px}#dock #options button,#dock #instruments button{min-height:40px;padding:2px 1px;gap:2px}
+ #modes{padding:2px 5px}#modes button,#modes #nodes{min-height:42px;padding:2px 0;gap:2px}
+ footer{height:16px;font-size:9.5px}
+}
+.vxPaths{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.vxPaths button{background:#252330;border:1px solid #3b3749;color:#e3dcf2;padding:9px 14px;font-size:13px;border-radius:11px}
+.vxPaths button:hover{background:#392c52;border-color:#655282}
+#modal .vxPaths .primary{background:#ceb7ff;color:#251939;border-color:#ceb7ff}

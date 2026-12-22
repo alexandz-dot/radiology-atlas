@@ -1,0 +1,15 @@
+// Voxira · exam draw, case of the day and question metadata.
+const test=require('node:test'),assert=require('node:assert'),fs=require('fs'),path=require('path')
+const exam=require('../exam.js'),root=path.join(__dirname,'..','patho')
+const index=['lung','lymphoma','liver','kidney'].map(id=>({...JSON.parse(fs.readFileSync(path.join(root,id,'case.json'),'utf8')),id}))
+test('every question has a known skill, every case a level and a duration',()=>{
+ for(const c of index){assert.ok([1,2,3].includes(c.level)&&c.minutes>0,c.id);for(const q of c.questions)assert.ok(exam.names[q.skill],c.id)}
+})
+test('exam draws ten different questions, none that need the CT open',()=>{
+ for(let i=0;i<50;i++){const d=exam.draw(index);assert.equal(d.length,10);assert.equal(new Set(d.map(x=>x.key)).size,10);assert.ok(d.every(x=>!x.q.images))}
+})
+test('case of the day is stable within a day and visits every case',()=>{
+ const day=n=>exam.caseOfDay(index,new Date(2026,11,20+n,9)).id
+ assert.equal(day(0),exam.caseOfDay(index,new Date(2026,11,20,23)).id)
+ assert.equal(new Set([0,1,2,3].map(day)).size,4)
+})

@@ -2,7 +2,12 @@
 ;(()=>{
 const $=id=>document.getElementById(id),one=s=>document.querySelector(s),en=new URLSearchParams(location.search).get('lang')==='en',t=(a,b)=>en?b:a
 document.documentElement.lang=en?'en':'ro'
-$('back').href='./?lang='+t('ro','en')+'&hub=explore'
+$('back').href='./?lang='+t('ro','en')
+// Same sections, in the same order, as the start page of the main viewer.
+for(const [hub,ro,enx] of [['explore','Explorează','Explore'],['read','Citire','Read'],['nodes','Ganglioni','Nodes'],['reference','Referințe','Reference'],['learn','Învață','Learn']]){
+ const a=document.createElement('a');a.textContent=t(ro,enx);a.href='./?lang='+t('ro','en')+'&hub='+hub;$('site').append(a)
+}
+$('site').setAttribute('aria-label',t('Secțiuni Voxira','Voxira sections'))
 const status=$('state'),start=$('launch'),main=one('main'),planes=$('planes')
 const langPlanes=t(['Axial','Coronal','Sagital'],['Axial','Coronal','Sagittal'])
 const sources=[
@@ -149,11 +154,12 @@ $('export').onclick=async()=>{
 }
 $('ruler').textContent=t('Distanță','Distance');$('reset').textContent=t('Închide','Close');$('center').textContent=t('Centru','Center')
 $('width').value=400;$('level').value=50
-const presets=[[400,50],[1500,-500],[1800,400],[95,40]]
-t(['Țesut moale','Plămân','Os','Creier','Manual'],['Soft tissue','Lung','Bone','Brain','Custom']).forEach((x,i)=>$('preset').add(new Option(x,i)))
+// Same names and values as the main viewer (station.js).
+const presets=[[400,50],[1500,-500],[1800,400],[95,40],[850,180],[160,60]],CUSTOM=presets.length
+t(['Țesuturi moi','Pulmonară','Osoasă','Cerebrală','Vasculară','Hepatică','Manuală'],['Soft tissue','Lung','Bone','Brain','Vascular','Liver','Custom']).forEach((x,i)=>$('preset').add(new Option(x,i)))
 $('preset').onchange=()=>{const p=presets[+$('preset').value];if(p){$('width').value=p[0];$('level').value=p[1];redraw()}}
-for(const id of ['width','level'])$(id).oninput=()=>{$('preset').value=4;redraw()}
-let vol=null,pos=[],busy=false,measure=null,ruler=false,order=[0,1,2],frame=0,overlay=null
+for(const id of ['width','level'])$(id).oninput=()=>{$('preset').value=CUSTOM;redraw()}
+let vol=null,pos=[],busy=false,measure=null,ruler=false,order=[0,1,2],frame=0,overlay=null,marks=[],onMeasure=null
 const max=(innerWidth<=930?144:384)*1024*1024
 function parse(bytes){
  if(bytes.byteLength<352)throw Error('NIfTI-1')
@@ -209,6 +215,8 @@ async function unpack(blob){
  }
  return new Blob(chunks).arrayBuffer()
 }
+const length=m=>Math.hypot(...m.p.map((x,j)=>(x-m.q[j])*vol.spacing[j]))
+const info=()=>measure&&{a:measure.a,p:measure.p.slice(),q:measure.q.slice(),mm:Math.round(length(measure)*10)/10}
 function center(){pos=vol.shape.map(n=>Math.floor(n/2));measure=null;redraw()}
 function distance(){ruler=!ruler;$('ruler').setAttribute('aria-pressed',ruler);measure=null;redraw()}
 $('slab').onchange=()=>{
@@ -219,7 +227,7 @@ $('slab').onchange=()=>{
 $('ruler').onclick=distance;$('center').onclick=center
 $('reset').onclick=()=>{
  if(ruler)distance()
- vol=null;overlay=null;measure=null;pos=[];planes.replaceChildren();main.hidden=true;start.hidden=false;status.textContent=''
+ vol=null;overlay=null;marks=[];measure=null;pos=[];planes.replaceChildren();main.hidden=true;start.hidden=false;status.textContent=''
  $('file').value='';$('confirm').checked=false;allow();$('reset').hidden=true;$('export').hidden=true;source=null;$('series').replaceChildren()
 }
 async function load(file,sample){
@@ -275,6 +283,7 @@ function layout(){
    else{pos=p;measure=null}
    redraw()
   }
+  canvas.onpointerup=()=>{if(ruler&&measure&&length(measure)>=1)onMeasure?.(info())}
   canvas.onpointermove=e=>{
    if(!canvas.hasPointerCapture(e.pointerId))return
    const p=point(e);if(!p)return
@@ -331,6 +340,12 @@ function layout(){
    if(measure?.a===a){
     const {p,q}=measure;c.strokeStyle='#ffde8a';c.lineWidth=2;c.beginPath();c.moveTo(X(p),Y(p));c.lineTo(X(q),Y(q));c.stroke();c.lineWidth=1
    }
+   // Saved measurements, on the slice where they were made.
+   marks.forEach((m,i)=>{
+    if(m.a!==a||m.p[k]!==pos[k])return
+    c.strokeStyle=c.fillStyle='#7fd8ff';c.lineWidth=2;c.beginPath();c.moveTo(X(m.p),Y(m.p));c.lineTo(X(m.q),Y(m.q));c.stroke();c.lineWidth=1
+    c.textAlign='left';c.shadowColor='#000';c.shadowBlur=4;c.fillText(i+1+' · '+m.mm.toFixed(1)+' mm',X(m.q)+6,Y(m.q)-4);c.shadowBlur=0
+   })
    c.textAlign='center';c.shadowColor='#000';c.shadowBlur=4;c.fillStyle='#fff'
    c.fillText(a===2?'A':'R',10,h/2);c.fillText(a===2?'P':'L',w-10,h/2);c.fillText(a?'S':'A',w/2,16);c.fillText(a?'I':'P',w/2,h-6);c.shadowBlur=0
   }
@@ -348,7 +363,7 @@ function redraw(){
   }
   if(ww<2||ww>65536||!$('level').value||Math.abs(wc)>65536){for(const c of planes.querySelectorAll('canvas'))c.hidden=true;$('readout').textContent=t('Fereastră invalidă','Invalid window');return}
   for(const p of planes.children){p.firstChild.hidden=false;p.paint(ww,wc)}
-  const mm=measure&&Math.hypot(...measure.p.map((x,j)=>(x-measure.q[j])*vol.spacing[j]))
+  const mm=measure&&length(measure)
   $('readout').textContent=(+$('slab').value?t('Voxel central · ','Center voxel · '):'')+pos.map(x=>x+1).join(' · ')+t(' · Valoare ',' · Value ')+Number(vol.value(vol.index(pos)).toFixed(2))+(measure?' · '+mm.toFixed(2)+' mm':'')
  })
 }
@@ -356,11 +371,36 @@ new ResizeObserver(redraw).observe(planes)
 // Used by patho.js: open a prepared volume, move the cursor, set the overlay and window.
 window.vxMPR={
  parse,unpack,
- open(v,text){if(ruler)distance();vol=v;source=null;overlay=null;$('export').hidden=true;show(text)},
+ open(v,text){if(ruler)distance();vol=v;source=null;overlay=null;marks=[];$('export').hidden=true;show(text)},
  go(p){pos=p.map((n,i)=>clamp(Math.round(n),vol.shape[i]));measure=null;redraw()},
  overlay(o){overlay=o;redraw()},
- window(w,l){$('width').value=w;$('level').value=l;$('preset').value=presets.findIndex(p=>p[0]===w&&p[1]===l);if($('preset').value==='')$('preset').value=4;redraw()},
+ window(w,l){$('width').value=w;$('level').value=l;$('preset').value=presets.findIndex(p=>p[0]===w&&p[1]===l);if($('preset').value==='')$('preset').value=CUSTOM;redraw()},
  pos:()=>pos.slice(),
+ marks(list){marks=list;measure=null;redraw()},
+ onMeasure(fn){onMeasure=fn},
+ ruler(on){if(on&&+$('slab').value){$('slab').value=0;$('slab').onchange()}if(on!==ruler)distance()},
  close(){$('reset').onclick()}
 }
+// Keyboard: same keys as the main viewer where the action is the same.
+const keys=t([['1 · 2 · 3','Plan mare: axial, coronal, sagital'],['↑ ↓ ← →','Secțiunea anterioară / următoare în planul mare'],['D','Distanță'],['C','Centru'],['Esc','Oprește măsurarea'],['?','Această listă']],
+[['1 · 2 · 3','Main plane: axial, coronal, sagittal'],['↑ ↓ ← →','Previous / next slice in the main plane'],['D','Distance'],['C','Center'],['Esc','Stop measuring'],['?','This list']])
+function help(){
+ const d=document.createElement('dialog'),h=document.createElement('h2'),dl=document.createElement('dl'),b=document.createElement('button')
+ d.className='keys';h.textContent=t('Scurtături de tastatură','Keyboard shortcuts')
+ for(const [k,x] of keys){const dt=document.createElement('dt'),kbd=document.createElement('kbd'),dd=document.createElement('dd');kbd.textContent=k;dt.append(kbd);dd.textContent=x;dl.append(dt,dd)}
+ b.textContent=t('Închide','Close');b.onclick=()=>d.close();d.onclose=()=>d.remove();d.append(h,dl,b);document.body.append(d);d.showModal()
+}
+document.addEventListener('keydown',e=>{
+ if(document.querySelector('dialog[open]')||e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input,textarea,select'))return
+ if(e.key==='?'){e.preventDefault();help();return}
+ if(!vol)return
+ const k=e.key.toLowerCase()
+ if(['1','2','3'].includes(k)){const a=+k-1;order=[a,...[0,1,2].filter(x=>x!==a)];layout()}
+ else if(k.startsWith('arrow')){const d=2-order[0];pos[d]=clamp(pos[d]+(k==='arrowup'||k==='arrowleft'?-1:1),vol.shape[d]);measure=null;redraw()}
+ else if(k==='d'&&!$('ruler').disabled)distance()
+ else if(k==='c')center()
+ else if(k==='escape'&&ruler)distance()
+ else return
+ e.preventDefault()
+})
 })()

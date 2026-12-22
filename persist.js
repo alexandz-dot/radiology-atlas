@@ -7,7 +7,9 @@
  const store={
   get(k){try{return localStorage.getItem(k)}catch{return null}},
   set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},
-  drop(k){try{localStorage.removeItem(k)}catch{}}
+  drop(k){try{localStorage.removeItem(k)}catch{}},
+  // Scores, review list, skills, drafts and measurements written by the pathology cases page.
+  dropCases(){try{for(const k of Object.keys(localStorage))if(/^voxira\.(case|work|review|skills)\./.test(k))localStorage.removeItem(k)}catch{}}
  }
  let on=store.get(OFF)!=='1',last='',savedAt=0,timer=0,broken=false
  const ok=x=>x&&typeof x==='object'
@@ -81,10 +83,10 @@
  function enable(value){
   on=value
   if(on){store.drop(OFF);save(true)}
-  else{store.set(OFF,'1');store.drop(KEY);store.drop(PATHS);last=''}
+  else{store.set(OFF,'1');store.drop(KEY);store.drop(PATHS);store.dropCases();last=''}
  }
  function wipe(){
-  store.drop(KEY);store.drop(PATHS);last=''
+  store.drop(KEY);store.drop(PATHS);store.dropCases();last=''
   for(const i of studyIds){
    recs[i].length=0
    const d=voxiraReport.drafts[i];d.fields={};d.checked=new Set();d.page=null
@@ -127,7 +129,7 @@
   button(row,'save',tr('Descarcă o copie','Download backup'),download)
   button(row,'plus',tr('Restaurează','Restore'),()=>upload(refresh))
   button(row,'trash',tr('Șterge tot','Clear all'),()=>{
-   if(confirm(tr('Ștergi toate notițele, ciornele și inventarul pentru ambele cazuri?','Delete all notes, drafts and inventory for both cases?'))){wipe();refresh?.()}
+   if(confirm(tr('Ștergi toate notițele, ciornele, inventarul și progresul la cazurile cu patologie?','Delete all notes, drafts, inventory and progress in the pathology cases?'))){wipe();refresh?.()}
   })
   return box
  }

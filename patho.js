@@ -5,6 +5,8 @@
 const $=id=>document.getElementById(id),en=new URLSearchParams(location.search).get('lang')==='en',t=(a,b)=>en?b:a
 const L=x=>x&&typeof x==='object'?(en?x.en:x.ro)??x.ro:x??''
 const el=(tag,parent,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;parent?.append(e);return e}
+const WORK='voxira.work.',off=()=>localStorage.getItem('voxira.local.off')
+const LEVELS=[null,['Începător','Beginner'],['Intermediar','Intermediate'],['Avansat','Advanced']]
 const LIST=['lung','lymphoma','liver','kidney']
 let index=[],current=null,labels=null,state=null
 const panel=$('casePanel')
@@ -36,17 +38,26 @@ async function cards(){
  el('h2',box,t('Cazuri cu patologie reală','Real pathology cases'))
  el('p',box,t('CT-uri publice cu leziunile conturate de experți. Navighează, măsoară, răspunde la întrebări și compară cu raportul model.','Public CTs with expert-drawn lesions. Browse, measure, answer questions and compare with the model report.'),'lead')
  const grid=el('div',box,null,'caseGrid')
+ const extra=el('div',box,null,'learnRow')
  index=await Promise.all(LIST.map(id=>json('patho/'+id+'/case.json').then(c=>({...c,id})).catch(()=>null)))
- for(const c of index.filter(Boolean)){
+ const ready=index.filter(Boolean),day=ready.length&&vxExam.caseOfDay(ready)
+ for(const c of ready){
   const b=el('button',grid,null,'caseCard')
   const img=el('img',b);img.alt='';img.src='patho/'+c.id+'/thumb.webp'
   const done=localStorage.getItem('voxira.case.'+c.id)
-  el('strong',b,L(c.title));el('span',b,L(c.subtitle));el('small',b,c.source.collection+' · '+c.source.license)
+  el('strong',b,L(c.title));el('span',b,L(c.subtitle));el('small',b,[LEVELS[c.level]&&t(...LEVELS[c.level]),c.minutes&&'~'+c.minutes+' min',c.source.collection].filter(Boolean).join(' · '))
+  if(c===day){b.classList.add('day');el('em',b,t('Cazul zilei','Case of the day'))}
   if(done)el('em',b,t('Rezolvat · ','Solved · ')+done)
   b.onclick=()=>open(c.id)
  }
- reviewBox(box)
+ if(ready.length){
+  const go=el('button',extra,t('Examen · ','Exam · ')+vxExam.count+t(' întrebări · ',' questions · ')+vxExam.minutes+' min');go.className='primary'
+  go.onclick=()=>vxExam.start(ready,{el,t,L,schedule,open,done:refresh})
+  el('small',extra,t('Întrebări amestecate din toate cazurile. Răspunsurile corecte apar la final.','Mixed questions from every case. Answers are shown at the end.'))
+ }
+ reviewBox(box);vxExam.skills(box,{el,t})
 }
+function refresh(){$('cases').replaceChildren();return cards()}
 // Due questions from any case, one at a time, on the launch screen.
 function reviewBox(box){
  const keys=due().filter(k=>{const [id,i]=k.split(':');return index.find(c=>c?.id===id)?.questions[+i]})
@@ -61,7 +72,7 @@ function reviewBox(box){
    el('small',wrap,(n+1)+' / '+keys.length+' · '+L(c.title),'reviewMeta')
    const qb=el('div',wrap,null,'cpQ');el('strong',qb,L(q.q))
    q.options.forEach((o,j)=>{const b=el('button',qb,L(o));b.onclick=()=>{
-    const ok=j===q.answer;if(ok)right++;schedule(keys[n],ok)
+    const ok=j===q.answer;if(ok)right++;schedule(keys[n],ok);vxExam.record(q.skill,ok)
     qb.querySelectorAll('button').forEach((x,k)=>{x.disabled=true;if(k===q.answer)x.className='right';else if(k===j)x.className='wrong'})
     el('p',qb,L(q.explain),'cpExplain')
     const next=el('button',qb,n+1<keys.length?t('Următoarea','Next'):t('Gata','Done'));next.className='primary';next.onclick=()=>{n++;step()};next.focus()
@@ -80,11 +91,12 @@ async function open(id){
   const [ct,lab]=await Promise.all([volume('patho/'+id+'/'+c.ct),volume('patho/'+id+'/'+c.labels)])
   if(ct.shape.join()!==lab.shape.join())throw Error('grid')
   current=c;labels=lab
-  state={show:true,only:0,answers:{},version:0}
+  state={show:true,only:0,answers:{},version:0,tab:'lesions',...restoreWork(id)}
   document.body.classList.add('case')
   vxMPR.open(ct,L(c.footer)+' · '+c.source.collection+' ('+c.source.license+')')
   status.textContent=L(c.title)+' · '+ct.shape.join(' × ')+' · '+ct.spacing.map(x=>+x.toFixed(2)).join(' × ')+' mm'
   vxMPR.window(...c.window)
+  vxMPR.marks(state.marks);vxMPR.onMeasure(m=>{state.fresh=m;render('measure')})
   paint();render('lesions')
   const first=c.structures.find(s=>s.kind==='lesion')
   if(first)vxMPR.go(first.center)
@@ -100,13 +112,75 @@ function paint(){
  }
  vxMPR.overlay({vol:labels,colors,show:state.show,version:++state.version})
 }
+// Measurements and the report draft of each case survive a reload.
+function restoreWork(id){
+ let w={};if(!off())try{w=JSON.parse(localStorage.getItem(WORK+id))||{}}catch{}
+ const point=x=>Array.isArray(x)&&x.length===3&&x.every(Number.isInteger)
+ return {draft:typeof w.draft==='string'?w.draft.slice(0,6000):'',marks:(Array.isArray(w.marks)?w.marks:[]).filter(m=>m&&[0,1,2].includes(m.a)&&point(m.p)&&point(m.q)&&m.mm>0&&typeof m.name==='string').slice(0,30)}
+}
+function saveWork(){
+ if(off()||!current)return
+ try{if(state.draft||state.marks.length)localStorage.setItem(WORK+current.id,JSON.stringify({draft:state.draft,marks:state.marks}));else localStorage.removeItem(WORK+current.id)}catch{}
+}
+const planeName=a=>t(['axial','coronal','sagital'],['axial','coronal','sagittal'])[a]
+const markText=m=>m.name+': '+fmt(m.mm)+' mm ('+planeName(m.a)+t(', secțiunea ',', slice ')+(m.p[2-m.a]+1)+')'
+function measures(body){
+ const start=el('button',body,t('Măsoară pe imagine','Measure on the image'));start.className='primary';start.onclick=()=>vxMPR.ruler(true)
+ el('p',body,t('Trage o linie pe oricare plan, apoi dă-i un nume.','Draw a line on any plane, then name it.'),'cpNote')
+ const f=state.fresh
+ if(f){
+  const box=el('div',body,null,'cpCheck');el('strong',box,fmt(f.mm)+' mm · '+planeName(f.a))
+  const label=el('label',box,t('Nume','Name'),'cpField'),sel=el('select',label)
+  for(const s of current.structures.filter(s=>s.kind==='lesion'))sel.add(new Option(L(s.name),s.label))
+  sel.add(new Option(t('Altă măsurătoare','Other measurement'),0))
+  if(state.only)sel.value=state.only
+  const row=el('div',box,null,'cpRow'),keep=el('button',row,t('Salvează','Save'));keep.className='primary'
+  keep.disabled=state.marks.length>=30
+  keep.onclick=()=>{state.marks.push({a:f.a,p:f.p,q:f.q,mm:f.mm,name:sel.selectedOptions[0].text,label:+sel.value,sum:false});state.fresh=null;vxMPR.ruler(false);vxMPR.marks(state.marks);saveWork();render('measure')}
+  el('button',row,t('Renunță','Discard')).onclick=()=>{state.fresh=null;vxMPR.marks(state.marks);render('measure')}
+ }
+ if(!state.marks.length)return
+ el('h3',body,t('Măsurători salvate','Saved measurements'))
+ state.marks.forEach((m,i)=>{
+  const item=el('div',body,null,'cpMark'),go=el('button',item,null,'cpItem')
+  el('strong',go,(i+1)+'. '+m.name);el('small',go,fmt(m.mm)+' mm · '+planeName(m.a)+' · '+(m.p[2-m.a]+1))
+  const ref=m.a===0&&current.structures.find(s=>s.label===m.label)?.measures?.long
+  if(ref)el('span',go,t('Ax lung din conturare: ','Long axis from the outline: ')+fmt(ref)+' mm ('+(m.mm>=ref?'+':'−')+fmt(Math.abs(Math.round((m.mm-ref)*10)/10))+')')
+  go.onclick=()=>vxMPR.go(m.p.map((x,j)=>j===2-m.a?x:(x+m.q[j])/2))
+  const row=el('div',item,null,'cpRow'),l=el('label',row),c=el('input',l);c.type='checkbox';c.checked=!!m.sum;el('span',l,t('în sumă','in sum'))
+  c.onchange=()=>{m.sum=c.checked;saveWork();render('measure')}
+  const del=el('button',row,t('Șterge','Delete'));del.setAttribute('aria-label',t('Șterge măsurătoarea ','Delete measurement ')+(i+1))
+  del.onclick=()=>{state.marks.splice(i,1);vxMPR.marks(state.marks);saveWork();render('measure')}
+ })
+ const picked=state.marks.filter(m=>m.sum),total=Math.round(picked.reduce((s,m)=>s+m.mm,0)*10)/10
+ if(picked.length){
+  el('p',body,t('Suma diametrelor alese: ','Sum of selected diameters: ')+fmt(total)+' mm ('+picked.length+')','cpScore')
+  el('p',body,t('RECIST 1.1: cel mult 5 ținte, cel mult 2 pe organ; ax lung la leziuni, ax scurt la ganglioni. Aplicația nu verifică alegerea țintelor.','RECIST 1.1: at most 5 targets, at most 2 per organ; long axis for lesions, short axis for nodes. The app does not check your choice of targets.'),'cpNote')
+ }
+ const add=el('button',body,t('Adaugă în raportul meu','Add to my report'))
+ add.onclick=()=>{
+  const lines=state.marks.map(markText);if(picked.length)lines.push(t('Suma diametrelor alese: ','Sum of selected diameters: ')+fmt(total)+' mm')
+  const text=((state.draft||'').trimEnd()+(state.draft?'\n':'')+t('MĂSURĂTORI:','MEASUREMENTS:')+'\n'+lines.join('\n'))
+  if(text.length>6000){add.textContent=t('Raportul este plin','The report is full');return}
+  state.draft=text;saveWork();render('report')
+ }
+}
+const reportText=()=>L(current.title)+'\n\n'+(state.draft||'').trim()+'\n\n'+t('Exercițiu educațional Voxira, nu este un raport clinic.','Voxira teaching exercise, not a clinical report.')
+function printReport(){
+ document.getElementById('printDoc')?.remove()
+ const doc=el('section',document.body);doc.id='printDoc'
+ el('h1',doc,L(current.title));el('p',doc,new Date().toLocaleDateString(en?'en-GB':'ro-RO'));el('pre',doc,(state.draft||'').trim())
+ el('small',doc,t('Exercițiu educațional Voxira, nu este un raport clinic.','Voxira teaching exercise, not a clinical report.'))
+ window.print()
+}
 function render(tab){
+ vxDictate.stop();state.tab=tab
  panel.hidden=false;panel.replaceChildren()
  const head=el('div',panel,null,'cpHead')
  el('h2',head,L(current.title))
  el('p',head,L(current.context))
  const tabs=el('div',panel,null,'cpTabs')
- for(const [k,ro,enx] of [['lesions','Leziuni','Lesions'],['quiz','Întrebări','Questions'],['report','Raport','Report'],['about','Sursă','Source']]){
+ for(const [k,ro,enx] of [['lesions','Leziuni','Lesions'],['measure','Măsurători','Measure'],['quiz','Întrebări','Questions'],['report','Raport','Report'],['about','Sursă','Source']]){
   const b=el('button',tabs,t(ro,enx));b.setAttribute('aria-pressed',k===tab);b.onclick=()=>render(k)
  }
  const body=el('div',panel,null,'cpBody')
@@ -131,7 +205,8 @@ function render(tab){
    }
   }
   el('p',body,t('Clic pe o leziune: centrează cele trei planuri și o evidențiază. Măsurătorile sunt calculate din conturare, în plan axial.','Click a lesion to centre the three planes and highlight it. Measurements come from the outline, in the axial plane.'),'cpNote')
- }else if(tab==='quiz'){
+ }else if(tab==='measure')measures(body)
+ else if(tab==='quiz'){
   let score=0
   current.questions.forEach((q,i)=>{
    const box=el('div',body,null,'cpQ')
@@ -140,7 +215,7 @@ function render(tab){
    q.options.forEach((o,j)=>{
     const b=el('button',box,L(o))
     if(picked!=null){b.disabled=true;if(j===q.answer)b.className='right';else if(j===picked)b.className='wrong'}
-    b.onclick=()=>{state.answers[i]=j;schedule(current.id+':'+i,j===q.answer);render('quiz')}
+    b.onclick=()=>{state.answers[i]=j;schedule(current.id+':'+i,j===q.answer);vxExam.record(q.skill,j===q.answer);render('quiz')}
    })
    if(picked!=null){el('p',box,L(q.explain),'cpExplain');if(picked===q.answer)score++}
   })
@@ -152,7 +227,15 @@ function render(tab){
  }else if(tab==='report'){
   el('p',body,t('Scrie întâi raportul tău, apoi compară-l cu modelul.','Write your own report first, then compare with the model.'),'cpNote')
   const area=el('textarea',body);area.rows=7;area.maxLength=6000;area.value=state.draft||'';area.placeholder=t('Raportul meu…','My report…')
-  area.oninput=()=>{state.draft=area.value;check.disabled=area.value.trim().length<20}
+  area.setAttribute('aria-label',t('Raportul meu','My report'))
+  const tools=el('div',body,null,'cpRow'),mic=el('button',tools);vxDictate.attach(mic,area,en)
+  const copy=el('button',tools,t('Copiază','Copy')),txt=el('button',tools,t('Descarcă TXT','Download TXT')),print=el('button',tools,t('Tipărește / PDF','Print / PDF'))
+  copy.onclick=()=>navigator.clipboard?.writeText(reportText()).then(()=>{copy.textContent=t('Copiat','Copied')},()=>{copy.textContent=t('Copierea a eșuat','Copy failed')})
+  txt.onclick=()=>{const a=document.createElement('a');a.download='Voxira-'+current.id+'-'+t('raport','report')+'.txt';a.href=URL.createObjectURL(new Blob(['\ufeff'+reportText()],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+  print.onclick=printReport
+  const sync=()=>{const none=!area.value.trim();copy.disabled=txt.disabled=print.disabled=none}
+  sync()
+  area.oninput=()=>{state.draft=area.value;check.disabled=area.value.trim().length<20;sync();saveWork()}
   // 5.1: rule-based feedback, looks for the key findings of the model report; it does not grade wording.
   const row=el('div',body,null,'cpRow')
   const check=el('button',row,t('Verifică raportul meu','Check my report'));check.disabled=(state.draft||'').trim().length<20
@@ -183,6 +266,10 @@ function render(tab){
  }
 }
 const fmt=x=>en?String(x):String(x).replace('.',',')
-document.addEventListener('click',e=>{if(e.target.id==='reset'){document.body.classList.remove('case');panel.hidden=true;current=null;history.replaceState(null,'',en?'?lang=en':'?')}},true)
-cards().then(()=>{const id=new URLSearchParams(location.search).get('case');if(LIST.includes(id))open(id)})
+document.addEventListener('click',e=>{if(e.target.id==='reset'){document.body.classList.remove('case');vxDictate.stop();vxMPR.onMeasure(null);panel.hidden=true;current=null;refresh();history.replaceState(null,'',en?'?lang=en':'?')}},true)
+cards().then(()=>{
+ const q=new URLSearchParams(location.search),id=q.get('case')
+ if(LIST.includes(id))open(id)
+ else if(q.has('exam')){history.replaceState(null,'',en?'?lang=en':'?');document.querySelector('.learnRow .primary')?.click()}
+})
 })()

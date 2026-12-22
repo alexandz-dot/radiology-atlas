@@ -232,7 +232,9 @@
    "explain": {
     "ro": "Masa este perihilară stângă, anterior de scizura oblică, în lobul superior stâng. Activează „Repere anatomice” ca să vezi lobii conturați automat.",
     "en": "The mass is left perihilar, anterior to the oblique fissure, in the left upper lobe. Turn on Anatomy to see the automatically outlined lobes."
-   }
+   },
+   "skill": "loc",
+   "images": true
   },
   {
    "q": {
@@ -261,7 +263,8 @@
    "explain": {
     "ro": "Peste 5 cm și cel mult 7 cm înseamnă T3. Categoria finală mai depinde de invazia structurilor vecine și de nodulii separați, pe care trebuie să-i cauți separat.",
     "en": "More than 5 cm and up to 7 cm is T3. The final category also depends on invasion of adjacent structures and separate nodules, which you must look for."
-   }
+   },
+   "skill": "stage"
   },
   {
    "q": {
@@ -290,7 +293,8 @@
    "explain": {
     "ro": "Stația 7 (subcarinală) se află sub carină, între bronhiile principale. Este o stație N2 indiferent de partea tumorii.",
     "en": "Station 7 (subcarinal) lies below the carina, between the main bronchi. It is an N2 station whatever the tumour side."
-   }
+   },
+   "skill": "loc"
   },
   {
    "q": {
@@ -319,7 +323,8 @@
    "explain": {
     "ro": "4L: la stânga traheei, între marginea superioară a crosei aortei și marginea superioară a arterei pulmonare stângi, medial de ligamentul arterial. Stația 5 ar fi lateral de ligament, în fereastra aorto-pulmonară.",
     "en": "4L: left of the trachea, between the upper margin of the aortic arch and the upper rim of the left pulmonary artery, medial to the ligamentum arteriosum. Station 5 would be lateral to the ligament, in the aortopulmonary window."
-   }
+   },
+   "skill": "loc"
   },
   {
    "q": {
@@ -348,7 +353,8 @@
    "explain": {
     "ro": "Ediția 9 împarte N2: N2a înseamnă o singură stație N2, N2b mai multe stații N2. Aici sunt două (4L și 7), deci N2b. N3 ar cere ganglioni contralaterali mediastinali sau hilari ori supraclaviculari.",
     "en": "The 9th edition splits N2: N2a is a single N2 station, N2b several. Here there are two (4L and 7), so N2b. N3 would need contralateral mediastinal or hilar nodes, or supraclavicular nodes."
-   }
+   },
+   "skill": "stage"
   },
   {
    "q": {
@@ -377,7 +383,8 @@
    "explain": {
     "ro": "Pragul uzual este 10 mm ax scurt. Dimensiunea are sensibilitate limitată: PET/CT și confirmarea prin EBUS schimbă adesea stadiul.",
     "en": "The usual threshold is a 10 mm short axis. Size has limited sensitivity: PET/CT and EBUS sampling often change the stage."
-   }
+   },
+   "skill": "measure"
   }
  ],
  "report": {
@@ -497,5 +504,7 @@
     "sampl"
    ]
   }
- ]
+ ],
+ "level": 2,
+ "minutes": 12
 }

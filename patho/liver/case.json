@@ -306,7 +306,8 @@
    "explain": {
     "ro": "Sectorul posterior drept (VI și VII) este lateral de vena hepatică dreaptă. Deasupra planului portal drept este VII, dedesubt VI.",
     "en": "The right posterior sector (VI and VII) lies lateral to the right hepatic vein. Above the right portal plane is VII, below is VI."
-   }
+   },
+   "skill": "loc"
   },
   {
    "q": {
@@ -335,7 +336,8 @@
    "explain": {
     "ro": "Vena hepatică dreaptă separă sectoarele drepte. Vena hepatică medie separă ficatul drept de cel stâng (linia Cantlie), iar ligamentul falciform separă IV de II/III.",
     "en": "The right hepatic vein separates the right sectors. The middle hepatic vein separates right from left liver (Cantlie line), and the falciform ligament separates IV from II/III."
-   }
+   },
+   "skill": "loc"
   },
   {
    "q": {
@@ -364,7 +366,8 @@
    "explain": {
     "ro": "Segmentul IV este între vena hepatică medie și ligamentul falciform. Sub planul portal stâng este IVb, deasupra IVa.",
     "en": "Segment IV lies between the middle hepatic vein and the falciform ligament. Below the left portal plane is IVb, above is IVa."
-   }
+   },
+   "skill": "loc"
   },
   {
    "q": {
@@ -393,7 +396,8 @@
    "explain": {
     "ro": "Maximum 2 ținte pe organ și 5 în total, măsurabile (ax lung ≥ 10 mm pe CT cu secțiuni ≤ 5 mm). Alege cele mai mari și reproductibile: metastazele 1 și 2. Celelalte rămân leziuni non-țintă.",
     "en": "At most 2 targets per organ and 5 in total, measurable (long axis ≥ 10 mm on CT with ≤ 5 mm slices). Pick the largest, reproducible ones: metastases 1 and 2. The others stay non-target lesions."
-   }
+   },
+   "skill": "measure"
   },
   {
    "q": {
@@ -422,7 +426,8 @@
    "explain": {
     "ro": "Leziunile sunt în VII (ficatul drept) și în IV și II/III (ficatul stâng), deci bilobare. Contează pentru planificarea rezecției și a volumului hepatic restant.",
     "en": "Lesions are in VII (right liver) and in IV and II/III (left liver), so bilobar. This matters for resection planning and the future liver remnant."
-   }
+   },
+   "skill": "char"
   }
  ],
  "report": {
@@ -540,5 +545,7 @@
     "(?<![\\d,.])6[6-8]\\s*mm"
    ]
   }
- ]
+ ],
+ "level": 2,
+ "minutes": 12
 }

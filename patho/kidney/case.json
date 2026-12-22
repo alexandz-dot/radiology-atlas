@@ -186,7 +186,8 @@
    "explain": {
     "ro": "Bosniak (versiunea 2019) clasifică masele chistice. O masă solidă cu priză de contrast la adult este suspectă de carcinom renal până la proba contrarie. Priza intensă și heterogenă în faza arterială sugerează subtipul cu celule clare.",
     "en": "Bosniak (2019 version) classifies cystic masses. A solid enhancing mass in an adult is suspicious for renal cell carcinoma until proven otherwise. Intense, heterogeneous arterial enhancement suggests the clear cell subtype."
-   }
+   },
+   "skill": "char"
   },
   {
    "q": {
@@ -215,7 +216,8 @@
    "explain": {
     "ro": "T1a ≤ 4 cm, T1b > 4 și ≤ 7 cm, T2 > 7 cm, toate limitate la rinichi. T3a ar cere extensie în grăsimea perirenală sau sinusală ori în vena renală.",
     "en": "T1a ≤ 4 cm, T1b > 4 and ≤ 7 cm, T2 > 7 cm, all confined to the kidney. T3a would need spread into perirenal or sinus fat or into the renal vein."
-   }
+   },
+   "skill": "stage"
   },
   {
    "q": {
@@ -240,7 +242,8 @@
    "explain": {
     "ro": "R: ≤ 4 cm = 1, > 4 și < 7 cm = 2, ≥ 7 cm = 3.",
     "en": "R: ≤ 4 cm = 1, > 4 and < 7 cm = 2, ≥ 7 cm = 3."
-   }
+   },
+   "skill": "stage"
   },
   {
    "q": {
@@ -265,7 +268,8 @@
    "explain": {
     "ro": "Masele predominant exofitice sunt mai ușor de rezecat parțial. Componenta exofitică a fost estimată automat din conturări; verifică pe imagini.",
     "en": "Mainly exophytic masses are easier to resect partially. The exophytic share was estimated automatically from the outlines; check it on the images."
-   }
+   },
+   "skill": "stage"
   },
   {
    "q": {
@@ -294,7 +298,8 @@
    "explain": {
     "ro": "Ghidurile (de exemplu EAU) recomandă nefrectomia parțială pentru T1 când e fezabilă, pentru a păstra funcția renală. La această pacientă s-a efectuat nefrectomie parțială robotică; histologia a arătat carcinom cu celule clare, ISUP 3.",
     "en": "Guidelines (for example EAU) favour partial nephrectomy for T1 when feasible, to preserve renal function. This patient had a robotic partial nephrectomy; histology showed clear cell carcinoma, ISUP grade 3."
-   }
+   },
+   "skill": "char"
   }
  ],
  "report": {
@@ -408,5 +413,7 @@
     "nephron.sparing"
    ]
   }
- ]
+ ],
+ "level": 1,
+ "minutes": 10
 }
