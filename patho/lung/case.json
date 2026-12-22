@@ -17,6 +17,7 @@
  },
  "ct": "ct.nii.gz",
  "labels": "labels.nii.gz",
+ "pet": true,
  "window": [
   400,
   50

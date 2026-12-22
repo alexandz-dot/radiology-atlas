@@ -105,4 +105,13 @@ html[data-theme=light]{color-scheme:light}
 :where(html[data-theme=light]) .vz .vzEnd:where(:not(#planes article>canvas,.cpOther canvas,#printDoc,:is(#planes article>canvas,.cpOther canvas,#printDoc) *)){border-top:1px solid #d9d9e1}
 :where(html[data-theme=light]) .zoomBox output:where(:not(#planes article>canvas,.cpOther canvas,#printDoc,:is(#planes article>canvas,.cpOther canvas,#printDoc) *)){color:#474656}
 :where(html[data-theme=light]) .cpField input:where(:not(#planes article>canvas,.cpOther canvas,#printDoc,:is(#planes article>canvas,.cpOther canvas,#printDoc) *)){background:#f1f2f7;border:1px solid #d4d4e1}
+:where(html[data-theme=light]) .cpMip:where(:not(#planes article>canvas,.cpOther canvas,#printDoc,:is(#planes article>canvas,.cpOther canvas,#printDoc) *)){background:#4d4d4d;border:1px solid #dadbe6}
+:where(html[data-theme=light]) .cpMip figcaption:where(:not(#planes article>canvas,.cpOther canvas,#printDoc,:is(#planes article>canvas,.cpOther canvas,#printDoc) *)){color:#444351;background:#edeef4}
+:where(html[data-theme=light]) .cpUnder:where(:not(#planes article>canvas,.cpOther canvas,#printDoc,:is(#planes article>canvas,.cpOther canvas,#printDoc) *)){background:#e1e9f1;border:1px solid #b7d1cb}
+:where(html[data-theme=light]) .cpUnder small:where(:not(#planes article>canvas,.cpOther canvas,#printDoc,:is(#planes article>canvas,.cpOther canvas,#printDoc) *)){color:#09463c}
+:where(html[data-theme=light]) .cpFocus p:where(:not(#planes article>canvas,.cpOther canvas,#printDoc,:is(#planes article>canvas,.cpOther canvas,#printDoc) *)){color:#444351}
+:where(html[data-theme=light]) .cpFocus p.cpScore:where(:not(#planes article>canvas,.cpOther canvas,#printDoc,:is(#planes article>canvas,.cpOther canvas,#printDoc) *)){color:#3f325b}
+:where(html[data-theme=light]) .cpFocus button.right:where(:not(#planes article>canvas,.cpOther canvas,#printDoc,:is(#planes article>canvas,.cpOther canvas,#printDoc) *)){background:#c7dfd3;border-color:#189967}
+:where(html[data-theme=light]) .cpFocus button.wrong:where(:not(#planes article>canvas,.cpOther canvas,#printDoc,:is(#planes article>canvas,.cpOther canvas,#printDoc) *)){background:#f5d4d8;border-color:#e96778}
+:where(html[data-theme=light]) .cpFocus button[aria-pressed=true]:where(:not(#planes article>canvas,.cpOther canvas,#printDoc,:is(#planes article>canvas,.cpOther canvas,#printDoc) *)){box-shadow:0 0 0 2px rgba(60,50,90,0.35)}
 html[data-theme=light] :is(#planes article>canvas,.cpOther canvas,#printDoc){color-scheme:dark;color:#e3e1ee;background:#030406}

@@ -1,0 +1,113 @@
+{
+ "offset": [
+  2.935,
+  2.246,
+  3.0
+ ],
+ "mip": {
+  "pixel": [
+   2.0364,
+   3.0
+  ],
+  "origin": [
+   41.63,
+   120.0
+  ]
+ },
+ "uptake": 63,
+ "liver": 1.6,
+ "blood": 1.5,
+ "lesions": {
+  "1": 20.8,
+  "2": 20.0,
+  "3": 13.9,
+  "4": 18.3,
+  "5": 25.1,
+  "6": 21.5,
+  "7": 18.4
+ },
+ "foci": [
+  {
+   "at": [
+    76,
+    218,
+    54
+   ],
+   "suv": 25.1,
+   "is": "lesion",
+   "why": {
+    "ro": "Adenopatie axilară dreaptă: nodul de țesut moale mult mărit exact sub focar.",
+    "en": "Right axillary node: a much enlarged soft-tissue nodule exactly under the focus."
+   }
+  },
+  {
+   "at": [
+    256,
+    256,
+    24
+   ],
+   "suv": 8.8,
+   "is": "trap",
+   "why": {
+    "ro": "Focarul corespunde grăsimii din spatele claviculei și din regiunea axilară stângă: densitate negativă pe CT, fără nodul delimitat. Setul de date nu îl conturează ca leziune. Cel mai probabil grăsime brună activă.",
+    "en": "The focus matches the fat behind the clavicle and in the left axillary region: negative density on CT, no defined nodule. The dataset does not outline it as a lesion. Most likely active brown fat."
+   }
+  },
+  {
+   "at": [
+    184,
+    244,
+    48
+   ],
+   "suv": 20.8,
+   "is": "lesion",
+   "why": {
+    "ro": "Masa mediastinală anterioară. Observă că intensitatea nu este uniformă: SUVmax descrie doar punctul cel mai activ.",
+    "en": "The anterior mediastinal mass. Uptake is uneven: SUVmax describes only the hottest point."
+   }
+  },
+  {
+   "at": [
+    217,
+    315,
+    70
+   ],
+   "suv": 14.1,
+   "is": "trap",
+   "why": {
+    "ro": "Focarul se află lângă capătul posterior al unei coaste. Densitatea este mixtă (grăsime, mușchi și margine de os), fără masă sau liză vizibilă, și face parte dintr-un șir simetric de-a lungul coloanei. Setul de date nu îl conturează ca leziune. Cel mai probabil grăsime brună; verifică și coasta pe fereastra osoasă.",
+    "en": "The focus lies next to the posterior end of a rib. The density is mixed (fat, muscle and bone edge), with no visible mass or lysis, and it belongs to a symmetric row along the spine. The dataset does not outline it as a lesion. Most likely brown fat; also check the rib on the bone window."
+   }
+  },
+  {
+   "at": [
+    103,
+    277,
+    32
+   ],
+   "suv": 11.4,
+   "is": "trap",
+   "why": {
+    "ro": "Captare în grăsimea din spatele axilei drepte: densitate negativă pe CT, fără nodul delimitat, și nu este conturată ca leziune. Cel mai probabil grăsime brună. Atenție: la câțiva centimetri sunt ganglioni afectați, deci fiecare focar se verifică separat.",
+    "en": "Uptake in the fat behind the right axilla: negative density on CT, no defined nodule, not outlined as a lesion. Most likely brown fat. Take care: involved nodes lie a few centimetres away, so check each focus on its own."
+   }
+  },
+  {
+   "at": [
+    201,
+    205,
+    98
+   ],
+   "suv": 18.3,
+   "is": "lesion",
+   "why": {
+    "ro": "Ganglion cardiofrenic anterior, în grăsimea pericardică: ax scurt de numai 1,5 cm pe CT, ușor de omis fără PET.",
+    "en": "Anterior cardiophrenic node in the pericardial fat: only 1.5 cm in short axis on CT and easy to miss without PET."
+   }
+  }
+ ],
+ "report": {
+  "ro": "Captare intensă a masei mediastinale anterioare (SUVmax 20,8) și a componentei mediastinale stângi (SUVmax 20,0).\nGanglion prevascular (SUVmax 13,9) și ganglion cardiofrenic anterior (SUVmax 18,3), hipermetabolici.\nAdenopatii axilare hipermetabolice: dreapta (SUVmax 25,1), stânga (SUVmax 21,5) și apical stânga (SUVmax 18,4).\nCaptare simetrică paravertebrală și în grăsimea supraclaviculară și axilară: aspect sugestiv pentru grăsime brună activă; poate ascunde ganglioni mici, deci corelează fiecare focar cu CT.\nReferințe: ficat 1,6, sânge 1,5 (SUV mediu).",
+  "en": "Intense uptake in the anterior mediastinal mass (SUVmax 20.8) and in the left mediastinal component (SUVmax 20.0).\nHypermetabolic prevascular node (SUVmax 13.9) and anterior cardiophrenic node (SUVmax 18.3).\nHypermetabolic axillary nodes: right (SUVmax 25.1), left (SUVmax 21.5) and left apical (SUVmax 18.4).\nSymmetric uptake along the spine and in supraclavicular and axillary fat: suggestive of active brown fat; it can hide small nodes, so correlate each focus with CT.\nReferences: liver 1.6, blood pool 1.5 (mean SUV)."
+ }
+}
