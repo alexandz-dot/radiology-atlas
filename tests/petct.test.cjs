@@ -1,6 +1,6 @@
 // Voxira · PET next to the CT: sampling, SUV measurements, and the PET files of the cases.
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib')
-const {KINDS,NOTES,make,blend,under,near,level}=require('../petct.js')
+const {KINDS,NOTES,PSMA,notes,make,blend,under,near,level}=require('../petct.js')
 const root=path.join(__dirname,'..','patho'),close=(a,b,e=1e-3)=>assert.ok(Math.abs(a-b)<=e,a+' is not '+b)
 // A volume in the viewer's axes: x to left, y to posterior, z to inferior.
 const volume=(shape,spacing,f)=>{
@@ -47,7 +47,14 @@ test('what lies under a point',()=>{
 test('every structure has a note in both languages',()=>{
  for(const k of [...KINDS.slice(1),'lesion','fat','soft','air']){const n=NOTES[k];assert.equal(n?.length,4,k);for(const [i,x] of n.entries())if(x||i!==1)assert.ok(x.length===2&&x.every(s=>s.length>1),k)}
 })
-for(const id of ['lung','lymphoma'])test('PET files of '+id,()=>{
+test('PSMA notes never speak of FDG, and other tracers keep the FDG ones',()=>{
+ assert.equal(notes('psma','bowel'),PSMA.bowel);assert.equal(notes(undefined,'bowel'),NOTES.bowel)
+ for(const [k,n] of Object.entries(PSMA)){assert.equal(n.length,4,k);assert.ok(k in NOTES,k);assert.ok(!/FDG/.test(JSON.stringify(n)),k);for(const x of n)if(x)assert.equal(x.length,2,k)}
+ // every structure labelled inside the PSMA volume has its own note
+ const v=nifti(path.join(root,'psma','anatomy.nii.gz')),n=v.shape[0]*v.shape[1]*v.shape[2],seen=new Set();for(let i=0;i<n;i++)seen.add(v.value(i))
+ for(const k of seen)if(k)assert.ok(KINDS[k] in PSMA,KINDS[k])
+})
+for(const id of ['lung','lymphoma','psma'])test('PET files of '+id,()=>{
  const dir=path.join(root,id),info=JSON.parse(fs.readFileSync(dir+'/pet.json','utf8')),[ct,lab,pet,kinds]=['ct','labels','pet','anatomy'].map(n=>nifti(path.join(dir,n+'.nii.gz')))
  assert.equal(JSON.parse(fs.readFileSync(dir+'/case.json','utf8')).pet,true)
  // the stored offset is the one the two file headers give
@@ -57,8 +64,8 @@ for(const id of ['lung','lymphoma'])test('PET files of '+id,()=>{
  for(const j of [0,1,2])assert.ok(info.offset[j]>=0&&(ct.shape[j]-1)*ct.spacing[j]+info.offset[j]<=(pet.shape[j]-1)*pet.spacing[j]+.01,'axis '+j)
  const p=make(pet,ct,info.offset),lesion=q=>{const l=lab.value(lab.index(q));return l>0&&l<10?l:0}
  // PET and CT agree: the hottest part of each outlined lesion is far above the liver, the aorta is at blood level
- assert.ok(info.blood<=info.liver&&info.liver>1&&info.liver<4)
- for(const [l,s] of Object.entries(info.lesions))assert.ok(s>2*info.liver,'lesion '+l)
+ assert.ok(info.blood<=info.liver&&info.liver>1&&info.liver<(id==='psma'?8:4))
+ for(const [l,s] of Object.entries(info.lesions))assert.ok(s>(id==='psma'?1:2)*info.liver,'lesion '+l)
  assert.equal(info.foci.length,6)
  for(const f of info.foci){
   assert.ok(f.at.every((n,j)=>n>=0&&n<ct.shape[j]));assert.ok(f.why.ro&&f.why.en)

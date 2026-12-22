@@ -1,7 +1,7 @@
 // Voxira · exam draw, case of the day and question metadata.
 const test=require('node:test'),assert=require('node:assert'),fs=require('fs'),path=require('path')
 const exam=require('../exam.js'),root=path.join(__dirname,'..','patho')
-const index=['lung','lymphoma','liver','kidney','followup'].map(id=>({...JSON.parse(fs.readFileSync(path.join(root,id,'case.json'),'utf8')),id}))
+const index=['lung','lymphoma','psma','liver','kidney','followup'].map(id=>({...JSON.parse(fs.readFileSync(path.join(root,id,'case.json'),'utf8')),id}))
 test('every question has a known skill, every case a level and a duration',()=>{
  for(const c of index){assert.ok([1,2,3].includes(c.level)&&c.minutes>0,c.id);for(const q of c.questions)assert.ok(exam.names[q.skill],c.id)}
 })
@@ -11,7 +11,7 @@ test('exam draws ten different questions, none that need the CT open',()=>{
 test('case of the day is stable within a day and visits every case',()=>{
  const day=n=>exam.caseOfDay(index,new Date(2026,11,20+n,9)).id
  assert.equal(day(0),exam.caseOfDay(index,new Date(2026,11,20,23)).id)
- assert.equal(new Set([0,1,2,3,4].map(day)).size,5)
+ assert.equal(new Set([0,1,2,3,4,5].map(day)).size,6)
 })
 test('RECIST arithmetic: thresholds and the follow-up case',()=>{
  const code=(a,b)=>exam.recist(a,b).code

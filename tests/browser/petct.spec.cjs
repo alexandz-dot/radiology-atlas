@@ -40,6 +40,16 @@ test('cases without PET do not offer it; closing a case removes it',async({page}
  await page.click('#reset');await page.locator('.caseCard',{hasText:'renal'}).first().click();await page.locator('.cpItem').first().waitFor({timeout:45000})
  await expect(page.locator('#suv')).toBeHidden();await expect(page.locator('.cpTabs')).not.toContainText('PET/CT');expect(await readout(page)).not.toContain('SUV')
 })
+test('PSMA case: its own notes, bladder against a lesion, sizes measured on CT',async({page})=>{
+ await openPet(page,'psma');await expect(page.locator('#casePanel')).toContainText('Ga-PSMA')
+ const chip=n=>page.locator('.cpChips button').nth(n),under=page.locator('.cpUnder')
+ await chip(0).click();await expect(under).toContainText('Duodenul și prima parte a intestinului');await press(page,'Fiziologic')
+ await chip(4).click();await expect(under).toContainText('Vezică urinară')
+ await chip(5).click();await expect(under).toContainText('loja prostatică');await press(page,'Leziune')
+ await expect(page.locator('.cpScore')).toContainText('2 / 2');await expect(under).not.toContainText('FDG');await accessible(page,'PSMA tab')
+ await press(page,'Leziuni');await expect(page.locator('.cpItem',{hasText:'iliac comun'})).toContainText('SUVmax 58,6')
+ await expect(page.locator('.cpItem',{hasText:'retrocav'})).toContainText('ax scurt 8');await expect(page.locator('#casePanel')).toContainText('măsurate pe CT')
+})
 test.describe('phone',()=>{
  test.use({viewport:{width:390,height:844},hasTouch:true,isMobile:true})
  test('PET/CT fits on a phone',async({page})=>{await openPet(page,'lung');await fits(page);await accessible(page,'PET on a phone');await press(page,'Alături');await fits(page)})

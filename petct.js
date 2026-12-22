@@ -3,7 +3,7 @@
 // Files per case: pet.json, pet.nii.gz (SUV × 100), anatomy.nii.gz (kinds below, PET grid), mip.png. Built by tools/pet/build.py.
 globalThis.window??=globalThis
 window.vxPetCt=(()=>{
-const KINDS=[null,'spleen','kidney','liver','stomach','pancreas','adrenal','lung','oesophagus','trachea','thyroid','bowel','heart','vessel','vertebra','rib','sternum','bone','muscle','cartilage','cord','gallbladder']
+const KINDS=[null,'spleen','kidney','liver','stomach','pancreas','adrenal','lung','oesophagus','trachea','thyroid','bowel','heart','vessel','vertebra','rib','sternum','bone','muscle','cartilage','cord','gallbladder','bladder','prostate']
 // Radius of a 1 cm³ sphere: SUVpeak is its highest mean.
 const PEAK=6.2
 // name, usual uptake, what to look for on CT, pitfall
@@ -67,8 +67,39 @@ const NOTES={
  muscle:[['Mușchi','Muscle'],['Captare mică în repaus.','Low uptake at rest.'],['Caută o masă; mușchiul normal are contur și grăsime păstrate.','Look for a mass; normal muscle keeps its contour and fat planes.'],['Captarea liniară, simetrică apare după efort sau insulină.','Linear, symmetric uptake follows exercise or insulin.']],
  cartilage:[['Cartilaj costal','Costal cartilage'],['Aproape fără captare.','Almost none.'],['Verifică joncțiunea costocondrală.','Check the costochondral junction.'],['Inflamația locală poate capta.','Local inflammation can take up FDG.']],
  cord:[['Canal medular','Spinal canal'],['Măduva spinării captează ușor, mai ales la nivel cervical inferior și toracal inferior.','The cord takes up FDG slightly, mostly lower cervical and lower thoracic.'],['CT-ul arată slab măduva; caută extensie din os.','CT shows the cord poorly; look for extension from bone.'],['Un focar clar cere IRM.','A clear focus needs MRI.']],
+ bladder:[['Vezică urinară','Urinary bladder'],['Urina este intens activă.','Urine is very active.'],['Caută îngroșare de perete sau o masă.','Look for wall thickening or a mass.'],['Urina activă ascunde tumorile vezicale mici.','Active urine hides small bladder tumours.']],
+ prostate:[['Prostată','Prostate'],['Captare mică.','Low uptake.'],['Caută asimetrie și raportul cu vezica.','Look for asymmetry and the relation to the bladder.'],['Un focar incidental cere PSA și examen urologic.','An incidental focus calls for PSA and a urology review.']],
  gallbladder:[['Vezică biliară','Gallbladder'],['Fără captare în perete.','No wall uptake.'],['Caută îngroșare de perete sau masă.','Look for wall thickening or a mass.'],['Colecistita captează.','Cholecystitis takes up FDG.']]
 }
+// 68Ga-PSMA: only what differs from FDG. Structures without an entry are not in the volume of the PSMA case.
+const PSMA={
+ lesion:[NOTES.lesion[0],null,['Măsoară axul scurt pe CT și notează poziția față de vase: sub bifurcația iliacă înseamnă ganglion regional, deasupra ei neregional.','Measure the short axis on CT and note the site relative to the vessels: below the iliac bifurcation is regional, above it non-regional.'],
+  ['PSMA nu este specific prostatei: captează și alte tumori, inflamația, fracturile și ganglionii nervoși.','PSMA is not specific to the prostate: other tumours, inflammation, fractures and nerve ganglia take it up too.']],
+ fat:[NOTES.fat[0],['Grăsimea nu captează PSMA.','Fat does not take up PSMA.'],['Caută un ganglion mic sau un ureter exact sub focar, pe secțiunile vecine.','Look for a small node or the ureter exactly under the focus, on nearby slices.'],['Decalajul de câțiva milimetri între PET și CT poate muta focarul de pe structura reală.','A few millimetres of PET/CT mismatch can move the focus off the real structure.']],
+ soft:[NOTES.soft[0],['Mușchiul și vasele captează foarte puțin, deci focarele mici se văd bine.','Muscle and vessels take up very little, so small foci stand out.'],
+  ['Ganglion, ureter sau ganglion nervos? Ganglionul este rotund sau oval; ureterul este tubular și se urmărește până la vezică; ganglionul nervos este subțire și alungit.','Node, ureter or nerve ganglion? A node is round or oval; the ureter is tubular and can be followed to the bladder; a nerve ganglion is thin and elongated.'],
+  ['Ganglionii nervoși celiaci captează frecvent, de regulă slab. Un ganglion limfatic cu ax scurt normal poate fi metastatic.','Coeliac ganglia often show uptake, usually faint. A node with a normal short axis can be metastatic.']],
+ air:NOTES.air,
+ vessel:[NOTES.vessel[0],['Sângele este reperul de jos: captare mică la o oră de la injectare.','Blood pool is the lower reference: little uptake one hour after injection.'],['Pe CT nativ un ganglion lipit de vas are aceeași densitate. Urmărește vasul în sus și în jos și vezi ce rămâne în plus.','On unenhanced CT a node against a vessel has the same density. Follow the vessel up and down and see what is left over.'],['Eticheta automată poate acoperi un ganglion lipit de vas.','The automatic label can cover a node that touches the vessel.']],
+ liver:[NOTES.liver[0],['Captare moderată; este reperul pentru scorul de expresie PSMA la ⁶⁸Ga-PSMA.','Moderate uptake; it is the reference for the PSMA expression score with ⁶⁸Ga-PSMA.'],NOTES.liver[2],['Metastazele hepatice pot avea captare mică sau absentă.','Liver metastases may show low or no uptake.']],
+ spleen:[NOTES.spleen[0],['Captare fiziologică variabilă.','Variable physiologic uptake.'],NOTES.spleen[2],['O splină accesorie captează ca splina și poate imita un ganglion.','An accessory spleen takes up tracer like the spleen and can mimic a node.']],
+ kidney:[NOTES.kidney[0],['Captare foarte intensă în corticală, plus urină activă: cel mai intens organ.','Very intense cortical uptake plus active urine: the hottest organ.'],['Caută o masă solidă sau un chist; chistul apare ca defect de captare.','Look for a solid mass or a cyst; a cyst shows as a defect.'],['Ureterul cu urină activă poate imita un ganglion: urmărește-l de la bazinet la vezică.','A ureter with active urine can mimic a node: follow it from pelvis to bladder.']],
+ stomach:[NOTES.stomach[0],['De obicei captare mică.','Usually low uptake.'],NOTES.stomach[2],['Separă stomacul de prima parte a duodenului, care captează mai mult.','Tell the stomach from the first part of the duodenum, which takes up more.']],
+ bowel:[NOTES.bowel[0],['Duodenul și prima parte a intestinului subțire captează intens, fiziologic; colonul mai puțin.','The duodenum and proximal small bowel show clear physiologic uptake; the colon less.'],['Urmărește ansa pe coronal: captarea are formă tubulară și continuă de-a lungul peretelui.','Follow the loop on the coronal plane: uptake is tubular and runs along the wall.'],['Un ganglion retroperitoneal de lângă duoden se poate pierde în captarea intestinului.','A retroperitoneal node next to the duodenum can be lost in bowel uptake.']],
+ pancreas:[NOTES.pancreas[0],['Captare mică.','Low uptake.'],NOTES.pancreas[2],['Captarea duodenului vecin se poate suprapune peste capul pancreasului.','Uptake in the adjacent duodenum can overlie the pancreatic head.']],
+ adrenal:[NOTES.adrenal[0],['Captare mică.','Low uptake.'],NOTES.adrenal[2],['Ganglionul celiac stâng se află lângă suprarenală și poate fi confundat cu ea.','The left coeliac ganglion lies next to the adrenal and can be confused with it.']],
+ vertebra:[NOTES.vertebra[0],['Captare mică în osul normal.','Low uptake in normal bone.'],['Treci pe fereastra osoasă: metastaza de prostată este de obicei sclerotică.','Switch to the bone window: a prostate metastasis is usually sclerotic.'],['O metastază medulară poate să nu aibă semn pe CT. Artroza, fractura și boala Paget pot capta.','A marrow metastasis may have no CT sign. Degeneration, fracture and Paget disease can take up tracer.']],
+ bone:[NOTES.bone[0],['Captare mică.','Low uptake.'],['Fereastra osoasă: scleroză, liză, fractură, articulație vecină.','Bone window: sclerosis, lysis, fracture, adjacent joint.'],['Fracturile, boala Paget și displazia fibroasă pot capta PSMA.','Fractures, Paget disease and fibrous dysplasia can take up PSMA.']],
+ rib:[NOTES.rib[0],['Captare mică.','Low uptake.'],NOTES.rib[2],['Focarele costale izolate, slabe, fără semn pe CT, sunt frecvent benigne, mai ales cu trasori marcați cu ¹⁸F.','Isolated faint rib foci with no CT sign are often benign, mostly with ¹⁸F tracers.']],
+ muscle:[NOTES.muscle[0],['Captare foarte mică.','Very low uptake.'],NOTES.muscle[2],['Un ganglion sau un ureter lipit de psoas poate părea în mușchi.','A node or ureter against the psoas can seem to lie in the muscle.']],
+ cord:[NOTES.cord[0],['Captare foarte mică.','Very low uptake.'],NOTES.cord[2],['Ganglionii rădăcinilor nervoase, în foramene, pot capta slab.','Nerve-root ganglia in the foramina can show faint uptake.']],
+ lung:[NOTES.lung[0],['Captare foarte mică.','Very low uptake.'],NOTES.lung[2],['Baza plămânului se mișcă între CT și PET: captarea ficatului sau a rinichiului poate părea în plămân.','The lung base moves between CT and PET: liver or kidney uptake can seem to lie in the lung.']],
+ cartilage:[NOTES.cartilage[0],NOTES.cartilage[1],NOTES.cartilage[2],['Un focar slab la joncțiunea costocondrală este adesea benign.','A faint focus at the costochondral junction is often benign.']],
+ gallbladder:[NOTES.gallbladder[0],['Puțină activitate la ⁶⁸Ga-PSMA; intensă la trasorii eliminați prin bilă.','Little activity with ⁶⁸Ga-PSMA; intense with tracers cleared through bile.'],NOTES.gallbladder[2],['Verifică dacă activitatea este în lumen sau în perete.','Check whether activity is in the lumen or the wall.']],
+ bladder:[['Vezică urinară','Urinary bladder'],['Urina este activă, cu intensitate foarte variabilă.','Urine is active, with widely varying intensity.'],['Caută pe CT conturul peretelui, colul vezical și țesutul din loja prostatică.','On CT look at the wall, the bladder neck and the tissue in the prostate bed.'],['Urina poate ascunde o recidivă locală. Imaginile după micțiune sau tardive și IRM ajută.','Urine can hide a local recurrence. Post-void or late images and MRI help.']],
+ prostate:[['Prostată sau loja prostatică','Prostate or prostate bed'],['Țesutul prostatic normal captează slab.','Normal prostate tissue shows faint uptake.'],['CT-ul nativ nu separă tumora de glandă. Caută asimetrie și raportul cu vezica și veziculele seminale.','Unenhanced CT does not separate tumour from gland. Look for asymmetry and the relation to bladder and seminal vesicles.'],['Uretra și colul vezical conțin urină activă, chiar pe linia mediană.','The urethra and bladder neck hold active urine, right in the midline.']]
+}
+const notes=(tracer,key)=>tracer==='psma'&&PSMA[key]||NOTES[key]
 // PET sampled at CT positions. offset: mm from PET voxel 0 to CT voxel 0, along the viewer's axes.
 function make(pet,ct,offset){
  const [X,Y,Z]=pet.shape,step=[1,X,X*Y],data=new Float32Array(X*Y*Z)
@@ -141,7 +172,7 @@ function near(ct,p,r=4){
  return {hu:list[list.length>>1],fat:list.filter(v=>v>=-150&&v<=-30).length/list.length}
 }
 const level=(s,ref)=>s<=ref.blood?0:s<=ref.liver?1:s<=2*ref.liver?2:3
-const core={KINDS,NOTES,make,blend,under,near,level}
+const core={KINDS,NOTES,PSMA,notes,make,blend,under,near,level}
 if(typeof document==='undefined'){module.exports=core;return core}
 
 // --- page ---
@@ -223,7 +254,7 @@ function tab(body){
  el('div',body,null,'cpUnder').setAttribute('role','region');body.lastChild.setAttribute('aria-label',t('Sub reper','Under the crosshair'))
  drawMip();view(vxMPR.pos(),true)
  const l=el('label',body,null,'cpLine'),o=el('input',l);o.type='checkbox';o.checked=!!now.outlines;el('span',l,t('Arată conturările leziunilor','Show lesion outlines'));o.onchange=()=>{now.outlines=o.checked;redraw()}
- el('p',body,t('Referințe la acest pacient (SUV mediu): ficat ','References in this patient (mean SUV): liver ')+num(info.liver)+t(', sânge (aortă) ',', blood pool (aorta) ')+num(info.blood)+t('. Imagini la ','. Imaged ')+info.uptake+t(' de minute după injectare. Zona ștearsă din MIP nu este inclusă în caz.',' minutes after injection. The faded part of the MIP is not in the case.'),'cpNote')
+ el('p',body,t('Trasor: ','Tracer: ')+(info.tracer==='psma'?'⁶⁸Ga-PSMA':'¹⁸F-FDG')+t('. Referințe la acest pacient (SUV mediu): ficat ','. References in this patient (mean SUV): liver ')+num(info.liver)+t(', sânge (aortă) ',', blood pool (aorta) ')+num(info.blood)+t('. Imagini la ','. Imaged ')+info.uptake+t(' de minute după injectare. Zona ștearsă din MIP nu este inclusă în caz.',' minutes after injection. The faded part of the MIP is not in the case.'),'cpNote')
  const more=el('details',body),pre=el('div',more,null,'cpReport');more.prepend(el('summary',null,t('Partea PET a raportului, model','PET part of the report, model')))
  for(const line of L(info.report).split('\n'))el('p',pre,line)
  more.open=!!now.report;more.ontoggle=()=>{now.report=more.open}
@@ -247,7 +278,7 @@ function view(pos,force){
  const card=document.querySelector('.cpUnder');if(!card||!force&&seen===pos.join())return
  seen=pos.join();drawMip()
  const s=now.pet.point(pos),tissue=near(now.ct,pos),lesion=now.labels.value(now.labels.index(pos)),kind=now.kinds.value(now.kinds.index(now.pet.nearest(pos)))
- const key=under(now.outlines&&lesion>0&&lesion<10,kind,tissue),[name,usual,look,trap]=NOTES[key],words=[t('cel mult cât sângele','no more than blood pool'),t('peste sânge, cel mult cât ficatul','above blood pool, no more than liver'),t('peste ficat','above liver'),t('mult peste ficat','well above liver')]
+ const key=under(now.outlines&&lesion>0&&lesion<10,kind,tissue),[name,usual,look,trap]=notes(now.info.tracer,key),words=[t('cel mult cât sângele','no more than blood pool'),t('peste sânge, cel mult cât ficatul','above blood pool, no more than liver'),t('peste ficat','above liver'),t('mult peste ficat','well above liver')]
  card.replaceChildren();el('strong',card,t('Ce e sub reper: ','Under the crosshair: ')+T(name))
  el('small',card,'SUV '+num(s)+' · '+words[level(s,now.info)]+' · '+String(Math.round(tissue.hu)).replace('-','−')+' HU'+(tissue.fat>=.2?' · '+Math.round(tissue.fat*100)+t('% grăsime','% fat'):''))
  const top=now.pet.sphere(pos,15)

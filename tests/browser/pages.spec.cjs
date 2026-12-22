@@ -1,7 +1,7 @@
 // Every main page: opens without errors, fits the screen, has no accessibility violations.
 const {devices}=require('@playwright/test')
 const {test,expect,accessible,fits,atlasReady,openCase}=require('./base.cjs')
-const hubs=['off','read','explore','learn','nodes','reference'],cases=['lung','lymphoma','liver','kidney','followup']
+const hubs=['off','read','explore','learn','nodes','reference'],cases=['lung','lymphoma','psma','liver','kidney','followup']
 const {defaultBrowserType,...phone}=devices['iPhone 13']
 for(const [screen,options] of [['desktop',{}],['phone',phone]])test.describe(screen,()=>{
  test.use(options)

@@ -307,6 +307,7 @@
  const pathoCases=[
   ['lung','Cancer pulmonar și ganglioni','Lung cancer and nodes','Stațiile 7 și 4L · TNM 9','Stations 7 and 4L · TNM 9'],
   ['lymphoma','Limfom mediastinal','Mediastinal lymphoma','Lugano · boală voluminoasă','Lugano · bulky disease'],
+  ['psma','Cancer de prostată · PSMA','Prostate cancer · PSMA','PET/CT nativ · ganglioni, M1a','Unenhanced PET/CT · nodes, M1a'],
   ['liver','Metastaze hepatice','Liver metastases','Couinaud · RECIST 1.1','Couinaud · RECIST 1.1'],
   ['kidney','Masă renală','Renal mass','Stadiu T · scor RENAL','T stage · RENAL score'],
   ['followup','Control oncologic · RECIST','Oncology follow-up · RECIST','Două CT-uri · ținte și răspuns','Two CTs · targets and response']
@@ -504,7 +505,7 @@
    }
    const actions=el('div',page,'','vxActions')
    button(actions,'book',tr('Ghiduri','Guides'),guidesSheet)
-   button(actions,'stack',tr('Cazuri cu patologie · plămân, ficat, limfom, rinichi','Pathology cases · lung, liver, lymphoma, kidney'),()=>window.open('native.html?lang='+tr('ro','en'),'_blank','noopener,noreferrer'))
+   button(actions,'stack',tr('Cazuri cu patologie · plămân, limfom, prostată, ficat, rinichi','Pathology cases · lung, lymphoma, prostate, liver, kidney'),()=>window.open('native.html?lang='+tr('ro','en'),'_blank','noopener,noreferrer'))
    vxPet.links(actions,'learn')
    window.vxCases?.mount(page)
    heading(tr('Repere și exemple','Landmarks and examples'),tr('Compară două persoane la repere similare. Miniaturile nu sunt înregistrate anatomic și nu reprezintă un standard de normalitate. Variantele și patologia se deschid la sursa externă.','Compare two people at similar landmarks. Thumbnails are not anatomically registered or certified normal. Variants and pathology open at the external source.'))

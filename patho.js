@@ -7,7 +7,7 @@ const L=x=>x&&typeof x==='object'?(en?x.en:x.ro)??x.ro:x??''
 const el=(tag,parent,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;parent?.append(e);return e}
 const WORK='voxira.work.',off=()=>localStorage.getItem('voxira.local.off')
 const LEVELS=[null,['Începător','Beginner'],['Intermediar','Intermediate'],['Avansat','Advanced']]
-const LIST=['lung','lymphoma','liver','kidney','followup']
+const LIST=['lung','lymphoma','psma','liver','kidney','followup']
 // A collection is only a link: ?list=lung,liver&name=Title. Nothing is stored on a server.
 const params=new URLSearchParams(location.search)
 const collection=(()=>{
@@ -214,7 +214,7 @@ const area=m=>m.roi||m.suv
 const sizeText=m=>m.suv?'SUVmax '+fmt(m.suv.max)+' · SUVpeak '+fmt(m.suv.peak):m.roi?fmt(m.roi.avg)+' ± '+fmt(m.roi.sd)+' HU':fmt(m.mm)+' mm'
 const markText=m=>(visits.length?visitName(m.v||0)+' · ':'')+m.name+': '+sizeText(m)+' ('+planeName(m.a)+t(', secțiunea ',', slice ')+(m.p[2-m.a]+1)+')'
 // What each outlined lesion is, so the size thresholds open on the right criterion. The reader can change it.
-const measured={lung:{1:'lung',any:'nodeShort'},lymphoma:{any:'nodeLong'},liver:{any:'other'},kidney:{any:'kidney'},followup:{any:'other'}}
+const measured={lung:{1:'lung',any:'nodeShort'},lymphoma:{any:'nodeLong'},psma:{5:'other',any:'nodeShort'},liver:{any:'other'},kidney:{any:'kidney'},followup:{any:'other'}}
 function measures(body){
  const start=el('button',body,t('Măsoară pe imagine','Measure on the image'));start.className='primary';start.onclick=()=>vxMPR.ruler(true)
  el('p',body,t('Trage o linie pe oricare plan, apoi dă-i un nume.','Draw a line on any plane, then name it.'),'cpNote')
@@ -315,13 +315,13 @@ function render(tab){
     if(state.only===s.label)b.classList.add('on')
     el('strong',b,L(s.name))
     if(s.location)el('span',b,L(s.location))
-    const m=at(s).measures
+    const m=at(s).measures||(vxPetCt.suv(s.label)?{}:null)
     if(m&&s.next){const a=s.measures.long,z=s.next.measures.long;el('small',b,fmt(a)+' → '+fmt(z)+' mm'+(s.target?' ('+(z>=a?'+':'−')+Math.round(Math.abs(z/a-1)*100)+'%)':''))}
     else if(m)el('small',b,[m.long&&t('ax lung ','long ')+fmt(m.long)+' mm',m.short&&t('ax scurt ','short ')+fmt(m.short)+' mm',m.volume&&fmt(m.volume)+' mL',vxPetCt.suv(s.label)&&'SUVmax '+fmt(vxPetCt.suv(s.label))].filter(Boolean).join(' · '))
     b.onclick=()=>{vxMPR.go(at(s).center);if(s.kind==='lesion'){state.only=state.only===s.label?0:s.label;paint();render('lesions')}}
    }
   }
-  el('p',body,t('Clic pe o leziune: centrează cele trei planuri și o evidențiază. Măsurătorile sunt calculate din conturare, în plan axial.','Click a lesion to centre the three planes and highlight it. Measurements come from the outline, in the axial plane.'),'cpNote')
+  el('p',body,t('Clic pe o leziune: centrează cele trei planuri și o evidențiază. ','Click a lesion to centre the three planes and highlight it. ')+(current.measured==='ct'?t('Dimensiunile sunt măsurate pe CT, în plan axial; conturul vine de pe PET.','Sizes were measured on CT, in the axial plane; the outline comes from PET.'):t('Măsurătorile sunt calculate din conturare, în plan axial.','Measurements come from the outline, in the axial plane.')),'cpNote')
  }else if(tab==='pet')vxPetCt.tab(body)
  else if(tab==='measure')measures(body)
  else if(tab==='quiz'){
