@@ -1,0 +1,656 @@
+{
+ "title": {
+  "ro": "Cancer de prostată · PSMA PET/CT",
+  "en": "Prostate cancer · PSMA PET/CT"
+ },
+ "subtitle": {
+  "ro": "CT nativ, doză redusă · ganglioni iliaci și retroperitoneali",
+  "en": "Unenhanced low-dose CT · iliac and retroperitoneal nodes"
+ },
+ "context": {
+  "ro": "Bărbat, 79 de ani, cancer de prostată. PET/CT cu ⁶⁸Ga-PSMA; CT-ul este nativ, cu doză redusă, secțiuni de 2,5 mm, de la polii renali superiori la planșeul pelvin. Istoricul și PSA nu sunt publicate. Ascunde conturările, caută ganglionii pe CT, apoi deschide PET-ul.",
+  "en": "Man, 79, prostate cancer. ⁶⁸Ga-PSMA PET/CT; the CT is unenhanced and low-dose, 2.5 mm slices, from the upper renal poles to the pelvic floor. History and PSA are not published. Hide the outlines, look for the nodes on CT, then open the PET."
+ },
+ "footer": {
+  "ro": "Caz educațional · conturări de pe PET, din setul de date",
+  "en": "Teaching case · dataset outlines drawn on PET"
+ },
+ "ct": "ct.nii.gz",
+ "labels": "labels.nii.gz",
+ "pet": true,
+ "window": [
+  350,
+  40
+ ],
+ "measured": "ct",
+ "structures": [
+  {
+   "label": 3,
+   "kind": "lesion",
+   "color": "#5aa8ff",
+   "name": {
+    "ro": "Ganglion iliac comun drept",
+    "en": "Right common iliac node"
+   },
+   "location": {
+    "ro": "Între psoas și vasele iliace drepte, L5–S1 · limitele nu se separă de vase pe CT-ul nativ",
+    "en": "Between psoas and the right iliac vessels, L5–S1 · margins cannot be told from the vessels on unenhanced CT"
+   },
+   "center": [
+    154,
+    138,
+    66
+   ]
+  },
+  {
+   "label": 1,
+   "kind": "lesion",
+   "color": "#ff5a5a",
+   "name": {
+    "ro": "Ganglion obturator / iliac extern drept",
+    "en": "Right obturator / external iliac node"
+   },
+   "location": {
+    "ro": "Lângă peretele pelvin drept · limite neclare pe CT",
+    "en": "Next to the right pelvic wall · unclear margins on CT"
+   },
+   "center": [
+    137,
+    160,
+    87
+   ]
+  },
+  {
+   "label": 2,
+   "kind": "lesion",
+   "color": "#58e08a",
+   "name": {
+    "ro": "Ganglion iliac drept, la bifurcație",
+    "en": "Right iliac node, at the bifurcation"
+   },
+   "location": {
+    "ro": "Posterior de vasele iliace externe · limite neclare pe CT",
+    "en": "Behind the external iliac vessels · unclear margins on CT"
+   },
+   "center": [
+    143,
+    163,
+    76
+   ]
+  },
+  {
+   "label": 4,
+   "kind": "lesion",
+   "color": "#ffb13d",
+   "name": {
+    "ro": "Ganglion retrocav drept",
+    "en": "Right retrocaval node"
+   },
+   "location": {
+    "ro": "Între vena cavă inferioară, psoas și coloană, L2–L3",
+    "en": "Between the inferior vena cava, psoas and spine, L2–L3"
+   },
+   "measures": {
+    "long": 9,
+    "short": 8
+   },
+   "center": [
+    162,
+    141,
+    27
+   ]
+  },
+  {
+   "label": 6,
+   "kind": "lesion",
+   "color": "#ff7ad9",
+   "name": {
+    "ro": "Ganglion interaortocav, superior",
+    "en": "Interaortocaval node, upper"
+   },
+   "location": {
+    "ro": "Între aortă și vena cavă inferioară, L2–L3",
+    "en": "Between the aorta and the inferior vena cava, L2–L3"
+   },
+   "measures": {
+    "long": 11,
+    "short": 9
+   },
+   "center": [
+    189,
+    130,
+    24
+   ]
+  },
+  {
+   "label": 7,
+   "kind": "lesion",
+   "color": "#c58bff",
+   "name": {
+    "ro": "Ganglion interaortocav, inferior",
+    "en": "Interaortocaval node, lower"
+   },
+   "location": {
+    "ro": "Posterior, între aortă și vena cavă inferioară, L3–L4",
+    "en": "Posterior, between the aorta and the inferior vena cava, L3–L4"
+   },
+   "measures": {
+    "long": 10,
+    "short": 8
+   },
+   "center": [
+    186,
+    133,
+    42
+   ]
+  },
+  {
+   "label": 5,
+   "kind": "lesion",
+   "color": "#fff176",
+   "name": {
+    "ro": "Focar în loja prostatică",
+    "en": "Focus in the prostate region"
+   },
+   "location": {
+    "ro": "Dreapta, posterior de colul vezical",
+    "en": "Right, behind the bladder neck"
+   },
+   "center": [
+    175,
+    155,
+    112
+   ]
+  },
+  {
+   "label": 11,
+   "kind": "anatomy",
+   "color": "#ff8a7a",
+   "name": {
+    "ro": "Aortă",
+    "en": "Aorta"
+   },
+   "center": [
+    201,
+    127,
+    26
+   ]
+  },
+  {
+   "label": 12,
+   "kind": "anatomy",
+   "color": "#7cc7ff",
+   "name": {
+    "ro": "Venă cavă inferioară",
+    "en": "Inferior vena cava"
+   },
+   "center": [
+    170,
+    126,
+    20
+   ]
+  },
+  {
+   "label": 13,
+   "kind": "anatomy",
+   "color": "#ffa45c",
+   "name": {
+    "ro": "Arteră iliacă dreaptă",
+    "en": "Right iliac artery"
+   },
+   "center": [
+    161,
+    117,
+    66
+   ]
+  },
+  {
+   "label": 14,
+   "kind": "anatomy",
+   "color": "#6fa8ff",
+   "name": {
+    "ro": "Venă iliacă dreaptă",
+    "en": "Right iliac vein"
+   },
+   "center": [
+    146,
+    137,
+    83
+   ]
+  },
+  {
+   "label": 15,
+   "kind": "anatomy",
+   "color": "#ff9ac1",
+   "name": {
+    "ro": "Iliopsoas drept",
+    "en": "Right iliopsoas"
+   },
+   "center": [
+    126,
+    141,
+    67
+   ]
+  },
+  {
+   "label": 16,
+   "kind": "anatomy",
+   "color": "#7de3b0",
+   "name": {
+    "ro": "Rinichi drept",
+    "en": "Right kidney"
+   },
+   "center": [
+    125,
+    168,
+    21
+   ]
+  },
+  {
+   "label": 17,
+   "kind": "anatomy",
+   "color": "#b49cff",
+   "name": {
+    "ro": "Rinichi stâng",
+    "en": "Left kidney"
+   },
+   "center": [
+    261,
+    171,
+    21
+   ]
+  },
+  {
+   "label": 18,
+   "kind": "anatomy",
+   "color": "#ffc46b",
+   "name": {
+    "ro": "Duoden",
+    "en": "Duodenum"
+   },
+   "center": [
+    164,
+    108,
+    27
+   ]
+  },
+  {
+   "label": 19,
+   "kind": "anatomy",
+   "color": "#9be7ff",
+   "name": {
+    "ro": "Vezică urinară",
+    "en": "Urinary bladder"
+   },
+   "center": [
+    190,
+    130,
+    98
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": {
+    "ro": "La nivelul L5–S1, pe dreapta, focarul PSMA cel mai intens corespunde pe CT cu:",
+    "en": "At L5–S1 on the right, the hottest PSMA focus corresponds on CT to:"
+   },
+   "options": [
+    {
+     "ro": "Ureterul drept",
+     "en": "The right ureter"
+    },
+    {
+     "ro": "Un ganglion între psoas și vasele iliace",
+     "en": "A node between psoas and the iliac vessels"
+    },
+    {
+     "ro": "O ansă de intestin subțire",
+     "en": "A small-bowel loop"
+    },
+    {
+     "ro": "Mușchiul psoas",
+     "en": "The psoas muscle"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "ro": "Este țesut moale rotund între psoas și vasele iliace comune, conturat ca leziune în setul de date. Pe CT nativ are aceeași densitate ca vasele, de aceea se vede greu fără PET. Ureterul este tubular și se urmărește din secțiune în secțiune.",
+    "en": "It is rounded soft tissue between psoas and the common iliac vessels, outlined as a lesion in the dataset. On unenhanced CT it has the same density as the vessels, so it is hard to see without PET. The ureter is tubular and can be followed from slice to slice."
+   },
+   "skill": "loc",
+   "images": true
+  },
+  {
+   "q": {
+    "ro": "Ganglionii retroperitoneali din acest caz au ax scurt de 8–9 mm și captare PSMA mult peste ficat. Ce este corect?",
+    "en": "The retroperitoneal nodes in this case measure 8–9 mm in short axis with PSMA uptake well above liver. Which is right?"
+   },
+   "options": [
+    {
+     "ro": "Sunt normali, fiindcă au sub 10 mm",
+     "en": "They are normal because they are under 10 mm"
+    },
+    {
+     "ro": "Dimensiunea normală nu exclude metastaza",
+     "en": "A normal size does not exclude metastasis"
+    },
+    {
+     "ro": "Sunt sigur ganglioni nervoși celiaci",
+     "en": "They are certainly coeliac ganglia"
+    },
+    {
+     "ro": "Captarea nu contează sub 10 mm",
+     "en": "Uptake does not count under 10 mm"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "ro": "O mare parte dintre ganglionii pozitivi la PSMA au ax scurt sub pragul folosit pe CT. Poziția interaortocavă și captarea foarte intensă susțin metastaza. Confirmarea rămâne histologică sau prin evoluție.",
+    "en": "A large share of PSMA-positive nodes have a short axis below the CT cut-off. The interaortocaval site and very intense uptake support metastasis. Confirmation still comes from histology or follow-up."
+   },
+   "skill": "char"
+  },
+  {
+   "q": {
+    "ro": "Metastaze în ganglionii retroperitoneali, fără leziuni osoase sau viscerale. Ce categorie M rezultă (AJCC, ediția 8)?",
+    "en": "Metastases in retroperitoneal nodes, with no bone or visceral lesions. Which M category follows (AJCC 8th edition)?"
+   },
+   "options": [
+    {
+     "ro": "M0",
+     "en": "M0"
+    },
+    {
+     "ro": "M1a",
+     "en": "M1a"
+    },
+    {
+     "ro": "M1b",
+     "en": "M1b"
+    },
+    {
+     "ro": "M1c",
+     "en": "M1c"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "ro": "Ganglionii neregionali înseamnă M1a. Regionali (N1) sunt cei din pelvisul adevărat, sub bifurcația arterelor iliace comune; ganglionii iliaci comuni sunt deja neregionali. M1b înseamnă os, M1c alte sedii.",
+    "en": "Non-regional nodes mean M1a. Regional nodes (N1) are those of the true pelvis, below the bifurcation of the common iliac arteries; common iliac nodes are already non-regional. M1b means bone, M1c other sites."
+   },
+   "skill": "stage"
+  },
+  {
+   "q": {
+    "ro": "Care listă conține numai organe cu captare fiziologică intensă la ⁶⁸Ga-PSMA?",
+    "en": "Which list holds only organs with intense physiologic ⁶⁸Ga-PSMA uptake?"
+   },
+   "options": [
+    {
+     "ro": "Creier, miocard, vezică urinară",
+     "en": "Brain, myocardium, urinary bladder"
+    },
+    {
+     "ro": "Rinichi, glande salivare, duoden",
+     "en": "Kidneys, salivary glands, duodenum"
+    },
+    {
+     "ro": "Plămân, mușchi, stern",
+     "en": "Lung, muscle, sternum"
+    },
+    {
+     "ro": "Tiroidă, măduvă osoasă, grăsime",
+     "en": "Thyroid, bone marrow, fat"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "ro": "Rinichii, glandele salivare și lacrimale și duodenul captează intens; urina este și ea activă. Creierul și miocardul sunt tipice pentru FDG, nu pentru PSMA.",
+    "en": "Kidneys, salivary and lacrimal glands and the duodenum take up a lot; urine is active too. Brain and myocardium are typical of FDG, not of PSMA."
+   },
+   "skill": "anat"
+  },
+  {
+   "q": {
+    "ro": "Focar liniar, slab captant (SUVmax 3), lângă originea trunchiului celiac, fără nodul rotund pe CT. Cel mai probabil este:",
+    "en": "A linear, faint focus (SUVmax 3) next to the origin of the coeliac trunk, with no rounded nodule on CT. It is most likely:"
+   },
+   "options": [
+    {
+     "ro": "Metastază ganglionară sigură",
+     "en": "A definite nodal metastasis"
+    },
+    {
+     "ro": "Ganglion nervos celiac",
+     "en": "A coeliac ganglion"
+    },
+    {
+     "ro": "Ureter",
+     "en": "The ureter"
+    },
+    {
+     "ro": "Metastază suprarenaliană",
+     "en": "An adrenal metastasis"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "ro": "Ganglionii nervoși celiaci captează frecvent PSMA, de regulă slab, în jur de SUV 3, și sunt o capcană cunoscută. Contează împreună locul, forma și intensitatea: SUV singur nu îi separă sigur de metastaze.",
+    "en": "Coeliac ganglia often take up PSMA, usually faintly, around SUV 3, and are a known pitfall. Site, shape and intensity count together: SUV alone does not reliably separate them from metastases."
+   },
+   "skill": "char"
+  },
+  {
+   "q": {
+    "ro": "În PROMISE V2, scorul de expresie PSMA 2 (⁶⁸Ga-PSMA) înseamnă captare:",
+    "en": "In PROMISE V2, a PSMA expression score of 2 (⁶⁸Ga-PSMA) means uptake:"
+   },
+   "options": [
+    {
+     "ro": "Cel mult cât sângele",
+     "en": "No more than blood pool"
+    },
+    {
+     "ro": "Peste sânge, cel mult cât ficatul",
+     "en": "Above blood pool, no more than liver"
+    },
+    {
+     "ro": "Peste ficat, cel mult cât parotida",
+     "en": "Above liver, no more than the parotid"
+    },
+    {
+     "ro": "Peste parotidă",
+     "en": "Above the parotid"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "ro": "Scor 0: cel mult cât sângele. 1: peste sânge, cel mult cât ficatul. 2: peste ficat, cel mult cât parotida. 3: peste parotidă. Pentru trasorii cu eliminare hepatică se folosește alt organ de referință în locul ficatului.",
+    "en": "Score 0: no more than blood pool. 1: above blood pool, up to liver. 2: above liver, up to the parotid. 3: above the parotid. For tracers cleared by the liver, another reference organ replaces it."
+   },
+   "skill": "stage"
+  }
+ ],
+ "report": {
+  "ro": "TEHNICĂ:\nPET/CT cu ⁶⁸Ga-PSMA; CT nativ, doză redusă, secțiuni de 2,5 mm. Volum evaluat: de la polii renali superiori la planșeul pelvin.\nCONSTATĂRI:\nGanglion iliac comun drept, între psoas și vasele iliace (L5–S1), foarte intens captant; pe CT nativ limitele nu se separă de vase.\nGanglioni pelvini drepți, obturator / iliac extern și la bifurcația iliacă, intens captanți.\nGanglioni retroperitoneali: retrocav drept (L2–L3), 9 × 8 mm; interaortocavi, 11 × 9 mm (L2–L3) și 10 × 8 mm (L3–L4), intens captanți, deși axul scurt este sub 10 mm.\nFocar mic în loja prostatică dreaptă, posterior de colul vezical, cu captare apropiată de urină: necesită corelare IRM.\nCaptare fiziologică în rinichi, duoden și vezica urinară. Chist renal stâng voluminos. Ateromatoză aorto-iliacă.\nCONCLUZIE:\nMetastaze ganglionare PSMA-pozitive pelvine drepte (N1) și neregionale, iliace comune și retroperitoneale (M1a). Fără leziuni osoase conturate în setul de date pe volumul inclus. Recomandare: discuție în comisia multidisciplinară, corelare cu PSA și IRM pelvin.",
+  "en": "TECHNIQUE:\n⁶⁸Ga-PSMA PET/CT; unenhanced low-dose CT, 2.5 mm slices. Volume read: upper renal poles to pelvic floor.\nFINDINGS:\nRight common iliac node between psoas and the iliac vessels (L5–S1), very intense uptake; on unenhanced CT its margins cannot be told from the vessels.\nRight pelvic nodes, obturator / external iliac and at the iliac bifurcation, with intense uptake.\nRetroperitoneal nodes: right retrocaval (L2–L3), 9 × 8 mm; interaortocaval, 11 × 9 mm (L2–L3) and 10 × 8 mm (L3–L4), with intense uptake although the short axis is under 10 mm.\nSmall focus in the right prostate region, behind the bladder neck, with uptake close to urine: needs MRI correlation.\nPhysiologic uptake in the kidneys, duodenum and urinary bladder. Large left renal cyst. Aorto-iliac atheroma.\nIMPRESSION:\nPSMA-positive nodal metastases in the right pelvis (N1) and at non-regional sites, common iliac and retroperitoneal (M1a). No bone lesion outlined in the dataset within this volume. Suggest multidisciplinary review, with PSA and pelvic MRI."
+ },
+ "about": {
+  "ro": "Leziunile au fost conturate manual pe PET în setul de date; aici conturul este doar netezit, nu refăcut pe CT, deci nu arată marginea ganglionului. Cele trei dimensiuni sunt măsurate de noi pe CT, în plan axial. Reperele provin din TotalSegmentator. Diagnosticul fiecărui ganglion nu este confirmat histologic în datele publice. Raportul model este scris pentru exercițiu, nu este raportul clinic original.",
+  "en": "Lesions were outlined by hand on PET in the dataset; here the outline is only smoothed, not redrawn on CT, so it does not show the edge of the node. The three sizes were measured by us on CT, in the axial plane. Landmarks come from TotalSegmentator. No node has histology in the public data. The model report is written for practice; it is not the original clinical report."
+ },
+ "source": {
+  "collection": "PSMA-PET-CT-Lesions",
+  "subject": "PSMA_e8c1c3c25d7a735b",
+  "license": "CC BY 4.0",
+  "segmentation": {
+   "ro": "Conturare manuală pe PET (setul de date) · repere cu TotalSegmentator",
+   "en": "Manual outlines on PET (dataset) · landmarks with TotalSegmentator"
+  },
+  "processing": {
+   "ro": "Decupat de la polii renali superiori la planșeul pelvin, reeșantionat la 1 × 1 × 2,5 mm, aer din afara corpului setat la −1024 HU",
+   "en": "Cropped from the upper renal poles to the pelvic floor, resampled to 1 × 1 × 2.5 mm, air outside the body set to −1024 HU"
+  },
+  "links": [
+   [
+    "TCIA · PSMA-PET-CT-Lesions",
+    "https://doi.org/10.7937/r7ep-3x37"
+   ],
+   [
+    "NCI Imaging Data Commons",
+    "https://portal.imaging.datacommons.cancer.gov/"
+   ],
+   [
+    "PROMISE V2",
+    "https://doi.org/10.1016/j.eururo.2023.02.002"
+   ],
+   [
+    "Ganglioni sub 8 mm la PSMA PET",
+    "https://doi.org/10.1007/s00259-015-3106-6"
+   ],
+   [
+    "TotalSegmentator",
+    "https://github.com/wasserth/TotalSegmentator"
+   ]
+  ],
+  "citation": {
+   "ro": "Jeblick K, et al. A whole-body PSMA-PET/CT dataset with manually annotated tumor lesions (PSMA-PET-CT-Lesions). The Cancer Imaging Archive, 2024. Wasserthal J et al. TotalSegmentator. Radiology: AI 2023.",
+   "en": "Jeblick K, et al. A whole-body PSMA-PET/CT dataset with manually annotated tumor lesions (PSMA-PET-CT-Lesions). The Cancer Imaging Archive, 2024. Wasserthal J et al. TotalSegmentator. Radiology: AI 2023."
+  }
+ },
+ "checklist": [
+  {
+   "label": {
+    "ro": "Ganglioni pelvini drepți",
+    "en": "Right pelvic nodes"
+   },
+   "any": [
+    "pelvin",
+    "pelvic",
+    "obturator",
+    "iliac\\w* extern",
+    "external iliac"
+   ]
+  },
+  {
+   "label": {
+    "ro": "Ganglion iliac comun drept",
+    "en": "Right common iliac node"
+   },
+   "any": [
+    "iliac\\w* comun",
+    "common iliac"
+   ]
+  },
+  {
+   "label": {
+    "ro": "Ganglioni retroperitoneali (interaortocavi, retrocavi)",
+    "en": "Retroperitoneal nodes (interaortocaval, retrocaval)"
+   },
+   "any": [
+    "retroperiton",
+    "interaortoca",
+    "retroca[vk]"
+   ]
+  },
+  {
+   "label": {
+    "ro": "Focarul din loja prostatică",
+    "en": "Focus in the prostate region"
+   },
+   "any": [
+    "loj\\w* prostat",
+    "prostat\\w* region",
+    "col\\w* vezical",
+    "bladder neck",
+    "recidiv\\w* local",
+    "local recurrence"
+   ]
+  },
+  {
+   "label": {
+    "ro": "Stadiul: M1a (ganglioni neregionali)",
+    "en": "Stage: M1a (non-regional nodes)"
+   },
+   "any": [
+    "\\b(mi|c)?M1a\\b"
+   ]
+  },
+  {
+   "label": {
+    "ro": "Captarea fiziologică menționată (rinichi, duoden, urină)",
+    "en": "Physiologic uptake mentioned (kidneys, duodenum, urine)"
+   },
+   "any": [
+    "fiziologic",
+    "physiologic"
+   ]
+  },
+  {
+   "label": {
+    "ro": "Osul: fără leziuni sau descris",
+    "en": "Bone: no lesion, or described"
+   },
+   "any": [
+    "\\bos(oas|os|ul)\\w*",
+    "\\bbone"
+   ]
+  }
+ ],
+ "level": 3,
+ "minutes": 15,
+ "atlas": {
+  "anchors": [
+   [
+    10.1,
+    318.0
+   ],
+   [
+    33.1,
+    353.0
+   ],
+   [
+    51.6,
+    379.5
+   ],
+   [
+    94.1,
+    460.5
+   ]
+  ],
+  "basis": {
+   "ro": "centrele vertebrelor L1 și L3, bifurcația aortei și partea superioară a capetelor femurale",
+   "en": "centres of the L1 and L3 vertebrae, the aortic bifurcation and the top of the femoral heads"
+  },
+  "ids": {
+   "11": [
+    52
+   ],
+   "12": [
+    63
+   ],
+   "13": [
+    66
+   ],
+   "14": [
+    68
+   ],
+   "15": [
+    89
+   ],
+   "16": [
+    2
+   ],
+   "17": [
+    3
+   ],
+   "18": [
+    19
+   ],
+   "19": [
+    21
+   ]
+  }
+ }
+}

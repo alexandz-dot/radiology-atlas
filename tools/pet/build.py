@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PET for a pathology case, from the original FDG-PET-CT-Lesions study.
+"""PET for a pathology case, from the original FDG-PET-CT-Lesions or PSMA-PET-CT-Lesions study.
 
 python3 tools/pet/build.py <case> <PET DICOM folder> <labels of the whole CT, TotalSegmentator --ml>
 
@@ -15,7 +15,7 @@ from scipy import ndimage as ndi
 from PIL import Image
 case,folder,segfile=sys.argv[1:4]
 root=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','patho',case)
-KINDS={1:'spleen',2:'kidney',3:'liver',4:'stomach',5:'pancreas',6:'adrenal',7:'lung',8:'oesophagus',9:'trachea',10:'thyroid',11:'bowel',12:'heart',13:'vessel',14:'vertebra',15:'rib',16:'sternum',17:'bone',18:'muscle',19:'cartilage',20:'cord',21:'gallbladder'}
+KINDS={1:'spleen',2:'kidney',3:'liver',4:'stomach',5:'pancreas',6:'adrenal',7:'lung',8:'oesophagus',9:'trachea',10:'thyroid',11:'bowel',12:'heart',13:'vessel',14:'vertebra',15:'rib',16:'sternum',17:'bone',18:'muscle',19:'cartilage',20:'cord',21:'gallbladder',22:'bladder',23:'prostate'}
 def kind(n):
     if n.startswith('kidney'):return 2
     if n.startswith('adrenal'):return 6
@@ -27,7 +27,7 @@ def kind(n):
     if n.startswith('rib_'):return 15
     if n.startswith(('humerus','scapula','clavicula','femur','hip','skull')):return 17
     if n.startswith(('autochthon','gluteus','iliopsoas')):return 18
-    return {'spleen':1,'liver':3,'stomach':4,'pancreas':5,'esophagus':8,'trachea':9,'thyroid_gland':10,'sternum':16,'costal_cartilages':19,'spinal_cord':20,'gallbladder':21}.get(n,0)
+    return {'spleen':1,'liver':3,'stomach':4,'pancreas':5,'esophagus':8,'trachea':9,'thyroid_gland':10,'sternum':16,'costal_cartilages':19,'spinal_cord':20,'gallbladder':21,'urinary_bladder':22,'prostate':23}.get(n,0)
 # --- SUV ---
 s=[pydicom.dcmread(f) for f in glob.glob(folder+'/*')]
 s.sort(key=lambda a:-float(a.ImagePositionPatient[2]));a=s[0]   # superior first
@@ -79,7 +79,7 @@ full=sg[np.ix_(*[np.clip(i,0,n-1) for i,n in zip(fi,sg.shape)])]
 liver=ndi.binary_erosion(full==3,iterations=6);depth=ndi.distance_transform_edt(liver,sampling=sp);c=np.array(np.unravel_index(depth.argmax(),depth.shape))
 q=np.stack(np.meshgrid(*[np.arange(n) for n in suv.shape],indexing='ij'));ball=(((q-c[:,None,None,None])*sp[:,None,None,None])**2).sum(0)<=15**2
 assert (full[ball]==3).mean()>.98
-aorta=ndi.binary_erosion(L==(17 if case=='lung' else 12),iterations=3)
+aorta=ndi.binary_erosion(L=={'lung':17,'lymphoma':12,'psma':11}[case],iterations=3)
 out=dict(geo,uptake=round(wait/60),liver=dict(mean=round(float(suv[ball].mean()),1),sd=round(float(suv[ball].std()),2)),blood=round(float(crop[aorta].mean()),1),blood_n=int(aorta.sum()),lesions={})
 for l in sorted(set(np.unique(lab[lab<10]).tolist())-{0}):
     out['lesions'][l]=round(float(crop[L==l].max()),1)

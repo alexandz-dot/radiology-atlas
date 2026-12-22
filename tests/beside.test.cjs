@@ -7,7 +7,7 @@ test('atlas level: anchors, between them and beyond them',()=>{
  assert.equal(slice(a,15,3,-4),111);assert.equal(slice(a,-900,3),0);assert.equal(slice(a,900,3),SIZE[2]-1)
 })
 test('atlas data in every single-visit case',()=>{
- for(const id of ['lung','lymphoma','liver','kidney']){
+ for(const id of ['lung','lymphoma','psma','liver','kidney']){
   const c=JSON.parse(fs.readFileSync(path.join(root,id,'case.json'),'utf8')),a=c.atlas,labels=c.structures.map(s=>String(s.label))
   assert.ok(a.anchors.length>=2&&a.basis.ro&&a.basis.en,id)
   a.anchors.slice(1).forEach((p,i)=>assert.ok(p[0]>a.anchors[i][0]&&p[1]>a.anchors[i][1],id))

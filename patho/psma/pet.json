@@ -1,0 +1,114 @@
+{
+ "tracer": "psma",
+ "offset": [
+  4.977,
+  3.945,
+  5.46
+ ],
+ "mip": {
+  "pixel": [
+   2.7344,
+   3.27
+  ],
+  "origin": [
+   43.26,
+   342.27
+  ]
+ },
+ "uptake": 62,
+ "liver": 5.0,
+ "blood": 1.2,
+ "lesions": {
+  "1": 28.7,
+  "2": 27.2,
+  "3": 58.6,
+  "4": 29.9,
+  "5": 5.4,
+  "6": 22.7,
+  "7": 27.0
+ },
+ "foci": [
+  {
+   "at": [
+    154,
+    116,
+    24
+   ],
+   "suv": 5.8,
+   "is": "trap",
+   "why": {
+    "ro": "Focarul se suprapune pe porțiunea descendentă a duodenului și continuă tubular pe coronal. Duodenul captează PSMA în mod normal.",
+    "en": "The focus lies over the descending duodenum and continues as a tube on the coronal plane. The duodenum normally takes up PSMA."
+   }
+  },
+  {
+   "at": [
+    189,
+    130,
+    24
+   ],
+   "suv": 22.7,
+   "is": "lesion",
+   "why": {
+    "ro": "Nodul de aproximativ 11 × 9 mm între aortă și vena cavă inferioară. Axul scurt este sub 10 mm, deci pe CT singur ar trece ușor drept normal; captarea este de peste patru ori cea a ficatului.",
+    "en": "A nodule of about 11 × 9 mm between the aorta and the inferior vena cava. Its short axis is under 10 mm, so on CT alone it would easily pass as normal; uptake is over four times that of the liver."
+   }
+  },
+  {
+   "at": [
+    219,
+    116,
+    23
+   ],
+   "suv": 5.6,
+   "is": "trap",
+   "why": {
+    "ro": "Porțiunea terminală a duodenului, lângă unghiul duodeno-jejunal: structură tubulară, cu gaz în vecinătate, în stânga aortei. Captare fiziologică, simetrică față de duodenul descendent.",
+    "en": "The last part of the duodenum, near the duodenojejunal flexure: a tubular structure with gas next to it, left of the aorta. Physiologic uptake, mirroring the descending duodenum."
+   }
+  },
+  {
+   "at": [
+    154,
+    138,
+    66
+   ],
+   "suv": 58.6,
+   "is": "lesion",
+   "why": {
+    "ro": "Ganglion iliac comun drept, între psoas și vase. Pe CT nativ are densitatea vaselor: urmărește artera și vena pe secțiunile vecine ca să vezi ce rămâne în plus.",
+    "en": "Right common iliac node between psoas and the vessels. On unenhanced CT it has the density of the vessels: follow the artery and vein through nearby slices and see what is left over."
+   }
+  },
+  {
+   "at": [
+    184,
+    141,
+    109
+   ],
+   "suv": 6.6,
+   "is": "trap",
+   "why": {
+    "ro": "Urină în partea inferioară a vezicii: densitate de lichid pe CT și captare egală cu restul vezicii. Compară cu focarul următor, aflat la aproximativ 2 cm.",
+    "en": "Urine in the lowest part of the bladder: fluid density on CT and uptake equal to the rest of the bladder. Compare it with the next focus, about 2 cm away."
+   }
+  },
+  {
+   "at": [
+    175,
+    155,
+    112
+   ],
+   "suv": 5.4,
+   "is": "lesion",
+   "why": {
+    "ro": "Focar mic în afara vezicii, la dreapta și posterior de colul vezical, pe țesut moale. Este conturat ca leziune în setul de date, dar SUV este cât al urinei: aici decid poziția pe CT, eventual imagini tardive sau după micțiune și IRM.",
+    "en": "A small focus outside the bladder, right of and behind the bladder neck, over soft tissue. It is outlined as a lesion in the dataset, but its SUV equals that of urine: here the CT position decides, with late or post-void images and MRI if needed."
+   }
+  }
+ ],
+ "report": {
+  "ro": "Ganglion iliac comun drept, captare foarte intensă (SUVmax 58,6).\nGanglioni pelvini drepți: obturator / iliac extern (SUVmax 28,7) și la bifurcația iliacă (SUVmax 27,2).\nGanglioni retroperitoneali: retrocav drept (SUVmax 29,9), interaortocav superior (SUVmax 22,7) și interaortocav inferior (SUVmax 27,0).\nFocar în loja prostatică dreaptă (SUVmax 5,4), apropiat ca intensitate de urină: suspect pentru țesut tumoral local, corelare IRM.\nCaptare fiziologică în rinichi, duoden și urină.\nReferințe: ficat 5,0, sânge 1,2 (SUV mediu). Ganglionii depășesc ficatul: scor de expresie PSMA cel puțin 2 (parotida nu este în volum).",
+  "en": "Right common iliac node, very intense uptake (SUVmax 58.6).\nRight pelvic nodes: obturator / external iliac (SUVmax 28.7) and at the iliac bifurcation (SUVmax 27.2).\nRetroperitoneal nodes: right retrocaval (SUVmax 29.9), upper interaortocaval (SUVmax 22.7) and lower interaortocaval (SUVmax 27.0).\nFocus in the right prostate region (SUVmax 5.4), about as intense as urine: suspicious for local tumour, correlate with MRI.\nPhysiologic uptake in the kidneys, duodenum and urine.\nReferences: liver 5.0, blood pool 1.2 (mean SUV). The nodes exceed the liver: PSMA expression score of at least 2 (the parotid is not in the volume)."
+ }
+}
