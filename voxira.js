@@ -94,6 +94,8 @@ function setupVoxira(){
   schedule()
  }
  $('modes').setAttribute('aria-label',tr('Navigare','Navigation'))
+ for(const [id,ro,enText] of [['planes','Planuri','Planes'],['zones','Regiuni','Regions'],['tabs','Straturi și repere','Layers and landmarks'],['browser','Structuri','Structures'],['pair','Examinare','Study']])$(id).setAttribute('aria-label',tr(ro,enText))
+ $('pageTitle').textContent=tr('Atlas CT Voxira','Voxira CT atlas')
  $('seekZ').setAttribute('aria-label',tr('Navigare axială prin proiecția CT','Axial navigation using CT projection'))
  $('projection').title=tr('Glisează pentru a schimba secțiunea axială. Proiecție orientativă calculată din CT.','Drag to browse axial slices. Approximate projection derived from CT.')
  const slider=$('seekZ')

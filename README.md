@@ -145,6 +145,20 @@ Reconstrucția folosește raporturile fizice și, la mărire, interpolare cubic�
 - Testarea celor opt trasee în fiecare caz, a separării rapoartelor și a deschiderii reperelor de referință.
 - Vizualizare în Chromium cu ferestre desktop, tabletă și telefon simulate. Fără validare pe dispozitive medicale sau telefoane fizice.
 
+La fiecare push, GitHub Actions rulează automat:
+
+- **Testele de calcul:** `node --test tests/*.cjs`.
+- **Versiunile fișierelor:** `node tools/versions.mjs`. Un script sau un stil modificat trebuie să primească un număr `?v=` nou în pagină, iar `sw.js` un nume nou pentru cache.
+- **Verificările în browser** (`tests/browser`, Chromium): fiecare pagină și fiecare caz, pe ecran de calculator și de telefon, fără erori, fără cereri către alte site-uri și fără încălcări de accesibilitate; apoi măsurători și praguri, note în raport, testul de anatomie, examenul, urmărirea RECIST, CT-ul propriu cu segmentarea organelor și folosirea offline. La un eșec, capturile rămân 7 zile în pagina rulării.
+
+Pe calculator, verificările în browser se pornesc din `tests/browser`:
+
+```bash
+npm ci && npx playwright install chromium && npx playwright test
+```
+
+Pentru site-ul publicat, se adaugă `SITE=https://alexandz-dot.github.io/radiology-atlas/` înaintea ultimei comenzi. Aplicația în sine nu are dependențe.
+
 ## Pornire
 
 Porniți din directorul extras un server local cu `python -m http.server 8248 --bind 127.0.0.1` și deschideți http://127.0.0.1:8248/. Folosiți un browser actual cu DecompressionStream. Pentru un site static păstrați structura directoarelor.

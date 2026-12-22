@@ -2,7 +2,7 @@
 // Pages, scripts and styles: network first, the last good copy kept for offline use.
 // CT data (.bin, .mesh, .nii.gz) and the organ model (.onnx, .wasm): kept in a separate cache that survives app updates.
 // A request that names its SHA-256 (?h=…) is immutable and served from the cache first.
-const CACHE='atlas-ct-mobile-v105',DATA='atlas-ct-mobile-v09-data'
+const CACHE='atlas-ct-mobile-v106',DATA='atlas-ct-mobile-v09-data'
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png']
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('atlas-ct-mobile-')&&k!==CACHE&&k!==DATA).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))

@@ -1,0 +1,37 @@
+const {test,expect,accessible,openAtlas,drag}=require('./base.cjs')
+test('window follows the region',async({page})=>{
+ await openAtlas(page)
+ const at=n=>page.evaluate(n=>{scrub(n);return windowId},n)
+ expect(await at(236)).toBe(2);expect(await at(330)).toBe(1);expect(await at(60)).toBe(0)
+})
+test('a measurement opens the thresholds and fills the exercise',async({page})=>{
+ await openAtlas(page)
+ await page.evaluate(()=>{action='ruler';sync()})
+ await drag(page,page.locator('#scan'),20);await expect(page.locator('#result')).toContainText('mm')
+ await page.locator('#result button',{hasText:'Praguri'}).click()
+ await expect(page.locator('.vzRule')).toHaveCount(0)
+ await page.locator('.vz select').selectOption('nodule');await page.locator('.vzSecond input').fill('5')
+ await expect(page.locator('.vzRule li.on')).toHaveCount(2);await accessible(page,'thresholds')
+ await page.locator('.vzFoot button').first().click()
+ const sizes=page.locator('.wxTool input:not([type=checkbox])')
+ await expect(sizes).toHaveCount(2);await expect(sizes.nth(1)).toHaveValue('5');await expect(page.locator('.wxTool input:checked')).toHaveCount(0)
+})
+test('a note reaches the report and can be deleted',async({page})=>{
+ page.on('dialog',d=>d.accept())
+ await openAtlas(page)
+ const tab=n=>page.locator('.rpToggle button').nth(n).click()
+ await page.click('#report');await tab(2);await page.locator('#modal .row .primary').first().click()
+ await page.fill('#modal textarea','Nodul test');await page.locator('#modal .primary').last().click()
+ await expect(page.locator('#report')).toHaveAttribute('data-count','1')
+ await page.click('#report');await tab(1);await expect(page.locator('.rpPaper')).toContainText('Nodul test')
+ await tab(2);await page.locator('.memo button').last().click();await expect(page.locator('.memo')).toHaveCount(0)
+})
+for(const region of ['head','neck','chest','abdomen','pelvis'])test('quiz · '+region,async({page})=>{
+ await page.goto('index.html?hub=learn');await page.click(`.vxQuiz [data-region=${region}]`)
+ for(let i=0;i<6;i++){
+  const answers=page.locator('.answers button');await expect(answers).toHaveCount(4)
+  expect(new Set(await answers.allTextContents()).size).toBe(4)
+  await answers.nth(i%4).click();await expect(page.locator('.feedback p').first()).toHaveText(/.{40}/);await page.click('.continue')
+ }
+ await expect(page.locator('h2',{hasText:'Scor'})).toBeVisible()
+})
