@@ -50,6 +50,10 @@ La deschidere se descarcă numai secțiunile din jurul poziției curente; restul
 - **Fereastră automată după regiune**: la derulare în altă regiune se aplică fereastra ei. Alegerea manuală a ferestrei o oprește; se repornește din **Fereastră**.
 - **Colecții**: în pagina cazurilor, **Pregătește o colecție** creează un link de forma `native.html?list=liver,followup&name=Seminar`. Progresul rămâne pe dispozitivul studentului.
 
+### Test de anatomie pe regiuni
+
+În **Învață**, fiecare regiune are un test de 6 întrebări: structuri conturate pe CT și întrebări de raționament oncologic, cu explicație la fiecare răspuns. Greșelile revin la repetare după 1, 3, 7 și 21 de zile, ca la cazuri, doar pe dispozitivul respectiv. Conținutul este în `quiz.js`; cheile întrebărilor nu se refolosesc, pentru că lista de repetare le păstrează.
+
 ### Atlasul lângă cazul cu patologie
 
 În cazurile cu o singură examinare, **Compară cu atlasul** arată CT-ul de referință s1380 la nivelul corespunzător, cu aceleași culori pentru reperele comune. Nivelul se aliniază după organul studiat (`tools/levels/levels.py`), nu după vertebre: poziția organelor față de coloană diferă cu câțiva centimetri între pacienți. Pe reperele nefolosite la aliniere, abaterea mediană este de 8 mm la cazul pulmonar și de 14 mm la limfom și la ficat. La cazul renal alinierea este valabilă doar pentru rinichiul stâng. CT-ul de referință este nativ, deci se compară forma și poziția, nu captarea.

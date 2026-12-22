@@ -4,7 +4,7 @@
 globalThis.window??=globalThis
 window.vxExam=(()=>{
  const SKILLS='voxira.skills.v1',DAY=864e5,COUNT=10,SECONDS=60
- const names={loc:['Localizare','Localisation'],stage:['Stadializare și scoruri','Staging and scores'],measure:['Măsurare și răspuns','Measurement and response'],char:['Caracterizare și conduită','Characterisation and management']}
+ const names={loc:['Localizare','Localisation'],stage:['Stadializare și scoruri','Staging and scores'],measure:['Măsurare și răspuns','Measurement and response'],char:['Caracterizare și conduită','Characterisation and management'],anat:['Anatomie CT','CT anatomy']}
  const read=()=>{try{return JSON.parse(localStorage.getItem(SKILLS))||{}}catch{return {}}}
  function record(skill,right){
   if(!names[skill]||localStorage.getItem('voxira.local.off'))return
@@ -12,6 +12,21 @@ window.vxExam=(()=>{
   all[skill]=[a+(right?1:0),b+1]
   try{localStorage.setItem(SKILLS,JSON.stringify(all))}catch{}
  }
+ // 5.1: spaced review. A wrong answer comes back after 1 day; each right answer on review
+ // moves it to 3, 7, then 21 days; after that it leaves the list. Stored only on this device.
+ // Keys: "<case>:<question>" for pathology cases, "atlas:<region>:<item>" for the regional anatomy quiz.
+ const REVIEW='voxira.review.v1',GAPS=[1,3,7,21]
+ const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY)
+ const reviews=()=>{try{return JSON.parse(localStorage.getItem(REVIEW))||{}}catch{return {}}}
+ function schedule(key,right){
+  if(localStorage.getItem('voxira.local.off'))return
+  const all=reviews(),r=all[key]
+  if(!right)all[key]={box:0,due:today()+GAPS[0]}
+  else if(r){if(r.due>today())return;if(r.box+1>=GAPS.length)delete all[key];else all[key]={box:r.box+1,due:today()+GAPS[r.box+1]}}
+  else return
+  try{localStorage.setItem(REVIEW,JSON.stringify(all))}catch{}
+ }
+ const due=(prefix='')=>Object.entries(reviews()).filter(([k,r])=>k.startsWith(prefix)&&r.due<=today()).map(([k])=>k)
  // Same case for everyone on a given local day.
  const caseOfDay=(list,now=new Date())=>list[Math.floor((now.getTime()-now.getTimezoneOffset()*6e4)/DAY)%list.length]
  // Questions flagged "images" need the open CT, so they stay out of the exam.
@@ -82,6 +97,6 @@ window.vxExam=(()=>{
   const r=x=>Math.round(x*10)/10,diff=r(now-base),pct=100*(now-base)/base
   return {diff,pct:r(pct),code:pct>=20-1e-9&&diff>=5?'PD':pct<=-30+1e-9?(now===0?'CR':'PR'):'SD'}
  }
- return {size:list=>draw(list).length,recist,record,caseOfDay,draw,skills,start,names,minutes:COUNT*SECONDS/60,count:COUNT}
+ return {schedule,due,size:list=>draw(list).length,recist,record,caseOfDay,draw,skills,start,names,minutes:COUNT*SECONDS/60,count:COUNT}
 })()
 if(typeof module!=='undefined')module.exports=window.vxExam

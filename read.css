@@ -196,3 +196,6 @@ body.working .vxRail .vxFlag{display:none}
 .vxPaths button{background:#252330;border:1px solid #3b3749;color:#e3dcf2;padding:9px 14px;font-size:13px;border-radius:11px}
 .vxPaths button:hover{background:#392c52;border-color:#655282}
 #modal .vxPaths .primary{background:#ceb7ff;color:#251939;border-color:#ceb7ff}
+
+.vxQuiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0 0 18px}.vxQuiz button{display:grid;justify-items:start;gap:2px;padding:12px 14px;text-align:left;background:#1d1c27;border:1px solid #373545;border-radius:12px;color:#ece6ff;font-weight:600}.vxQuiz button:hover{border-color:#a78bfa}.vxQuiz small{font-weight:400;color:#b6b2c7}.vxQuiz .due{border-color:#5fbf9a}.vxQuiz .due small{color:#a8e1d3}
+.feedback p{margin:4px 0 0;line-height:1.5}.quizFact{border:1px solid #373545;border-radius:10px;padding:9px 12px;margin:6px 0}.quizFact summary{cursor:pointer}.quizFact.correct{border-color:#268969}.quizFact.wrong{border-color:#865254}

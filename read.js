@@ -375,7 +375,7 @@
    el('h2',caseCaption,tr('Cazuri cu patologie','Pathology cases'))
    el('small',caseCaption,tr('CT reale · leziuni conturate · întrebări și raport model','Real CTs · outlined lesions · questions and model report'))
    let dueNow=0
-   try{const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);dueNow=Object.values(JSON.parse(localStorage.getItem('voxira.review.v1'))||{}).filter(r=>r.due<=day).length}catch{}
+   try{dueNow=vxExam.due().filter(k=>!k.startsWith('atlas:')).length}catch{}
    if(dueNow){const a=el('a',caseHead,dueNow+tr(' de repetat azi',' due for review today'),'vxDue');a.href='native.html?lang='+tr('ro','en')}
    const caseGrid=el('div',page,'','vxCards')
    for(const [id,ro,en,dro,den] of pathoCases){
@@ -494,8 +494,15 @@
    search.oninput=filter;scope.onchange=filter
   }else{
    // 5.0: the quiz and guides left the side rail, so they lead this page.
+   heading(tr('Test de anatomie','Anatomy quiz'),tr('6 întrebări pe regiune, cu explicații. Greșelile revin la repetare.','6 questions per region, with explanations. Mistakes come back for review.'))
+   const tests=el('div',page,'','vxQuiz')
+   for(const [i,z] of zones.entries()){
+    const again=vxExam.due('atlas:'+i+':').length,b=button(tests,'',tr(z[1],z[2]),()=>startQuiz(i));b.dataset.region=z[0]
+    b.removeAttribute('aria-label')
+    el('small',b,again?again+tr(' de repetat',' to review'):quizRegions[i].filter(id=>items[id]).length+quizFacts[i].length+tr(' întrebări',' questions'))
+    if(again)b.classList.add('due')
+   }
    const actions=el('div',page,'','vxActions')
-   button(actions,'school',tr('Test pe regiunea activă','Quiz on current region'),()=>{modal.close();startQuiz()}).className='primary'
    button(actions,'book',tr('Ghiduri','Guides'),guidesSheet)
    button(actions,'stack',tr('Cazuri cu patologie · plămân, ficat, limfom, rinichi','Pathology cases · lung, liver, lymphoma, kidney'),()=>window.open('native.html?lang='+tr('ro','en'),'_blank','noopener,noreferrer'))
    vxPet.links(actions,'learn')

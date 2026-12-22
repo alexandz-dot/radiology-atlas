@@ -105,58 +105,57 @@ function shuffle(values){
  for(let n=a.length-1;n>0;n--){const j=Math.floor(Math.random()*(n+1));[a[n],a[j]]=[a[j],a[n]]}
  return a
 }
+// Regional anatomy quiz: highlighted structures plus reasoning questions, content in quiz.js.
 // Base labels only. Never transfer an anchor to a different study or test an estimated territory.
-function startQuiz(){
+function startQuiz(region){
+ if(!Number.isInteger(region))region=currentZone()
  stop()
- const region=currentZone(),title=tr('Test de anatomie','Anatomy quiz')+' · '+txt(zones[region].slice(1,3))
+ const title=tr('Test de anatomie','Anatomy quiz')+' · '+txt(zones[region].slice(1,3)),prefix='atlas:'+region+':'
  const qvol=Object.create(vol)
  qvol.useParcels=new Set()
- const byRegion=[
-  [90,91],[17,55,56,57,58,...seq(44,50),79],
-  [10,11,12,13,14,15,16,51,52,53,54,59,60,61,62,71,72,73,74],
-  [1,2,3,4,5,6,7,8,9,18,19,20,63,64,86,87,88,89],
-  [21,22,25,26,65,66,67,68,75,76,77,78,...seq(80,85)]]
- const pool=byRegion[region].filter(id=>items[id]&&zoneOf(items[id][2])===region)
- const available=pool.filter(id=>qvol.sample(...items[id].slice(0,3))?.id===id)
- const need=[...new Set(pool.map(id=>Math.floor(items[id][2]/vol.step)))],missing=()=>need.filter(i=>!vol.blocks[i])
- if(missing().length&&!vol.fail.size){
-  need.forEach(i=>vol.want.add(i));if(!vol.busy)load()
+ const pool=quizRegions[region].filter(id=>items[id])
+ // Missed questions that are due come first; about a third of the rest are reasoning questions.
+ const facts=quizFacts[region].map(f=>({key:prefix+f.key,fact:f})),shapes=pool.map(id=>({key:prefix+id,id}))
+ const today=vxExam.due(prefix),old=shuffle([...facts,...shapes].filter(q=>today.includes(q.key))).slice(0,6)
+ const fresh=list=>shuffle(list.filter(q=>!today.includes(q.key))),text=fresh(facts),image=fresh(shapes)
+ const count=Math.min(6,facts.length+shapes.length),rest=count-old.length,few=Math.max(rest-image.length,Math.min(2,rest))
+ const questions=[...old,...shuffle([...text.slice(0,few),...image.slice(0,rest-Math.min(few,text.length))])]
+ const need=[...new Set(questions.filter(q=>q.id).map(q=>Math.floor(items[q.id][2]/vol.step)))],missing=()=>need.filter(i=>!vol.blocks[i])
+ const results=[]
+ function wait(){
+  need.forEach(i=>vol.want.add(i));vol.fail.clear();if(!vol.busy)load()
   sheet(title)
-  const msg=el('p',modal)
+  const msg=el('p',modal);msg.setAttribute('role','status')
   const tick=()=>{
-   msg.textContent=tr('Se încarcă secțiunile pentru test','Loading quiz slices')+' · '+(need.length-missing().length)+' / '+need.length
    if(!modal.open||!msg.isConnected||qvol.blocks!==vol.blocks)return
-   if(!missing().length||vol.fail.size){startQuiz();return}
+   if(!missing().length){question();return}
+   if(vol.fail.size&&!vol.busy){msg.textContent=tr('Secțiunile nu s-au încărcat. Verifică conexiunea.','The slices did not load. Check the connection.');button(modal,'reset',tr('Reîncearcă','Retry'),wait).className='primary continue';return}
+   msg.textContent=tr('Se încarcă secțiunile pentru test','Loading quiz slices')+' · '+(need.length-missing().length)+' / '+need.length
    if(!vol.busy)load()
    setTimeout(tick,250)
   }
-  tick();return
+  tick()
  }
- const first=shuffle(available.filter(i=>i<25||i>50&&i<92))
- const questions=[...first,...shuffle(available.filter(i=>!first.includes(i)))].slice(0,5)
- if(!questions.length){sheet(title);el('p',modal,tr('Nu există repere disponibile în această regiune.','No landmarks available in this region.'));return}
- const results=[]
  function summary(){
   sheet(title)
   const score=results.filter(a=>a.hit).length
   el('h2',modal,tr('Scor','Score')+' · '+score+' / '+results.length)
-  el('p',modal,tr('Alege o structură pentru a o localiza în Voxira.','Choose a structure to locate it in Voxira.'))
-  for(const {id,hit,answer} of results){
-   const b=choice(hit?'check':'close',nameOf(id),'Axial '+(items[id][2]+1)+(hit?'':tr(' · Ai ales ',' · You chose ')+nameOf(answer)),()=>{
+  if(score<results.length&&!localStorage.getItem('voxira.local.off'))el('p',modal,tr('Greșelile revin la repetare de mâine, pe acest dispozitiv.','Mistakes come back for review from tomorrow, on this device.'))
+  for(const {q,hit,answer} of results){
+   if(q.fact){
+    const d=el('details',modal,'','quizFact '+(hit?'correct':'wrong'));el('summary',d,(hit?'✓ ':'✗ ')+txt(q.fact.q))
+    el('p',d,tr('Corect: ','Correct: ')+txt(q.fact.options[0])+'. '+txt(q.fact.why));continue
+   }
+   const id=q.id,b=choice(hit?'check':'close',nameOf(id),'Axial '+(items[id][2]+1)+(hit?'':tr(' · Ai ales ',' · You chose ')+answer)+tr(' · Vezi în atlas',' · Show in the atlas'),()=>{
     modal.close();showList(false);body.classList.remove('big3');returnView=null;nodal=null;focusMode='';query.value='';tab=0;onlyHere=false;solo=false;shown=new Set([id]);tags=true;lines=false;overlay=1;locate(id)
    })
    b.classList.add(hit?'correct':'wrong')
   }
-  button(modal,'reset',tr('Repetă testul','Try again'),startQuiz).className='primary continue'
+  button(modal,'reset',tr('Test nou','New quiz'),()=>startQuiz(region)).className='primary continue'
  }
- function question(){
-  const n=results.length,id=questions[n],[x,y,z]=items[id]
-  sheet(title)
-  const top=el('div',modal,'','quizTop')
-  el('span',top,caseId()+' · Axial '+(z+1));el('b',top,(n+1)+' / '+questions.length)
-  el('strong',modal,tr('Ce structură este evidențiată?','Which structure is highlighted?'),'prompt')
-  const pic=el('canvas',modal,'','question')
-  pic.setAttribute('aria-label',tr('Secțiune axială cu structura marcată în turcoaz','Axial slice with the target highlighted in turquoise'))
+ function picture(id){
+  const [x,y,z]=items[id],pic=el('canvas',modal,'','question')
+  pic.setAttribute('role','img');pic.setAttribute('aria-label',tr('Secțiune axială cu structura marcată în turcoaz','Axial slice with the target highlighted in turquoise'))
   const wi=id===90?0:id>=25&&id<=50||id>=91||id>=69&&id<=78?3:id>=10&&id<=14?2:1
   const f=qvol.slice(0,z,...presets[wi].slice(0,2))
   const ok=new Uint8Array(256);ok[id]=1
@@ -170,27 +169,38 @@ function startQuiz(){
   ctx.beginPath();ctx.arc(x+.5,y+.5,Math.max(4,f.w*.018),0,2*Math.PI);ctx.strokeStyle='#001d1b';ctx.lineWidth=2.7;ctx.stroke();ctx.strokeStyle='#69ffdf';ctx.lineWidth=1.4;ctx.stroke()
   ctx.font='bold '+f.w*.04+'px sans-serif';ctx.fillStyle='white';ctx.shadowColor='black';ctx.shadowBlur=5
   ctx.fillText('R',4,f.h/2);ctx.fillText('L',f.w-14,f.h/2)
+ }
+ function question(){
+  const n=results.length,q=questions[n],{id,fact}=q
+  sheet(title)
+  const top=el('div',modal,'','quizTop')
+  el('span',top,(id?caseId()+' · Axial '+(items[id][2]+1):tr('Raționament','Reasoning'))+(old.includes(q)?tr(' · repetare',' · review'):''));el('b',top,(n+1)+' / '+questions.length)
+  el('strong',modal,fact?txt(fact.q):tr('Ce structură este evidențiată?','Which structure is highlighted?'),'prompt')
+  if(id)picture(id)
+  // Wrong answers are neighbours and look-alikes; the first option of a reasoning question is the right one.
+  const near=id?[...quizNotes[id].near,...shuffle(pool)].filter((x,i,a)=>x!==id&&items[x]&&a.indexOf(x)===i).slice(0,3):[]
+  const choices=shuffle(id?[id,...near].map(x=>({text:nameOf(x),right:x===id})):fact.options.map((o,i)=>({text:txt(o),right:!i})))
   const grid=el('div',modal,'','answers'),feed=el('div',modal,'','feedback')
   feed.setAttribute('role','status')
-  const choices=shuffle([...new Set([...shuffle(pool.filter(i=>i!==id)),...shuffle(ids.filter(i=>i!==id&&i<92))])].slice(0,3).concat(id))
   for(const [i,opt] of choices.entries()){
-   const b=button(grid,'',nameOf(opt),()=>{
-    results.push({id,answer:opt,hit:opt===id})
+   const b=button(grid,'',opt.text,()=>{
+    results.push({q,answer:opt.text,hit:opt.right});vxExam.record('anat',opt.right);vxExam.schedule(q.key,opt.right)
     for(const [k,e] of [...grid.children].entries()){
      e.disabled=true
-     if(choices[k]===id)e.classList.add('correct')
+     if(choices[k].right)e.classList.add('correct')
      else if(e===b)e.classList.add('wrong')
     }
-    feed.textContent=(opt===id?tr('Corect. ','Correct. '):tr('Răspuns corect — ','Correct answer — '))+nameOf(id)+' · '+names[id][1-lang]
+    el('strong',feed,opt.right?tr('Corect.','Correct.'):tr('Răspuns corect: ','Correct answer: ')+choices.find(c=>c.right).text+'.')
+    el('p',feed,txt(id?quizNotes[id].why:fact.why))
     const next=button(modal,'right',results.length===questions.length?tr('Vezi rezultatul','See results'):tr('Mai departe','Next'),results.length===questions.length?summary:question)
-    next.className='primary continue';next.focus()
+    next.className='primary continue';next.focus({preventScroll:true});next.scrollIntoView({block:'nearest'})
    })
    b.dataset.letter='ABCD'[i]
   }
-  el('small',modal,tr('Exercițiu pe măști anatomice orientative.','Practice with approximate anatomical masks.'),'quizNote')
+  if(id)el('small',modal,tr('Exercițiu pe măști anatomice orientative.','Practice with approximate anatomical masks.'),'quizNote')
   grid.firstChild.focus({preventScroll:true})
  }
- question()
+ if(missing().length)wait();else question()
 }
 
 function studyContext(dest,locateButton){

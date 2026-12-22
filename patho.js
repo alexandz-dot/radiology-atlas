@@ -29,20 +29,7 @@ async function volume(url){
  if(!r.ok)throw Error('HTTP '+r.status)
  return vxMPR.parse(await vxMPR.unpack(await r.blob()))
 }
-// 5.1: spaced review. A wrong answer comes back after 1 day; each right answer on review
-// moves it to 3, 7, then 21 days; after that it leaves the list. Stored only on this device.
-const REVIEW='voxira.review.v1',GAPS=[1,3,7,21],DAY=864e5
-const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY)
-function reviews(){try{return JSON.parse(localStorage.getItem(REVIEW))||{}}catch{return {}}}
-function schedule(key,right){
- if(localStorage.getItem('voxira.local.off'))return
- const all=reviews(),r=all[key]
- if(!right)all[key]={box:0,due:today()+GAPS[0]}
- else if(r){if(r.box+1>=GAPS.length)delete all[key];else all[key]={box:r.box+1,due:today()+GAPS[r.box+1]}}
- else return
- try{localStorage.setItem(REVIEW,JSON.stringify(all))}catch{}
-}
-const due=()=>Object.entries(reviews()).filter(([,r])=>r.due<=today()).map(([k])=>k)
+const {schedule,due}=vxExam
 const rgb=hex=>{const n=parseInt(hex.slice(1),16);return (n>>16&255)|(n&0xff00)|(n&255)<<16}
 
 async function cards(){
