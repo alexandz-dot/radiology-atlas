@@ -415,5 +415,47 @@
   }
  ],
  "level": 1,
- "minutes": 10
+ "minutes": 10,
+ "atlas": {
+  "anchors": [
+   [
+    20.0,
+    304.0
+   ],
+   [
+    64.0,
+    358.0
+   ]
+  ],
+  "basis": {
+   "ro": "polii rinichiului stâng (celelalte organe pot fi decalate cu câțiva centimetri)",
+   "en": "the poles of the left kidney (other organs may be off by several centimetres)"
+  },
+  "ids": {
+   "11": [
+    3
+   ],
+   "12": [
+    2
+   ],
+   "13": [
+    52
+   ],
+   "14": [
+    63
+   ],
+   "15": [
+    1
+   ],
+   "16": [
+    5
+   ],
+   "17": [
+    9
+   ],
+   "18": [
+    8
+   ]
+  }
+ }
 }

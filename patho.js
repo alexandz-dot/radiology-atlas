@@ -145,7 +145,7 @@ async function open(id){
   vxMPR.open(ct,L(c.footer)+' · '+c.source.collection+' ('+c.source.license+')')
   status.textContent=L(c.title)+' · '+ct.shape.join(' × ')+' · '+ct.spacing.map(x=>+x.toFixed(2)).join(' × ')+' mm'
   vxMPR.window(...c.window)
-  showMarks();vxMPR.onView(visits.length?drawOther:null);vxMPR.onMeasure(m=>{state.fresh=m;render('measure')})
+  showMarks();vxMPR.onView(visits.length?drawOther:c.atlas?drawAtlas:null);vxMPR.onMeasure(m=>{state.fresh=m;render('measure')})
   paint();render('lesions')
   const first=c.structures.find(s=>s.kind==='lesion')
   if(first)vxMPR.go(first.center)
@@ -180,6 +180,17 @@ function drawOther(pos,ww,wc){
  for(let n=W;n<ids.length-W;n++){const k=ids[n];if(k&&colors[k]&&(ids[n-1]!==k||ids[n+1]!==k||ids[n-W]!==k||ids[n+W]!==k))px[n]=colors[k]}
  ctx.putImageData(im,0,0)
  c.nextElementSibling.textContent=visitName(o)+' · axial '+(z+1)+' / '+D
+}
+// The reference atlas at the matching level, outlined in the colours of this case's landmarks.
+function drawAtlas(pos,ww,wc){
+ if(!state.atlas||!current)return
+ const colors={};for(const s of current.structures)for(const k of current.atlas.ids[s.label]||[])colors[k]=rgb(s.color)
+ vxBeside.draw(pos,ww,wc,labels.spacing[2],colors)
+}
+function atlasBar(parent){
+ const b=el('button',parent,state.atlas?t('Închide atlasul','Close the atlas'):t('Compară cu atlasul','Compare with the atlas'),'cpCompare');b.setAttribute('aria-expanded',!!state.atlas)
+ b.onclick=()=>{state.atlas=!state.atlas;render(state.tab);panel.querySelector('.cpCompare').focus()}
+ if(state.atlas){vxBeside.mount(parent,current,state,()=>vxMPR.refresh());vxMPR.refresh()}
 }
 let paneId=0
 function visitBar(parent){
@@ -227,7 +238,7 @@ function measures(body){
   el('button',row,t('Renunță','Discard')).onclick=()=>{state.fresh=null;showMarks();render('measure')}
  }
  if(!state.marks.length)return
- el('h3',body,t('Măsurători salvate','Saved measurements'))
+ el('h2',body,t('Măsurători salvate','Saved measurements'))
  state.marks.forEach((m,i)=>{
   const item=el('div',body,null,'cpMark'),go=el('button',item,null,'cpItem')
   el('strong',go,(i+1)+'. '+m.name);el('small',go,fmt(m.mm)+' mm · '+planeName(m.a)+' · '+(m.p[2-m.a]+1)+(visits.length?' · '+visitName(m.v||0):''))
@@ -272,7 +283,7 @@ function render(tab){
  vxDictate.stop();state.tab=tab
  panel.hidden=false;panel.replaceChildren()
  const head=el('div',panel,null,'cpHead')
- el('h2',head,L(current.title))
+ el('h1',head,L(current.title))
  el('p',head,L(current.context))
  if(collection){
   const at=collection.ids.indexOf(current.id),next=collection.ids[at+1],row=el('div',head,null,'cpRow')
@@ -280,6 +291,7 @@ function render(tab){
   if(next)el('button',row,t('Cazul următor','Next case')).onclick=()=>open(next)
  }
  if(visits.length)visitBar(panel)
+ else if(current.atlas)atlasBar(panel)
  const tabs=el('div',panel,null,'cpTabs')
  for(const [k,ro,enx] of [['lesions','Leziuni','Lesions'],['measure','Măsurători','Measure'],['quiz','Întrebări','Questions'],['report','Raport','Report'],['about','Sursă','Source']]){
   const b=el('button',tabs,t(ro,enx));b.setAttribute('aria-pressed',k===tab);b.onclick=()=>render(k)
@@ -293,7 +305,7 @@ function render(tab){
   for(const group of ['lesion','anatomy']){
    const items=current.structures.filter(s=>(s.kind==='lesion')===(group==='lesion'))
    if(!items.length||group==='anatomy'&&!state.anatomy)continue
-   el('h3',body,group==='lesion'?t('Leziuni conturate','Outlined lesions'):t('Repere','Landmarks'))
+   el('h2',body,group==='lesion'?t('Leziuni conturate','Outlined lesions'):t('Repere','Landmarks'))
    for(const s of items){
     const b=el('button',body,null,'cpItem')
     b.style.setProperty('--c',s.color)
@@ -355,7 +367,7 @@ function render(tab){
   show.className='primary';show.onclick=()=>{state.reveal=!state.reveal;render('report')}
   if(state.reveal){
    const pre=el('div',body,null,'cpReport')
-   for(const line of L(current.report).split('\n')){if(/^[A-ZĂÂÎȘȚ ]{4,}:?$/.test(line.trim()))el('h4',pre,line);else el('p',pre,line)}
+   for(const line of L(current.report).split('\n')){if(/^[A-ZĂÂÎȘȚ ]{4,}:?$/.test(line.trim()))el('h2',pre,line);else el('p',pre,line)}
    el('button',body,t('Copiază modelul','Copy model')).onclick=()=>navigator.clipboard?.writeText(L(current.report))
   }
  }else{

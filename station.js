@@ -811,7 +811,7 @@ function init(){
     pos=p;lines=true
     const a=Number(param.get('axis')),wi=Number(param.get('win')),id=Number(param.get('focus'))
     if([0,1,2].includes(a))axis=a
-    if(presets[wi])windowTo(wi)
+    if(param.has('win')&&presets[wi])windowTo(wi);else regionWindow()
     if(param.has('layers'))shown=new Set(param.get('layers').split(',').map(Number).filter(x=>allIds.includes(x)))
     if(allIds.includes(id)){picked=id;shown.add(id)}
     tab=0;sync()

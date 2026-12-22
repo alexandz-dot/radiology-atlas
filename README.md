@@ -50,6 +50,10 @@ La deschidere se descarcă numai secțiunile din jurul poziției curente; restul
 - **Fereastră automată după regiune**: la derulare în altă regiune se aplică fereastra ei. Alegerea manuală a ferestrei o oprește; se repornește din **Fereastră**.
 - **Colecții**: în pagina cazurilor, **Pregătește o colecție** creează un link de forma `native.html?list=liver,followup&name=Seminar`. Progresul rămâne pe dispozitivul studentului.
 
+### Atlasul lângă cazul cu patologie
+
+În cazurile cu o singură examinare, **Compară cu atlasul** arată CT-ul de referință s1380 la nivelul corespunzător, cu aceleași culori pentru reperele comune. Nivelul se aliniază după organul studiat (`tools/levels/levels.py`), nu după vertebre: poziția organelor față de coloană diferă cu câțiva centimetri între pacienți. Pe reperele nefolosite la aliniere, abaterea mediană este de 8 mm la cazul pulmonar și de 14 mm la limfom și la ficat. La cazul renal alinierea este valabilă doar pentru rinichiul stâng. CT-ul de referință este nativ, deci se compară forma și poziția, nu captarea.
+
 ### Organe pe CT-ul propriu (experiment)
 
 În pagina **Cazuri CT**, după deschiderea propriului CT, **Organe · experiment** estimează 20 de structuri cu modelul TotalSegmentator de 6 mm, direct în browser. Este un exercițiu de anatomie: nu afișează volume și nu se folosește pentru diagnostic. Calitatea măsurată, limitele și licențele sunt în [seg/README.md](./seg/README.md).

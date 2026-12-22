@@ -506,5 +506,59 @@
   }
  ],
  "level": 2,
- "minutes": 12
+ "minutes": 12,
+ "atlas": {
+  "anchors": [
+   [
+    5.0,
+    171.5
+   ],
+   [
+    17.0,
+    199.0
+   ],
+   [
+    35.0,
+    228.0
+   ],
+   [
+    74.0,
+    293.0
+   ],
+   [
+    96.0,
+    318.0
+   ]
+  ],
+  "basis": {
+   "ro": "apexul pulmonar, arcul aortic, carina, domul hepatic și bazele pulmonare",
+   "en": "lung apex, aortic arch, carina, liver dome and lung bases"
+  },
+  "ids": {
+   "11": [
+    10
+   ],
+   "12": [
+    11
+   ],
+   "13": [
+    12
+   ],
+   "14": [
+    13
+   ],
+   "15": [
+    14
+   ],
+   "16": [
+    16
+   ],
+   "17": [
+    52
+   ],
+   "18": [
+    15
+   ]
+  }
+ }
 }
