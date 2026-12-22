@@ -50,6 +50,10 @@ La deschidere se descarcă numai secțiunile din jurul poziției curente; restul
 - **Fereastră automată după regiune**: la derulare în altă regiune se aplică fereastra ei. Alegerea manuală a ferestrei o oprește; se repornește din **Fereastră**.
 - **Colecții**: în pagina cazurilor, **Pregătește o colecție** creează un link de forma `native.html?list=liver,followup&name=Seminar`. Progresul rămâne pe dispozitivul studentului.
 
+### Organe pe CT-ul propriu (experiment)
+
+În pagina **Cazuri CT**, după deschiderea propriului CT, **Organe · experiment** estimează 20 de structuri cu modelul TotalSegmentator de 6 mm, direct în browser. Este un exercițiu de anatomie: nu afișează volume și nu se folosește pentru diagnostic. Calitatea măsurată, limitele și licențele sunt în [seg/README.md](./seg/README.md).
+
 ### Caz de urmărire RECIST
 
 [Control oncologic](./native.html?case=followup): două CT-uri ale aceluiași pacient (EAY131-6905086, [EAY131](https://doi.org/10.7937/c5ke-yx42) și [EAY131-Tumor-Annotations](https://doi.org/10.7937/q9rn-m510), CC BY 4.0). Comutați între examinări sau comparați-le la același nivel, măsurați țintele pe ambele, iar aplicația calculează sumele, diferența și procentul. Răspunsul afișat privește numai țintele alese. Contururile inițiale ale nodulilor pulmonari sunt automate, nu fac parte din setul de date.

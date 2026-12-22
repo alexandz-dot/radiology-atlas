@@ -149,6 +149,7 @@ function show(text){
  one('footer').textContent=text
  $('width').value=400;$('level').value=50;$('preset').value=0;$('slab').value=0;$('ruler').disabled=false
  order=[0,1,2];center();layout()
+ document.dispatchEvent(new Event('voxira:volume'))
 }
 $('export').textContent=t('Exportă NIfTI anonimizat','Export anonymized NIfTI')
 $('export').title=t('Doar voxeli și geometrie, fără antet DICOM','Voxels and geometry only, no DICOM header')
@@ -235,6 +236,7 @@ $('reset').onclick=()=>{
  if(ruler)distance()
  vol=null;overlay=null;marks=[];measure=null;pos=[];planes.replaceChildren();main.hidden=true;start.hidden=false;status.textContent=''
  $('file').value='';$('confirm').checked=false;allow();$('reset').hidden=true;$('export').hidden=true;source=null;$('series').replaceChildren()
+ document.dispatchEvent(new Event('voxira:volume'))
 }
 async function load(file,sample){
  if(busy)return
@@ -329,7 +331,8 @@ function layout(){
     const lkey=[pos[k],overlay.version].join()
     if(lastLayer!==lkey){
      const j=vol.index(pos)-pos[u]*vol.step[u]-pos[v]*vol.step[v]
-     for(let b=0,n=0;b<H;b++)for(let a=0,ix=j+b*vol.step[v];a<W;a++,ix+=vol.step[u])lab[n++]=overlay.vol.value(ix)
+     if(overlay.plane)overlay.plane(u,v,k,pos[k],lab)
+     else for(let b=0,n=0;b<H;b++)for(let a=0,ix=j+b*vol.step[v];a<W;a++,ix+=vol.step[u])lab[n++]=overlay.vol.value(ix)
      for(let b=0,n=0;b<H;b++)for(let a=0;a<W;a++,n++){
       const l=lab[n],rgb=l>0&&overlay.colors[l]
       if(!rgb){lpix[n]=0;continue}
@@ -383,6 +386,7 @@ window.vxMPR={
  overlay(o){overlay=o;redraw()},
  window(w,l){$('width').value=w;$('level').value=l;$('preset').value=presets.findIndex(p=>p[0]===w&&p[1]===l);if($('preset').value==='')$('preset').value=CUSTOM;redraw()},
  pos:()=>pos.slice(),
+ volume:()=>vol,
  marks(list){marks=list;measure=null;redraw()},
  onMeasure(fn){onMeasure=fn},
  onView(fn){onView=fn},
