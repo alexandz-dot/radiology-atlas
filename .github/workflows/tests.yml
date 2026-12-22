@@ -39,7 +39,7 @@ jobs:
           cache: npm
           cache-dependency-path: tests/browser/package-lock.json
       - run: npm ci
-      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npx playwright install --only-shell chromium
       - name: Browser checks
         run: npx playwright test
       - name: Keep screenshots and traces of failures
