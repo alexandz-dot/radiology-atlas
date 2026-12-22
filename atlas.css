@@ -19,8 +19,7 @@ header{background:#0d161f;border-color:var(--line)}
 #pair button.active,#studyBar #exam.active{background:#153a3a;color:#70efda;box-shadow:inset 0 0 0 1px #235653}
 #studyBar #exam{font:11px var(--mono);padding-left:6px;padding-right:4px}
 #pair svg{width:16px;height:16px}
-#notes{color:#062825;background:var(--a);border-color:transparent;box-shadow:none;font-weight:650}
-#notes:hover{background:#88f5e1}
+
 #find kbd,#searchBox kbd{background:#13202a;border-color:#2b3c49;color:#98adbe}
 #language,#info{color:#9db1c1}
 @media(min-width:931px){
@@ -35,7 +34,7 @@ header{background:#0d161f;border-color:var(--line)}
  #find{order:4}
  #language{order:5;font-size:12px;margin:0}
  #info{order:6}
- #notes{order:7;min-height:37px;padding:6px 16px}
+
  #pair button{font-size:13px;font-weight:550;padding:4px 12px}
  #find{padding:7px 10px}
  #find svg{color:#c4d5e0}

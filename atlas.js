@@ -122,16 +122,19 @@ function startQuiz(){
   [21,22,25,26,65,66,67,68,75,76,77,78,...seq(80,85)]]
  const pool=byRegion[region].filter(id=>items[id]&&zoneOf(items[id][2])===region)
  const available=pool.filter(id=>qvol.sample(...items[id].slice(0,3))?.id===id)
- if(available.length<Math.min(5,pool.length)&&vol.loaded!==vol.hash.length){
+ const need=[...new Set(pool.map(id=>Math.floor(items[id][2]/vol.step)))],missing=()=>need.filter(i=>!vol.blocks[i])
+ if(missing().length&&!vol.fail.size){
+  need.forEach(i=>vol.want.add(i));if(!vol.busy)load()
   sheet(title)
   const msg=el('p',modal)
   const tick=()=>{
-   msg.textContent=tr('Se încarcă secțiunile pentru test','Loading quiz slices')+' · '+Math.floor(100*vol.loaded/vol.hash.length)+'%'
+   msg.textContent=tr('Se încarcă secțiunile pentru test','Loading quiz slices')+' · '+(need.length-missing().length)+' / '+need.length
    if(!modal.open||!msg.isConnected||qvol.blocks!==vol.blocks)return
-   if(vol.loaded===vol.hash.length||!vol.busy){startQuiz();return}
+   if(!missing().length||vol.fail.size){startQuiz();return}
+   if(!vol.busy)load()
    setTimeout(tick,250)
   }
-  if(vol.busy){tick();return}
+  tick();return
  }
  const first=shuffle(available.filter(i=>i<25||i>50&&i<92))
  const questions=[...first,...shuffle(available.filter(i=>!first.includes(i)))].slice(0,5)

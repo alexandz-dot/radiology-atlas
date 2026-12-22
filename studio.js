@@ -225,7 +225,7 @@ function finder(){
   ['lung',tr('Plămâni · Segmente','Lungs · Segments'),'s1380',()=>openFocus('lung')],
   ['nodes',tr('Ganglioni','Lymph nodes'),male?'s1380':caseId(),()=>{rememberAtlas();openNodes()}],
   ['bookmark',tr('Vizualizări salvate','Saved views'),caseId(),review],
-  ['file',tr('Fișă de studiu','Study notes'),caseId(),review],
+  ['file',tr('Note și vizualizări salvate','Notes and saved views'),caseId(),review],
   ['layout',tr('Aspect','Layout'),'',()=>$('layout').click()],
   ...presets.map(([w,c,a,b],i)=>['contrast',tr(a,b),'W '+w+' / L '+c,()=>{windowTo(i);schedule()},a+' '+b]),
   ...allIds.map(id=>['layers',nameOf(id),caseId(),()=>{

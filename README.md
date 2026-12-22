@@ -38,7 +38,15 @@ Selectați cazul din antet, apoi regiunea din bara de deasupra imaginii CT.
 - Pe imagine apar cel mult 4 etichete, structura selectată prima. Pe desktop, aspectul implicit este CT + model 3D; alegeți planul din bara de deasupra imaginii sau **Aspect** pentru afișare simultană.
 - **Compară** sau **C** activează separatorul mobil: în stânga CT-ul simplu, în dreapta straturile.
 - **Ctrl / ⌘ K** caută în toate examinările, în secțiuni cheie, stații ganglionare și ferestre. **G** sau numărul secțiunii deschide saltul la secțiune.
-- **B** sau marcajul de lângă numărul secțiunii salvează vizualizarea. Miniaturile apar în **Fișă**, sub „Vizualizări salvate”, separat pe cazuri, doar în fila curentă.
+- **B** sau marcajul de lângă numărul secțiunii salvează vizualizarea. Miniaturile apar în **Raport → Note**, sub „Vizualizări salvate”, separat pe cazuri, doar în fila curentă.
+
+### Încărcarea CT-ului
+
+La deschidere se descarcă numai secțiunile din jurul poziției curente; restul se descarcă pe măsură ce derulați. Planurile coronal și sagital cer tot volumul. Pentru folosire fără internet, alegeți **Descarcă CT-ul pentru offline** în pagina **Citire**. Silueta din stânga (`scout-*.webp`) este calculată dinainte din același CT.
+
+### Caz de urmărire RECIST
+
+[Control oncologic](./native.html?case=followup): două CT-uri ale aceluiași pacient (EAY131-6905086, [EAY131](https://doi.org/10.7937/c5ke-yx42) și [EAY131-Tumor-Annotations](https://doi.org/10.7937/q9rn-m510), CC BY 4.0). Comutați între examinări sau comparați-le la același nivel, măsurați țintele pe ambele, iar aplicația calculează sumele, diferența și procentul. Răspunsul afișat privește numai țintele alese. Contururile inițiale ale nodulilor pulmonari sunt automate, nu fac parte din setul de date.
 
 ## Alegerea examinării
 
@@ -101,7 +109,7 @@ Nu există un model deschis pentru segmentele pulmonare, așa că segmentele au 
 - **Contur** și **Color** permit compararea cu imaginea fără adnotări. **Fereastră** deschide preseturile, lățimea, nivelul și opacitatea; „Ajustează prin glisare” modifică lățimea pe orizontală și nivelul pe verticală. **Mută** deplasează imaginea.
 - **Model 3D** folosește suprafețe din măștile aceluiași caz. Rotiți prin tragere, măriți cu rotița. Alegeți o structură pentru salt la secțiunea sa de referință. Puteți izola structura, extinde modelul și comuta planul de referință. Pe telefon și tabletă, apăsați 3D.
 - **Măsoară → Distanță** măsoară între centrele voxelilor în planul curent pe baza pasului pe cele două axe. **Măsoară → ROI** trasează un cerc cu centrul în primul punct și raza până la al doilea. Sunt afișate media, deviația standard a populației și numărul voxelilor cu centrul în cerc. Măsurătorile folosesc grila sursă, indiferent de zoom, interpolare și fereastră. Pe MPR așteptați încărcarea integrală.
-- **Fișă** păstrează în memorie observațiile, marcajul și poziția. Selectați pictograma de lângă rezultat pentru a include o măsurătoare. Selectați nota pentru revenire. Exportați TXT înainte de închiderea sau reîncărcarea filei. Opțiunea PNG salvează vizualizarea CT a secțiunii, cu atribuire. Nu se trimit note pe server.
+- **Raport → Note** păstrează observațiile, marcajul și poziția. Selectați pictograma de lângă rezultat pentru a include o măsurătoare. Selectați nota pentru revenire. Exportați TXT înainte de închiderea sau reîncărcarea filei. Opțiunea PNG salvează vizualizarea CT a secțiunii, cu atribuire. Nu se trimit note pe server.
 - **Ajutor → Ghiduri** deschide în filă separată parcursul de raport, sistemul limfatic și selecțiile avansate s1380. **CT + 3D** din ghid deschide aceeași poziție s1380 cu planul, fereastra și straturile active. Fișele și schița ghidului sunt separate. Poziția se transmite prin parametri numerici în adresă, fără notele scrise.
 
 ## Proveniență și procesare

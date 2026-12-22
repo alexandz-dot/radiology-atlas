@@ -76,7 +76,7 @@
   }else if(key==='atlas')atlas()
   else if(key==='nodes')nodes()
   else if(key==='ref'){
-   const preferred={renal:'bosniak',hila:'tnm',mediastinum:'tnm',follow:'irecist',targets:'recist',lungs:'fleischner',liver:p?.key==='trauma'?'aast':'liver',critical:'aast'}
+   const preferred={renal:'bosniak',hila:'tnm',mediastinum:'tnm',follow:'irecist',targets:'recist',lungs:'fleischner',liver:'liver'}
    const opts=[...new Set([preferred[s?.id],...(p?.refs||[]),...vxCriteria.keys].filter(x=>vxCriteria.keys.includes(x)))]
    const k=toolKey||opts[0]
    select(label(tr('Exercițiu','Exercise')),opts.map(x=>[x,read.library[x].name]),x=>{toolKey=x;render()},k)

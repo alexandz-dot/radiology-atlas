@@ -16,7 +16,7 @@ class Volume{
   this.male=isMale
   this.size=isMale?maleData.size:[288,224,543];this.pitch=[1.5,1.5,1.5]
   this.step=isMale?maleData.step:16;this.chunkSize=this.size[0]*this.size[1];this.hash=isMale?maleData.hashes:hashes
-  this.blocks=[];this.loaded=0;this.controller=new AbortController();this.fail=new Set()
+  this.blocks=[];this.loaded=0;this.full=false;this.want=new Set();this.controller=new AbortController();this.fail=new Set()
   this.liver=5;this.parcels={};this.parcelLoad={};this.useParcels=new Set();this.regions={};this.regionLoad={}
  }
  // Estimated nodal territories: one label box per map, fetched the first time the map opens.
@@ -82,15 +82,21 @@ class Volume{
   const hu=new Int16Array(data,0,n)
   this.blocks[i]={hu,m};this.loaded++
  }
+ // 5.3: only the blocks around the current slice are downloaded; `full` asks for the whole volume
+ // (coronal and sagittal planes, the offline copy); `want` names single blocks (the anatomy quiz).
+ near(z){const c=Math.floor(z/this.step),r=Math.ceil(24/this.step);return this.hash.map((_,i)=>i).filter(i=>Math.abs(i-c)<=r)}
+ ready(z){return this.full?this.loaded===this.hash.length:[...this.near(z),...this.want].every(i=>this.blocks[i])}
  async run(target,update){
   if(this.busy)return
   this.busy=true;this.fail.clear()
-  const pending=this.hash.map((_,i)=>i).filter(i=>!this.blocks[i])
+  const pending=this.hash.map((_,i)=>i).filter(i=>!this.blocks[i]),wanted=i=>this.full||this.want.has(i)||this.near(target()).includes(i)
   const worker=async()=>{
    while(pending.length&&!this.controller.signal.aborted){
     const center=Math.floor(target()/this.step)
     pending.sort((a,b)=>Math.abs(a-center)-Math.abs(b-center))
-    const i=pending.shift()
+    const at=pending.findIndex(wanted)
+    if(at<0)return
+    const [i]=pending.splice(at,1)
     try{await this.block(i)}catch(e){
      if(this.controller.signal.aborted)return
      try{await this.block(i)}catch(e){this.fail.add(i)}
@@ -99,7 +105,7 @@ class Volume{
    }
   }
   // 5.1: the block under the current slice downloads alone, so the first image does not share bandwidth.
-  if(pending.length&&!this.controller.signal.aborted){
+  if(pending.length&&!this.controller.signal.aborted&&!this.blocks[Math.floor(target()/this.step)]){
    const center=Math.floor(target()/this.step)
    pending.sort((a,b)=>Math.abs(a-center)-Math.abs(b-center))
    const i=pending.shift()

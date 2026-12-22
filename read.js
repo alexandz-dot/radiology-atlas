@@ -10,9 +10,7 @@
   exam('chest','CT toracic|Chest CT',0,'Segmente, mediastin și hiluri|Segments, mediastinum and hila','context lungs air mediastinum hila pleura ribs summary','lung fleischner tnm measure'),
   exam('abdomen','CT abdominal|Abdominal CT',8,'Ficat, vase și retroperitoneu|Liver, vessels and retroperitoneum','context liver pancreas renal bowel portal retro summary','liver bosniak incidental recist'),
   exam('pelvis','CT pelvin|Pelvic CT',14,'Compartimente și grupe iliace|Compartments and iliac groups','context bladder pelvic iliac pelvisNodes hip summary','incidental recist'),
-  exam('tap','CT oncologic TAP|Oncology CAP CT',2,'Localizări și comparații|Sites and comparisons','context targets lungs mediastinum hila liver pancreas renal bowel retro pelvic pelvisNodes bones follow summary','recist irecist tnm liver'),
-  exam('angio','Angio-CT|CT angiography',7,'Traseu vascular de studiu|Vascular anatomy review','context arterial arch thoracic abdominal iliac variant summary','variant'),
-  exam('trauma','CT politraumă|Trauma CT',13,'Verificare sistematică|Systematic review','context critical brain skull spine lungs mediastinum liver pancreas renal bowel pelvic hip bones review summary','aast trauma')
+  exam('tap','CT oncologic TAP|Oncology CAP CT',2,'Localizări și comparații|Sites and comparisons','context targets lungs mediastinum hila liver pancreas renal bowel retro pelvic pelvisNodes bones follow summary','recist irecist tnm liver')
  ]
  const steps={}
  function step(id,section,card,title,prompt,win=1,mode=''){
@@ -47,14 +45,6 @@
  step('hip',6,14,'Bazin osos|Bony pelvis','Urmărește inelul pelvin, sacrul, șoldurile și țesuturile moi.|Review pelvic ring, sacrum, hips and soft tissues.',3,'')
  step('targets',2,null,'Inventarul leziunilor|Lesion inventory','Verifică protocolul, examinarea de bază și localizările urmărite. Identifică separat leziunile țintă și non-țintă.|Check protocol, baseline and tracked sites. Distinguish target and non-target lesions.')
  step('follow',7,null,'Comparație oncologică|Oncology comparison','Verifică aceleași localizări, măsurătorile și eventualele leziuni noi. Selectează criteriile aplicabile în Reference.|Review the same sites, measurements and possible new lesions. Check the applicable criteria in Reference.')
- step('arterial',2,null,'Acoperire și opacifiere|Coverage and opacification','Identifică faza și limitele opacifierii. Aceste volume de studiu nu sunt serii angio-CT dedicate.|Identify phase and opacification limits. These teaching volumes are not dedicated CTA acquisitions.')
- step('arch',1,7,'Arc aortic și ramuri|Aortic arch and branches','Urmărește originea și traseul vaselor supra-aortice.|Trace the origins and course of supra-aortic vessels.',4)
- step('thoracic',2,1,'Aortă toracică|Thoracic aorta','Urmărește aorta ascendentă, arcul și aorta descendentă în mai multe planuri.|Follow ascending aorta, arch and descending aorta in multiple planes.',4)
- step('abdominal',3,12,'Aortă abdominală|Abdominal aorta','Urmărește aorta până la bifurcație și identifică ramurile vizibile.|Trace the aorta to its bifurcation and identify visible branches.',4)
- step('variant',2,7,'Variante de ramificare|Branching variants','Compară originile vasculare cu exemplele publicate. Nu presupune prezența unei variante.|Compare vessel origins with published examples. Do not assume a variant is present.',4)
- step('critical',0,null,'Evaluare inițială|Initial review','Reia acoperirea și limitele seriilor. Exercițiu de anatomie, fără evaluare de urgență sau protocol de triaj.|Review coverage and limitations. Anatomy exercise only, not for emergency assessment or triage.')
- step('bones',6,13,'Schelet și părți moi|Skeleton and soft tissues','Parcurge coloana, centurile, peretele toracoabdominal și țesuturile moi vizibile.|Review spine, girdles, chest and abdominal walls and visible soft tissues.',3)
- step('review',7,null,'A doua parcurgere|Second review','Reia zonele de tranziție și elementele rămase neexaminate. Verifică limitele de acoperire.|Revisit transition zones and outstanding items. Check coverage limits.')
  step('summary',7,null,'Concluzii|Impression','Revizuiește observațiile și redactează concluziile proprii. Bifele nu introduc text în raport.|Review observations and write your own impression. Check marks never insert report text.')
  const library={}
  function ref(key,name,topic,limit,url){library[key]={key,name,topic,limit,url}}
@@ -99,7 +89,7 @@
   modal.close();showList(false)
   body.classList.remove('inspectorOff','immersive')
   let anchor=s.card===null?p.cover:s.card
-  if(s.id==='summary'||s.id==='follow'||s.id==='review')anchor=null
+  if(s.id==='summary'||s.id==='follow')anchor=null
   if(anchor!==null){
    jump(anchor)
    if(s.card!==null)windowTo(s.win)
@@ -318,7 +308,8 @@
   ['lung','Cancer pulmonar și ganglioni','Lung cancer and nodes','Stațiile 7 și 4L · TNM 9','Stations 7 and 4L · TNM 9'],
   ['lymphoma','Limfom mediastinal','Mediastinal lymphoma','Lugano · boală voluminoasă','Lugano · bulky disease'],
   ['liver','Metastaze hepatice','Liver metastases','Couinaud · RECIST 1.1','Couinaud · RECIST 1.1'],
-  ['kidney','Masă renală','Renal mass','Stadiu T · scor RENAL','T stage · RENAL score']
+  ['kidney','Masă renală','Renal mass','Stadiu T · scor RENAL','T stage · RENAL score'],
+  ['followup','Control oncologic · RECIST','Oncology follow-up · RECIST','Două CT-uri · ținte și răspuns','Two CTs · targets and response']
  ]
  // One list of every key, opened with "?".
  function keysSheet(){
@@ -405,9 +396,11 @@
    button(actions,'atlas',tr('Explorare liberă','Free exploration'),()=>go(leave))
    if(p)button(actions,'check',tr('Progres','Progress')+' · '+position(p),()=>outline(p))
    button(actions,'report',tr('Raport CT','CT report'),()=>voxiraReport.open(p?part(p).section:0))
+   const whole=vol.loaded===vol.hash.length
+   if('serviceWorker' in navigator)button(actions,whole?'check':'save',whole?tr('CT disponibil offline','CT available offline'):tr('Descarcă CT-ul pentru offline','Download the CT for offline use'),()=>{if(!whole){loadAll();message(tr('Se descarcă tot CT-ul…','Downloading the whole CT…'))}}).disabled=whole
    button(actions,'info',tr('Scurtături','Shortcuts'),keysSheet)
    vxLocal.panel(page,()=>hub(view))
-   el('small',page,tr('Exerciții pe cazuri de studiu, fără validare clinică. Angio-CT și politraumă nu au achiziții dedicate.','Teaching cases only, not clinically validated. No dedicated CTA or trauma acquisitions.'),'vxNote')
+   el('small',page,tr('Exerciții pe cazuri de studiu, fără validare clinică.','Teaching cases only, not clinically validated.'),'vxNote')
   }else if(view==='explore'){
    heading(tr('Explorează anatomia','Explore anatomy'),tr('Deschide o regiune în cazul activ sau alege un alt CT.','Open a region in the active study or choose another CT.'))
    const grid=el('div',page,'','vxCards')
@@ -457,7 +450,7 @@
    }
    for(const [id,[name]] of Object.entries(groups))scope.add(new Option(name,id))
    const list=el('div',page,'','vxRefs')
-   const topics={renal:'bosniak',hila:'tnm',mediastinum:'tnm',cervical:'neck',follow:'irecist',targets:'recist',variant:'variant',lungs:p?.key==='tap'?'recist':'fleischner',liver:p?.key==='trauma'?'aast':'liver',pancreas:p?.key==='trauma'?'aast':'incidental'}
+   const topics={renal:'bosniak',hila:'tnm',mediastinum:'tnm',cervical:'neck',follow:'irecist',targets:'recist',lungs:p?.key==='tap'?'recist':'fleischner',liver:'liver',pancreas:'incidental'}
    const related=p?topics[part(p).id]:null
    const keys=[...new Set([related,...(p?.refs||[]),...Object.keys(library)].filter(Boolean))]
    for(const key of keys){
@@ -470,7 +463,7 @@
     el('p',d,label(item.limit))
     if(key==='measure')diameters(d)
     if(vxCriteria.keys.includes(key))button(d,'ruler',tr('Exercițiu interactiv','Interactive exercise'),()=>go(()=>vxWork.show('ref',key))).className='wxTry'
-    const jumpTo={recist:'targets',irecist:'follow',tnm:'hila',lung:'lungs',fleischner:'lungs',bosniak:'renal',liver:'liver',aast:'critical',incidental:'pancreas',measure:'lungs',trauma:'critical',brain:'brain',neck:'cervical',variant:'variant'}[key]
+    const jumpTo={recist:'targets',irecist:'follow',tnm:'hila',lung:'lungs',fleischner:'lungs',bosniak:'renal',liver:'liver',aast:'liver',incidental:'pancreas',measure:'lungs',brain:'brain',neck:'cervical'}[key]
     const path=[p,...plans].find(plan=>plan?.steps.includes(jumpTo)&&plan.refs.includes(key))||plans.find(plan=>plan.steps.includes(jumpTo))
     if(path){
      const link=button(d,'right',modeName(path)+' · '+label(steps[jumpTo].title),()=>{

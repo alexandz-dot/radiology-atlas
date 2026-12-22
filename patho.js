@@ -7,8 +7,11 @@ const L=x=>x&&typeof x==='object'?(en?x.en:x.ro)??x.ro:x??''
 const el=(tag,parent,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;parent?.append(e);return e}
 const WORK='voxira.work.',off=()=>localStorage.getItem('voxira.local.off')
 const LEVELS=[null,['Începător','Beginner'],['Intermediar','Intermediate'],['Avansat','Advanced']]
-const LIST=['lung','lymphoma','liver','kidney']
-let index=[],current=null,labels=null,state=null
+const LIST=['lung','lymphoma','liver','kidney','followup']
+let index=[],current=null,labels=null,state=null,visits=[]
+// A follow-up case has two examinations; structures keep the second one under "next".
+const at=(s,v=state.visit)=>v&&s.next||s
+const visitName=v=>L(current.followup.names[v])
 const panel=$('casePanel')
 
 async function json(url){const r=await fetch(url,{credentials:'omit'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
@@ -90,18 +93,58 @@ async function open(id){
  try{
   const [ct,lab]=await Promise.all([volume('patho/'+id+'/'+c.ct),volume('patho/'+id+'/'+c.labels)])
   if(ct.shape.join()!==lab.shape.join())throw Error('grid')
-  current=c;labels=lab
-  state={show:true,only:0,answers:{},version:0,tab:'lesions',...restoreWork(id)}
+  const more=c.followup?await Promise.all([volume('patho/'+id+'/'+c.followup.ct),volume('patho/'+id+'/'+c.followup.labels)]):null
+  if(more&&more[0].shape.join()!==more[1].shape.join())throw Error('grid')
+  current=c;labels=lab;visits=more?[{ct,labels:lab},{ct:more[0],labels:more[1]}]:[]
+  state={show:true,only:0,answers:{},version:0,visit:0,tab:'lesions',...restoreWork(id)}
   document.body.classList.add('case')
   vxMPR.open(ct,L(c.footer)+' · '+c.source.collection+' ('+c.source.license+')')
   status.textContent=L(c.title)+' · '+ct.shape.join(' × ')+' · '+ct.spacing.map(x=>+x.toFixed(2)).join(' × ')+' mm'
   vxMPR.window(...c.window)
-  vxMPR.marks(state.marks);vxMPR.onMeasure(m=>{state.fresh=m;render('measure')})
+  showMarks();vxMPR.onView(visits.length?drawOther:null);vxMPR.onMeasure(m=>{state.fresh=m;render('measure')})
   paint();render('lesions')
   const first=c.structures.find(s=>s.kind==='lesion')
   if(first)vxMPR.go(first.center)
   history.replaceState(null,'','?case='+id+(en?'&lang=en':''))
  }catch(e){status.textContent=t('Cazul nu s-a deschis · ','Could not open case · ')+e.message}
+}
+const showMarks=()=>vxMPR.marks(state.marks.filter(m=>(m.v||0)===state.visit))
+// Slices are paired by the selected lesion, else by the mean shift of all lesions.
+function shift(from){
+ const list=current.structures.filter(s=>s.next&&(!state.only||s.label===state.only))
+ return [0,1,2].map(i=>Math.round(list.reduce((a,s)=>a+at(s,1-from).center[i]-at(s,from).center[i],0)/list.length))
+}
+function visit(v,p){
+ if(v===state.visit&&!p)return
+ const d=shift(state.visit),q=p||vxMPR.pos().map((n,i)=>n+d[i])
+ state.visit=v;state.fresh=null;labels=visits[v].labels
+ vxMPR.swap(visits[v].ct,q);showMarks();paint();render(state.tab)
+}
+// The other examination, same level and window, in the side panel.
+let otherKey=''
+function drawOther(pos,ww,wc){
+ const c=panel.querySelector('.cpOther canvas');if(!c||!visits.length)return
+ const o=1-state.visit,{ct,labels:lab}=visits[o],[W,H,D]=ct.shape,z=Math.max(0,Math.min(D-1,pos[2]+shift(state.visit)[2]))
+ const key=[o,z,ww,wc,state.show,state.only,c.dataset.id].join();if(key===otherKey)return
+ otherKey=key;c.width=W;c.height=H
+ const ctx=c.getContext('2d'),im=ctx.createImageData(W,H),px=new Uint32Array(im.data.buffer),ids=new Uint8Array(W*H),colors={}
+ for(const s of current.structures)if(!state.only||s.label===state.only)colors[s.label]=0xff000000|rgb(s.color)
+ for(let y=0,n=0;y<H;y++)for(let x=0;x<W;x++,n++){
+  const i=ct.index([x,y,z]);px[n]=0xff000000|Math.max(0,Math.min(255,Math.round((ct.value(i)-wc+.5)/(ww-1)*255+127.5)))*65793
+  if(state.show)ids[n]=lab.value(lab.index([x,y,z]))
+ }
+ for(let n=W;n<ids.length-W;n++){const k=ids[n];if(k&&colors[k]&&(ids[n-1]!==k||ids[n+1]!==k||ids[n-W]!==k||ids[n+W]!==k))px[n]=colors[k]}
+ ctx.putImageData(im,0,0)
+ c.nextElementSibling.textContent=visitName(o)+' · axial '+(z+1)+' / '+D
+}
+let paneId=0
+function visitBar(parent){
+ const row=el('div',parent,null,'cpVisits');row.setAttribute('role','group');row.setAttribute('aria-label',t('Examinare','Examination'))
+ for(const v of [0,1]){const b=el('button',row,visitName(v));b.setAttribute('aria-pressed',v===state.visit);b.onclick=()=>visit(v)}
+ const fig=el('figure',parent,null,'cpOther'),c=el('canvas',fig);c.dataset.id=++paneId
+ c.setAttribute('role','img');c.setAttribute('aria-label',t('Cealaltă examinare, la același nivel','The other examination at the same level'))
+ el('figcaption',fig);c.onclick=()=>visit(1-state.visit)
+ vxMPR.refresh()
 }
 function paint(){
  const colors={}
@@ -116,14 +159,14 @@ function paint(){
 function restoreWork(id){
  let w={};if(!off())try{w=JSON.parse(localStorage.getItem(WORK+id))||{}}catch{}
  const point=x=>Array.isArray(x)&&x.length===3&&x.every(Number.isInteger)
- return {draft:typeof w.draft==='string'?w.draft.slice(0,6000):'',marks:(Array.isArray(w.marks)?w.marks:[]).filter(m=>m&&[0,1,2].includes(m.a)&&point(m.p)&&point(m.q)&&m.mm>0&&typeof m.name==='string').slice(0,30)}
+ return {draft:typeof w.draft==='string'?w.draft.slice(0,6000):'',marks:(Array.isArray(w.marks)?w.marks:[]).filter(m=>m&&[0,1,2].includes(m.a)&&point(m.p)&&point(m.q)&&[undefined,0,1].includes(m.v)&&m.mm>0&&typeof m.name==='string').slice(0,30)}
 }
 function saveWork(){
  if(off()||!current)return
  try{if(state.draft||state.marks.length)localStorage.setItem(WORK+current.id,JSON.stringify({draft:state.draft,marks:state.marks}));else localStorage.removeItem(WORK+current.id)}catch{}
 }
 const planeName=a=>t(['axial','coronal','sagital'],['axial','coronal','sagittal'])[a]
-const markText=m=>m.name+': '+fmt(m.mm)+' mm ('+planeName(m.a)+t(', secțiunea ',', slice ')+(m.p[2-m.a]+1)+')'
+const markText=m=>(visits.length?visitName(m.v||0)+' · ':'')+m.name+': '+fmt(m.mm)+' mm ('+planeName(m.a)+t(', secțiunea ',', slice ')+(m.p[2-m.a]+1)+')'
 function measures(body){
  const start=el('button',body,t('Măsoară pe imagine','Measure on the image'));start.className='primary';start.onclick=()=>vxMPR.ruler(true)
  el('p',body,t('Trage o linie pe oricare plan, apoi dă-i un nume.','Draw a line on any plane, then name it.'),'cpNote')
@@ -136,30 +179,38 @@ function measures(body){
   if(state.only)sel.value=state.only
   const row=el('div',box,null,'cpRow'),keep=el('button',row,t('Salvează','Save'));keep.className='primary'
   keep.disabled=state.marks.length>=30
-  keep.onclick=()=>{state.marks.push({a:f.a,p:f.p,q:f.q,mm:f.mm,name:sel.selectedOptions[0].text,label:+sel.value,sum:false});state.fresh=null;vxMPR.ruler(false);vxMPR.marks(state.marks);saveWork();render('measure')}
-  el('button',row,t('Renunță','Discard')).onclick=()=>{state.fresh=null;vxMPR.marks(state.marks);render('measure')}
+  keep.onclick=()=>{state.marks.push({a:f.a,p:f.p,q:f.q,mm:f.mm,name:sel.selectedOptions[0].text,label:+sel.value,v:state.visit,sum:!!current.structures.find(s=>s.label===+sel.value)?.target});state.fresh=null;vxMPR.ruler(false);showMarks();saveWork();render('measure')}
+  el('button',row,t('Renunță','Discard')).onclick=()=>{state.fresh=null;showMarks();render('measure')}
  }
  if(!state.marks.length)return
  el('h3',body,t('Măsurători salvate','Saved measurements'))
  state.marks.forEach((m,i)=>{
   const item=el('div',body,null,'cpMark'),go=el('button',item,null,'cpItem')
-  el('strong',go,(i+1)+'. '+m.name);el('small',go,fmt(m.mm)+' mm · '+planeName(m.a)+' · '+(m.p[2-m.a]+1))
-  const ref=m.a===0&&current.structures.find(s=>s.label===m.label)?.measures?.long
+  el('strong',go,(i+1)+'. '+m.name);el('small',go,fmt(m.mm)+' mm · '+planeName(m.a)+' · '+(m.p[2-m.a]+1)+(visits.length?' · '+visitName(m.v||0):''))
+  const known=m.a===0&&current.structures.find(s=>s.label===m.label),ref=known&&at(known,m.v||0).measures?.long
   if(ref)el('span',go,t('Ax lung din conturare: ','Long axis from the outline: ')+fmt(ref)+' mm ('+(m.mm>=ref?'+':'−')+fmt(Math.abs(Math.round((m.mm-ref)*10)/10))+')')
-  go.onclick=()=>vxMPR.go(m.p.map((x,j)=>j===2-m.a?x:(x+m.q[j])/2))
+  go.onclick=()=>{const c=m.p.map((x,j)=>j===2-m.a?x:(x+m.q[j])/2);if((m.v||0)!==state.visit)visit(m.v||0,c);else vxMPR.go(c)}
   const row=el('div',item,null,'cpRow'),l=el('label',row),c=el('input',l);c.type='checkbox';c.checked=!!m.sum;el('span',l,t('în sumă','in sum'))
   c.onchange=()=>{m.sum=c.checked;saveWork();render('measure')}
   const del=el('button',row,t('Șterge','Delete'));del.setAttribute('aria-label',t('Șterge măsurătoarea ','Delete measurement ')+(i+1))
-  del.onclick=()=>{state.marks.splice(i,1);vxMPR.marks(state.marks);saveWork();render('measure')}
+  del.onclick=()=>{state.marks.splice(i,1);showMarks();saveWork();render('measure')}
  })
- const picked=state.marks.filter(m=>m.sum),total=Math.round(picked.reduce((s,m)=>s+m.mm,0)*10)/10
- if(picked.length){
-  el('p',body,t('Suma diametrelor alese: ','Sum of selected diameters: ')+fmt(total)+' mm ('+picked.length+')','cpScore')
-  el('p',body,t('RECIST 1.1: cel mult 5 ținte, cel mult 2 pe organ; ax lung la leziuni, ax scurt la ganglioni. Aplicația nu verifică alegerea țintelor.','RECIST 1.1: at most 5 targets, at most 2 per organ; long axis for lesions, short axis for nodes. The app does not check your choice of targets.'),'cpNote')
+ const picked=state.marks.filter(m=>m.sum),sum=v=>Math.round(picked.filter(m=>(m.v||0)===v).reduce((s,m)=>s+m.mm,0)*10)/10
+ const sums=[]
+ if(picked.length&&!visits.length)sums.push(t('Suma diametrelor alese: ','Sum of selected diameters: ')+fmt(sum(0))+' mm ('+picked.length+')')
+ if(picked.length&&visits.length){
+  const names=v=>picked.filter(m=>(m.v||0)===v).map(m=>m.name).sort().join('|')
+  for(const v of [0,1])sums.push(t('Suma · ','Sum · ')+visitName(v)+': '+fmt(sum(v))+' mm')
+  if(names(0)&&names(0)===names(1)){
+   const r=vxExam.recist(sum(0),sum(1)),word={PD:['progresie','progressive disease'],PR:['răspuns parțial','partial response'],CR:['răspuns complet','complete response'],SD:['boală stabilă','stable disease']}[r.code]
+   sums.push(t('Ținte: ','Targets: ')+(r.diff>=0?'+':'−')+fmt(Math.abs(r.diff))+' mm, '+(r.pct>=0?'+':'−')+fmt(Math.abs(r.pct))+'% · '+t(...word))
+  }else el('p',body,t('Pentru răspuns, măsoară aceleași ținte la ambele examinări, câte o dată fiecare.','For a response, measure the same targets on both scans, once each.'),'cpNote')
  }
+ for(const s of sums)el('p',body,s,'cpScore')
+ if(picked.length)el('p',body,t('RECIST 1.1: cel mult 5 ținte, cel mult 2 pe organ; ax lung la leziuni, ax scurt la ganglioni. Aplicația nu verifică alegerea țintelor','RECIST 1.1: at most 5 targets, at most 2 per organ; long axis for lesions, short axis for nodes. The app does not check your choice of targets')+(visits.length?t(', leziunile non-țintă sau leziunile noi.',', non-target lesions or new lesions.'):'.'),'cpNote')
  const add=el('button',body,t('Adaugă în raportul meu','Add to my report'))
  add.onclick=()=>{
-  const lines=state.marks.map(markText);if(picked.length)lines.push(t('Suma diametrelor alese: ','Sum of selected diameters: ')+fmt(total)+' mm')
+  const lines=[...state.marks].sort((a,b)=>(a.v||0)-(b.v||0)).map(markText).concat(sums)
   const text=((state.draft||'').trimEnd()+(state.draft?'\n':'')+t('MĂSURĂTORI:','MEASUREMENTS:')+'\n'+lines.join('\n'))
   if(text.length>6000){add.textContent=t('Raportul este plin','The report is full');return}
   state.draft=text;saveWork();render('report')
@@ -179,6 +230,7 @@ function render(tab){
  const head=el('div',panel,null,'cpHead')
  el('h2',head,L(current.title))
  el('p',head,L(current.context))
+ if(visits.length)visitBar(panel)
  const tabs=el('div',panel,null,'cpTabs')
  for(const [k,ro,enx] of [['lesions','Leziuni','Lesions'],['measure','Măsurători','Measure'],['quiz','Întrebări','Questions'],['report','Raport','Report'],['about','Sursă','Source']]){
   const b=el('button',tabs,t(ro,enx));b.setAttribute('aria-pressed',k===tab);b.onclick=()=>render(k)
@@ -199,9 +251,10 @@ function render(tab){
     if(state.only===s.label)b.classList.add('on')
     el('strong',b,L(s.name))
     if(s.location)el('span',b,L(s.location))
-    const m=s.measures
-    if(m)el('small',b,[m.long&&t('ax lung ','long ')+fmt(m.long)+' mm',m.short&&t('ax scurt ','short ')+fmt(m.short)+' mm',m.volume&&fmt(m.volume)+' mL'].filter(Boolean).join(' · '))
-    b.onclick=()=>{vxMPR.go(s.center);if(s.kind==='lesion'){state.only=state.only===s.label?0:s.label;paint();render('lesions')}}
+    const m=at(s).measures
+    if(m&&s.next){const a=s.measures.long,z=s.next.measures.long;el('small',b,fmt(a)+' → '+fmt(z)+' mm'+(s.target?' ('+(z>=a?'+':'−')+Math.round(Math.abs(z/a-1)*100)+'%)':''))}
+    else if(m)el('small',b,[m.long&&t('ax lung ','long ')+fmt(m.long)+' mm',m.short&&t('ax scurt ','short ')+fmt(m.short)+' mm',m.volume&&fmt(m.volume)+' mL'].filter(Boolean).join(' · '))
+    b.onclick=()=>{vxMPR.go(at(s).center);if(s.kind==='lesion'){state.only=state.only===s.label?0:s.label;paint();render('lesions')}}
    }
   }
   el('p',body,t('Clic pe o leziune: centrează cele trei planuri și o evidențiază. Măsurătorile sunt calculate din conturare, în plan axial.','Click a lesion to centre the three planes and highlight it. Measurements come from the outline, in the axial plane.'),'cpNote')
@@ -266,7 +319,7 @@ function render(tab){
  }
 }
 const fmt=x=>en?String(x):String(x).replace('.',',')
-document.addEventListener('click',e=>{if(e.target.id==='reset'){document.body.classList.remove('case');vxDictate.stop();vxMPR.onMeasure(null);panel.hidden=true;current=null;refresh();history.replaceState(null,'',en?'?lang=en':'?')}},true)
+document.addEventListener('click',e=>{if(e.target.id==='reset'){document.body.classList.remove('case');vxDictate.stop();vxMPR.onMeasure(null);vxMPR.onView(null);visits=[];panel.hidden=true;current=null;refresh();history.replaceState(null,'',en?'?lang=en':'?')}},true)
 cards().then(()=>{
  const q=new URLSearchParams(location.search),id=q.get('case')
  if(LIST.includes(id))open(id)

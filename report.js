@@ -1,5 +1,5 @@
 'use strict'
-// Voxira 4.2 Preview. Per-tab drafts share the existing study notes and their CT coordinates.
+// Per-tab drafts share the existing study notes and their CT coordinates.
 // Nothing is posted or placed in URLs. persist.js may keep drafts in this browser when local saving is on.
 ;(()=>{
  const drafts=studies.map(()=>({fields:{},checked:new Set(),page:null}))
@@ -63,7 +63,7 @@
  const designation=()=>tr('Schiță educațională · fără validare clinică','Educational draft · not clinically validated')
  function output(only){
   const selected=only===undefined?populated():[only]
-  return ['Voxira 4.2 Preview · '+caseId()+' · '+designation(),...selected.map(i=>pages()[i].toUpperCase()+'\n'+paragraph(i))].join('\n\n')
+  return ['Voxira · '+caseId()+' · '+designation(),...selected.map(i=>pages()[i].toUpperCase()+'\n'+paragraph(i))].join('\n\n')
  }
  function download(text){
   const a=document.createElement('a')
@@ -137,10 +137,18 @@
    else if(fromReport)openReport(page)
   }
  }
+ const notesTab=()=>tr('Note','Notes')+(noteList().length?' · '+noteList().length:'')
  const originalReview=review
+ // The third tab of the report: every image note and saved view of the case.
  review=function(){
   if(!dock.hidden)closeDock()
   originalReview()
+  const header=modal.querySelector('.sheetTitle'),tabs=el('div',header,'','rpToggle rpNotesTabs')
+  el('span',header,caseId(),'rpBadge');header.firstElementChild.after(header.lastElementChild)
+  header.querySelector('button').before(tabs)
+  button(tabs,'',tr('Redactare','Edit'),()=>openReport());button(tabs,'',tr('Previzualizare','Preview'),()=>openReport(undefined,true))
+  mark(button(tabs,'',notesTab(),()=>review()),true)
+  if(!noteList().length&&!pins().length)el('p',modal,tr('Nicio notă încă. „Adaugă secțiunea” leagă o observație de poziția exactă pe CT; apare și în raport, la secțiunea aleasă.','No notes yet. “Add this slice” ties an observation to the exact CT position; it also appears in the report, in the chosen section.'))
   modal.querySelectorAll('.memo').forEach(row=>{
    const trash=row.lastElementChild,remove=trash.onclick
    trash.onclick=()=>{
@@ -149,17 +157,14 @@
     for(const n of notes)if(!noteList().includes(n))draft().checked.delete(n.section)
    }
   })
-  const row=modal.querySelector('.row')
-  if(row)button(row,'report',tr('Raport','Report'),()=>openReport())
  }
  // Keep the summary descriptive. No size threshold or staging is inferred.
- nodeSummary=function(notes,out){
+ nodeSummary=function(notes){
   const sorted=[...notes].sort((a,b)=>order(a)-order(b))
   const list=sorted.filter(n=>n.nodal).map(n=>[n.nodal.code,n.side?nodeSides()[n.side]:'',measurement(n)].filter(Boolean).join(' · '))
   if(list.length){
    const box=el('div',modal,'','summary')
    for(const t of list)el('small',box,t)
-   out.push(...list)
   }
   return sorted
  }
@@ -247,6 +252,7 @@
   header.querySelector('button:not(.rpSide)').before(actions)
   mark(button(actions,'',tr('Redactare','Edit'),()=>openReport(i)),!preview)
   mark(button(actions,'',tr('Previzualizare','Preview'),()=>openReport(i,true)),preview)
+  button(actions,'',notesTab(),()=>review())
   const rail=el('div',panel,'','rpRail')
   const count=el('strong',rail,'','rpCount')
   const progress=el('div',rail,'','rpTrack'),fill=el('div',progress)
@@ -360,7 +366,7 @@
    if(n.text)el('small',back.querySelector('span'),n.text)
    button(row,'file',tr('Editează','Edit'),()=>editNote(n,true),true)
    button(row,'trash',tr('Șterge','Delete'),()=>{
-    if(!confirm(tr('Ștergi această notă și din fișa cazului?','Delete this note from study notes too?')))return
+    if(!confirm(tr('Ștergi această notă?','Delete this note?')))return
     const index=noteList().indexOf(n)
     if(index>=0)noteList().splice(index,1)
     state.checked.delete(i);noteButton();openReport(i)
@@ -407,7 +413,7 @@
   icons.report='M8 4H5v17h14V4h-3M9 2h6v4H9zM8 11h8m-8 4h6'
   const b=tool($('report'),'report',tr('Raport','Report'))
   b.hidden=false;b.title=tr('Raport CT (R)','CT report (R)');b.onclick=()=>openReport(nodal?5:undefined)
-  $('notes').onclick=review
+  noteButton()
   if(first){
    first=false
    const link=param.get('report')

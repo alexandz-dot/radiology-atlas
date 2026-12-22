@@ -76,6 +76,12 @@ window.vxExam=(()=>{
   step();dialog.showModal()
   timer=setInterval(()=>{const time=dialog.querySelector('.examTime');if(time)time.textContent=clock();if(Date.now()>=end)finish()},500)
  }
- return {record,caseOfDay,draw,skills,start,names,minutes:COUNT*SECONDS/60,count:COUNT}
+ // RECIST 1.1 arithmetic for target lesions, two time points (the baseline is the nadir).
+ function recist(base,now){
+  if(!(base>0)||!(now>=0))return null
+  const r=x=>Math.round(x*10)/10,diff=r(now-base),pct=100*(now-base)/base
+  return {diff,pct:r(pct),code:pct>=20-1e-9&&diff>=5?'PD':pct<=-30+1e-9?(now===0?'CR':'PR'):'SD'}
+ }
+ return {recist,record,caseOfDay,draw,skills,start,names,minutes:COUNT*SECONDS/60,count:COUNT}
 })()
 if(typeof module!=='undefined')module.exports=window.vxExam

@@ -97,11 +97,17 @@ function load(){
   if(i>=0){generation++;schedule()}
  })
 }
+// Called on every frame: fetch what the current view needs and is not here yet.
+function demand(){
+ if(axis||$('aux0').clientWidth)vol.full=true
+ if(!vol.busy&&!vol.fail.size&&!vol.ready(pos[2]))load()
+}
+function loadAll(){vol.full=true;if(!vol.busy)load()}
 function updateProgress(){
  projectLoaded(vol)
- const ready=vol.loaded===vol.hash.length
- $('progress').hidden=ready;$('progress').value=vol.loaded/vol.hash.length
- $('status').textContent=caseId()+' · '+(vol.fail.size?tr('Date incomplete','Incomplete'):ready?'16 bit HU':Math.floor(100*vol.loaded/vol.hash.length)+'%')
+ const ready=vol.ready(pos[2]),list=vol.full?vol.hash.map((_,i)=>i):vol.near(pos[2]),done=list.filter(i=>vol.blocks[i]).length/list.length
+ $('progress').hidden=ready;$('progress').value=done
+ $('status').textContent=caseId()+' · '+(vol.fail.size?tr('Date incomplete','Incomplete'):ready?'16 bit HU':Math.floor(100*done)+'%')
  $('retry').hidden=vol.busy||!vol.fail.size
 }
 function locate(id){
@@ -130,7 +136,8 @@ function scrub(n,fast=true){
  if(fast){quick=true;clearTimeout(stopTimer);stopTimer=setTimeout(()=>{quick=false;schedule();scheduleModel()},135)}
  schedule()
 }
-function noteButton(){tool($('notes'),'file',tr('Fișa mea','My notes')+(noteList().length?' · '+noteList().length:''))}
+// Notes and saved views are part of the report; its button shows how many there are.
+function noteButton(){const n=noteList().length;$('report').dataset.count=n||''}
 function renderUI(){
  document.documentElement.lang=tr('ro','en')
  const h=$('exam');h.replaceChildren();el('span',h,examName());el('small',h,string(1.5,1)+' mm');h.insertAdjacentHTML('beforeend',icon('down',15))
@@ -310,6 +317,7 @@ function scheduleModel(fast=false){
 function schedule(){
  if(!measure)$('result').hidden=true
  if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(!vol)return
+  demand()
   stationBar()
   window.vxWork?.update()
   const key=[axis,active(),model.lock].join()
@@ -824,7 +832,7 @@ function editNote(old=null){
   if(!readFields())return
   data.text=area.value.trim();data.section=+menu.value
   if(!old)noteList().push(data)
-  vxLocal.save();noteButton();if(old)review();else{modal.close();message(tr('Salvat în fișa cazului','Saved to study notes'))}
+  vxLocal.save();noteButton();if(old)review();else{modal.close();message(tr('Nota este în raport','Note added to the report'))}
  },false).className='primary'
 }
 function restoreNote(n){
@@ -849,20 +857,10 @@ function snapshot(){
  ctx.fillText('creativecommons.org/licenses/by/4.0/ · '+tr('Fără validare clinică','Not clinically validated'),14,H/s-11)
  const a=document.createElement('a');a.download='Voxira-'+caseId().replace(' ','-')+'-'+planeNames()[axis]+'-'+(active()+1)+'.png';a.href=c.toDataURL();a.click()
 }
-// Lymph node notes in map order (neck, chest, abdomen, pelvis), with a short summary above them.
-function nodeSummary(notes,out){
- const rank=n=>n.nodal?stations.findIndex(s=>s.code===n.nodal.code&&s.region===n.nodal.region):1e4
- notes=[...notes].sort((a,b)=>rank(a)-rank(b))
- const coded=notes.filter(n=>n.nodal),codes=[...new Set(coded.map(n=>n.nodal.code))]
- const large=coded.filter(n=>+n.short>=10).map(n=>n.nodal.code+(n.side?' '+nodeSides()[n.side].toLowerCase():'')+' '+n.short.replace('.',tr(',','.'))+' mm')
- const lines=[]
- if(codes.length)lines.push(tr('Grupe notate: ','Groups noted: ')+codes.join(', '))
- if(coded.some(n=>n.short))lines.push(tr('Ax scurt ≥ 10 mm: ','Short axis ≥ 10 mm: ')+(large.join('; ')||tr('niciunul','none'))+tr(' (prag orientativ; criteriile diferă pe regiuni)',' (rough threshold; criteria vary by region)'))
- if(lines.length){const box=el('div',modal,'','summary');lines.forEach(l=>el('small',box,l));out.push(...lines)}
- return notes
-}
+// Replaced in report.js, which lists the nodes in map order. No size threshold is applied.
+let nodeSummary=notes=>notes
 function review(){
- sheet(tr('Fișă de studiu','Study notes')+' · '+caseId())
+ sheet(tr('Raport CT','CT report'))
  el('p',modal,tr('Selectează o notă pentru a reveni la imagine. Nu introduce date identificabile.','Select a note to return to its image. Do not enter identifiers.'))
  vxLocal.panel(modal,review)
  const actions=el('div',modal,'','row')
@@ -882,29 +880,18 @@ function review(){
    button(row,'trash',tr('Elimină','Remove'),()=>{pins().splice(pins().indexOf(n),1);sync();review()},true)
   }
  }
- const out=['Voxira · '+caseId()+' · '+tr('Exercițiu fără validare clinică','Study exercise, not clinically validated')]
  sections().forEach((title,i)=>{
   let notes=noteList().filter(n=>n.section===i)
   if(!notes.length)return
-  el('h4',modal,title);out.push('\n'+title.toUpperCase())
-  if(i===5)notes=nodeSummary(notes,out)
+  el('h4',modal,title)
+  if(i===5)notes=nodeSummary(notes)
   for(const n of notes){
    const row=el('div',modal,'','memo row'),text=recordTitle(n)
    const b=el('button',row);b.onclick=()=>restoreNote(n)
    el('small',b,text);if(n.text)el('span',b,n.text)
-   out.push(text+' · W '+n.ww+' L '+n.wc);if(n.text)out.push(n.text)
    button(row,'file',tr('Editează','Edit'),()=>editNote(n),true)
    button(row,'trash',tr('Șterge','Remove'),()=>{if(confirm(tr('Ștergi această notă?','Delete this note?'))){noteList().splice(noteList().indexOf(n),1);noteButton();review()}},true)
   }
  })
- if(!noteList().length)return
- const bottom=el('div',modal,'','row')
- const text=out.join('\n')
- button(bottom,'copy',tr('Copiază','Copy'),async()=>{try{await navigator.clipboard.writeText(text);message(tr('Copiat','Copied'))}catch{let b=el('textarea',modal);b.value=text;b.select()}})
- button(bottom,'save',tr('Descarcă TXT','Download TXT'),()=>{
-  const a=document.createElement('a');a.download='Voxira-'+caseId().replace(' ','-')+'.txt'
-  a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
- })
 }
-$('notes').onclick=review
 document.addEventListener('DOMContentLoaded',init,{once:true})

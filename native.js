@@ -159,7 +159,7 @@ const presets=[[400,50],[1500,-500],[1800,400],[95,40],[850,180],[160,60]],CUSTO
 t(['Țesuturi moi','Pulmonară','Osoasă','Cerebrală','Vasculară','Hepatică','Manuală'],['Soft tissue','Lung','Bone','Brain','Vascular','Liver','Custom']).forEach((x,i)=>$('preset').add(new Option(x,i)))
 $('preset').onchange=()=>{const p=presets[+$('preset').value];if(p){$('width').value=p[0];$('level').value=p[1];redraw()}}
 for(const id of ['width','level'])$(id).oninput=()=>{$('preset').value=CUSTOM;redraw()}
-let vol=null,pos=[],busy=false,measure=null,ruler=false,order=[0,1,2],frame=0,overlay=null,marks=[],onMeasure=null
+let vol=null,pos=[],busy=false,measure=null,ruler=false,order=[0,1,2],frame=0,overlay=null,marks=[],onMeasure=null,onView=null
 const max=(innerWidth<=930?144:384)*1024*1024
 function parse(bytes){
  if(bytes.byteLength<352)throw Error('NIfTI-1')
@@ -363,6 +363,7 @@ function redraw(){
   }
   if(ww<2||ww>65536||!$('level').value||Math.abs(wc)>65536){for(const c of planes.querySelectorAll('canvas'))c.hidden=true;$('readout').textContent=t('Fereastră invalidă','Invalid window');return}
   for(const p of planes.children){p.firstChild.hidden=false;p.paint(ww,wc)}
+  onView?.(pos.slice(),ww,wc)
   const mm=measure&&length(measure)
   $('readout').textContent=(+$('slab').value?t('Voxel central · ','Center voxel · '):'')+pos.map(x=>x+1).join(' · ')+t(' · Valoare ',' · Value ')+Number(vol.value(vol.index(pos)).toFixed(2))+(measure?' · '+mm.toFixed(2)+' mm':'')
  })
@@ -378,6 +379,10 @@ window.vxMPR={
  pos:()=>pos.slice(),
  marks(list){marks=list;measure=null;redraw()},
  onMeasure(fn){onMeasure=fn},
+ onView(fn){onView=fn},
+ refresh:()=>redraw(),
+ // Another examination of the same patient: keep window and layout, change the volume.
+ swap(v,p){if(ruler)distance();vol=v;overlay=null;marks=[];measure=null;pos=p.map((n,i)=>clamp(Math.round(n),v.shape[i]));layout()},
  ruler(on){if(on&&+$('slab').value){$('slab').value=0;$('slab').onchange()}if(on!==ruler)distance()},
  close(){$('reset').onclick()}
 }

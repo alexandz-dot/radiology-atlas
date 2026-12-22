@@ -1,12 +1,16 @@
 // Voxira · pathology case files: schema and asset presence.
 const test=require('node:test'),assert=require('node:assert'),fs=require('fs'),path=require('path')
-const root=path.join(__dirname,'..','patho'),ids=['lung','lymphoma','liver','kidney']
+const root=path.join(__dirname,'..','patho'),ids=['lung','lymphoma','liver','kidney','followup']
 const both=o=>o&&typeof o.ro==='string'&&o.ro&&typeof o.en==='string'&&o.en
 for(const id of ids)test('case '+id,()=>{
  const c=JSON.parse(fs.readFileSync(path.join(root,id,'case.json'),'utf8'))
  for(const k of ['title','subtitle','context','report','about'])assert.ok(both(c[k]),k)
  for(const f of [c.ct,c.labels])assert.ok(fs.statSync(path.join(root,id,f)).size>1000,f)
  assert.equal(c.window.length,2)
+ if(c.followup){
+  for(const f of [c.followup.ct,c.followup.labels])assert.ok(fs.statSync(path.join(root,id,f)).size>1000,f)
+  for(const s of c.structures)assert.ok(s.next.center.length===3&&s.next.measures.long>=s.next.measures.short)
+ }
  const labels=new Set()
  for(const s of c.structures){
   assert.ok(both(s.name)&&/^#[0-9a-f]{6}$/i.test(s.color)&&s.center.length===3,'structure '+s.label)

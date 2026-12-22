@@ -8,8 +8,10 @@ function projectLoaded(v){
   c.width=w;c.height=d
   $('projection').style.setProperty('--ratio',w*v.pitch[0]/(d*v.pitch[2]))
   $('seekZ').max=d-1
+  // Ready-made body outline, so the map is complete before (and without) the whole CT.
+  const img=new Image();img.onload=()=>{if(vol===v){ctx.drawImage(img,0,0,w,d);v.outlined=true}};img.src='scout-'+(v.male?'s1397':'s1380')+'.webp'
  }
- if(v.projected.size===v.loaded)return
+ if(v.outlined||v.projected.size===v.loaded)return
  v.blocks.forEach(({hu},b)=>{
   if(v.projected.has(b))return
   const rows=hu.length/(w*h),im=ctx.createImageData(w,rows)
@@ -155,5 +157,5 @@ function voxFrame(){
  const a=$('bookmarks')
  a.dataset.count=pins().length||''
  const status=$('status')
- status.dataset.loading=vol.loaded===vol.hash.length?'no':'yes'
+ status.dataset.loading=vol.ready(pos[2])?'no':'yes'
 }
