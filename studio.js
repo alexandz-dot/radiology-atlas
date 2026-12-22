@@ -9,6 +9,8 @@ const studioIcons={
  bookmark:'M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4z',
  filter:'M3 6h18M6 12h12m-9 6h6',
  stack:'M3 6h18M3 12h18M3 18h18M8 3v6m8 0v6M9 15v6',
+ sun:'M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 1 0 0-9M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5',
+ moon:'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z',
  goto:'M4 12h15m-5-5 5 5-5 5M4 6v12',
  keyboard:'M3 5h18v14H3zM6 9h.1m3 0h.1m3 0h.1m3 0h.1m3 0h.1M6 12h.1m3 0h.1m3 0h.1m3 0h.1m3 0h.1M8 15h8'
 }
@@ -305,17 +307,15 @@ function peekSlice(e){
  },55)
 }
 let split=0
+function toggleSplit(){
+ if(split){split=0;sync();return}
+ stop();measure=null;action='browse';split=.5
+ if(!overlay)overlay=1
+ if(!enabled().length){shown=new Set(focusMode?focusIds():ids);solo=false}
+ sync();message(tr('Stânga · CT simplu     /     Dreapta · Straturi','Left · CT only     /     Right · Layers'))
+}
 function splitSetup(){
- const d=$('divider'),b=tool($('compare'),'compare',tr('Compară','Compare'))
- b.title=tr('Compară CT simplu cu straturile anatomice (C)','Compare CT with anatomical overlays (C)')
- b.setAttribute('aria-keyshortcuts','c')
- b.onclick=()=>{
-  if(split){split=0;sync();return}
-  stop();measure=null;action='browse';split=.5
-  if(!overlay)overlay=1
-  if(!enabled().length){shown=new Set(focusMode?focusIds():ids);solo=false}
-  sync();message(tr('Stânga · CT simplu     /     Dreapta · Straturi','Left · CT only     /     Right · Layers'))
- }
+ const d=$('divider')
  d.setAttribute('aria-label',tr('Poziția separatorului CT și straturi','CT and layers divider position'))
  d.firstChild.innerHTML=icon('arrows')
  d.onpointerdown=e=>{e.preventDefault();d.setPointerCapture(e.pointerId)}
@@ -333,7 +333,6 @@ function splitSetup(){
 function splitFrame(){
  const d=$('divider')
  d.hidden=!split||held||!!measure||!overlay
- mark($('compare'),!!split)
  if(!d.hidden){
   d.style.left=split*100+'%';d.setAttribute('aria-valuenow',Math.round(split*100))
  }

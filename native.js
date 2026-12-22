@@ -8,6 +8,12 @@ for(const [hub,ro,enx] of [['explore','Explorează','Explore'],['read','Citire',
  const a=document.createElement('a');a.textContent=t(ro,enx);a.href='./?lang='+t('ro','en')+'&hub='+hub;$('site').append(a)
 }
 $('site').setAttribute('aria-label',t('Secțiuni Voxira','Voxira sections'))
+const themed=()=>{
+ const light=vxTheme.light(),name=light?t('Temă întunecată','Dark theme'):t('Temă deschisă','Light theme')
+ $('theme').innerHTML='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(light?'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z':'M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 1 0 0-9M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5')+'"/></svg>'
+ $('theme').title=name;$('theme').setAttribute('aria-label',name)
+}
+$('theme').onclick=()=>{vxTheme.toggle();themed()};themed()
 const status=$('state'),start=$('launch'),main=one('main'),planes=$('planes')
 const langPlanes=t(['Axial','Coronal','Sagital'],['Axial','Coronal','Sagittal'])
 const sources=[

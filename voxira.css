@@ -25,22 +25,16 @@ header>*{order:0!important}
 #find kbd,#searchBox kbd{font:11px var(--mono);letter-spacing:-.3px;padding:3px 6px;background:#292832;border:1px solid #3b3947;color:#b5b1c5}
 #language,#info{color:#bdbacc;margin:0;padding:7px}
 #info svg{width:20px;height:20px}
-
 dialog .primary:hover,#done:hover{background:#dccaff}
 main{flex:1;min-height:0;display:grid;grid-template-columns:87px minmax(0,1fr) clamp(315px,25.5vw,456px);padding:0;gap:0}
 #modes{width:100%;margin:0;align-self:stretch;background:#14141a;border-right:1px solid var(--line);display:flex;flex-flow:column nowrap;gap:7px;padding:17px 7px 10px;overflow:auto;order:0}
-#modes button,#modes #nodes,#modes #quiz,#modes #guides{width:100%;height:auto;min-height:62px;font-weight:500;font-size:11px;letter-spacing:-.1px;flex:none;flex-flow:column nowrap;justify-content:center;align-items:center;gap:6px;margin:0;padding:8px 0;border:none;border-radius:13px;box-shadow:none;background:transparent;color:#a4a2b3}
-#modes #guides{display:flex!important}
-#modes button:hover,#modes #nodes:hover,#modes #quiz:hover,#modes #guides:hover{background:#25242f;color:white}
+#modes button,#modes #nodes{width:100%;height:auto;min-height:62px;font-weight:500;font-size:11px;letter-spacing:-.1px;flex:none;flex-flow:column nowrap;justify-content:center;align-items:center;gap:6px;margin:0;padding:8px 0;border:none;border-radius:13px;box-shadow:none;background:transparent;color:#a4a2b3}
+#modes button:hover,#modes #nodes:hover{background:#25242f;color:white}
 #modes button.active,#modes #nodes.active{color:#e2d4ff;background:#332849;box-shadow:0 0 0 1px #4a3a65 inset}
 #modes button.active:after{display:none}
-#modes button.active svg,#modes #nodes.active svg,#modes #quiz svg{color:#c6a5ff}
+#modes button.active svg,#modes #nodes.active svg{color:#c6a5ff}
 #modes button svg,#modes #nodes svg{width:23px;height:23px;stroke-width:1.55}
-#modes #quiz span{flex:none}
 #modes hr{width:62%;border:none;border-top:1px solid #34323e;margin:6px auto}
-#modes #bookmarks:not([data-count=""]):before{content:attr(data-count);position:absolute;right:9px;top:3px;font:10px var(--mono);color:#1b102d;background:#caafff;border-radius:9px;padding:2px 4px}
-#modes #sidebarToggle.active{background:none;box-shadow:none;color:#b9b6c6}
-#modes #sidebarToggle.active svg{color:inherit}
 article{border:0;border-radius:0;display:flex;min-width:0;min-height:0;background:#030305}
 #headbar{width:100%;min-height:67px;padding:0 17px;gap:7px;display:flex;flex-flow:row nowrap;flex:none;background:#111117;border-color:#272631}
 #sectionName{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;min-width:clamp(116px,10.6vw,190px);padding:0 5px}
@@ -52,8 +46,7 @@ article{border:0;border-radius:0;display:flex;min-width:0;min-height:0;backgroun
 #planes button.active{color:#f6f1ff;box-shadow:0 1px 5px #0005,0 0 0 1px #43404e inset;background:#302e3b}
 #planes button.active svg{color:#d5c2ff}
 #headbar>button:not(#preset){display:flex;min-height:34px;padding:6px;color:#b2afc0;min-width:34px}
-#headbar>button svg{width:19px;height:19px}
-#headbar #compare.active,#headbar #mapToggle.active{background:#342943;color:var(--a)}
+#headbar>button svg{width:19px;height:19px}#headbar #mapToggle.active{background:#342943;color:var(--a)}
 #headbar #shortcuts,#headbar #quick3{display:none}
 #headbar #preset{display:flex!important;gap:7px;box-shadow:none;border:1px solid #353441;color:#dcd9e8;background:#1e1e27;min-height:34px;white-space:nowrap;font-size:12px}
 #preset:hover{background:#2c2936}
@@ -204,7 +197,7 @@ dialog .answers button:before{background:#39364c;color:#dbd4f3}
  main,body.immersive main,body.inspectorOff main{grid-template-columns:74px minmax(0,1fr) clamp(270px,27vw,318px)}
  body.immersive main,body.inspectorOff main{grid-template-columns:74px minmax(0,1fr)}
  #modes{padding:11px 5px 8px;gap:4px}
- #modes button,#modes #quiz,#modes #guides,#modes #nodes{font-size:10px;min-height:57px}
+ #modes button,#modes #nodes{font-size:10px;min-height:57px}
  #locator{width:141px;padding:10px 8px 10px 10px}
  #zones button{gap:7px;min-height:34px;padding:5px 7px;font-size:12px}
  #zones button svg{width:16px;height:16px}
@@ -225,7 +218,6 @@ dialog .answers button:before{background:#39364c;color:#dbd4f3}
  #wordmark{padding-right:14px}
  header{gap:9px;padding:0 15px;height:61px}
  #language,#info{padding:5px}
-
  #pair button{padding:4px 8px}
  #find{width:23vw;min-width:184px}
  #find kbd{display:none}
@@ -250,7 +242,7 @@ dialog .answers button:before{background:#39364c;color:#dbd4f3}
  #dock #instruments button,#dock #options button{min-height:44px}
  #transport{min-height:41px;padding:3px 13px}
  #modes{gap:3px;padding-top:8px}
- #modes button,#modes #nodes,#modes #guides,#modes #quiz{min-height:52px}
+ #modes button,#modes #nodes{min-height:52px}
  #locator{gap:12px}
  #zones{gap:2px}
  #zones button{min-height:32px;padding:4px 10px}
@@ -281,11 +273,10 @@ dialog .answers button:before{background:#39364c;color:#dbd4f3}
  #info svg{width:18px;height:18px}
  main,body.immersive main,body.inspectorOff main{display:flex;flex-direction:column;gap:0;padding:0;min-height:0}
  #modes{order:5;display:flex;flex-flow:row nowrap;align-items:stretch;justify-content:space-evenly;flex:none;border:0;border-top:1px solid #2b2a34;padding:4px 5px;gap:3px;background:#16151d}
- #modes .grow,#modes hr,#modes #sidebarToggle,#modes #bookmarks{display:none}
- #modes button,#modes #nodes,#modes #guides,#modes #quiz{flex:1;min-height:47px;font-size:10.5px;line-height:1.2;padding:4px 0;gap:4px;border-radius:10px}
- #modes button span,#modes #nodes span,#modes #guides span{display:inline!important}
- #modes button svg,#modes #nodes svg,#modes #guides svg{display:block!important;width:20px!important;height:20px!important}
- #modes #quiz span{flex:none}
+ #modes .grow,#modes hr{display:none}
+ #modes button,#modes #nodes{flex:1;min-height:47px;font-size:10.5px;line-height:1.2;padding:4px 0;gap:4px;border-radius:10px}
+ #modes button span,#modes #nodes span{display:inline!important}
+ #modes button svg,#modes #nodes svg{display:block!important;width:20px!important;height:20px!important}
  article{display:flex;flex:1;min-height:0}
  #headbar{min-height:46px;height:auto;gap:3px;flex:none;padding:5px 9px;flex-direction:row;flex-wrap:nowrap}
  #headbar .grow{display:block}
@@ -346,7 +337,7 @@ dialog .answers button:before{background:#39364c;color:#dbd4f3}
  #headbar>button svg{width:17px;height:17px}
  #dock #instruments button span,#dock #options button span{font-size:10px;letter-spacing:-.25px}
  #dock #instruments{flex:1.28}
- #modes button,#modes #nodes,#modes #guides,#modes #quiz{font-size:10px}
+ #modes button,#modes #nodes{font-size:10px}
 }
 @media(max-width:375px){
  header{padding:0 6px;gap:2px}
@@ -354,15 +345,14 @@ dialog .answers button:before{background:#39364c;color:#dbd4f3}
  #wordmark{gap:3px}
  #wordmark strong{font-size:17px}
  #wordmark svg{width:22px}
- #headbar #compare{display:none!important}
  #dock #instruments button span,#dock #options button span{font-size:9px;letter-spacing:-.4px}
 }
 @media(min-width:600px) and (max-width:930px) and (max-height:520px){
  header{height:42px;min-height:42px}
  main,body.immersive main,body.inspectorOff main{display:grid;grid-template-columns:62px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
  #modes{grid-area:1/1;flex-direction:column;order:0;padding:2px;justify-content:start;gap:2px}
- #modes button,#modes #nodes,#modes #guides,#modes #quiz{font-size:9px;min-height:40px;padding:2px}
- #modes button svg,#modes #nodes svg,#modes #guides svg{width:16px!important;height:16px!important}
+ #modes button,#modes #nodes{font-size:9px;min-height:40px;padding:2px}
+ #modes button svg,#modes #nodes svg{width:16px!important;height:16px!important}
  article{display:grid;grid-area:1/2;grid-template-columns:minmax(0,1fr) 175px;grid-template-rows:34px 1fr 35px}
  #zones{grid-area:1/1;gap:2px;padding:2px}
  #zones button{font-size:10px;min-height:28px;gap:4px}
@@ -390,7 +380,6 @@ dialog .answers button:before{background:#39364c;color:#dbd4f3}
 @media(min-width:600px) and (max-width:930px) and (max-height:520px){
  #planes{order:-1}
  #headbar{gap:1px}
- #headbar #compare{display:flex!important}
  #headbar>button:not(#preset){min-width:30px}
  #dock #instruments,#dock #options{flex:1}
 }

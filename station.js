@@ -25,7 +25,7 @@ const icon=(k,n=17)=>'<svg aria-hidden="true" width="'+n+'" height="'+n+'" viewB
 function el(tag,parent,text='',cls=''){let e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e}
 function tool(b,k,title,short=false){
  const key=k+title+short
- if(b.dataset.key!==key){b.dataset.key=key;b.innerHTML=k?icon(k):'';if(!short)el('span',b,title);b.title=title;b.setAttribute('aria-label',title)}
+ if(b.dataset.key!==key){b.dataset.key=key;b.innerHTML=k?icon(k):'';if(!short)el('span',b,title);b.title=title;if(short)b.setAttribute('aria-label',title);else b.removeAttribute('aria-label')}
  return b
 }
 function button(p,k,title,fn,short=false){const b=tool(el('button',p),k,title,short);b.onclick=fn;return b}
@@ -61,6 +61,13 @@ const curWindow=()=>windowId<0?tr('Manuală','Custom'):presets[windowId][2+lang]
 function message(s){clearTimeout(hideTimer);$('toast').hidden=false;$('toast').textContent=s;hideTimer=setTimeout(()=>$('toast').hidden=true,2300)}
 function showList(on=true){if(on)panelMode(false);body.classList.toggle('listed',on);if(!on)query.blur()}
 function windowTo(i){windowId=i;[ww,wc]=presets[i]}
+// Scrolling the axial CT into another region applies that region's window, until the user sets one.
+let autoWin=vxTheme.get('auto')!==false,winZone=-1
+function setAuto(on){if(autoWin!==on){autoWin=on;vxTheme.set('auto',on)}}
+function regionWindow(){
+ const z=currentZone(),moved=winZone>=0&&z!==winZone;winZone=z
+ if(moved&&autoWin&&!axis&&!nodal&&!focusMode&&!body.classList.contains('working'))windowTo(zones[z][4])
+}
 function stop(){if(playTimer){clearInterval(playTimer);playTimer=null;tool($('play'),'play',tr('Redă','Play'),true)}}
 function restore(){split=0;hidePeek();clearTimeout(stopTimer);quick=false;zoom=1;pan=[0,0];measure=null;drag=null;action='browse';stop()}
 function defaults(){
@@ -131,18 +138,22 @@ function jump(j){
 function switchAxis(i){if(axis===i)return;restore();axis=i;sync()}
 function scrub(n,fast=true){
  $('tooltip').hidden=true
- const d=2-axis
- pos[d]=clamp(Math.round(n),0,vol.size[d]-1);measure=null;markId=-1
+ const d=2-axis;winZone=currentZone()
+ pos[d]=clamp(Math.round(n),0,vol.size[d]-1);measure=null;markId=-1;regionWindow()
  if(fast){quick=true;clearTimeout(stopTimer);stopTimer=setTimeout(()=>{quick=false;schedule();scheduleModel()},135)}
  schedule()
 }
 // Notes and saved views are part of the report; its button shows how many there are.
 function noteButton(){const n=noteList().length;$('report').dataset.count=n||''}
+function themeButton(){
+ const light=vxTheme.light();tool($('theme'),light?'moon':'sun',light?tr('Temă întunecată','Dark theme'):tr('Temă deschisă','Light theme'),true)
+ $('theme').onclick=()=>{vxTheme.toggle();themeButton()}
+}
 function renderUI(){
  document.documentElement.lang=tr('ro','en')
  const h=$('exam');h.replaceChildren();el('span',h,examName());el('small',h,string(1.5,1)+' mm');h.insertAdjacentHTML('beforeend',icon('down',15))
  setupStudio()
- tool($('guides'),'book',tr('Ghiduri','Guides'));noteButton();$('language').textContent=tr('RO','EN');$('language').title=tr('English','Română')
+ noteButton();themeButton();$('language').textContent=tr('RO','EN');$('language').title=tr('English','Română')
  tool($('info'),'info',tr('Ajutor','Help'),true)
  $('browser').replaceChildren()
  ;[tr('Anatomie','Anatomy'),tr('Repere','Landmarks'),tr('Salvate','Saved')].forEach((s,i)=>button($('browser'),['layers','pin','bookmark'][i],s,()=>{showTab(i===2?3:i)}))
@@ -158,27 +169,21 @@ function renderUI(){
  const perspectives=$('views3');perspectives.replaceChildren()
  ;[tr('Anterior','Front'),tr('Posterior','Back'),tr('Lateral','Side')].forEach((s,i)=>button(perspectives,'',s,()=>{model.az=[0,Math.PI,Math.PI/2][i];model.el=0;scheduleModel()}))
  $('options').replaceChildren()
- for(const [id,k,ro,en] of [['plain','eye','CT','CT'],['outline','edge','Contur','Outline'],['fill','layers','Color','Fill'],['view',['eye','edge','layers'][overlay],[tr('CT','CT'),tr('Contur','Outline'),tr('Color','Fill')][overlay],[tr('CT','CT'),tr('Contur','Outline'),tr('Color','Fill')][overlay]],['labels','tag','Etichete','Labels'],['cross','cross','Linii','Lines'],['more','more','Mai mult','More'],['show3','cube','3D','3D']]){
+ for(const [id,k,ro,en] of [['view',['eye','edge','layers'][overlay],[tr('CT','CT'),tr('Contur','Outline'),tr('Color','Fill')][overlay],[tr('CT','CT'),tr('Contur','Outline'),tr('Color','Fill')][overlay]],['labels','tag','Etichete','Labels'],['more','more','Mai mult','More'],]){
   const b=button($('options'),k,tr(ro,en),()=>{
-   if(id==='show3'){big3();return}
    if(id==='more'){moreSheet();return}
    if(id==='view'){split=0;overlay=(overlay+1)%3;sync();return}
    if(id==='labels'&&split){split=0;tags=true;sync();return}
-   if(id==='plain')split=0
    if(id==='labels'){tags=!tags||!overlay;if(!overlay)overlay=1}
-   else if(id==='cross')lines=!lines
-   else overlay=['plain','outline','fill'].indexOf(id)
    sync()
   });b.id=id
  }
  $('instruments').replaceChildren()
- for(const [id,k,ro,en] of [['list','layers','Listă','List'],['browse','pointer','Explorează','Explore'],['window','contrast','Fereastră','Window'],['pan','pan','Mută','Pan'],['measure','ruler','Măsoară','Measure'],['ruler','ruler','Distanță','Length'],['roi','roi','ROI','ROI'],['reset','reset','Reset','Reset']]){
+ for(const [id,k,ro,en] of [['list','layers','Listă','List'],['browse','pointer','Explorează','Explore'],['window','contrast','Fereastră','Window'],['measure','ruler','Măsoară','Measure']]){
   const b=button($('instruments'),k,tr(ro,en),()=>{
    if(id==='list'){body.classList.remove('immersive','inspectorOff');showList(true);if(picked)revealLayer(picked);return}
-   if(id==='reset'){defaults();sync();return}
    if(id==='window'){windowSheet();return}
    if(id==='measure'){measureSheet();return}
-   if(['ruler','roi'].includes(id))split=0
    stop();action=action===id?'browse':id;measure=null;sync()
   });b.id=id
  }
@@ -287,7 +292,7 @@ function sync(){
  for(const b of $('instruments').children)mark(b,b.id===action||b.id==='measure'&&['ruler','roi'].includes(action))
  const view=$('view');if(view){tool(view,['eye','edge','layers'][overlay],[tr('CT','CT'),tr('Contur','Outline'),tr('Color','Fill')][overlay]);view.title=tr('Afișare: ','Display: ')+view.textContent}
  tool($('expand'),body.classList.contains('immersive')?'collapse':'expand',tr('Extinde sau restrânge','Expand or restore'),true)
- ;['plain','outline','fill'].forEach((k,j)=>mark($(k),j===overlay));mark($('labels'),tags&&overlay&&!split);mark($('cross'),lines)
+ mark($('labels'),tags&&overlay&&!split)
  scan.style.cursor=action==='pan'?'grab':action==='window'?'ew-resize':'crosshair'
  slice.max=vol.size[2-axis]-1
  $('extent').hidden=axis!==0||!picked
@@ -579,7 +584,7 @@ scan.onpointermove=e=>{
   if(n){drag.last+=n*(e.pointerType==='touch'?4:6);scrub(active()-n)}return
  }
  if(action==='window'){
-  ww=clamp(Math.round(drag.ww+dx*3),2,4096);wc=clamp(Math.round(drag.wc-dy*2),-1024,3071);windowId=-1
+  ww=clamp(Math.round(drag.ww+dx*3),2,4096);wc=clamp(Math.round(drag.wc-dy*2),-1024,3071);windowId=-1;setAuto(false)
  }else if(action==='pan'){
   pan=[clamp(drag.pan[0]+dx,-m.w*.75,m.w*.75),clamp(drag.pan[1]+dy,-m.h*.75,m.h*.75)]
  }else if(measure&&p)measure.end=[p[m.u],p[m.v]]
@@ -641,7 +646,7 @@ function choice(iconName,s,caption,fn,on=false){
  return b
 }
 $('exam').onclick=studyMenu
-$('guides').onclick=()=>{
+function guidesSheet(){
  sheet(tr('Ghiduri și module','Guides & modules'))
  choice('nodes',tr('Grupe ganglionare pe CT','Nodal groups on CT'),tr('Deschide harta în vizualizator','Open map in viewer'),()=>{modal.close();openNodes()})
  el('p',modal,tr('Se deschid separat pe cazurile de referință. Pozițiile și notele nu se transferă între cazuri.','Opens in a separate tab on the indicated reference case. Positions and notes stay with each case.'))
@@ -686,10 +691,11 @@ function slider(label,min,max,value,fn){
 }
 $('preset').onclick=()=>{
  sheet(tr('Fereastră și straturi','Window & layers'))
- slider(tr('Lățime','Width'),2,4096,ww,n=>{ww=n;windowId=-1})
- slider(tr('Nivel','Level'),-1024,3071,wc,n=>{wc=n;windowId=-1})
+ slider(tr('Lățime','Width'),2,4096,ww,n=>{ww=n;windowId=-1;setAuto(false)})
+ slider(tr('Nivel','Level'),-1024,3071,wc,n=>{wc=n;windowId=-1;setAuto(false)})
  slider(tr('Culoare %','Fill %'),5,85,Math.round(alpha*100),n=>{alpha=n/100;overlay=2;sync()})
- presets.forEach(([w,c,a,b],i)=>choice('contrast',tr(a,b),'W '+w+'   L '+c,()=>{windowTo(i);modal.close();schedule()},i===windowId))
+ presets.forEach(([w,c,a,b],i)=>choice('contrast',tr(a,b),'W '+w+'   L '+c,()=>{windowTo(i);setAuto(false);modal.close();schedule()},i===windowId))
+ choice('target',tr('Automată după regiune','Automatic by region'),tr('Se schimbă când derulezi în altă regiune','Changes when you scroll into another region'),()=>{setAuto(!autoWin);if(autoWin)windowTo(zones[currentZone()][4]);modal.close();schedule()},autoWin)
 }
 // Window: presets, sliders and the drag tool share one sheet (the header button is gone).
 function windowSheet(){
@@ -707,11 +713,12 @@ function moreSheet(){
  sheet(tr('Mai mult','More'))
  choice('bookmark',tr('Vizualizări salvate','Saved views'),caseId(),savedPanel)
  choice('globe',tr('Schimbă limba','Switch language'),tr('English','Română'),()=>{modal.close();$('language').click()})
+ choice(vxTheme.light()?'moon':'sun',vxTheme.light()?tr('Temă întunecată','Dark theme'):tr('Temă deschisă','Light theme'),'',()=>{modal.close();$('theme').click()})
  choice('school',tr('Test de anatomie','Anatomy quiz'),txt(zones[currentZone()].slice(1,3)),startQuiz)
  choice('stack',tr('Secțiuni cheie','Key slices'),caseId(),allMarks)
- choice('book',tr('Ghiduri și module','Guides & modules'),'',()=>$('guides').click())
+ choice('book',tr('Ghiduri și module','Guides & modules'),'',guidesSheet)
  choice('cross',tr('Linii de referință','Reference lines'),tr('Arată poziția celorlalte planuri','Show where the other planes cut'),()=>{modal.close();lines=!lines;sync()},lines)
- choice('compare',tr('Compară CT cu straturile','Compare CT with layers'),'C',()=>{modal.close();$('compare').click()},!!split)
+ choice('compare',tr('Compară CT cu straturile','Compare CT with layers'),'C',()=>{modal.close();toggleSplit()},!!split)
  choice('pan',tr('Mută imaginea','Pan image'),'',()=>{modal.close();stop();action=action==='pan'?'browse':'pan';sync()},action==='pan')
  if(!small.matches)choice('layout',tr('Aspect','Layout'),tr('CT, model 3D și planuri','CT, 3D model and planes'),()=>{modal.close();$('layout').click()})
  choice('cube',tr('Model 3D mare','Large 3D model'),'',()=>{modal.close();big3()})
@@ -761,7 +768,7 @@ document.addEventListener('keydown',e=>{
  }
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();finder();return}
  if(e.target.matches('input:not([type=range]),textarea,select')||e.ctrlKey||e.altKey||e.metaKey)return
- if(!e.repeat&&e.key.toLowerCase()==='c'){e.preventDefault();$('compare').click();return}
+ if(!e.repeat&&e.key.toLowerCase()==='c'){e.preventDefault();toggleSplit();return}
  if(!e.repeat&&e.key.toLowerCase()==='b'){e.preventDefault();togglePin();return}
  if(!e.repeat&&e.key.toLowerCase()==='g'){e.preventDefault();jumpDialog();return}
  if(e.key==='/'){e.preventDefault();window.vxWork?.hide();panelMode(false);body.classList.remove('inspectorOff');body.classList.remove('immersive');showList(small.matches);query.focus();query.select()}

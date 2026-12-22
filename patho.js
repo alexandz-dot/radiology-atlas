@@ -8,6 +8,15 @@ const el=(tag,parent,text,cls)=>{const e=document.createElement(tag);if(text!=nu
 const WORK='voxira.work.',off=()=>localStorage.getItem('voxira.local.off')
 const LEVELS=[null,['Începător','Beginner'],['Intermediar','Intermediate'],['Avansat','Advanced']]
 const LIST=['lung','lymphoma','liver','kidney','followup']
+// A collection is only a link: ?list=lung,liver&name=Title. Nothing is stored on a server.
+const params=new URLSearchParams(location.search)
+const collection=(()=>{
+ const ids=[...new Set((params.get('list')||'').split(','))].filter(id=>LIST.includes(id))
+ return ids.length?{ids,name:(params.get('name')||'').replace(/\s+/g,' ').trim().slice(0,80)}:null
+})()
+const listQuery=c=>c?'list='+c.ids.join(',')+(c.name?'&name='+encodeURIComponent(c.name):''):''
+const address=(...parts)=>{const q=[...parts,en?'lang=en':'',listQuery(collection)].filter(Boolean).join('&');return '?'+q}
+const solved=id=>{try{return localStorage.getItem('voxira.case.'+id)}catch{return null}}
 let index=[],current=null,labels=null,state=null,visits=[]
 // A follow-up case has two examinations; structures keep the second one under "next".
 const at=(s,v=state.visit)=>v&&s.next||s
@@ -38,27 +47,62 @@ const rgb=hex=>{const n=parseInt(hex.slice(1),16);return (n>>16&255)|(n&0xff00)|
 
 async function cards(){
  const box=$('cases');if(!box)return
- el('h2',box,t('Cazuri cu patologie reală','Real pathology cases'))
- el('p',box,t('CT-uri publice cu leziunile conturate de experți. Navighează, măsoară, răspunde la întrebări și compară cu raportul model.','Public CTs with expert-drawn lesions. Browse, measure, answer questions and compare with the model report.'),'lead')
+ el('h2',box,collection?collection.name||t('Colecție de cazuri','Case collection'):t('Cazuri cu patologie reală','Real pathology cases'))
+ if(collection)collectionHead(box)
+ else el('p',box,t('CT-uri publice cu leziunile conturate de experți. Navighează, măsoară, răspunde la întrebări și compară cu raportul model.','Public CTs with expert-drawn lesions. Browse, measure, answer questions and compare with the model report.'),'lead')
  const grid=el('div',box,null,'caseGrid')
  const extra=el('div',box,null,'learnRow')
- index=await Promise.all(LIST.map(id=>json('patho/'+id+'/case.json').then(c=>({...c,id})).catch(()=>null)))
- const ready=index.filter(Boolean),day=ready.length&&vxExam.caseOfDay(ready)
+ index=await Promise.all((collection?.ids||LIST).map(id=>json('patho/'+id+'/case.json').then(c=>({...c,id})).catch(()=>null)))
+ const ready=index.filter(Boolean),day=!collection&&ready.length&&vxExam.caseOfDay(ready)
  for(const c of ready){
   const b=el('button',grid,null,'caseCard')
   const img=el('img',b);img.alt='';img.src='patho/'+c.id+'/thumb.webp'
-  const done=localStorage.getItem('voxira.case.'+c.id)
+  const done=solved(c.id);b.dataset.id=c.id
   el('strong',b,L(c.title));el('span',b,L(c.subtitle));el('small',b,[LEVELS[c.level]&&t(...LEVELS[c.level]),c.minutes&&'~'+c.minutes+' min',c.source.collection].filter(Boolean).join(' · '))
   if(c===day){b.classList.add('day');el('em',b,t('Cazul zilei','Case of the day'))}
   if(done)el('em',b,t('Rezolvat · ','Solved · ')+done)
   b.onclick=()=>open(c.id)
  }
  if(ready.length){
-  const go=el('button',extra,t('Examen · ','Exam · ')+vxExam.count+t(' întrebări · ',' questions · ')+vxExam.minutes+' min');go.className='primary'
+  const go=el('button',extra,t('Examen · ','Exam · ')+vxExam.size(ready)+t(' întrebări · ',' questions · ')+vxExam.size(ready)+' min');go.className='primary'
   go.onclick=()=>vxExam.start(ready,{el,t,L,schedule,open,done:refresh})
-  el('small',extra,t('Întrebări amestecate din toate cazurile. Răspunsurile corecte apar la final.','Mixed questions from every case. Answers are shown at the end.'))
+  el('small',extra,collection?t('Întrebări amestecate din cazurile colecției. Răspunsurile corecte apar la final.','Mixed questions from the cases in this collection. Answers are shown at the end.'):t('Întrebări amestecate din toate cazurile. Răspunsurile corecte apar la final.','Mixed questions from every case. Answers are shown at the end.'))
  }
- reviewBox(box);vxExam.skills(box,{el,t})
+ if(!collection){maker(extra,grid,ready);reviewBox(box);vxExam.skills(box,{el,t})}
+}
+function collectionHead(box){
+ const n=collection.ids.filter(solved).length,all=collection.ids.length
+ el('p',box,t('Listă de cazuri pregătită pentru tine. Rezolvate: ','A list of cases prepared for you. Solved: ')+n+' / '+all+'.','lead')
+ const row=el('div',box,null,'learnRow'),next=collection.ids.find(id=>!solved(id))
+ const go=el('button',row,n?t('Continuă','Continue'):t('Începe','Start'));go.className='primary';go.disabled=!next;go.onclick=()=>open(next)
+ const a=el('a',row,t('Toate cazurile','All cases'));a.href=en?'?lang=en':'?'
+}
+// Teacher: tick cases, name the list, copy the link.
+function maker(row,grid,ready){
+ const start=el('button',row,t('Pregătește o colecție','Prepare a collection'))
+ start.onclick=()=>{
+  start.disabled=true
+  const box=el('section',null,null,'review maker');grid.before(box)
+  el('h3',box,t('Colecție pentru studenți','Collection for students'))
+  el('p',box,t('Alege cazurile, în ordinea dorită, dă un nume și trimite linkul. Progresul rămâne pe dispozitivul fiecărui student; aplicația nu îl trimite nicăieri.','Pick the cases in the order you want, name the list and send the link. Progress stays on each student’s device; the app sends it nowhere.'))
+  const chosen=[],list=el('div',box,null,'makerList')
+  for(const c of ready){
+   const l=el('label',list),i=el('input',l);i.type='checkbox';const tag=el('span',l,L(c.title))
+   i.onchange=()=>{if(i.checked)chosen.push(c.id);else chosen.splice(chosen.indexOf(c.id),1);sync()}
+   l.dataset.id=c.id;tag.dataset.title=L(c.title)
+  }
+  const field=el('label',box,t('Numele colecției','Collection name'),'cpField'),name=el('input',field);name.type='text';name.maxLength=80;name.placeholder=t('de ex. Seminar ficat','e.g. Liver seminar');name.oninput=()=>sync()
+  const out=el('label',box,t('Link','Link'),'cpField'),link=el('input',out);link.type='text';link.readOnly=true;link.onfocus=()=>link.select()
+  const bar=el('div',box,null,'cpRow'),copy=el('button',bar,t('Copiază linkul','Copy link'));copy.className='primary'
+  el('button',bar,t('Închide','Close')).onclick=()=>{box.remove();start.disabled=false;start.focus()}
+  function sync(){
+   for(const l of list.children){const n=chosen.indexOf(l.dataset.id),s=l.lastChild;s.textContent=(n>=0?n+1+'. ':'')+s.dataset.title}
+   link.value=chosen.length?location.origin+location.pathname+'?'+(en?'lang=en&':'')+listQuery({ids:chosen,name:name.value.trim()}):''
+   copy.disabled=!chosen.length;copy.textContent=t('Copiază linkul','Copy link')
+  }
+  copy.onclick=()=>{const fail=()=>{link.focus();copy.textContent=t('Copiază manual din câmp','Copy it from the field')};if(!navigator.clipboard)return fail();navigator.clipboard.writeText(link.value).then(()=>{copy.textContent=t('Link copiat','Link copied')},fail)}
+  sync();list.querySelector('input').focus()
+ }
 }
 function refresh(){$('cases').replaceChildren();return cards()}
 // Due questions from any case, one at a time, on the launch screen.
@@ -105,7 +149,7 @@ async function open(id){
   paint();render('lesions')
   const first=c.structures.find(s=>s.kind==='lesion')
   if(first)vxMPR.go(first.center)
-  history.replaceState(null,'','?case='+id+(en?'&lang=en':''))
+  history.replaceState(null,'',address('case='+id))
  }catch(e){status.textContent=t('Cazul nu s-a deschis · ','Could not open case · ')+e.message}
 }
 const showMarks=()=>vxMPR.marks(state.marks.filter(m=>(m.v||0)===state.visit))
@@ -230,6 +274,11 @@ function render(tab){
  const head=el('div',panel,null,'cpHead')
  el('h2',head,L(current.title))
  el('p',head,L(current.context))
+ if(collection){
+  const at=collection.ids.indexOf(current.id),next=collection.ids[at+1],row=el('div',head,null,'cpRow')
+  if(at>=0)el('small',row,(collection.name||t('Colecție','Collection'))+' · '+(at+1)+' / '+collection.ids.length)
+  if(next)el('button',row,t('Cazul următor','Next case')).onclick=()=>open(next)
+ }
  if(visits.length)visitBar(panel)
  const tabs=el('div',panel,null,'cpTabs')
  for(const [k,ro,enx] of [['lesions','Leziuni','Lesions'],['measure','Măsurători','Measure'],['quiz','Întrebări','Questions'],['report','Raport','Report'],['about','Sursă','Source']]){
@@ -319,10 +368,10 @@ function render(tab){
  }
 }
 const fmt=x=>en?String(x):String(x).replace('.',',')
-document.addEventListener('click',e=>{if(e.target.id==='reset'){document.body.classList.remove('case');vxDictate.stop();vxMPR.onMeasure(null);vxMPR.onView(null);visits=[];panel.hidden=true;current=null;refresh();history.replaceState(null,'',en?'?lang=en':'?')}},true)
+document.addEventListener('click',e=>{if(e.target.id==='reset'){document.body.classList.remove('case');vxDictate.stop();vxMPR.onMeasure(null);vxMPR.onView(null);visits=[];panel.hidden=true;current=null;refresh();history.replaceState(null,'',address())}},true)
 cards().then(()=>{
  const q=new URLSearchParams(location.search),id=q.get('case')
- if(LIST.includes(id))open(id)
+ if((collection?.ids||LIST).includes(id))open(id)
  else if(q.has('exam')){history.replaceState(null,'',en?'?lang=en':'?');document.querySelector('.learnRow .primary')?.click()}
 })
 })()

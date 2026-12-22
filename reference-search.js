@@ -346,9 +346,7 @@
  setupVoxira=function(){
   icons.duet='M3 4h7v16H3zM14 4h7v16h-7zM6 9v6m11-6v6'
   setup()
-  const btn=tool($('pairTool'),'duet',tr('Compară','Compare'))
-  btn.title=tr('Compară grupe ganglionare','Compare nodal groups')
-  btn.onclick=()=>openPair(...(nodal?preferred(nodal):lastPair))
+  window.vxPair=()=>openPair(...(nodal?preferred(nodal):lastPair))
   if(initial){
    initial=false
    const codes=(param.get('pair')||'').split(',').map(k=>stationByCode(k.trim())?.code)

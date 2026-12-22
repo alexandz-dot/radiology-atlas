@@ -33,6 +33,8 @@ class Surface{
  reset(){this.az=-.23;this.el=.17;this.mag=1;this.solo=false}
  async open(vol){
   this.reset();this.meshes.clear();this.cache=null;this.state='loading';this.pick=null;this.vol=vol
+  // The first CT block has the bandwidth to itself.
+  while(!vol.loaded&&!vol.fail.size&&vol===this.vol&&!vol.controller.signal.aborted)await new Promise(r=>setTimeout(r,60))
   let buf
   try{buf=vol.male?await Promise.all(maleData.mesh.map((hash,i)=>rawFile('male/mesh'+i+'.bin',vol.controller.signal,hash))):[await rawFile('body.mesh',vol.controller.signal)]}
   catch(e){if(vol!==this.vol)return;this.state='error';this.refresh();return}

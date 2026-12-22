@@ -19,7 +19,6 @@ header{background:#0d161f;border-color:var(--line)}
 #pair button.active,#studyBar #exam.active{background:#153a3a;color:#70efda;box-shadow:inset 0 0 0 1px #235653}
 #studyBar #exam{font:11px var(--mono);padding-left:6px;padding-right:4px}
 #pair svg{width:16px;height:16px}
-
 #find kbd,#searchBox kbd{background:#13202a;border-color:#2b3c49;color:#98adbe}
 #language,#info{color:#9db1c1}
 @media(min-width:931px){
@@ -34,7 +33,6 @@ header{background:#0d161f;border-color:var(--line)}
  #find{order:4}
  #language{order:5;font-size:12px;margin:0}
  #info{order:6}
-
  #pair button{font-size:13px;font-weight:550;padding:4px 12px}
  #find{padding:7px 10px}
  #find svg{color:#c4d5e0}
@@ -76,12 +74,6 @@ body:not(.nodal) #batch button.active:first-of-type,.segSwitch button.active{bac
 #legend{background:#101f29;border-color:#293d4b}
 #legend button,#legend button.active{background:#1b303c;color:#c1dfeb}
 #legend button.active{color:var(--a)}
-#quiz{flex:none;min-height:64px;margin:10px 13px 14px;padding:10px 13px;gap:12px;justify-content:flex-start;background:linear-gradient(105deg,#163d3b,#102729 95%);color:var(--a);border:1px solid #24524f;border-radius:11px;text-align:left}
-#quiz:hover{border-color:var(--a);background:#173f3d}
-#quiz span{flex:1}
-#quiz b,#quiz small{display:block}
-#quiz b{font-size:14px;color:#9cf4e4;font-weight:600}
-#quiz small{font-size:12px;color:#95b9bb;margin-top:3px}
 #zones{background:#101b25;border-color:var(--line);padding:8px 10px;gap:4px}
 #zones button{min-height:38px;gap:8px;font-size:13px;font-weight:550;border-radius:8px;color:#a7bac9}
 #zones button svg{width:20px;height:20px;stroke-width:1.55}
@@ -92,10 +84,7 @@ body:not(.nodal) #batch button.active:first-of-type,.segSwitch button.active{bac
 #planes button{font-size:12px;gap:6px;padding:5px 10px;color:#91a9bc;min-height:30px}
 #planes button svg{width:16px;height:16px}
 #planes button.active{box-shadow:inset 0 0 0 1px #31424d;background:#1c2b37;color:#f0f8ff}
-#planes button.active svg{color:var(--a)}
-#headbar #compare{display:flex!important}
-#headbar #compare span,#shortcuts,#quick3{display:none}
-#headbar #compare.active{color:var(--a);background:#1a3b3d}
+#planes button.active svg{color:var(--a)}#shortcuts,#quick3{display:none}
 #zoombar{background:#0c141bdf;border:1px solid #25333d}
 #zval,#meta,#values,#scale{color:#b4cad7}
 #meta b{letter-spacing:.1px}
@@ -195,7 +184,6 @@ canvas.question{position:static;width:100%;height:min(38vh,330px);object-fit:con
  #zones button{gap:4px;min-height:36px}
  #zones button svg{width:17px;height:17px}
  #dock button{min-height:43px}
- #quiz{min-height:46px;padding:5px 12px;margin:7px 12px}
  #done{margin-top:2px}
  footer{height:25px;padding:0 9px;gap:6px;font-size:10px}
  #modes button.active,#modes #nodes.active{background:#153936}
@@ -218,7 +206,6 @@ canvas.question{position:static;width:100%;height:min(38vh,330px);object-fit:con
  #layerTitle{min-height:42px}
  #batch{padding:3px 13px 6px}
  #searchBox{min-height:33px}
- #quiz{margin:6px 12px}
  #landmarks{display:none!important}
  .answers button{font-size:12px}
 }
@@ -227,7 +214,6 @@ canvas.question{position:static;width:100%;height:min(38vh,330px);object-fit:con
  #modes button,#modes #nodes{padding:5px}
  #dock button span{font-size:9px}
  #planes button{padding:4px 6px}
- #headbar #compare{display:none!important}
 }
 @media(min-width:600px) and (max-width:930px) and (max-height:520px){
  header{height:42px}
@@ -235,13 +221,10 @@ canvas.question{position:static;width:100%;height:min(38vh,330px);object-fit:con
  #zones button{padding:2px;font-size:11px;min-height:27px}
  #zones button svg{width:15px;height:15px}
  #layerTitle{min-height:34px}
- #quiz{min-height:36px;margin:2px 8px}
- #quiz small{display:none}
  #done{margin-bottom:5px;min-height:32px}
  #searchBox{min-height:28px}
  #dock button{min-height:30px;padding:2px}
  #headbar{min-height:36px;padding:2px}
- #headbar #compare{display:none!important}
 }
 @media(min-width:931px) and (max-height:775px){
  header{height:56px}
@@ -253,7 +236,6 @@ canvas.question{position:static;width:100%;height:min(38vh,330px);object-fit:con
  #dock button{min-height:42px;gap:3px}
  #transport{padding:4px 10px}
  #companion{gap:9px}
- #quiz{min-height:52px;margin:7px 12px;padding:5px 12px}
  #layerTitle{min-height:46px}
  #chapter{min-height:43px}
  #miniList .mini{padding:5px 8px;min-height:54px}
@@ -264,17 +246,14 @@ canvas.question{position:static;width:100%;height:min(38vh,330px);object-fit:con
  .keySlices{display:block}
 }
 @media(min-width:1200px){
- header #guides{display:flex!important;order:4;gap:6px;color:#c6d9e3;margin:0}
 }
 @media(min-width:1200px) and (max-width:1379px){
- header #guides span{display:none}
 }
 @media(min-width:600px) and (max-height:520px) and (max-width:930px){
  #planes button{font-size:10px;padding:2px;gap:0;min-height:26px}
  #planes button svg{display:none}
  #headbar{justify-content:space-evenly}
  #headbar>button:not(#preset){min-width:50px;min-height:26px;padding:4px}
- #headbar #compare{display:flex!important}
  #dock #instruments,#dock #options{gap:2px}
  #transport{padding:1px 5px}
 }

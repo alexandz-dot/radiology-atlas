@@ -44,6 +44,12 @@ Selectați cazul din antet, apoi regiunea din bara de deasupra imaginii CT.
 
 La deschidere se descarcă numai secțiunile din jurul poziției curente; restul se descarcă pe măsură ce derulați. Planurile coronal și sagital cer tot volumul. Pentru folosire fără internet, alegeți **Descarcă CT-ul pentru offline** în pagina **Citire**. Silueta din stânga (`scout-*.webp`) este calculată dinainte din același CT.
 
+### Temă, fereastră automată și colecții
+
+- **Temă deschisă**: butonul soare/lună din antet. Zonele cu imagini rămân întunecate. `light.css` și `native-light.css` sunt generate: după orice modificare a stilurilor rulați `node tools/light.mjs` (testele verifică acest lucru).
+- **Fereastră automată după regiune**: la derulare în altă regiune se aplică fereastra ei. Alegerea manuală a ferestrei o oprește; se repornește din **Fereastră**.
+- **Colecții**: în pagina cazurilor, **Pregătește o colecție** creează un link de forma `native.html?list=liver,followup&name=Seminar`. Progresul rămâne pe dispozitivul studentului.
+
 ### Caz de urmărire RECIST
 
 [Control oncologic](./native.html?case=followup): două CT-uri ale aceluiași pacient (EAY131-6905086, [EAY131](https://doi.org/10.7937/c5ke-yx42) și [EAY131-Tumor-Annotations](https://doi.org/10.7937/q9rn-m510), CC BY 4.0). Comutați între examinări sau comparați-le la același nivel, măsurați țintele pe ambele, iar aplicația calculează sumele, diferența și procentul. Răspunsul afișat privește numai țintele alese. Contururile inițiale ale nodulilor pulmonari sunt automate, nu fac parte din setul de date.

@@ -3,7 +3,7 @@
 // stay in this browser (localStorage) so they survive a reload. Nothing leaves the device.
 // Turning it off deletes the stored copy; the work in the open tab is kept until reload.
 ;(()=>{
- const KEY='voxira.local.v1',OFF='voxira.local.off',PATHS='voxira.paths.v1'
+ const KEY='voxira.local.v1',OFF='voxira.local.off',PATHS='voxira.paths.v1',VIEW='voxira.view.v1'
  const store={
   get(k){try{return localStorage.getItem(k)}catch{return null}},
   set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},
@@ -83,10 +83,10 @@
  function enable(value){
   on=value
   if(on){store.drop(OFF);save(true)}
-  else{store.set(OFF,'1');store.drop(KEY);store.drop(PATHS);store.dropCases();last=''}
+  else{store.set(OFF,'1');store.drop(KEY);store.drop(PATHS);store.drop(VIEW);store.dropCases();last=''}
  }
  function wipe(){
-  store.drop(KEY);store.drop(PATHS);store.dropCases();last=''
+  store.drop(KEY);store.drop(PATHS);store.drop(VIEW);store.dropCases();last=''
   for(const i of studyIds){
    recs[i].length=0
    const d=voxiraReport.drafts[i];d.fields={};d.checked=new Set();d.page=null

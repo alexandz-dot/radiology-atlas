@@ -1,5 +1,4 @@
 /* Reference search and paired CT reader */
-#modes #pairTool svg{color:#c8afff}
 .clExamples,.clBar,.clSources,.clNav,.clName{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .clExamples{margin:10px 0}
 .clExamples button,.clBar button{border:1px solid #3c394c;background:#24222e;color:#ccc7dd;border-radius:20px;min-height:31px;padding:5px 11px;font-size:12px}
@@ -65,7 +64,7 @@ canvas.clCT{position:static;inset:auto;display:block;width:100%;height:auto;aspe
  #modal:has(.clCompare) .sheetTitle strong{font-size:16px}
 }
 @media(max-width:385px){
- #modes button,#modes #nodes,#modes #guides,#modes #quiz{font-size:9px;letter-spacing:-.25px}
+ #modes button,#modes #nodes{font-size:9px;letter-spacing:-.25px}
  #modal .results button{gap:6px;font-size:12px}
 }
 #modal .clPairs select{flex:1;align-self:stretch;width:105px;max-width:118px;margin:0;padding:4px 8px;font-size:12px!important;border-radius:20px;cursor:pointer;background:#24222e;color:#dbcbfa;border-color:#49435d}

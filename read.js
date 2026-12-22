@@ -422,7 +422,7 @@
    }
    const actions=el('div',page,'','vxActions')
    button(actions,'nodes',tr('Deschide harta','Open map'),()=>go(()=>{rememberAtlas();openNodes()}))
-   button(actions,'duet',tr('Compară','Compare'),()=>$('pairTool').click())
+   button(actions,'duet',tr('Compară','Compare'),()=>vxPair())
    button(actions,'report',tr('Sistem limfatic','Lymphatic system'),()=>voxiraReport.open(5))
   }else if(view==='reference'){
    heading(tr('Referințe','Reference'),tr('Fișe de orientare și surse originale. Verifică ediția și criteriile complete înainte de utilizare. Fără încadrare automată.','Orientation cards and primary sources. Check editions and full criteria before use. No automatic classification.'))
@@ -430,7 +430,7 @@
    oncologyLink(actions)
    button(actions,'book','PET/CT · Deauville & PERCIST',()=>vxPet.open('criteria','reference'))
    button(actions,'ruler',tr('Distanță și ROI','Length and ROI'),measureSheet)
-   button(actions,'duet',tr('Stații ganglionare','Nodal stations'),()=>$('pairTool').click())
+   button(actions,'duet',tr('Stații ganglionare','Nodal stations'),()=>vxPair())
    if(p)button(actions,'read',modeName(p),()=>outline(p))
    const tools=el('div',page,'','vxFilter')
    const search=el('input',tools)
@@ -496,7 +496,7 @@
    // 5.0: the quiz and guides left the side rail, so they lead this page.
    const actions=el('div',page,'','vxActions')
    button(actions,'school',tr('Test pe regiunea activă','Quiz on current region'),()=>{modal.close();startQuiz()}).className='primary'
-   button(actions,'book',tr('Ghiduri','Guides'),()=>$('guides').click())
+   button(actions,'book',tr('Ghiduri','Guides'),guidesSheet)
    button(actions,'stack',tr('Cazuri cu patologie · plămân, ficat, limfom, rinichi','Pathology cases · lung, liver, lymphoma, kidney'),()=>window.open('native.html?lang='+tr('ro','en'),'_blank','noopener,noreferrer'))
    vxPet.links(actions,'learn')
    window.vxCases?.mount(page)

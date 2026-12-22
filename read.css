@@ -72,10 +72,9 @@
 .vxForm .vxActions{justify-content:end}
 @media(min-width:931px) and (max-height:870px){
  #modes{padding-top:7px;gap:4px}
- #modes button,#modes #nodes,#modes #guides,#modes #quiz{min-height:52px;padding-block:5px}
+ #modes button,#modes #nodes{min-height:52px;padding-block:5px}
 }
 @media(max-width:930px){
- #modes #guides{display:none!important}
  .vxRail{gap:3px;padding:4px 6px;min-height:54px}
  .vxRail .vxRef,.vxRail .vxExit,.vxRail .vxName span,.vxRail .vxPhrase span,.vxRail .vxFlag span{display:none}
  .vxRail button{padding:4px 7px;min-width:33px}
@@ -132,7 +131,6 @@
  #modal:has(.vxHub) .sheetTitle strong{font-size:18px;white-space:nowrap}
  #modal:has(.vxHub) .sheetTitle strong:before{display:none}
 }
-
 /* Study selector and contextual reference */
 .vxStart{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
 .vxStart small,.vxMale{display:block;color:#b9b6c8;font-size:12px;line-height:1.45;margin:4px 0 0}
@@ -164,12 +162,9 @@
 }
 @media(max-width:510px){.vxFilter{grid-template-columns:1fr}.vxRefs summary span{display:block;margin:4px 0 0}}
 /* 5.0 · One rail entry per job: Compare lives in Nodes, Quiz and Guides in Learn */
-#modes #pairTool,#modes #quiz,#modes #guides{display:none!important}
 /* 5.0 · Second pass. Pan and CT-vs-layers comparison live in More (and on the C key),
    one display button cycles CT, outline and fill as on phones, the header's
    expand button replaces Panel, and saved views open from More or the slice bookmark. */
-#instruments #pan,#headbar #compare,#modes #bookmarks,#modes #sidebarToggle{display:none!important}
-#options #plain,#options #outline,#options #fill{display:none!important}
 #options #view{display:flex!important}
 body.working .vxRail .vxFlag{display:none}
 @media(hover:hover){#views3{opacity:0;transition:opacity .2s}#model:hover #views3,#views3:focus-within{opacity:1}}
@@ -184,7 +179,6 @@ body.working .vxRail .vxFlag{display:none}
 #modal .localBox .localActions{display:flex;gap:6px;flex-wrap:wrap;margin:6px 11px 10px}
 .vxCards+.vxStart{margin-top:24px}
 .vxDue{align-self:center;padding:6px 12px;border-radius:999px;background:#163a32;border:1px solid #2f7a68;color:#b7f0d9;font-size:12.5px;text-decoration:none;white-space:nowrap}
-
 .vxKeys{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;margin:6px 4px 14px;font-size:14px}
 .vxKeys dt{margin:0}.vxKeys dd{margin:0;color:#c9c5d8;align-self:center}
 .vxKeys kbd{display:inline-block;background:#292636;border:1px solid #46415a;border-radius:7px;padding:3px 9px;font:12.5px var(--mono);color:#e0d3ff;white-space:nowrap}

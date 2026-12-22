@@ -82,6 +82,6 @@ window.vxExam=(()=>{
   const r=x=>Math.round(x*10)/10,diff=r(now-base),pct=100*(now-base)/base
   return {diff,pct:r(pct),code:pct>=20-1e-9&&diff>=5?'PD':pct<=-30+1e-9?(now===0?'CR':'PR'):'SD'}
  }
- return {recist,record,caseOfDay,draw,skills,start,names,minutes:COUNT*SECONDS/60,count:COUNT}
+ return {size:list=>draw(list).length,recist,record,caseOfDay,draw,skills,start,names,minutes:COUNT*SECONDS/60,count:COUNT}
 })()
 if(typeof module!=='undefined')module.exports=window.vxExam

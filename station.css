@@ -20,7 +20,6 @@ header{height:64px;flex:none;padding:0 18px;gap:9px;border-bottom:1px solid var(
 #exam small,.badge{display:inline-block;font-size:11px;padding:3px 7px;background:#183538;border-radius:5px;color:#7ce6d6;font-weight:600;white-space:nowrap;letter-spacing:0}
 #exam svg{color:var(--muted)}
 #language{font-size:12px;border:1px solid var(--line)}
-
 main{display:grid;grid-template-columns:clamp(245px,19.5vw,314px) minmax(0,1fr) clamp(285px,25.6vw,530px);flex:1;min-height:0;gap:10px;padding:10px 12px 0}
 aside,article,#companion,#stage,#model,#reformats,.viewport{min-height:0;min-width:0;position:relative}
 aside,article,#companion,#stage,#reformats{display:flex;flex-direction:column}
@@ -91,7 +90,6 @@ input[type=range]{accent-color:var(--a);width:100%;cursor:pointer;margin:0;heigh
 #options,#instruments{justify-content:center;gap:5px;flex-wrap:wrap;border-top:1px solid var(--line);padding:6px}
 #options button,#instruments button{font-size:12px;gap:6px;min-height:33px;padding:6px 9px}
 #instruments{background:#0d1620}
-#options button:last-child{display:none}
 #companion{gap:10px}
 #model{flex:1.26;background:radial-gradient(ellipse at 48% 45%,#1d3043,#101a26 70%,#0d1620)}
 #surface{cursor:grab}
@@ -113,7 +111,6 @@ body.mpr #reformats{flex-direction:column}
 body.modelOnly #reformats{display:none}
 body.immersive main{grid-template-columns:1fr}
 body.immersive aside,body.immersive #companion{display:none}
-body.immersive #options button:last-child{display:flex}
 body.big3 #companion{position:fixed;inset:10px;z-index:15;display:flex;background:var(--deep);box-shadow:0 0 0 20px #0009}
 body.big3 #reformats{display:none}
 body.big3 #model{display:block}
@@ -152,7 +149,6 @@ dialog .row{justify-content:flex-end;flex-wrap:wrap}
 @media(max-width:1179px){
  main{grid-template-columns:255px 1fr}
  #companion{display:none}
- #options button:last-child{display:flex}
 }
 @media(max-width:930px){
  main{display:flex;padding:7px;gap:0}
@@ -174,14 +170,12 @@ dialog .row{justify-content:flex-end;flex-wrap:wrap}
  #progress{width:42px}
 }
 @media(max-width:720px){
- #brand strong,#info span,#guides span,#layout,footer a,#expand{display:none}
+ #brand strong,#info span,#layout,footer a,#expand{display:none}
  header{gap:2px;padding:0 7px}
  #brand{padding-right:4px;border:0}
  #exam{padding:4px;gap:5px}
  #exam span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
- #exam small{font-size:10px;padding:2px 4px}
- #guides,#language,#info{padding:6px;flex:none}
-
+ #exam small{font-size:10px;padding:2px 4px}#language,#info{padding:6px;flex:none}
  #language{border:none}
  main{padding:0}
  article{border-width:1px 0;border-radius:0}
@@ -191,7 +185,6 @@ dialog .row{justify-content:flex-end;flex-wrap:wrap}
  #transport{padding:4px 7px;gap:3px}
  #instruments,#options{padding:4px 5px;flex-wrap:nowrap;gap:1px}
  #instruments button,#options button{display:flex;flex-direction:column;flex:1;font-size:10px;min-height:44px;padding:4px 0;gap:3px;white-space:nowrap;font-weight:500;letter-spacing:-.25px}
- #options button:last-child{display:flex}
  #instruments button svg,#options button svg{width:18px;height:18px}
  #meta{top:9px;left:9px}#values{left:10px;bottom:8px}#scale{bottom:11px;right:10px}#zoombar{top:8px;right:9px}
  #meta,#meta b,#values,#scale{font-size:10px}
@@ -203,16 +196,14 @@ dialog .row{justify-content:flex-end;flex-wrap:wrap}
  #brand{display:none}
  #planes button{padding:4px 6px}
  #preset svg{display:none}
- #instruments button,#options button{font-size:9px}
- #guides,#language,#info{padding:5px}
+ #instruments button,#options button{font-size:9px}#language,#info{padding:5px}
 }
 @media(min-width:600px) and (max-height:520px) and (max-width:930px){
  main{padding:0;display:flex}
  header{height:40px;padding:0 7px}
  #brand strong{display:none}
  #brand{padding-right:2px;border:none}
- #brand svg{width:25px;height:25px}
- #guides span,#layout,#expand{display:none}
+ #brand svg{width:25px;height:25px}#layout,#expand{display:none}
  #geometry{display:none}
  article{flex:1;border-radius:0;display:grid;grid-template-columns:minmax(0,1fr) 178px;grid-template-rows:auto 1fr 1fr}
  #stage{display:contents}
@@ -240,7 +231,6 @@ dialog .row{justify-content:flex-end;flex-wrap:wrap}
 @media(max-height:360px) and (min-width:600px){#options button svg,#instruments button svg{display:none}}
 .hover3{position:absolute;top:48px;left:13px;font-size:12px;padding:4px 8px;pointer-events:none;background:#08121bee;border-radius:6px}
 @media(min-width:721px) and (max-width:930px){#instruments button{font-size:11px}}
-
 /* Nodal teaching map */
 #nodes{flex:none;color:#ffd996;background:#30291f;border:1px solid #55432e}
 #nodes:hover,#nodes.active{color:#211909;background:#ffd18a}
@@ -262,10 +252,9 @@ dialog .row{justify-content:flex-end;flex-wrap:wrap}
 .nodeHome b,.nodeHome small{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
 .nodeHome b{font-size:13px;color:#ffda98}
 .nodeHome small{font-size:11px;font-weight:450;color:#b9c9d6}
-@media(max-width:980px){#guides span{display:none}#brand strong{display:none}}
+@media(max-width:980px){#brand strong{display:none}}
 @media(max-width:720px){
  #nodes{gap:4px;padding:6px;font-size:12px}
-
  #nodeBar{padding:3px;gap:0}
  #nodeBar button{min-height:38px;min-width:32px}
  .nodeHome b{font-size:12px}.nodeHome small{font-size:10px}
@@ -285,7 +274,6 @@ dialog .row{justify-content:flex-end;flex-wrap:wrap}
 .nodeFields label{min-width:0}
 .nodeFields select,.nodeFields input{margin:4px 0 10px;width:100%;height:41px;border-radius:7px;padding:7px;background:#0b121b;border:1px solid #34495c;color:#edf6ff;font-size:14px}
 dialog .summary{display:flex;flex-direction:column;gap:3px;margin:0 0 6px;color:#c9d7e4;line-height:1.45}
-
 /* Atlas CT 2.0 — study workspace */
 :root{--a:#9ab7ff;--line:#272e3c;--muted:#909db3;--soft:#1a2130;--deep:#080a10;--panel:#121620;--active:#223762;--text:#eef3ff;--blue:#466fff;--ui:#151a25;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
 body{background:var(--deep);font-feature-settings:'cv02','cv03','cv04','cv11';-webkit-font-smoothing:antialiased}
@@ -312,8 +300,6 @@ header{height:66px;background:#10131c;gap:7px;padding:0 18px}
 #find{gap:8px;white-space:nowrap;padding:6px}
 #find svg{width:19px;height:19px}
 #find kbd,#searchBox kbd{border:1px solid #353d50;color:#a0aec2;background:#181e2a;font:11px system-ui}
-#guides{margin-right:4px}
-
 #language,#info{border:0;padding:7px;color:#a7b5ca}
 #language{margin-left:5px}
 main{grid-template-columns:clamp(265px,20vw,336px) minmax(0,1fr) clamp(274px,24vw,510px);gap:10px;padding:10px 12px 0}
@@ -426,14 +412,12 @@ dialog:has(.finderInput){width:min(540px,94vw);padding:15px}
 .pinCard img{width:70px;border-radius:6px}
 .pinCard small{display:block;font-size:11px;font-weight:400;color:#9bacc9;margin-top:4px}
 #toast{background:#1d2941;border-color:#3a5077;font-weight:500;max-width:90vw}
-#compare{font-size:12px;gap:6px;padding:5px 8px;white-space:nowrap}
 #divider{z-index:3;position:absolute;top:0;bottom:0;transform:translateX(-50%);width:22px;cursor:ew-resize;touch-action:none;display:flex;align-items:center;justify-content:center}
 #divider span{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#eef4ff;color:#203a67;box-shadow:0 2px 9px #000b}
 #divider:focus-visible span{outline:3px solid #759bff}
 #divider svg{width:24px;height:24px}
 @media(min-width:1180px) and (max-width:1390px){
  #headbar{gap:4px;padding:6px 7px;min-height:48px}
- #headbar #compare span{display:none}
  #planes button{padding:5px 8px}
  #dock button span{font-size:10px}
  #dock{padding:5px;gap:2px}
@@ -456,9 +440,8 @@ dialog:has(.finderInput){width:min(540px,94vw);padding:15px}
  #brand strong{font-size:18px}
  #modes{margin-left:9px;gap:1px}
  #modes button,#modes #nodes{padding:6px 8px;gap:5px;font-size:12px}
- #find kbd,#guides span,#compare span,#browser button svg{display:none}
- #exam{gap:6px;font-size:12px}
- #guides,#language,#info{margin:0;padding:6px}
+ #find kbd,#browser button svg{display:none}
+ #exam{gap:6px;font-size:12px}#language,#info{margin:0;padding:6px}
  #exam img{width:30px}
  #headbar{padding:6px 9px;min-height:48px}
  #instruments,#options{gap:1px}
@@ -468,7 +451,6 @@ dialog:has(.finderInput){width:min(540px,94vw);padding:15px}
 @media(max-width:1030px){
  #exam img,#brand strong{display:none}
  #exam{padding:7px}
-
 }
 @media(max-width:930px){
  main{padding:6px}
@@ -478,7 +460,7 @@ dialog:has(.finderInput){width:min(540px,94vw);padding:15px}
  #browser button svg{display:block}
  #exam span{display:none}
  #headbar{min-height:44px}
- #language,#info,#find,#guides{flex:none;padding:6px}
+ #language,#info,#find{flex:none;padding:6px}
  #modes{margin-left:5px}
 }
 @media(max-width:760px) and (min-height:521px),(max-width:599px){
@@ -489,8 +471,7 @@ dialog:has(.finderInput){width:min(540px,94vw);padding:15px}
  #exam span{display:block;max-width:121px;font-size:11px}
  #exam small{font-size:10px;padding:3px 5px}
  #exam svg{width:13px}
-
- #language,#info,#find,#guides{padding:5px}
+ #language,#info,#find{padding:5px}
  #modes{order:8;width:100%;margin:1px 0 4px;gap:2px}
  #modes button,#modes #nodes{padding:4px 5px;min-height:36px;font-size:12px;flex:auto;gap:6px}
  #modes button span,#modes #nodes span{display:block}
@@ -498,7 +479,6 @@ dialog:has(.finderInput){width:min(540px,94vw);padding:15px}
  main{padding:0}
  #planes button{gap:4px;padding:4px 7px;font-size:11px;min-height:28px}
  #headbar{padding:4px 6px;gap:3px}
- #compare{min-width:28px;padding:5px}
  #preset{padding:4px 6px;font-size:11px;white-space:nowrap}
  #preset:after,#layout,#expand{display:none}
  #transport{padding:3px 4px;gap:1px}
@@ -534,13 +514,11 @@ dialog:has(.finderInput){width:min(540px,94vw);padding:15px}
  #modes button,#modes #nodes{min-height:30px;padding:4px 6px;gap:4px;font-size:11px}
  #nodes span{display:block}
  #exam{padding:4px}
-
  #headbar{flex-flow:row wrap;padding:2px;gap:2px}
  #planes{padding:2px;gap:1px}
  #planes button{padding:2px;min-height:24px;font-size:10px;gap:3px}
  #preset{width:auto;flex:1;min-height:24px;padding:2px;font-size:10px}
  #preset:after{display:none}
- #compare{display:flex;min-width:26px!important;min-height:25px;padding:3px}
  #options,#instruments{display:grid;padding:2px;gap:1px;border-left:none}
  #options button,#instruments button{min-height:25px;padding:1px;gap:1px}
  #dock button svg{width:14px;height:14px}
@@ -574,14 +552,11 @@ dialog:has(.finderInput){width:min(540px,94vw);padding:15px}
  .listed aside:not(:has(.station)) #legend:not(:empty){display:flex;max-height:28vh;padding:4px;gap:4px}
  #legend .about{font-size:11px}
 }
-
 /* 2.1 · Tidier layout: one place for each control.
    Moved, not removed: guides and language → Help; window presets → Window; length/ROI → Measure;
-   lines, compare, reset, layout, large 3D → More; key slices → list menu; saved views → Notes. */
-#guides,#pulmonary,#browser,#preset,#headbar #compare,#ruler,#roi,#reset,#cross,#show3,#view{display:none!important}
+   lines, compare, reset, layout, large 3D → More; key slices → list menu; saved views → Notes. */#browser,#preset,#view{display:none!important}
 #exam img{flex:none}
 #options{gap:2px}
-#options #plain,#options #outline,#options #fill{flex:.8}
 #options #labels{margin-left:6px}
 #options #more{flex:.7}
 .segSwitch{display:flex;align-items:center;gap:4px;width:100%;margin-bottom:6px}
@@ -594,8 +569,6 @@ dialog:has(.finderInput){width:min(540px,94vw);padding:15px}
 .pinGrid{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
 dialog h4{margin-top:14px}
 @media(max-width:930px){
- #pan{display:none!important}
- #options #plain,#options #outline,#options #fill{display:none!important}
  #options #view{display:flex!important}
  #options #labels{margin-left:0}
 }
@@ -612,7 +585,6 @@ dialog h4{margin-top:14px}
  #options{border-left:1px solid #313949!important;padding-left:3px}
 }
 @media(max-width:430px){#language{display:none}#find kbd{display:none}}
-
 /* 2.2 · Case switch and corresponding anatomical entry points */
 #studyBar,#pair,#zones{display:flex;align-items:center}
 #studyBar{flex:none;padding:3px;gap:3px;border:1px solid #29334a;border-radius:11px;background:#0a0e17}

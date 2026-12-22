@@ -332,7 +332,7 @@
    }else{
     select.onchange=()=>{const s=stationByCode(select.value);if(s)view(()=>{rememberAtlas();body.classList.remove('inspectorOff','immersive');goStation(s)})}
    }
-   button(links,'duet',tr('Compară · s1380','Compare · s1380'),()=>$('pairTool').click())
+   button(links,'duet',tr('Compară · s1380','Compare · s1380'),()=>vxPair())
   }
   if(!links.childElementCount)links.remove()
   if([5,7].includes(i)){

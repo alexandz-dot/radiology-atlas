@@ -93,3 +93,6 @@ dialog::backdrop{background:#050508cc}
 .skillRow progress::-webkit-progress-bar{background:#2a2936}.skillRow progress::-webkit-progress-value{background:#8fe0c6}.skillRow progress::-moz-progress-bar{background:#8fe0c6}
 .cpVisits{display:flex;gap:4px;background:#0d0d12;border:1px solid #32313d;border-radius:12px;padding:3px;margin-bottom:8px}.cpVisits button{flex:1;border:0;background:none;color:#c4c2d4;font-size:13px}.cpVisits button[aria-pressed=true]{background:#46385f;color:#f0e8ff}
 .cpOther{margin:0 0 12px;background:#030406;border:1px solid #2f3040;border-radius:10px;overflow:hidden}.cpOther canvas{display:block;width:100%;height:auto;flex:none;cursor:pointer;touch-action:auto}.cpOther figcaption{font-size:12px;color:#a8e1d3;padding:5px 10px}
+.makerList{display:grid;gap:6px;margin:10px 0}.makerList label{display:flex;gap:9px;align-items:center;min-height:32px}.maker input[type=text]{background:#14151d;border:1px solid #423f53;border-radius:9px;padding:9px;width:100%;min-width:0}
+.cpHead .cpRow small{color:#a8e1d3;margin-right:auto}
+#theme{flex:none;display:grid;place-items:center;width:38px;height:38px;padding:0}

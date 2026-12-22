@@ -45,7 +45,6 @@ function prepareAtlas(){
  const all=tool($('showMarks'),'right',tr('Toate','View all'));all.onclick=allMarks
  tool($('shortcuts'),'stack',tr('Secțiuni cheie','Key slices'),true).onclick=allMarks
  tool($('quick3'),'cube',tr('Model 3D','3D model'),true).onclick=big3
- $('quiz').onclick=startQuiz
 }
 function zoneOf(z){
  return bounds[studyIndex()].findLastIndex(c=>z>=c)
@@ -78,9 +77,6 @@ function allMarks(){
 function atlasFrame(){
  const region=currentZone(),list=cards[studyIndex()],key=[studyIndex(),region,lang].join()
  if(quizKey!==key){
-  const q=$('quiz')
-  tool(q,'school',tr('Test','Quiz'))
-  q.title=tr('Test de anatomie','Anatomy quiz')+' · '+txt(zones[region].slice(1,3))
   quizKey=key
  }
  const context=nodal||focusMode&&kindOf(picked)===focusMode

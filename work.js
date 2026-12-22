@@ -176,7 +176,7 @@
    head(pane,stationName(nodal));el('p',pane,txt(nodal.tips))
    const buttons=row(pane)
    ctl(buttons,'Reper|Locate',()=>goStation(nodal),'target')
-   ctl(buttons,'Compară|Compare',()=>$('pairTool').click(),'duet')
+   ctl(buttons,'Compară|Compare',()=>vxPair(),'duet')
    ctl(buttons,'Sursă|Source',nodalInfo,'info')
    mark(ctl(buttons,'Hartă 3D|3D map',()=>{regionMode=!regionMode;if(regionMode){body.classList.remove('mpr');body.classList.add('modelOnly')}scheduleModel();render()}),regionMode)
   }
@@ -332,7 +332,7 @@
   }
  },true)
  desk.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))e.stopPropagation()})
- for(const id of ['bookmarks','atlas','hepatic','pulmonary','quiz','list'])$(id)?.addEventListener('click',()=>{if(open)hide()},true)
+ for(const id of ['atlas','hepatic','list'])$(id)?.addEventListener('click',()=>{if(open)hide()},true)
  $('nodes').addEventListener('click',()=>queueMicrotask(()=>{if(!male&&!small.matches&&nodal&&!modal.open)show('nodes')}),true)
  $('language').addEventListener('click',()=>queueMicrotask(()=>{siteFilter='';if(open)render()}))
  small.addEventListener('change',()=>{if(small.matches)hide()})

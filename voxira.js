@@ -83,15 +83,9 @@ function setupVoxira(){
   body:'M14.75 4.5a2.75 2.75 0 1 1-5.5 0 2.75 2.75 0 1 1 5.5 0ZM3 8l7 2v3L7 22m14-14-7 2v3l3 9M12 15l-1.6 7m1.6-7 1.6 7'
  })
  tool($('atlas'),'body',tr('Anatomie','Anatomy'))
- tool($('sidebarToggle'),'side',tr('Panou','Panel')).onclick=()=>{
-  if(body.classList.contains('immersive'))body.classList.remove('immersive','inspectorOff')
-  else body.classList.toggle('inspectorOff')
-  sync()
- }
- tool($('bookmarks'),'bookmark',tr('Salvate','Saved')).onclick=savedPanel
  const finder=$('find')
  finder.innerHTML=icon('search',19)
- el('span',finder,tr('Caută în Voxira…','Search Voxira…'));el('kbd',finder,'Ctrl K')
+ el('span',finder,tr('Caută în Voxira…','Search Voxira…'));el('kbd',finder,'Ctrl K').setAttribute('aria-hidden','true');finder.setAttribute('aria-label',tr('Caută în Voxira… Ctrl K','Search Voxira… Ctrl K'))
  $('structures').onclick=()=>panelMode(false)
  $('keys').onclick=()=>panelMode(true)
  tool($('mapToggle'),'locator',tr('Localizator CT','CT locator'),true).onclick=()=>{
@@ -151,11 +145,7 @@ function voxFrame(){
   h.firstChild.textContent=text
   h.lastChild.textContent=caseId()+' · '+string(vol.pitch[2],1)+' mm'
  }
- const show=!body.matches('.immersive,.inspectorOff')
- mark($('sidebarToggle'),show)
  mark($('mapToggle'),matchMedia('(max-width:930px)').matches?body.classList.contains('mapOpen'):!body.classList.contains('mapOff'))
- const a=$('bookmarks')
- a.dataset.count=pins().length||''
  const status=$('status')
  status.dataset.loading=vol.ready(pos[2])?'no':'yes'
 }
