@@ -62,6 +62,12 @@ La deschidere se descarcă numai secțiunile din jurul poziției curente; restul
 
 În pagina **Cazuri CT**, după deschiderea propriului CT, **Organe · experiment** estimează 20 de structuri cu modelul TotalSegmentator de 6 mm, direct în browser. Este un exercițiu de anatomie: nu afișează volume și nu se folosește pentru diagnostic. Calitatea măsurată, limitele și licențele sunt în [seg/README.md](./seg/README.md).
 
+### Praguri pentru o măsurătoare
+
+După o distanță trasă pe CT, **Praguri** arată în ce interval de mărime cade valoarea. Butonul apare lângă măsurătoare în atlas, în fila **Măsurători** la cazuri și în bara de sus la CT-ul propriu. Cititorul alege ce a măsurat; la cazuri alegerea pornește de la numele leziunii și se poate schimba. Sunt incluse RECIST 1.1, Lugano 2014, Fleischner 2017, Lung-RADS v2022, LI-RADS v2018 (doar mărimea), T după mărime la plămân (TNM 9), rinichi și pancreas (TNM 8), componenta R din scorul R.E.N.A.L. și pragurile ACR 2015 pentru noduli tiroidieni incidentali. Nodulii pulmonari cer două axe. În atlas, valorile pot trece mai departe în exercițiul interactiv, unde condițiile de aplicare rămân nebifate. Aplicația nu scrie nicio categorie în raport.
+
+Regulile sunt în `sizes.js`, în zecimi de milimetru, iar marginile fiecărui interval sunt verificate în `tests/sizes.test.cjs`.
+
 ### Caz de urmărire RECIST
 
 [Control oncologic](./native.html?case=followup): două CT-uri ale aceluiași pacient (EAY131-6905086, [EAY131](https://doi.org/10.7937/c5ke-yx42) și [EAY131-Tumor-Annotations](https://doi.org/10.7937/q9rn-m510), CC BY 4.0). Comutați între examinări sau comparați-le la același nivel, măsurați țintele pe ambele, iar aplicația calculează sumele, diferența și procentul. Răspunsul afișat privește numai țintele alese. Contururile inițiale ale nodulilor pulmonari sunt automate, nu fac parte din setul de date.

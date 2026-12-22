@@ -291,7 +291,7 @@ function layout(){
    else{pos=p;measure=null}
    redraw()
   }
-  canvas.onpointerup=()=>{if(ruler&&measure&&length(measure)>=1)onMeasure?.(info())}
+  canvas.onpointerup=()=>{if(ruler&&measure&&length(measure)>=1){onMeasure?.(info());document.dispatchEvent(new CustomEvent('voxira:measure',{detail:info()}))}}
   canvas.onpointermove=e=>{
    if(!canvas.hasPointerCapture(e.pointerId))return
    const p=point(e);if(!p)return
@@ -418,4 +418,23 @@ document.addEventListener('keydown',e=>{
  else return
  e.preventDefault()
 })
+})()
+
+// A distance on the user's own CT: open the size thresholds for it. Cases show them in their own panel.
+;(()=>{
+ const $=id=>document.getElementById(id),en=new URLSearchParams(location.search).get('lang')==='en',t=(a,b)=>en?b:a
+ const open=$('limits'),text=()=>Number(last).toFixed(1).replace('.',t(',','.'))+' mm'
+ let last=null,before=null
+ document.addEventListener('voxira:volume',()=>{last=before=null;open.hidden=true})
+ document.addEventListener('voxira:measure',({detail:m})=>{
+  if(document.body.classList.contains('case'))return
+  before=last;last=m.mm;open.hidden=false;open.textContent=t('Praguri · ','Thresholds · ')+text()
+ })
+ open.onclick=()=>{
+  const d=document.createElement('dialog'),h=document.createElement('h2'),b=document.createElement('button')
+  h.id='limitsTitle';h.textContent=t('Praguri pentru ','Thresholds for ')+text();d.setAttribute('aria-labelledby',h.id);d.append(h)
+  vxSizes.mount(d,{mm:last,before,kind:'',lang:+en})
+  b.textContent=t('Închide','Close');b.onclick=()=>d.close();d.onclose=()=>d.remove();d.append(b)
+  document.body.append(d);d.showModal()
+ }
 })()

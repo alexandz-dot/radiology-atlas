@@ -4,7 +4,7 @@
  const dock=el('div',$('primary'),'','wxFloat')
  const areas={path:'Parcurs|Path',atlas:'Atlas|Atlas',nodes:'Ganglioni|Nodes',ref:'Criterii|Tools',write:'Redactare|Write'}
  const fills=studies.map(()=>new Map()),drafts=studies.map(()=>[null,null]),forms=studies.map(()=>new Map())
- let open=false,key='path',toolKey='',lastRoute='',last='',siteFilter='',lastStudy=-1,focus=false,regionMode=true,currentGroup=''
+ let open=false,key='path',toolKey='',lastRoute='',last='',siteFilter='',lastStudy=-1,focus=false,regionMode=true,currentGroup='',prefill
  
  const ctl=(parent,label,fn,k='')=>button(parent,k,t(label),fn)
  const info=(p,text)=>el('p',p,t(text))
@@ -18,7 +18,7 @@
   f.onchange=()=>change(f.value)
   return f
  }
- function show(target='path',ref){
+ function show(target='path',ref,sizes){
   if(modal.open)modal.close()
   if(studyIndex()!==lastStudy){lastStudy=studyIndex();currentGroup='';toolKey='';siteFilter=''}
   if(focus)clean()
@@ -26,7 +26,7 @@
   showList(false)
   body.classList.remove('inspectorOff','immersive')
   open=true;key=Object.hasOwn(areas,target)?target:'path'
-  if(ref&&vxCriteria.keys.includes(ref))toolKey=ref
+  if(ref&&vxCriteria.keys.includes(ref)){toolKey=ref;if(sizes){prefill=sizes;forms[studyIndex()].delete(lang+':'+ref)}}
   body.classList.add('working');render();schedule();scheduleModel()
  }
  function hide(){open=false;body.classList.remove('working');schedule();scheduleModel()}
@@ -82,7 +82,7 @@
    select(label(tr('Exercițiu','Exercise')),opts.map(x=>[x,read.library[x].name]),x=>{toolKey=x;render()},k)
    const saved=forms[studyIndex()],id=lang+':'+k
    if(!saved.has(id)){
-    const card=el('div',pane,'','wxTool');vxCriteria.mount(card,k);saved.set(id,card)
+    const card=el('div',pane,'','wxTool');vxCriteria.mount(card,k,prefill);prefill=undefined;saved.set(id,card)
    }else pane.append(saved.get(id))
    ctl(pane,'Resetează exercițiul|Reset exercise',()=>{saved.delete(id);render()},'reset')
   }else write(s)

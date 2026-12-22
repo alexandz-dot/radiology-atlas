@@ -418,9 +418,18 @@
  }
  window.voxiraOncology=Object.freeze({open:openInventory,cases,empty})
  const original=result
+ let latest=null,earlier=null
  result=function(){
   original()
-  if(measure?.kind==='ruler'&&measure.value?.mm)button($('result'),'target',tr('Inventar oncologic','Oncology inventory'),()=>openInventory(),true)
+  if(measure?.kind==='ruler'&&measure.value?.mm){
+   const mm=measure.value.mm
+   if(mm!==latest){earlier=latest;latest=mm}
+   button($('result'),'ruler',tr('Praguri','Thresholds'),()=>{
+    sheet(tr('Praguri pentru ','Thresholds for ')+string(mm,1)+' mm')
+    vxSizes.mount(modal,{mm,before:earlier,kind:onReference()?'nodeShort':'',lang,form:(key,sizes)=>vxWork.show('ref',key,sizes)})
+   })
+   button($('result'),'target',tr('Inventar oncologic','Oncology inventory'),()=>openInventory(),true)
+  }
  }
  document.addEventListener('keydown',e=>{
   if(!vol||modal.open||e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input,textarea,select,[contenteditable]')||body.classList.contains('big3'))return

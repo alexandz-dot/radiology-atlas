@@ -132,7 +132,7 @@ async function open(id){
   vxMPR.open(ct,L(c.footer)+' · '+c.source.collection+' ('+c.source.license+')')
   status.textContent=L(c.title)+' · '+ct.shape.join(' × ')+' · '+ct.spacing.map(x=>+x.toFixed(2)).join(' × ')+' mm'
   vxMPR.window(...c.window)
-  showMarks();vxMPR.onView(visits.length?drawOther:c.atlas?drawAtlas:null);vxMPR.onMeasure(m=>{state.fresh=m;render('measure')})
+  showMarks();vxMPR.onView(visits.length?drawOther:c.atlas?drawAtlas:null);vxMPR.onMeasure(m=>{state.before=state.last;state.last=m.mm;state.fresh=m;render('measure')})
   paint();render('lesions')
   const first=c.structures.find(s=>s.kind==='lesion')
   if(first)vxMPR.go(first.center)
@@ -148,7 +148,7 @@ function shift(from){
 function visit(v,p){
  if(v===state.visit&&!p)return
  const d=shift(state.visit),q=p||vxMPR.pos().map((n,i)=>n+d[i])
- state.visit=v;state.fresh=null;labels=visits[v].labels
+ state.visit=v;state.fresh=null;state.last=null;labels=visits[v].labels
  vxMPR.swap(visits[v].ct,q);showMarks();paint();render(state.tab)
 }
 // The other examination, same level and window, in the side panel.
@@ -209,6 +209,8 @@ function saveWork(){
 }
 const planeName=a=>t(['axial','coronal','sagital'],['axial','coronal','sagittal'])[a]
 const markText=m=>(visits.length?visitName(m.v||0)+' · ':'')+m.name+': '+fmt(m.mm)+' mm ('+planeName(m.a)+t(', secțiunea ',', slice ')+(m.p[2-m.a]+1)+')'
+// What each outlined lesion is, so the size thresholds open on the right criterion. The reader can change it.
+const measured={lung:{1:'lung',any:'nodeShort'},lymphoma:{any:'nodeLong'},liver:{any:'other'},kidney:{any:'kidney'},followup:{any:'other'}}
 function measures(body){
  const start=el('button',body,t('Măsoară pe imagine','Measure on the image'));start.className='primary';start.onclick=()=>vxMPR.ruler(true)
  el('p',body,t('Trage o linie pe oricare plan, apoi dă-i un nume.','Draw a line on any plane, then name it.'),'cpNote')
@@ -223,6 +225,10 @@ function measures(body){
   keep.disabled=state.marks.length>=30
   keep.onclick=()=>{state.marks.push({a:f.a,p:f.p,q:f.q,mm:f.mm,name:sel.selectedOptions[0].text,label:+sel.value,v:state.visit,sum:!!current.structures.find(s=>s.label===+sel.value)?.target});state.fresh=null;vxMPR.ruler(false);showMarks();saveWork();render('measure')}
   el('button',row,t('Renunță','Discard')).onclick=()=>{state.fresh=null;showMarks();render('measure')}
+  const more=el('details',box),guess=()=>(measured[current.id]||{})[sel.value]||(+sel.value&&measured[current.id]?.any)||''
+  el('summary',more,t('Praguri pentru această mărime','Thresholds for this size'))
+  const limits=vxSizes.mount(more,{mm:f.mm,before:state.before,kind:guess(),lang:+en});sel.onchange=()=>limits.choose(guess())
+  more.open=state.limits;more.ontoggle=()=>{state.limits=more.open}
  }
  if(!state.marks.length)return
  el('h2',body,t('Măsurători salvate','Saved measurements'))

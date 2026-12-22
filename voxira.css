@@ -416,3 +416,11 @@ dialog .answers button:before{background:#39364c;color:#dbd4f3}
 #drawer .groupHead.open button:first-child{color:#f3eefb}
 #drawer button:focus-visible{outline-offset:-2px}
 #scale{padding-inline:0;white-space:nowrap;letter-spacing:0}
+
+/* Size thresholds for a measurement (sizes.js) */
+.vz{white-space:normal;font:13px/1.5 system-ui,sans-serif}.vz label{display:grid;gap:6px;margin:8px 0}.vz select,.vz input{width:100%;box-sizing:border-box;min-height:40px}.vz p{margin:8px 0;font-size:12.5px;color:#a9a7ba}
+.vzSecond button{margin:2px 0 8px}.vz .vzMean{color:#f4f3fc;font-size:14px}
+.vzRule{border-top:1px solid #34333f;padding:14px 0 8px}.vzRule ul{list-style:none;margin:10px 0;padding:0;display:grid;gap:4px}
+.vzRule li{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;padding:7px 10px;border-radius:8px;border:1px solid transparent;color:#a9a7ba}.vzRule li b{font-weight:600}.vzRule li span{font-size:12px}
+.vzRule li.on{background:#332a49;border-color:#c4adff;color:#f4f3fc}.vzRule li em{margin-left:auto;font-style:normal;font-weight:650;color:#c4adff}
+.vz .vzNear{color:#ffd58a}.vzFoot{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.vzFoot a{font-size:12.5px;color:#c4adff}.vz .vzEnd{border-top:1px solid #34333f;padding-top:12px}

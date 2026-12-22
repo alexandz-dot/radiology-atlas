@@ -15,7 +15,7 @@ const vxCriteria=(()=>{
  const depth=mm=>mm<10?'I':mm<=30?'II':'III'
  const renal=(wall,septa)=>wall==='nodule'?'IV':wall==='thick'?'III':wall==='minimal'||septa==='many'?'IIF':septa==='few'?'II':null
  const numeric=v=>/^\d{1,3}([.,]\d)?$/.test(v)&&parseFloat(v.replace(',','.'))>0?Math.round(Number(v.replace(',','.'))*10):null
- function mount(box,key){
+ function mount(box,key,sizes=[]){
   const item=vxRead.library[key],t=s=>s.split('|')[lang]
   const link=(name,url)=>{const a=el('a',box,name+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer'}
   const note=x=>el('p',box,t(x))
@@ -29,7 +29,7 @@ const vxCriteria=(()=>{
    required.push(f);return ()=>f.value
   }
   function size(title){
-   const f=el('input',el('label',box,t(title)));f.inputMode='decimal';f.placeholder='mm';f.maxLength=5
+   const f=el('input',el('label',box,t(title)));f.inputMode='decimal';f.placeholder='mm';f.maxLength=5;f.value=sizes.shift()??''
    required.push(f);return ()=>numeric(f.value.trim())
   }
   function check(text){
