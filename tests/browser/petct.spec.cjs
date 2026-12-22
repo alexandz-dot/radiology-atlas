@@ -1,0 +1,46 @@
+const {test,expect,accessible,fits,openCase,drag}=require('./base.cjs')
+const press=(page,name)=>page.locator('#casePanel').getByRole('button',{name,exact:true}).first().click()
+const openPet=async(page,id)=>{await openCase(page,id);await press(page,'PET/CT');await press(page,'Încarcă PET-ul');await page.locator('.cpChips').waitFor({timeout:45000})}
+const readout=page=>page.locator('#readout').textContent()
+test('PET/CT: loads on demand, fusion, side by side, exercise',async({page})=>{
+ const files=[];page.on('request',r=>/pet\.nii|anatomy|mip/.test(r.url())&&files.push(r.url()))
+ await openCase(page,'lung');expect(files).toEqual([]);await expect(page.locator('#suv')).toBeHidden()
+ await press(page,'PET/CT');await press(page,'Încarcă PET-ul');await page.locator('.cpChips').waitFor({timeout:45000});expect(files.length).toBe(3)
+ await expect(page.locator('#casePanel').getByRole('button',{name:'Fuziune',exact:true})).toHaveAttribute('aria-pressed','true')
+ await accessible(page,'PET tab');await fits(page)
+ // focus 1 is brown fat, focus 2 a node
+ await page.locator('.cpChips button').nth(0).click();await expect(page.locator('.cpUnder')).toContainText('Densitate de grăsime')
+ await press(page,'Leziune');await expect(page.locator('.cpExplain')).toContainText('grăsime brună');await expect(page.locator('.cpChips .wrong')).toHaveCount(1)
+ await page.locator('.cpChips button').nth(1).click();await expect(page.locator('.cpUnder')).not.toContainText('Leziune conturată')
+ await press(page,'Leziune');await expect(page.locator('.cpScore')).toContainText('1 / 2')
+ await page.locator('.cpLine input').check();await expect(page.locator('.cpUnder')).toContainText('Leziune conturată')
+ await press(page,'Alături');await expect(page.locator('#planes article')).toHaveCount(3);await expect(page.locator('#planes article button').nth(2)).toHaveText('Axial · PET')
+ await accessible(page,'side by side')
+ await press(page,'CT');await expect(page.locator('#planes article button').nth(1)).toHaveText('Coronal')
+})
+test('a tap on the MIP goes to the tumour',async({page})=>{
+ await openPet(page,'lung');const c=page.locator('.cpMip canvas'),r=await c.boundingBox()
+ // The primary tumour, from its CT position and the projection geometry.
+ const at=await page.evaluate(async()=>{const i=await (await fetch('patho/lung/pet.json')).json(),c=document.querySelector('.cpMip canvas'),f=i.foci[5].at;return [(f[0]+i.mip.origin[0])/i.mip.pixel[0]/c.width,(f[2]*2.5+i.mip.origin[1])/i.mip.pixel[1]/c.height]})
+ await page.mouse.click(r.x+at[0]*r.width,r.y+at[1]*r.height)
+ await expect.poll(async()=>+(await readout(page)).match(/SUV ([\d.]+)/)[1]).toBeGreaterThan(12)
+})
+test('SUV sphere is measured, saved and goes into the report',async({page})=>{
+ await openPet(page,'lung');await page.locator('.cpChips button').nth(5).click();await page.click('#center');await page.locator('.cpChips button').nth(5).click()
+ await page.click('#suv')
+ const canvas=page.locator('#planes canvas').first(),pos=await page.evaluate(()=>vxMPR.pos()),shape=await page.evaluate(()=>vxMPR.volume().shape),r=await canvas.boundingBox(),s=Math.min(r.width/shape[0],r.height/shape[1])
+ await drag(page,canvas,30*s,0,(r.width/2+(pos[0]+.5-shape[0]/2)*s)/r.width,(r.height/2+(pos[1]+.5-shape[1]/2)*s)/r.height)
+ await expect(page.locator('.cpCheck strong').first()).toContainText('SUVmax 18,7')
+ await page.locator('.cpCheck .primary').click();await expect(page.locator('.cpMark')).toContainText('SUVpeak');await accessible(page,'SUV measurement')
+ await page.locator('#casePanel button',{hasText:'Adaugă în raportul'}).click();await expect(page.locator('textarea')).toHaveValue(/SUVmax 18,7/)
+ await page.reload();await page.locator('.cpTabs').waitFor();await press(page,'Măsurători');await expect(page.locator('.cpMark')).toContainText('SUVmax 18,7')
+})
+test('cases without PET do not offer it; closing a case removes it',async({page})=>{
+ await openPet(page,'lymphoma');await page.keyboard.press('p');await expect(page.locator('#casePanel').getByRole('button',{name:'PET',exact:true})).toHaveAttribute('aria-pressed','true')
+ await page.click('#reset');await page.locator('.caseCard',{hasText:'renal'}).first().click();await page.locator('.cpItem').first().waitFor({timeout:45000})
+ await expect(page.locator('#suv')).toBeHidden();await expect(page.locator('.cpTabs')).not.toContainText('PET/CT');expect(await readout(page)).not.toContain('SUV')
+})
+test.describe('phone',()=>{
+ test.use({viewport:{width:390,height:844},hasTouch:true,isMobile:true})
+ test('PET/CT fits on a phone',async({page})=>{await openPet(page,'lung');await fits(page);await accessible(page,'PET on a phone');await press(page,'Alături');await fits(page)})
+})

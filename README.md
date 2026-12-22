@@ -78,6 +78,8 @@ Măsurătorile și textul rămân doar în memoria filei și dispar la închider
 
 ### Caz de urmărire RECIST
 
+**PET/CT real.** Cazurile [plămân](./native.html?case=lung) și [limfom](./native.html?case=lymphoma) au și PET-ul original al aceluiași examen (FDG-PET-CT-Lesions, CC BY 4.0), încărcat la cerere (aproximativ 2 MB). Comutatorul CT / Fuziune / PET / Alături (tasta P) schimbă imaginea; butonul SUV (tasta S) măsoară SUVmax și SUVpeak într-o sferă. Fila PET/CT are MIP-ul întregului corp, fișa „Ce e sub reper” (structură, densitate, captare obișnuită, ce cauți pe CT, capcană) și exercițiul „Leziune sau capcană?”. SUV este raportat la greutate, din DICOM. Etichetele anatomice sunt automate, iar focarele fiziologice (grăsime brună) sunt alese după densitatea de pe CT, simetrie și lipsa conturului în setul de date; nu există confirmare clinică. Fișierele se refac cu `tools/pet/build.py`. Doar educațional.
+
 [Control oncologic](./native.html?case=followup): două CT-uri ale aceluiași pacient (EAY131-6905086, [EAY131](https://doi.org/10.7937/c5ke-yx42) și [EAY131-Tumor-Annotations](https://doi.org/10.7937/q9rn-m510), CC BY 4.0). Comutați între examinări sau comparați-le la același nivel, măsurați țintele pe ambele, iar aplicația calculează sumele, diferența și procentul. Răspunsul afișat privește numai țintele alese. Contururile inițiale ale nodulilor pulmonari sunt automate, nu fac parte din setul de date.
 
 ## Alegerea examinării

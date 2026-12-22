@@ -147,7 +147,7 @@ function build(group,note){
 function show(text){
  start.hidden=true;main.hidden=false;$('reset').hidden=false
  one('footer').textContent=text
- $('width').value=400;$('level').value=50;$('preset').value=0;$('slab').value=0;$('ruler').disabled=$('roi').disabled=false
+ $('width').value=400;$('level').value=50;$('preset').value=0;$('slab').value=0;$('ruler').disabled=$('roi').disabled=$('suv').disabled=false
  order=[0,1,2];center();layout()
  document.dispatchEvent(new Event('voxira:volume'))
 }
@@ -159,14 +159,14 @@ $('export').onclick=async()=>{
  const a=document.createElement('a');a.download='voxira-ct-'+new Date().toISOString().slice(0,10)+'.nii.gz'
  a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
-$('ruler').textContent=t('Distanță','Distance');$('roi').textContent=t('Densitate','Density');$('roi').title=t('Media și abaterea standard într-un cerc: trage din centru spre margine','Mean and standard deviation in a circle: drag from the centre outwards');$('zoomOut').title=t('Micșorează','Zoom out');$('zoomIn').title=t('Mărește','Zoom in');for(const id of ['zoomOut','zoomIn'])$(id).setAttribute('aria-label',$(id).title);$('reset').textContent=t('Închide','Close');$('center').textContent=t('Centru','Center')
+$('ruler').textContent=t('Distanță','Distance');$('roi').textContent=t('Densitate','Density');$('roi').title=t('Media și abaterea standard într-un cerc: trage din centru spre margine','Mean and standard deviation in a circle: drag from the centre outwards');$('suv').title=t('SUVmax și SUVpeak într-o sferă: trage din centru spre margine','SUVmax and SUVpeak in a sphere: drag from the centre outwards');$('zoomOut').title=t('Micșorează','Zoom out');$('zoomIn').title=t('Mărește','Zoom in');for(const id of ['zoomOut','zoomIn'])$(id).setAttribute('aria-label',$(id).title);$('reset').textContent=t('Închide','Close');$('center').textContent=t('Centru','Center')
 $('width').value=400;$('level').value=50
 // Same names and values as the main viewer (station.js).
 const presets=[[400,50],[1500,-500],[1800,400],[95,40],[850,180],[160,60]],CUSTOM=presets.length
 t(['Țesuturi moi','Pulmonară','Osoasă','Cerebrală','Vasculară','Hepatică','Manuală'],['Soft tissue','Lung','Bone','Brain','Vascular','Liver','Custom']).forEach((x,i)=>$('preset').add(new Option(x,i)))
 $('preset').onchange=()=>{const p=presets[+$('preset').value];if(p){$('width').value=p[0];$('level').value=p[1];redraw()}}
 for(const id of ['width','level'])$(id).oninput=()=>{$('preset').value=CUSTOM;redraw()}
-let vol=null,pos=[],busy=false,measure=null,tool='',zoom=1,focus=[],order=[0,1,2],frame=0,overlay=null,marks=[],onMeasure=null,onView=null
+let vol=null,pos=[],busy=false,measure=null,tool='',zoom=1,focus=[],order=[0,1,2],frame=0,overlay=null,pet=null,marks=[],onMeasure=null,onView=null
 const max=(innerWidth<=930?144:384)*1024*1024
 function parse(bytes){
  if(bytes.byteLength<352)throw Error('NIfTI-1')
@@ -234,27 +234,30 @@ function density(m){
  const round=x=>Math.round(x*10)/10,avg=sum/n
  return {avg:round(avg),sd:round(Math.sqrt(Math.max(0,squares/n-avg*avg))),min:round(min),max:round(max),n,area:round(Math.PI*r*r/100)}
 }
-const info=()=>measure&&{a:measure.a,p:measure.p.slice(),q:measure.q.slice(),mm:Math.round(length(measure)*10)/10,...(measure.roi?{roi:density(measure)}:{})}
+// SUV inside a sphere: the drawn line is its radius.
+const uptake=m=>{const s=pet?.sphere(m.p,length(m));return s&&{max:Math.round(s.max*10)/10,peak:Math.round(s.peak*10)/10,mean:Math.round(s.mean*10)/10,volume:Math.round(s.volume*10)/10}}
+const info=()=>measure&&{a:measure.a,p:measure.p.slice(),q:measure.q.slice(),mm:Math.round(length(measure)*10)/10,...(measure.suv?{suv:uptake(measure)}:measure.roi?{roi:density(measure)}:{})}
 // Zoom is shared; each plane keeps its own view centre (in voxels).
 const lock=()=>{focus=[0,1,2].map(()=>pos.slice())}
 function setZoom(z){zoom=Math.max(1,Math.min(8,z));if(zoom<1.05)zoom=1;$('zoom').textContent=Math.round(zoom*100)+'%';$('zoomOut').disabled=zoom===1;$('zoomIn').disabled=zoom===8;redraw()}
 function center(){pos=vol.shape.map(n=>Math.floor(n/2));measure=null;lock();setZoom(1)}
 function setTool(x){
- tool=x;for(const id of ['ruler','roi'])$(id).setAttribute('aria-pressed',tool===id)
+ tool=x;for(const id of ['ruler','roi','suv'])$(id).setAttribute('aria-pressed',tool===id)
  measure=null;redraw();document.dispatchEvent(new CustomEvent('voxira:tool',{detail:tool}))
 }
 const distance=()=>setTool(tool==='ruler'?'':'ruler')
 $('roi').onclick=()=>setTool(tool==='roi'?'':'roi')
+$('suv').onclick=()=>setTool(tool==='suv'?'':'suv')
 for(const [id,f] of [['zoomIn',1.5],['zoomOut',1/1.5]])$(id).onclick=()=>{lock();setZoom(zoom*f)}
 $('slab').onchange=()=>{
  if(tool)setTool('')
- $('ruler').disabled=$('roi').disabled=+$('slab').value>0
+ $('ruler').disabled=$('roi').disabled=$('suv').disabled=+$('slab').value>0
  redraw()
 }
 $('ruler').onclick=distance;$('center').onclick=center
 $('reset').onclick=()=>{
  if(tool)setTool('')
- vol=null;overlay=null;marks=[];measure=null;pos=[];planes.replaceChildren();main.hidden=true;start.hidden=false;status.textContent=''
+ vol=null;overlay=null;pet=null;$('suv').hidden=true;marks=[];measure=null;pos=[];planes.replaceChildren();main.hidden=true;start.hidden=false;status.textContent=''
  $('file').value='';$('confirm').checked=false;allow();$('reset').hidden=true;$('export').hidden=true;source=null;$('series').replaceChildren()
  document.dispatchEvent(new Event('voxira:volume'))
 }
@@ -288,13 +291,15 @@ const unit=()=>source||document.body.classList.contains('case')?' HU':''
 function clamp(x,max){return Math.max(0,Math.min(x,max-1))}
 function layout(){
  planes.replaceChildren()
- for(const a of order){
+ // Side by side: the main plane three times, as fusion, CT and PET.
+ const side=pet?.mode==='side';planes.classList.toggle('side',side)
+ for(const [a,mode] of side?['fusion','ct','pet'].map(m=>[order[0],m]):order.map(a=>[a,pet?.mode||'ct'])){
   const box=document.createElement('article')
   box.innerHTML='<canvas></canvas><div><button></button><input type="range" min="1"><span></span></div>'
   planes.append(box)
   const [canvas,b,slider]=box.querySelectorAll('canvas,button,input')
   const k=2-a,u=a===2?1:0,v=a?2:1
-  b.textContent=langPlanes[a];b.onclick=()=>{order=[a,...order.filter(x=>x!==a)];layout()}
+  b.textContent=langPlanes[a]+(side?' · '+{fusion:t('fuziune','fusion'),ct:'CT',pet:'PET'}[mode]:'');b.onclick=()=>{order=side?[order[1],order[2],order[0]]:[a,...order.filter(x=>x!==a)];layout()}
   slider.max=vol.shape[k];slider.setAttribute('aria-label',langPlanes[a])
   function move(n){pos[k]=clamp(n,vol.shape[k]);focus.forEach((f,i)=>{if(i!==a)f[k]=pos[k]});measure=null;redraw()}
   slider.oninput=()=>move(+slider.value-1)
@@ -327,7 +332,7 @@ function layout(){
    if(touches.size===2){measure=null;redraw();return}
    if(e.button||e.shiftKey){panning=true;return}
    const p=point(e);if(!p)return
-   if(tool)measure={a,p,q:p,roi:tool==='roi'}
+   if(tool)measure={a,p,q:p,roi:tool!=='ruler',suv:tool==='suv'}
    else{pos=p;measure=null;follow()}
    redraw()
   }
@@ -355,7 +360,7 @@ function layout(){
   const frame=ctx.createImageData(W,H),pix=new Uint32Array(frame.data.buffer)
   // Optional label overlay (teaching cases): same grid as the CT, drawn as fill plus outline.
   const layer=document.createElement('canvas');layer.width=W;layer.height=H
-  const lctx=layer.getContext('2d'),lframe=lctx.createImageData(W,H),lpix=new Uint32Array(lframe.data.buffer),lab=new Int16Array(W*H)
+  const lctx=layer.getContext('2d'),lframe=lctx.createImageData(W,H),lpix=new Uint32Array(lframe.data.buffer),lab=new Int16Array(W*H),suv=mode==='ct'?null:new Float32Array(W*H)
   let last='',lastLayer=''
   box.paint=(ww,wc)=>{
    const w=canvas.clientWidth,h=canvas.clientHeight,ratio=Math.min(2,devicePixelRatio)
@@ -363,7 +368,7 @@ function layout(){
    if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)}
    const slab=+$('slab').value,half=Math.min(vol.shape[k],Math.floor(slab/2/vol.spacing[k]))
    const first=Math.max(-half,-pos[k]),end=Math.min(half,vol.shape[k]-1-pos[k])
-   const c=canvas.getContext('2d'),key=[pos[k],ww,wc,slab].join()
+   const c=canvas.getContext('2d'),key=[pos[k],ww,wc,slab,suv&&pet.max].join()
    b.title=langPlanes[a]+' · '+(end-first+1)+t(' secțiuni',' slices')
    if(last!==key){
     const j=vol.index(pos)-pos[u]*vol.step[u]-pos[v]*vol.step[v]
@@ -373,6 +378,7 @@ function layout(){
      const g=Math.round(clamp((value-wc+.5)/(ww-1)*255+127.5,256))
      pix[n++]=0xff000000|g*65793
     }
+    if(suv)pet.blend(pix,pet.plane(u,v,k,pos[k]+first,pos[k]+end,suv),mode,pet.max)
     ctx.putImageData(frame,0,0);last=key
    }
    slider.value=pos[k]+1;slider.nextElementSibling.textContent=(pos[k]+1)+' / '+vol.shape[k]
@@ -396,19 +402,19 @@ function layout(){
     c.imageSmoothingEnabled=false;c.drawImage(layer,x,y,W*sx,H*sy);c.imageSmoothingEnabled=true
    }
    const X=p=>x+(p[u]+.5)*sx,Y=p=>y+(p[v]+.5)*sy
-   c.strokeStyle='#94e5da99';c.beginPath()
+   c.strokeStyle=mode==='pet'?'#0b7285':'#94e5da99';c.beginPath()
    // The crosshair leaves its centre free while measuring.
    const gap=tool?22:0;for(const s of [-1,1]){c.moveTo(X(pos),Y(pos)+s*gap);c.lineTo(X(pos),s<0?0:h);c.moveTo(X(pos)+s*gap,Y(pos));c.lineTo(s<0?0:w,Y(pos))}c.stroke()
    c.font='bold 12px system-ui';c.fillStyle='#ffde8a'
-   const shape=m=>{c.beginPath();if(m.roi)c.arc(X(m.p),Y(m.p),Math.hypot(X(m.q)-X(m.p),Y(m.q)-Y(m.p)),0,7);else{c.moveTo(X(m.p),Y(m.p));c.lineTo(X(m.q),Y(m.q))}c.stroke()}
+   const shape=m=>{c.beginPath();if(m.roi||m.suv)c.arc(X(m.p),Y(m.p),Math.hypot(X(m.q)-X(m.p),Y(m.q)-Y(m.p)),0,7);else{c.moveTo(X(m.p),Y(m.p));c.lineTo(X(m.q),Y(m.q))}c.stroke()}
    if(measure?.a===a){
-    c.strokeStyle='#ffde8a';c.lineWidth=2;shape(measure);c.lineWidth=1
+    c.strokeStyle=mode==='pet'?'#c2410c':'#ffde8a';c.lineWidth=2;shape(measure);c.lineWidth=1
    }
    // Saved measurements, on the slice where they were made.
    marks.forEach((m,i)=>{
     if(m.a!==a||m.p[k]!==pos[k])return
     c.strokeStyle=c.fillStyle='#7fd8ff';c.lineWidth=2;shape(m);c.lineWidth=1
-    c.textAlign='left';c.shadowColor='#000';c.shadowBlur=4;c.fillText(i+1+' · '+(m.roi?m.roi.avg.toFixed(0)+unit():m.mm.toFixed(1)+' mm'),X(m.q)+6,Y(m.q)-4);c.shadowBlur=0
+    c.textAlign='left';c.shadowColor='#000';c.shadowBlur=4;c.fillText(i+1+' · '+(m.suv?'SUV '+m.suv.max.toFixed(1):m.roi?m.roi.avg.toFixed(0)+unit():m.mm.toFixed(1)+' mm'),X(m.q)+6,Y(m.q)-4);c.shadowBlur=0
    })
    c.textAlign='center';c.shadowColor='#000';c.shadowBlur=4;c.fillStyle='#fff'
    c.fillText(a===2?'A':'R',10,h/2);c.fillText(a===2?'P':'L',w-10,h/2);c.fillText(a?'S':'A',w/2,16);c.fillText(a?'I':'P',w/2,h-6);c.shadowBlur=0
@@ -429,18 +435,20 @@ function redraw(){
   for(const p of planes.children){p.firstChild.hidden=false;p.paint(ww,wc)}
   onView?.(pos.slice(),ww,wc)
   const mm=measure&&length(measure)
-  $('readout').textContent=(+$('slab').value?t('Voxel central · ','Center voxel · '):'')+pos.map(x=>x+1).join(' · ')+t(' · Valoare ',' · Value ')+Number(vol.value(vol.index(pos)).toFixed(2))+(measure?' · '+(measure.roi?(d=>d.avg.toFixed(1)+' ± '+d.sd.toFixed(1)+unit())(density(measure)):mm.toFixed(2)+' mm'):'')
+  $('readout').textContent=(+$('slab').value?t('Voxel central · ','Center voxel · '):'')+pos.map(x=>x+1).join(' · ')+t(' · Valoare ',' · Value ')+Number(vol.value(vol.index(pos)).toFixed(2))+(pet?' · SUV '+pet.point(pos).toFixed(1):'')+(measure?' · '+(measure.suv?(s=>s?'SUVmax '+s.max.toFixed(1)+' · SUVpeak '+s.peak.toFixed(1):'')(uptake(measure)):measure.roi?(d=>d.avg.toFixed(1)+' ± '+d.sd.toFixed(1)+unit())(density(measure)):mm.toFixed(2)+' mm'):'')
  })
 }
 new ResizeObserver(redraw).observe(planes)
 // Used by patho.js: open a prepared volume, move the cursor, set the overlay and window.
 window.vxMPR={
  parse,unpack,
- open(v,text){if(tool)setTool('');vol=v;source=null;overlay=null;marks=[];$('export').hidden=true;show(text)},
+ open(v,text){if(tool)setTool('');vol=v;source=null;overlay=null;pet=null;$('suv').hidden=true;marks=[];$('export').hidden=true;show(text)},
  go(p){pos=p.map((n,i)=>clamp(Math.round(n),vol.shape[i]));measure=null;lock();redraw()},
  // HU for DICOM and the teaching cases; a NIfTI file does not say what its values mean.
  unit:()=>unit().trim(),
  overlay(o){overlay=o;redraw()},
+ // PET for the open CT (petct.js): {mode:'ct'|'fusion'|'pet'|'side',max,plane,blend,sphere,point}, or null.
+ pet(o){const old=pet?.mode||'ct';pet=o;$('suv').hidden=!o;if(!o&&tool==='suv')setTool('');if(vol&&(o?.mode||'ct')!==old){lock();layout()}else redraw()},
  window(w,l){$('width').value=w;$('level').value=l;$('preset').value=presets.findIndex(p=>p[0]===w&&p[1]===l);if($('preset').value==='')$('preset').value=CUSTOM;redraw()},
  pos:()=>pos.slice(),
  volume:()=>vol,
@@ -451,11 +459,12 @@ window.vxMPR={
  // Another examination of the same patient: keep window and layout, change the volume.
  swap(v,p){if(tool)setTool('');vol=v;overlay=null;marks=[];measure=null;pos=p.map((n,i)=>clamp(Math.round(n),v.shape[i]));lock();layout()},
  ruler(on){if(on&&+$('slab').value){$('slab').value=0;$('slab').onchange()}if(on!==(tool==='ruler'))distance()},
+ idle(){if(tool)setTool('')},
  close(){$('reset').onclick()}
 }
 // Keyboard: same keys as the main viewer where the action is the same.
-const keys=t([['1 · 2 · 3','Plan mare: axial, coronal, sagital'],['↑ ↓ ← →','Secțiunea anterioară / următoare în planul mare'],['D','Distanță'],['H','Densitate într-un cerc'],['+ · −','Mărește / micșorează (sau Ctrl și rotița)'],['Shift','Trage pentru a muta imaginea mărită'],['C','Centru, fără mărire'],['Esc','Oprește măsurarea'],['?','Această listă']],
-[['1 · 2 · 3','Main plane: axial, coronal, sagittal'],['↑ ↓ ← →','Previous / next slice in the main plane'],['D','Distance'],['H','Density in a circle'],['+ · −','Zoom in / out (or Ctrl and wheel)'],['Shift','Drag to move the zoomed image'],['C','Center, no zoom'],['Esc','Stop measuring'],['?','This list']])
+const keys=t([['1 · 2 · 3','Plan mare: axial, coronal, sagital'],['↑ ↓ ← →','Secțiunea anterioară / următoare în planul mare'],['D','Distanță'],['H','Densitate într-un cerc'],['P','CT, fuziune, PET, alături (la cazurile cu PET)'],['S','SUV într-o sferă (la cazurile cu PET)'],['+ · −','Mărește / micșorează (sau Ctrl și rotița)'],['Shift','Trage pentru a muta imaginea mărită'],['C','Centru, fără mărire'],['Esc','Oprește măsurarea'],['?','Această listă']],
+[['1 · 2 · 3','Main plane: axial, coronal, sagittal'],['↑ ↓ ← →','Previous / next slice in the main plane'],['D','Distance'],['H','Density in a circle'],['P','CT, fusion, PET, side by side (cases with PET)'],['S','SUV in a sphere (cases with PET)'],['+ · −','Zoom in / out (or Ctrl and wheel)'],['Shift','Drag to move the zoomed image'],['C','Center, no zoom'],['Esc','Stop measuring'],['?','This list']])
 function help(){
  const d=document.createElement('dialog'),h=document.createElement('h2'),dl=document.createElement('dl'),b=document.createElement('button')
  d.className='keys';h.textContent=t('Scurtături de tastatură','Keyboard shortcuts')
@@ -471,6 +480,7 @@ document.addEventListener('keydown',e=>{
  else if(k.startsWith('arrow')){const d=2-order[0];pos[d]=clamp(pos[d]+(k==='arrowup'||k==='arrowleft'?-1:1),vol.shape[d]);focus.forEach((f,i)=>{if(i!==order[0])f[d]=pos[d]});measure=null;redraw()}
  else if(k==='d'&&!$('ruler').disabled)distance()
  else if(k==='h'&&!$('roi').disabled)$('roi').onclick()
+ else if(k==='s'&&!$('suv').hidden&&!$('suv').disabled)$('suv').onclick()
  else if(k==='+'||k==='=')$('zoomIn').onclick()
  else if(k==='-')$('zoomOut').onclick()
  else if(k==='c')center()

@@ -108,3 +108,13 @@ dialog::backdrop{background:#050508cc}
 .vz .vzNear{color:#ffd58a}.vzFoot{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.vzFoot a{font-size:12.5px;color:#c4adff}.vz .vzEnd{border-top:1px solid #34333f;padding-top:12px}
 .zoomBox{display:inline-flex;align-items:center;gap:4px}.zoomBox button{min-width:34px}.zoomBox output{min-width:44px;text-align:center;font-size:12.5px;color:#bdbccf}
 .cpField input,.cpField select{width:100%;min-height:38px}.cpField input{background:#0f1016;border:1px solid #3b3a4e;border-radius:9px;padding:7px 9px}
+
+/* PET/CT in a teaching case (petct.js) */
+.cpPet{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;margin-bottom:10px}.cpMip{margin:0;background:#fff;border:1px solid #2f3040;border-radius:10px;overflow:hidden;align-self:start}.cpMip canvas{display:block;width:100%;height:auto;flex:none;cursor:pointer;touch-action:auto}.cpMip figcaption{font-size:12px;color:#c4c2d4;background:#14151d;padding:5px 9px}
+.cpUnder{background:#16202a;border:1px solid #2d5a52;border-radius:10px;padding:10px 12px;margin:0 0 10px}.cpUnder strong,.cpUnder small{display:block}.cpUnder small{color:#a8e1d3;margin:3px 0 6px}.cpUnder button{margin:2px 0 6px}#casePanel .cpUnder dl{grid-template-columns:1fr;gap:1px;margin:0}#casePanel .cpUnder dd{margin:0 0 7px;line-height:1.45}
+#casePanel .cpFocus h2{margin-top:0}.cpFocus p{margin:8px 0;font-size:12.5px;line-height:1.45;color:#c4c2d4}.cpFocus p.cpScore{color:#d9ccff}
+.cpChips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.cpChips button{min-height:36px;font-weight:600}
+.cpFocus .cpRow{gap:6px;margin:0}.cpFocus .cpRow button{flex:1;padding:8px 6px}.cpFocus .cpRow button:disabled{opacity:1}.cpFocus button.right{background:#17402f;border-color:#3fae7c}.cpFocus button.wrong{background:#4a1f27;border-color:#c25563}.cpFocus button[aria-pressed=true]{box-shadow:0 0 0 2px #ceb7ff}
+.cpLine{display:flex;gap:8px;align-items:center;min-height:32px}
+.cpFine+.cpTabs,.cpVisits+.cpTabs{margin-top:8px}
+@media(max-width:740px){#planes.side article:not(:first-child) span{display:none}}

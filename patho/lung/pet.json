@@ -1,0 +1,109 @@
+{
+ "offset": [
+  4.01,
+  3.561,
+  4.5
+ ],
+ "mip": {
+  "pixel": [
+   2.0364,
+   3.0
+  ],
+  "origin": [
+   81.39,
+   187.5
+  ]
+ },
+ "uptake": 60,
+ "liver": 3.2,
+ "blood": 2.2,
+ "lesions": {
+  "1": 18.7,
+  "2": 18.2,
+  "3": 12.8
+ },
+ "foci": [
+  {
+   "at": [
+    139,
+    222,
+    9
+   ],
+   "suv": 9.8,
+   "is": "trap",
+   "why": {
+    "ro": "Pe CT, sub focar este grăsime (densitate negativă), fără nodul de țesut moale, iar imaginea se repetă simetric de partea cealaltă. Setul de date nu îl conturează ca leziune. Aspect tipic de grăsime brună activă paravertebrală.",
+    "en": "On CT there is fat under the focus (negative density), no soft-tissue nodule, and the picture repeats symmetrically on the other side. The dataset does not outline it as a lesion. Typical of active paravertebral brown fat."
+   }
+  },
+  {
+   "at": [
+    175,
+    188,
+    26
+   ],
+   "suv": 12.8,
+   "is": "lesion",
+   "why": {
+    "ro": "Ganglion mărit de țesut moale în stația 4L, la stânga traheei: focarul corespunde exact nodulului de pe CT.",
+    "en": "An enlarged soft-tissue node in station 4L, left of the trachea: the focus matches the nodule on CT exactly."
+   }
+  },
+  {
+   "at": [
+    191,
+    227,
+    9
+   ],
+   "suv": 9.7,
+   "is": "trap",
+   "why": {
+    "ro": "Pe CT, sub focar este grăsime (densitate negativă), fără nodul de țesut moale, iar imaginea se repetă simetric de partea cealaltă. Setul de date nu îl conturează ca leziune. Aspect tipic de grăsime brună activă paravertebrală.",
+    "en": "On CT there is fat under the focus (negative density), no soft-tissue nodule, and the picture repeats symmetrically on the other side. The dataset does not outline it as a lesion. Typical of active paravertebral brown fat."
+   }
+  },
+  {
+   "at": [
+    163,
+    200,
+    43
+   ],
+   "suv": 18.2,
+   "is": "lesion",
+   "why": {
+    "ro": "Adenopatie subcarinală, stația 7: masă de țesut moale sub carină, mult peste ficat.",
+    "en": "Subcarinal node, station 7: a soft-tissue mass below the carina, well above liver."
+   }
+  },
+  {
+   "at": [
+    137,
+    243,
+    34
+   ],
+   "suv": 6.2,
+   "is": "trap",
+   "why": {
+    "ro": "Pe CT, sub focar este grăsime (densitate negativă), fără nodul de țesut moale, iar imaginea se repetă simetric de partea cealaltă. Setul de date nu îl conturează ca leziune. Aspect tipic de grăsime brună activă paravertebrală.",
+    "en": "On CT there is fat under the focus (negative density), no soft-tissue nodule, and the picture repeats symmetrically on the other side. The dataset does not outline it as a lesion. Typical of active paravertebral brown fat."
+   }
+  },
+  {
+   "at": [
+    257,
+    165,
+    47
+   ],
+   "suv": 18.7,
+   "is": "lesion",
+   "why": {
+    "ro": "Tumora primară perihilară din lobul superior stâng. Captarea ajută la separarea tumorii de atelectazia vecină, dacă există.",
+    "en": "The primary perihilar tumour in the left upper lobe. Uptake helps to separate tumour from adjacent atelectasis, when present."
+   }
+  }
+ ],
+ "report": {
+  "ro": "Captare intensă a masei din lobul superior stâng (SUVmax 18,7).\nAdenopatii hipermetabolice în stațiile 7 (SUVmax 18,2) și 4L (SUVmax 12,8).\nFocare simetrice paravertebrale și intercostale posterioare, suprapuse pe grăsime la CT: aspect sugestiv pentru grăsime brună activă, fără corespondent nodular.\nReferințe: ficat 3,2, sânge 2,2 (SUV mediu).",
+  "en": "Intense uptake in the left upper lobe mass (SUVmax 18.7).\nHypermetabolic nodes in stations 7 (SUVmax 18.2) and 4L (SUVmax 12.8).\nSymmetric paravertebral and posterior intercostal foci over fat on CT: suggestive of active brown fat, with no nodular correlate.\nReferences: liver 3.2, blood pool 2.2 (mean SUV)."
+ }
+}
