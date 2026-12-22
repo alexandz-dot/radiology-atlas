@@ -7,6 +7,7 @@
   "ro": "CT nativ, doză redusă · ganglioni iliaci și retroperitoneali",
   "en": "Unenhanced low-dose CT · iliac and retroperitoneal nodes"
  },
+ "read": {"ro": "Abdomen și pelvis · PET/CT cu PSMA, CT nativ, bărbat, 79 de ani", "en": "Abdomen and pelvis · PSMA PET/CT, unenhanced CT, man, 79"},
  "context": {
   "ro": "Bărbat, 79 de ani, cancer de prostată. PET/CT cu ⁶⁸Ga-PSMA; CT-ul este nativ, cu doză redusă, secțiuni de 2,5 mm, de la polii renali superiori la planșeul pelvin. Istoricul și PSA nu sunt publicate. Ascunde conturările, caută ganglionii pe CT, apoi deschide PET-ul.",
   "en": "Man, 79, prostate cancer. ⁶⁸Ga-PSMA PET/CT; the CT is unenhanced and low-dose, 2.5 mm slices, from the upper renal poles to the pelvic floor. History and PSA are not published. Hide the outlines, look for the nodes on CT, then open the PET."

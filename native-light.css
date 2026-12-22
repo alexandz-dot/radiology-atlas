@@ -114,4 +114,12 @@ html[data-theme=light]{color-scheme:light}
 :where(html[data-theme=light]) .cpFocus button.right:where(:not(#planes article>canvas,.cpOther canvas,#printDoc,:is(#planes article>canvas,.cpOther canvas,#printDoc) *)){background:#c7dfd3;border-color:#189967}
 :where(html[data-theme=light]) .cpFocus button.wrong:where(:not(#planes article>canvas,.cpOther canvas,#printDoc,:is(#planes article>canvas,.cpOther canvas,#printDoc) *)){background:#f5d4d8;border-color:#e96778}
 :where(html[data-theme=light]) .cpFocus button[aria-pressed=true]:where(:not(#planes article>canvas,.cpOther canvas,#printDoc,:is(#planes article>canvas,.cpOther canvas,#printDoc) *)){box-shadow:0 0 0 2px rgba(60,50,90,0.35)}
+:where(html[data-theme=light]) .rdFacts div:where(:not(#planes article>canvas,.cpOther canvas,#printDoc,:is(#planes article>canvas,.cpOther canvas,#printDoc) *)){background:#edeef4;border:1px solid #dadbe6}
+:where(html[data-theme=light]) #casePanel .rdFacts dt:where(:not(#planes article>canvas,.cpOther canvas,#printDoc,:is(#planes article>canvas,.cpOther canvas,#printDoc) *)){color:#444351}
+:where(html[data-theme=light]) .cpItem.rdMiss:where(:not(#planes article>canvas,.cpOther canvas,#printDoc,:is(#planes article>canvas,.cpOther canvas,#printDoc) *)){--c:#d92939}
+:where(html[data-theme=light]) .cpItem.rdOk:where(:not(#planes article>canvas,.cpOther canvas,#printDoc,:is(#planes article>canvas,.cpOther canvas,#printDoc) *)){--c:#0e704b}
+:where(html[data-theme=light]) .cpItem.rdExtra:where(:not(#planes article>canvas,.cpOther canvas,#printDoc,:is(#planes article>canvas,.cpOther canvas,#printDoc) *)){--c:#7d5201}
+:where(html[data-theme=light]) .rdList small:where(:not(#planes article>canvas,.cpOther canvas,#printDoc,:is(#planes article>canvas,.cpOther canvas,#printDoc) *)){color:#444351}
+@media(max-width:740px){:where(html[data-theme=light]) .rdMark:where(:not(#planes article>canvas,.cpOther canvas,#printDoc,:is(#planes article>canvas,.cpOther canvas,#printDoc) *)){box-shadow:0 4px 18px rgba(60,50,90,0.233)}
+}
 html[data-theme=light] :is(#planes article>canvas,.cpOther canvas,#printDoc){color-scheme:dark;color:#e3e1ee;background:#030406}

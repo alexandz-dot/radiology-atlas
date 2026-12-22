@@ -118,3 +118,9 @@ dialog::backdrop{background:#050508cc}
 .cpLine{display:flex;gap:8px;align-items:center;min-height:32px}
 .cpFine+.cpTabs,.cpVisits+.cpTabs{margin-top:8px}
 @media(max-width:740px){#planes.side article:not(:first-child) span{display:none}}
+.rdMark{width:100%;padding:12px;margin:4px 0 12px}.rdRow{display:flex;gap:6px;align-items:stretch}.rdRow .cpItem{flex:1;margin-bottom:6px}.rdRow>button:last-child{margin-bottom:6px}
+.cpBody>.cpMip{max-width:220px;margin:0 auto 12px}#casePanel .rdFacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 6px}.rdFacts div{background:#14151d;border:1px solid #2f3040;border-radius:9px;padding:8px 10px}#casePanel .rdFacts dt{font-size:12px;color:#c4c2d4;margin:0}#casePanel .rdFacts dd{margin:2px 0 0;font-size:17px;font-weight:650}
+.cpItem.rdMiss{--c:#ff6b6b}.cpItem.rdOk{--c:#5fe0a5}.cpItem.rdExtra{--c:#ffb84d}#casePanel :is(.rdMiss,.rdOk) small{font-family:inherit;font-size:12.5px;line-height:1.4}#casePanel h1:focus,.rdPick h3:focus{outline:none}
+.rdList{display:grid;gap:7px}.rdList button{display:grid;gap:3px;text-align:left;padding:10px 13px}.rdList small{color:#c4c2d4}
+@media(max-width:740px){.rdMark{position:fixed;right:12px;bottom:12px;width:auto;z-index:5;margin:0;padding:13px 20px;box-shadow:0 4px 18px #000a}#casePanel:has(.rdMark){padding-bottom:78px}}
+.caseGrid[hidden]{display:none}

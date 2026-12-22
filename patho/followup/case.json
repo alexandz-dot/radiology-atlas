@@ -7,6 +7,7 @@
   "ro": "Două CT-uri ale aceluiași pacient · ținte hepatice · leziune nouă sau veche?",
   "en": "Two CTs of the same patient · liver targets · new or old lesion?"
  },
+ "read": {"ro": "Torace și abdomen · CT înainte de tratament, bărbat, 55 de ani", "en": "Chest and abdomen · CT before treatment, man, 55"},
  "context": {
   "ro": "Bărbat, 55 de ani, tumoare solidă avansată (studiul NCI-MATCH; tumora primară nu este precizată aici), cu leziuni hepatice și clipsuri chirurgicale. CT înainte de tratament și control la aproximativ 16 săptămâni. Măsoară țintele la ambele examinări, calculează suma și stabilește răspunsul.",
   "en": "Man, 55, advanced solid tumour (NCI-MATCH trial; the primary is not stated here), with liver lesions and surgical clips. CT before treatment and follow-up at about 16 weeks. Measure the targets on both scans, compute the sum and assign the response."

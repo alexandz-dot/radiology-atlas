@@ -345,6 +345,7 @@
    const paths=el('div',page,'','vxPaths')
    if(p)button(paths,'read',tr('Continuă · ','Continue · ')+modeName(p)+' · '+position(p),()=>begin(p)).className='primary'
    button(paths,'target',tr('Cazuri cu patologie','Pathology cases'),()=>caseHead.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}))
+   button(paths,'search',tr('Citire fără indicii','Blind reading'),()=>{location.href='native.html?reading=1&lang='+tr('ro','en')})
    button(paths,'school',tr('Examen · 10 întrebări','Exam · 10 questions'),()=>{location.href='native.html?exam=1&lang='+tr('ro','en')})
    const top=el('div',page,'','vxStart')
    const caption=el('div',top)

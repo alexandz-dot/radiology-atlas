@@ -412,6 +412,12 @@ function layout(){
    }
    // Saved measurements, on the slice where they were made.
    marks.forEach((m,i)=>{
+    // A pin (blind reading) is a point in space, shown in every plane within 5 mm.
+    if(m.pin){
+     if(Math.abs(m.p[k]-pos[k])*vol.spacing[k]>5)return
+     c.shadowColor='#000';c.shadowBlur=4;c.strokeStyle=c.fillStyle=m.color;c.lineWidth=2.5;c.beginPath();c.arc(X(m.p),Y(m.p),13,0,7);c.stroke();c.lineWidth=1
+     c.textAlign='left';c.fillText(m.n,X(m.p)+15,Y(m.p)-9);c.shadowBlur=0;return
+    }
     if(m.a!==a||m.p[k]!==pos[k])return
     c.strokeStyle=c.fillStyle='#7fd8ff';c.lineWidth=2;shape(m);c.lineWidth=1
     c.textAlign='left';c.shadowColor='#000';c.shadowBlur=4;c.fillText(i+1+' · '+(m.suv?'SUV '+m.suv.max.toFixed(1):m.roi?m.roi.avg.toFixed(0)+unit():m.mm.toFixed(1)+' mm'),X(m.q)+6,Y(m.q)-4);c.shadowBlur=0
@@ -453,6 +459,7 @@ window.vxMPR={
  pos:()=>pos.slice(),
  volume:()=>vol,
  marks(list){marks=list;measure=null;redraw()},
+ unmeasure(){measure=null;redraw()},
  onMeasure(fn){onMeasure=fn},
  onView(fn){onView=fn},
  refresh:()=>redraw(),
@@ -463,8 +470,8 @@ window.vxMPR={
  close(){$('reset').onclick()}
 }
 // Keyboard: same keys as the main viewer where the action is the same.
-const keys=t([['1 · 2 · 3','Plan mare: axial, coronal, sagital'],['↑ ↓ ← →','Secțiunea anterioară / următoare în planul mare'],['D','Distanță'],['H','Densitate într-un cerc'],['P','CT, fuziune, PET, alături (la cazurile cu PET)'],['S','SUV într-o sferă (la cazurile cu PET)'],['+ · −','Mărește / micșorează (sau Ctrl și rotița)'],['Shift','Trage pentru a muta imaginea mărită'],['C','Centru, fără mărire'],['Esc','Oprește măsurarea'],['?','Această listă']],
-[['1 · 2 · 3','Main plane: axial, coronal, sagittal'],['↑ ↓ ← →','Previous / next slice in the main plane'],['D','Distance'],['H','Density in a circle'],['P','CT, fusion, PET, side by side (cases with PET)'],['S','SUV in a sphere (cases with PET)'],['+ · −','Zoom in / out (or Ctrl and wheel)'],['Shift','Drag to move the zoomed image'],['C','Center, no zoom'],['Esc','Stop measuring'],['?','This list']])
+const keys=t([['1 · 2 · 3','Plan mare: axial, coronal, sagital'],['↑ ↓ ← →','Secțiunea anterioară / următoare în planul mare'],['D','Distanță'],['H','Densitate într-un cerc'],['P','CT, fuziune, PET, alături (la cazurile cu PET)'],['S','SUV într-o sferă (la cazurile cu PET)'],['M','Marchează o leziune (la citirea fără indicii)'],['+ · −','Mărește / micșorează (sau Ctrl și rotița)'],['Shift','Trage pentru a muta imaginea mărită'],['C','Centru, fără mărire'],['Esc','Oprește măsurarea'],['?','Această listă']],
+[['1 · 2 · 3','Main plane: axial, coronal, sagittal'],['↑ ↓ ← →','Previous / next slice in the main plane'],['D','Distance'],['H','Density in a circle'],['P','CT, fusion, PET, side by side (cases with PET)'],['S','SUV in a sphere (cases with PET)'],['M','Mark a lesion (in blind reading)'],['+ · −','Zoom in / out (or Ctrl and wheel)'],['Shift','Drag to move the zoomed image'],['C','Center, no zoom'],['Esc','Stop measuring'],['?','This list']])
 function help(){
  const d=document.createElement('dialog'),h=document.createElement('h2'),dl=document.createElement('dl'),b=document.createElement('button')
  d.className='keys';h.textContent=t('Scurtături de tastatură','Keyboard shortcuts')
