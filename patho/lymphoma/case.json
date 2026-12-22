@@ -8,8 +8,8 @@
   "en": "Mediastinum and axillae · Lugano stage · bulky disease · response"
  },
  "context": {
-  "ro": "Femeie, 19 ani, cu limfom confirmat histologic (subtipul nu este precizat în setul de date). Vezi componenta CT a PET/CT-ului de stadializare: cu contrast, secțiuni de 2,5 mm, brațele pe lângă corp. La PET nu există leziuni avide FDG sub diafragm. Identifică grupele ganglionare, măsoară masa și stabilește stadiul.",
-  "en": "Woman, 19, with histologically confirmed lymphoma (the subtype is not given in the dataset). You see the CT part of the staging PET/CT: contrast-enhanced, 2.5 mm slices, arms down. PET shows no FDG-avid lesions below the diaphragm. Identify the nodal groups, measure the mass and assign the stage."
+  "ro": "Femeie, 19 ani, cu limfom confirmat histologic (subtipul nu este precizat în setul de date). Vezi componenta CT a PET/CT-ului de stadializare: cu contrast, secțiuni de 2,5 mm, brațele ridicate. La PET nu există leziuni avide FDG sub diafragm. Identifică grupele ganglionare, măsoară masa și stabilește stadiul.",
+  "en": "Woman, 19, with histologically confirmed lymphoma (the subtype is not given in the dataset). You see the CT part of the staging PET/CT: contrast-enhanced, 2.5 mm slices, arms raised. PET shows no FDG-avid lesions below the diaphragm. Identify the nodal groups, measure the mass and assign the stage."
  },
  "footer": {
   "ro": "Caz educațional · conturări din setul de date, rafinate pe CT",
@@ -338,12 +338,13 @@
    "explain": {
     "ro": "Două sau mai multe regiuni ganglionare de aceeași parte a diafragmului înseamnă stadiul II. Aici sunt implicate mediastinul și ambele axile. Stadiul III cere ganglioni de ambele părți ale diafragmului; stadiul IV, boală extranodală necontiguă.",
     "en": "Two or more nodal regions on the same side of the diaphragm mean stage II. Here the mediastinum and both axillae are involved. Stage III needs nodes on both sides of the diaphragm; stage IV, non-contiguous extranodal disease."
-   }
+   },
+   "skill": "stage"
   },
   {
    "q": {
-    "ro": "Cel mai mare diametru axial al masei mediastinale este de aproximativ 10,6 cm. Cum o descrii, dacă histologia este limfom Hodgkin?",
-    "en": "The largest axial diameter of the mediastinal mass is about 10.6 cm. How do you describe it if the histology is Hodgkin lymphoma?"
+    "ro": "Partea conturată a masei mediastinale are un diametru axial maxim de aproximativ 10,6 cm. Cum o descrii, dacă histologia este limfom Hodgkin?",
+    "en": "The outlined part of the mediastinal mass has a largest axial diameter of about 10.6 cm. How do you describe it if the histology is Hodgkin lymphoma?"
    },
    "options": [
     {
@@ -367,7 +368,8 @@
    "explain": {
     "ro": "În clasificarea Lugano, la limfomul Hodgkin o masă de 10 cm sau mai mare (ori peste o treime din diametrul toracic) este boală voluminoasă. Sufixul X nu se mai folosește. În schimb, se raportează cel mai mare diametru.",
     "en": "In the Lugano classification, in Hodgkin lymphoma a mass of 10 cm or more (or over one third of the thoracic diameter) is bulky disease. The X suffix is no longer used. Instead, the largest diameter is reported."
-   }
+   },
+   "skill": "measure"
   },
   {
    "q": {
@@ -396,7 +398,8 @@
    "explain": {
     "ro": "Lugano precizează că stadiul II bulky poate fi tratat ca boală limitată sau avansată, în funcție de histologie și de factorii de prognostic. De aceea dimensiunea masei trebuie raportată explicit.",
     "en": "Lugano states that bulky stage II may be treated as limited or advanced disease, depending on histology and prognostic factors. That is why the mass size must be reported explicitly."
-   }
+   },
+   "skill": "stage"
   },
   {
    "q": {
@@ -425,7 +428,8 @@
    "explain": {
     "ro": "Extensia extranodală prin contiguitate de la o masă ganglionară se notează cu E și nu urcă stadiul la IV. Stadiul IV înseamnă afectare extranodală necontiguă sau difuză. Captarea sternală trebuie confirmată pe PET (efectul de volum parțial poate imita extensia).",
     "en": "Extranodal spread by contiguity from a nodal mass takes the E suffix and does not raise the stage to IV. Stage IV means non-contiguous or diffuse extranodal disease. The sternal uptake must be confirmed on PET (partial volume can mimic spread)."
-   }
+   },
+   "skill": "stage"
   },
   {
    "q": {
@@ -454,7 +458,8 @@
    "explain": {
     "ro": "Lugano folosește până la 6 ganglioni sau mase dominante, măsurate în două diametre perpendiculare. Se calculează suma produselor diametrelor (SPD). Ganglionii țintă trebuie să aibă diametrul lung peste 1,5 cm.",
     "en": "Lugano uses up to 6 dominant nodes or masses, measured in two perpendicular diameters. The sum of the products of the diameters (SPD) is calculated. Target nodes must have a long axis over 1.5 cm."
-   }
+   },
+   "skill": "measure"
   },
   {
    "q": {
@@ -483,16 +488,17 @@
    "explain": {
     "ro": "Scorurile Deauville 1–3 înseamnă, de regulă, răspuns metabolic complet, chiar dacă pe CT persistă o masă reziduală. Masele mediastinale mari lasă des țesut fibrotic rezidual fără boală activă.",
     "en": "Deauville scores 1–3 usually mean a complete metabolic response, even if a residual mass persists on CT. Large mediastinal masses often leave residual fibrotic tissue without active disease."
-   }
+   },
+   "skill": "measure"
   }
  ],
  "report": {
-  "ro": "TEHNICĂ:\nCT torace cu substanță de contrast, secțiuni de 2,5 mm (componenta CT a examinării PET/CT de stadializare).\nCONSTATĂRI:\nMasă mediastinală anterioară (prevasculară), voluminoasă, de aproximativ 10,6 × 6,0 cm în plan axial (volum aproximativ 220 mL), cu o componentă care se extinde în mediastinul stâng, lateral de crosa aortei (aproximativ 8,2 × 4,3 cm).\nGanglion prevascular de aproximativ 3,0 × 2,6 cm și ganglion cardiofrenic anterior de aproximativ 3,6 × 1,5 cm.\nAdenopatii axilare bilaterale: dreapta aproximativ 5,1 × 4,8 cm, stânga aproximativ 5,8 × 3,2 cm, plus un ganglion axilar stâng apical de aproximativ 2,1 × 1,8 cm.\nConturarea PET din setul de date include și sternul adiacent masei; extensia sternală se confirmă pe PET.\nFără leziuni conturate sub diafragm în setul de date.\nRaportul masei cu trahea, vena cavă superioară și pericardul se descrie pe imaginile complete.\nCONCLUZIE:\nLimfom cu afectare ganglionară supradiafragmatică (mediastin, ambele axile): stadiul Lugano II, cu boală voluminoasă (masă mediastinală de 10,6 cm). Posibilă extensie contiguă în stern (IIE), de confirmat pe PET. Se recomandă măsurarea a până la 6 leziuni țintă pentru evaluarea răspunsului.",
-  "en": "TECHNIQUE:\nContrast-enhanced chest CT, 2.5 mm slices (CT part of the staging PET/CT).\nFINDINGS:\nBulky anterior (prevascular) mediastinal mass, about 10.6 × 6.0 cm axially (volume about 220 mL), with a component extending into the left mediastinum, lateral to the aortic arch (about 8.2 × 4.3 cm).\nPrevascular node of about 3.0 × 2.6 cm and anterior cardiophrenic node of about 3.6 × 1.5 cm.\nBilateral axillary nodes: right about 5.1 × 4.8 cm, left about 5.8 × 3.2 cm, plus a left apical axillary node of about 2.1 × 1.8 cm.\nThe PET outline in the dataset also covers the sternum next to the mass; sternal spread is confirmed on PET.\nNo lesions outlined below the diaphragm in the dataset.\nThe relation of the mass to the trachea, superior vena cava and pericardium is described on the full images.\nIMPRESSION:\nLymphoma with supradiaphragmatic nodal disease (mediastinum, both axillae): Lugano stage II, bulky (10.6 cm mediastinal mass). Possible contiguous spread into the sternum (IIE), to be confirmed on PET. Measure up to 6 target lesions for response assessment."
+  "ro": "TEHNICĂ:\nCT torace cu substanță de contrast, secțiuni de 2,5 mm (componenta CT a examinării PET/CT de stadializare).\nCONSTATĂRI:\nMasă mediastinală anterioară (prevasculară), voluminoasă, de aproximativ 10,6 × 6,0 cm în plan axial (partea conturată, volum aproximativ 220 mL), cu o componentă care se extinde în mediastinul stâng, lateral de crosa aortei (aproximativ 8,2 × 4,3 cm).\nȚesut moale și în mediastinul anterior stâng, în afara conturului din setul de date: extensia totală este mai mare decât partea conturată și se măsoară pe imagini.\nGanglion prevascular de aproximativ 3,0 × 2,6 cm și ganglion cardiofrenic anterior de aproximativ 3,6 × 1,5 cm.\nAdenopatii axilare bilaterale: dreapta aproximativ 5,1 × 4,8 cm, stânga aproximativ 5,8 × 3,2 cm, plus un ganglion axilar stâng apical de aproximativ 2,1 × 1,8 cm.\nConturarea PET din setul de date include și sternul adiacent masei; extensia sternală se confirmă pe PET.\nFără leziuni conturate sub diafragm în setul de date.\nRaportul masei cu trahea, vena cavă superioară și pericardul se descrie pe imaginile complete.\nCONCLUZIE:\nLimfom cu afectare ganglionară supradiafragmatică (mediastin, ambele axile): stadiul Lugano II, cu boală voluminoasă (masă mediastinală de cel puțin 10,6 cm). Posibilă extensie contiguă în stern (IIE), de confirmat pe PET. Se recomandă măsurarea a până la 6 leziuni țintă pentru evaluarea răspunsului.",
+  "en": "TECHNIQUE:\nContrast-enhanced chest CT, 2.5 mm slices (CT part of the staging PET/CT).\nFINDINGS:\nBulky anterior (prevascular) mediastinal mass, about 10.6 × 6.0 cm axially (outlined part, volume about 220 mL), with a component extending into the left mediastinum, lateral to the aortic arch (about 8.2 × 4.3 cm).\nThere is also soft tissue in the left anterior mediastinum outside the dataset outline: the full extent is larger than the outlined part and should be measured on the images.\nPrevascular node of about 3.0 × 2.6 cm and anterior cardiophrenic node of about 3.6 × 1.5 cm.\nBilateral axillary nodes: right about 5.1 × 4.8 cm, left about 5.8 × 3.2 cm, plus a left apical axillary node of about 2.1 × 1.8 cm.\nThe PET outline in the dataset also covers the sternum next to the mass; sternal spread is confirmed on PET.\nNo lesions outlined below the diaphragm in the dataset.\nThe relation of the mass to the trachea, superior vena cava and pericardium is described on the full images.\nIMPRESSION:\nLymphoma with supradiaphragmatic nodal disease (mediastinum, both axillae): Lugano stage II, bulky (mediastinal mass of at least 10.6 cm). Possible contiguous spread into the sternum (IIE), to be confirmed on PET. Measure up to 6 target lesions for response assessment."
  },
  "about": {
-  "ro": "Leziunile au fost conturate de experți pe PET (avide FDG) în setul de date; aici conturul a fost rafinat automat pe CT (praguri de densitate), iar sternul a fost scos din conturul masei și afișat separat. Organele și vasele provin din TotalSegmentator. Raportul model este scris pentru exercițiu, nu este raportul clinic original.",
-  "en": "Lesions were outlined by experts on PET (FDG-avid) in the dataset; here the outline was refined automatically on CT (density thresholds), and the sternum was removed from the mass outline and shown separately. Organs and vessels come from TotalSegmentator. The model report is written for practice; it is not the original clinical report."
+  "ro": "Leziunile au fost conturate de experți pe PET (avide FDG) în setul de date; aici conturul a fost rafinat automat pe CT (praguri de densitate), iar sternul a fost scos din conturul masei și afișat separat. Organele și vasele provin din TotalSegmentator. Raportul model este scris pentru exercițiu, nu este raportul clinic original. Conturul nu acoperă tot țesutul moale din mediastinul anterior stâng, deci măsurătorile masei descriu doar partea conturată.",
+  "en": "Lesions were outlined by experts on PET (FDG-avid) in the dataset; here the outline was refined automatically on CT (density thresholds), and the sternum was removed from the mass outline and shown separately. Organs and vessels come from TotalSegmentator. The model report is written for practice; it is not the original clinical report. The outline does not cover all the soft tissue in the left anterior mediastinum, so the mass measurements describe the outlined part only."
  },
  "source": {
   "collection": "FDG-PET-CT-Lesions",
@@ -602,5 +608,7 @@
     "stern"
    ]
   }
- ]
+ ],
+ "level": 3,
+ "minutes": 15
 }
