@@ -371,7 +371,7 @@
    if(p)button(page,'read',tr('Continuă · ','Continue · ')+modeName(p)+' · '+position(p),()=>begin(p)).className='vxContinue'
    const doors=el('div',page,'','vxDoors')
    for(const [key,ro,en,n] of [
-    ['anatomy','CT de referință pe regiuni, segmente, stații ganglionare și test','Reference CT by region, segments, nodal stations and a quiz',due(true)],
+    ['anatomy','Atlas 3D al corpului, CT de referință pe regiuni, segmente și stații ganglionare','3D body atlas, reference CT by region, segments and nodal stations',due(true)],
     ['eco','Sondă virtuală pe un corp 3D: ferestre standard și exerciții','Virtual probe on a 3D body: standard windows and practice',0],
     ['cases','Cazuri reale cu leziuni conturate, citire fără indicii, examen și CT propriu','Real cases with outlined lesions, blind reading, exam and your own CT',due(false)],
     ['report','Citire ghidată pas cu pas, raport, RECIST și fișe de referință','Step-by-step guided reading, report, RECIST and reference cards',0]
@@ -390,6 +390,8 @@
    vxLocal.panel(page,()=>hub(view))
    el('small',page,tr('Doar educațional, fără validare clinică.','Teaching only, not clinically validated.'),'vxNote')
   }else if(view==='anatomy'){
+   const body3=el('button',page,'','vxBody3');body3.onclick=()=>{location.href='atlas3d.html?lang='+tr('ro','en')};{const i=el('img',body3);i.src='atlas3d/cover.webp';i.alt='';i.width=800;i.height=420}
+   {const d=el('div',body3);el('strong',d,tr('Atlas 3D al corpului','3D body atlas'));el('span',d,tr('Peste 1.700 de structuri, secțiuni la orice nivel și test','Over 1,700 structures, sections at any level and a quiz'))}
    studyHead(tr('Alege regiunea','Choose a region'),tr('CT de referință cu structuri conturate','Reference CT with outlined structures'))
    const grid=el('div',page,'','vxCards vxThree')
    zones.forEach((zone,i)=>{photoCard(grid,plans[i].cover,txt(zone.slice(1,3)),'','',()=>go(()=>{leave();selectZone(i)})).dataset.zone=i})
