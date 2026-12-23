@@ -59,5 +59,7 @@ test('clear all also removes blind reading results',async({page})=>{
 })
 test('about page header fits a phone',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('about.html');await accessible(page,'about on a phone')
+ // A wide font, as on some phones.
+ await page.evaluate(()=>{for(const e of document.querySelectorAll('header *'))e.style.fontFamily='"DejaVu Sans",Verdana,sans-serif'})
  expect(await page.locator('#site').evaluate(n=>n.scrollWidth-n.clientWidth),'hidden part of the menu').toBeLessThanOrEqual(0)
 })
