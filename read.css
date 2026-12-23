@@ -201,8 +201,8 @@ body.working .vxRail .vxFlag{display:none}
 /* Start page: three doors, then one page for each */
 .vxHome .vxPage{padding-top:4px}
 #modal .vxLead{margin:0 0 18px;font-size:15px;color:#c6c1d6}
-.vxDoors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-#modal .vxDoor{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;min-height:190px;padding:22px 20px;text-align:left;white-space:normal;background:#201f2a;border:1px solid #3b3749;border-radius:18px;color:#ece8f8}
+.vxDoors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#modal .vxDoor{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;min-height:150px;padding:20px;text-align:left;white-space:normal;background:#201f2a;border:1px solid #3b3749;border-radius:18px;color:#ece8f8}
 #modal .vxDoor:hover{background:#2f2841;border-color:#8066ae}
 .vxDoor svg{width:30px;height:30px;margin-bottom:8px;color:#c5a9ff}
 .vxDoor strong{font-size:20px;font-weight:620;letter-spacing:-.4px}

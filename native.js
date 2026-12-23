@@ -4,8 +4,8 @@ const $=id=>document.getElementById(id),one=s=>document.querySelector(s),en=new 
 document.documentElement.lang=en?'en':'ro'
 $('back').href='./?hub=home&lang='+t('ro','en')
 // The same three doors as the start page of the main viewer; this page is the second one.
-for(const [page,ro,enx] of [['anatomy','Anatomie','Anatomy'],['cases','Cazuri','Cases'],['report','Raport','Report']]){
- const a=document.createElement('a');a.textContent=t(ro,enx);a.href=page==='cases'?'?lang='+t('ro','en'):'./?lang='+t('ro','en')+'&hub='+page;if(page==='cases')a.setAttribute('aria-current','page');$('site').append(a)
+for(const [page,ro,enx] of [['anatomy','Anatomie','Anatomy'],['eco','Ecografie','Ultrasound'],['cases','Cazuri','Cases'],['report','Raport','Report']]){
+ const a=document.createElement('a');a.textContent=t(ro,enx);a.href=page==='cases'?'?lang='+t('ro','en'):page==='eco'?'eco.html?lang='+t('ro','en'):'./?lang='+t('ro','en')+'&hub='+page;if(page==='cases')a.setAttribute('aria-current','page');$('site').append(a)
 }
 $('about').textContent=t('Despre Voxira: surse, licențe și limite','About Voxira: sources, licences and limits');$('about').href='about.html?lang='+t('ro','en')
 $('site').setAttribute('aria-label',t('Secțiuni Voxira','Voxira sections'))

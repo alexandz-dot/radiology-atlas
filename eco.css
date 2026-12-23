@@ -1,0 +1,28 @@
+/* Voxira · ultrasound: probe on a body, simulated image and the CT slice in the same plane */
+.eco header{flex-wrap:nowrap}.eco .grow{flex:1}.eco #other{font-size:14px;font-weight:600;padding:9px;color:#b4b1c2}.eco #theme{display:grid;place-content:center;width:40px;height:40px;padding:0}
+body.eco main#eco{display:grid;height:calc(100dvh - 58px);min-height:640px;gap:8px;padding:8px;grid-template-columns:minmax(250px,300px) minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:minmax(0,1.7fr) minmax(0,1fr) auto auto;grid-template-areas:"side body us" "side body ct" "side ctl scan" "side note note"}
+#eco>section{min-width:0;min-height:0;border-radius:14px}
+#ecSide{grid-area:side;overflow:auto;background:#14151d;padding:14px}#ecBody{grid-area:body}#ecUs{grid-area:us}#ecCt{grid-area:ct}#ecCtl{grid-area:ctl}#ecScan{grid-area:scan}
+#ecCtl,#ecScan{background:#14151d;padding:8px 14px}
+.ecView{position:relative;background:#050508;overflow:hidden}#ecBody{background:#191820;touch-action:none}
+.ecView canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;cursor:default}#ecBody canvas{cursor:grab}#ecBody canvas.on{cursor:grabbing}#us.cal{cursor:crosshair}
+.ecCap{position:absolute;left:12px;top:8px;margin:0;font-size:12.5px;color:#c4c2d4;pointer-events:none}
+#ecLoad{position:absolute;inset:0;display:grid;place-content:center;margin:0;padding:24px;text-align:center;color:#c4c2d4}
+#ecRead{position:absolute;right:52px;bottom:8px;margin:0;font:600 14px ui-monospace,monospace;color:#ffe08a}
+#ecTitle{font-size:20px;letter-spacing:-.5px;margin:0 0 10px}
+#ecModes{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:12px}
+.eco button{min-height:38px;padding:7px 12px;font-size:13.5px}
+#ecList{display:grid;gap:4px}#ecList button{display:flex;gap:9px;align-items:center;text-align:left;background:#1b1c27;border-color:#2c2c3b}#ecList button:hover{background:#292833}#ecList button[aria-pressed=true]{background:#46385f;border-color:#8066ae}
+#ecList i{flex:none;width:9px;height:9px;border-radius:50%;background:#4a4760}#ecList .ok i{background:#7fe0b5}
+#ecSay{margin-top:14px}#ecSay h2{font-size:16px;margin:0 0 6px;color:#ece6ff}#ecSay h3{font-size:13px;margin:10px 0 1px;color:#cbbcff;font-weight:600}#ecSay p{margin:0;font-size:13.5px;line-height:1.5;color:#c9c6da}#ecSay .ok{color:#9be3c4;font-weight:600}#ecSay div{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.eco .primary{background:#5b46a0;border-color:#7d66c8;color:#fff}
+#ecLayers{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:5px}#ecLayers button{min-height:34px;padding:4px 10px;font-size:12.5px;background:#1f202b;border-color:#3b3a4e;color:#c9c6da}#ecLayers button[aria-pressed=true]{background:#46385f;border-color:#8066ae;color:#fff}
+.ecRow{display:grid;grid-template-columns:86px minmax(0,1fr) 58px;gap:8px;align-items:center;min-height:32px;font-size:13px}.ecRow output{text-align:right;font-variant-numeric:tabular-nums;color:#b7f0d9}.ecRow input{width:100%;height:30px;margin:0}
+#ecPad span{font-size:13px;margin-right:4px}#ecPad,#ecTools{align-items:center;display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}#ecPad button,#ecTools button{min-height:34px;padding:4px 10px;font-size:12.5px}
+#ecNote a{text-decoration:underline}#ecNote{grid-area:note;margin:0;padding:0 4px;font-size:12px;line-height:1.4;color:#a8a6bb}
+@media(max-width:1080px){body.eco main#eco{height:auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 46vh auto 40vh auto;grid-template-areas:"side side" "body us" "ctl scan" "ct ct" "note note"}#ecList{display:flex;flex-wrap:wrap}#ecSide{overflow:visible}}
+@media(max-width:740px){.eco header{gap:6px}.eco #site{flex:1;gap:0}.eco #other{padding:9px 3px;font-size:13px}.eco .grow{display:none}
+ body.eco main#eco{display:flex;flex-direction:column;gap:8px;min-height:0;padding:0 8px 16px}
+ #ecUs{order:1;position:sticky;top:0;z-index:3;height:38dvh;flex:none;margin:0 -8px;border-radius:0!important;border-bottom:1px solid #2f3040}#ecSide{display:contents}#ecModes{order:0}#ecList{order:0}#ecSay{order:3;margin:4px 6px 6px}body[data-mode=quiz] #ecSay{order:0}#ecBody{order:2;height:48dvh;flex:none}#ecCtl{order:3}#ecScan{order:4}#ecCt{order:5;height:40dvh;flex:none}#ecNote{order:6}
+ #ecTitle{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}#ecModes{margin:8px 0 0}#ecList{flex-wrap:nowrap;overflow-x:auto;padding:2px;flex:none}#ecList button{flex:none}
+ .eco button,#ecLayers button,#ecPad button,#ecTools button{min-height:42px}.ecRow{min-height:42px}.ecRow input{height:42px}}

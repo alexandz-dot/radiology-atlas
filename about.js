@@ -29,11 +29,12 @@ const vxAbout=(()=>{
   ['CPTAC-PDA','CC BY 4.0',[reading],
    'National Cancer Institute, CPTAC. CPTAC-PDA. The Cancer Imaging Archive, 2018. Rozenfeld M, Jordan P. CPTAC-PDA-Tumor-Annotations, 2023.',cropped,
    [['TCIA','https://doi.org/10.7937/K9/TCIA.2018.SC20FO18'],['Contururi|Outlines','https://doi.org/10.7937/BW9V-BX61']]],
-  ['CT Lymph Nodes','CC BY 3.0',[reading],
+  ['CT Lymph Nodes','CC BY 3.0',[reading,'Ecografie abdominală|Abdominal ultrasound'],
    'Roth HR et al. A new 2.5D representation for lymph node detection in CT. The Cancer Imaging Archive, 2015; MICCAI 2014. Seff A et al. MICCAI 2015.',cropped,[['TCIA','https://doi.org/10.7937/K9/TCIA.2015.AQIIDCNM']]]
  ]
  const other=[
   ['Exemple de înaltă rezoluție|High-resolution examples','CT_Electrodes (Seg3DData, University of Utah, MIT) și CT_Philips (Philips Medical), prin NiiVue. Se descarcă de pe GitHub doar când le alegi.|CT_Electrodes (Seg3DData, University of Utah, MIT) and CT_Philips (Philips Medical), through NiiVue. Downloaded from GitHub only when you choose them.','https://github.com/neurolabusc/niivue-images/tree/87579783591ae33603452ba48f1e20cc80a860f6#licenses'],
+  ['three.js','Desenează corpul 3D din Ecografie. Licență MIT, copie în aplicație.|Draws the 3D body in Ultrasound. MIT licence, copy included in the app.','https://github.com/mrdoob/three.js/tree/r170'],
   ['Ilustrații din Wikimedia Commons|Wikimedia Commons illustrations','Folosite la comparații și la exemplele PET. Autorul și licența sunt scrise lângă fiecare imagine.|Used in the comparisons and the PET examples. Author and licence are shown next to each image.','https://commons.wikimedia.org/']
  ]
  // colour, title, who made them, what they cover
@@ -46,6 +47,7 @@ const vxAbout=(()=>{
    'Structurile CT-urilor de referință: 113 la s1380 și 115 la s1397. Vin din setul de date, unde au fost făcute cu modelul și corectate de autori. Pot fi incomplete.|The structures of the reference CTs: 113 in s1380 and 115 in s1397. They come from the dataset, where they were made with the model and corrected by its authors. They may be incomplete.',
    'Segmentele hepatice Couinaud. Segmentul IV nu este împărțit în IVa și IVb.|Couinaud liver segments. Segment IV is not divided into IVa and IVb.',
    'Organele și vasele din jurul leziunilor și reperele anatomice de pe PET.|Organs and vessels around the lesions, and the anatomy labels on PET.',
+   'Structurile CT-ului din Ecografie. Vasele din ficat și din mezenter sunt separate după densitate. Nu sunt încă verificate de un radiolog.|The structures of the CT used in Ultrasound. Vessels in the liver and mesentery are separated by density. Not yet verified by a radiologist.',
    'Cele 20 de structuri estimate pe CT-ul propriu, cu un model mai grosier, de 6 mm.|The 20 structures estimated on your own CT, with a coarser 6 mm model.']],
   ['rule','Estimate prin reguli|Estimated by rules','Construite pentru Voxira, după repere publicate. Nu sunt încă verificate de un radiolog.|Built for Voxira from published landmarks. Not yet verified by a radiologist.',[
    'Teritoriile stațiilor ganglionare de pe s1380. Arată unde se caută o stație, nu ganglioni și nu volume de tratament.|Nodal station territories on s1380. They show where to look for a station, not nodes and not treatment volumes.',
@@ -77,7 +79,7 @@ else{
  document.documentElement.lang=lang
  document.title=t('Voxira · Despre','Voxira · About')
  $('back').href='./?hub=home&lang='+lang
- for(const [ro,enx,href] of [['Anatomie','Anatomy','./?hub=anatomy&lang='],['Cazuri','Cases','native.html?lang='],['Raport','Report','./?hub=report&lang=']])el('a',$('site'),t(ro,enx)).href=href+lang
+ for(const [ro,enx,href] of [['Anatomie','Anatomy','./?hub=anatomy&lang='],['Ecografie','Ultrasound','eco.html?lang='],['Cazuri','Cases','native.html?lang='],['Raport','Report','./?hub=report&lang=']])el('a',$('site'),t(ro,enx)).href=href+lang
  $('site').setAttribute('aria-label',t('Secțiuni Voxira','Voxira sections'))
  const other=$('other');other.textContent=t('EN','RO');other.title=t('English','Română');other.href='?lang='+t('en','ro');other.lang=t('en','ro')
  const themed=()=>{
@@ -94,6 +96,7 @@ else{
   'Nu este dispozitiv medical și nu are validare clinică. Nu se folosește pentru diagnostic, stadializare, planificare sau tratament.|It is not a medical device and has no clinical validation. Do not use it for diagnosis, staging, planning or treatment.',
   'Nu caută leziuni și nu pune un stadiu. Pragurile arată doar în ce interval cade o mărime aleasă de tine.|It does not look for lesions or assign a stage. The thresholds only show which range a size you chose falls in.',
   'CT-urile de referință nu sunt un etalon de normalitate. s1397 are în metadate o tumoră osoasă.|The reference CTs are not a standard of normality. The metadata of s1397 list a bone tumour.',
+  'Imaginile din Ecografie sunt calculate dintr-un CT, nu înregistrate cu un ecograf. CT-ul vine dintr-un set cu ganglioni măriți, deci nu este un abdomen garantat normal.|The images in Ultrasound are computed from a CT, not recorded with a scanner. The CT comes from a dataset with enlarged lymph nodes, so it is not guaranteed to be a normal abdomen.',
   'Întrebările, explicațiile și rapoartele model sunt scrise pentru exercițiu. Nu sunt rapoartele clinice originale.|The questions, explanations and model reports are written as exercises. They are not the original clinical reports.'])
 
  head('outlines',t('Cine a făcut contururile','Who made the outlines'),t('Nu toate contururile au aceeași greutate. Sunt de trei feluri:','Not all outlines carry the same weight. There are three kinds:'))

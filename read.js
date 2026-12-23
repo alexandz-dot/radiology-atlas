@@ -316,8 +316,8 @@
   if(e.key!=='?'||modal.open||e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input:not([type=range]),textarea,select,[contenteditable]'))return
   e.preventDefault();keysSheet()
  })
- // Three doors: anatomy, cases (native.html) and report. Everything else sits on the page it belongs to.
- const pages={anatomy:['body','Anatomie','Anatomy'],cases:['target','Cazuri','Cases'],report:['report','Raport','Report']}
+ // Four doors: anatomy, ultrasound (eco.html), cases (native.html) and report. Everything else sits on the page it belongs to.
+ const pages={anatomy:['body','Anatomie','Anatomy'],eco:['probe','Ecografie','Ultrasound'],cases:['target','Cazuri','Cases'],report:['report','Raport','Report']}
  const parent={compare:'anatomy',reference:'report'}
  // Older links: ?hub=explore, nodes, learn, read.
  const moved={explore:'anatomy',nodes:'anatomy',learn:'anatomy',read:'home'}
@@ -326,6 +326,7 @@
  function hub(view='home'){
   view=moved[view]||view
   if(view==='cases'){location.href=casesUrl();return}
+  if(view==='eco'){location.href='eco.html?lang='+tr('ro','en');return}
   if(!pages[view]&&!parent[view])view='home'
   const home=view==='home'
   sheet('Voxira')
@@ -366,11 +367,12 @@
    b.onclick=fn;return b
   }
   if(home){
-   el('p',page,tr('Anatomie CT și citire oncologică. Alege ce vrei să faci.','CT anatomy and oncology reading. Choose what you want to do.'),'vxLead')
+   el('p',page,tr('Anatomie CT, ecografie și citire oncologică. Alege ce vrei să faci.','CT anatomy, ultrasound and oncology reading. Choose what you want to do.'),'vxLead')
    if(p)button(page,'read',tr('Continuă · ','Continue · ')+modeName(p)+' · '+position(p),()=>begin(p)).className='vxContinue'
    const doors=el('div',page,'','vxDoors')
    for(const [key,ro,en,n] of [
     ['anatomy','CT de referință pe regiuni, segmente, stații ganglionare și test','Reference CT by region, segments, nodal stations and a quiz',due(true)],
+    ['eco','Sondă virtuală pe un corp 3D: ferestre standard și exerciții','Virtual probe on a 3D body: standard windows and practice',0],
     ['cases','Cazuri reale cu leziuni conturate, citire fără indicii, examen și CT propriu','Real cases with outlined lesions, blind reading, exam and your own CT',due(false)],
     ['report','Citire ghidată pas cu pas, raport, RECIST și fișe de referință','Step-by-step guided reading, report, RECIST and reference cards',0]
    ]){
