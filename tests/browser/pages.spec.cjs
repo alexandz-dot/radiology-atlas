@@ -1,6 +1,6 @@
 // Every main page: opens without errors, fits the screen, has no accessibility violations.
 const {devices}=require('@playwright/test')
-const {test,expect,accessible,fits,atlasReady,openCase}=require('./base.cjs')
+const {test,expect,accessible,fits,atlasReady,openAtlas,openCase}=require('./base.cjs')
 const hubs=['off','home','anatomy','report','compare','reference'],cases=['lung','lymphoma','psma','liver','kidney','followup']
 const {defaultBrowserType,...phone}=devices['iPhone 13']
 for(const [screen,options] of [['desktop',{}],['phone',phone]])test.describe(screen,()=>{
@@ -39,3 +39,27 @@ test('older start page links still open the right page',async({page})=>{
 })
 test('male study opens',async({page})=>{await page.goto('index.html?hub=off&case=s1397');await atlasReady(page)})
 test('guide opens',async({page})=>{await page.goto('guide.html');await page.waitForLoadState('networkidle');await expect(page.locator('canvas').first()).toBeVisible()})
+
+for(const lang of ['ro','en'])test('about page '+lang,async({page})=>{
+ await page.goto('about.html?lang='+lang);await expect(page.locator('h1')).toHaveText(lang==='en'?'About Voxira':'Despre Voxira')
+ await expect(page.locator('.abSets details')).toHaveCount(9);await fits(page);await accessible(page,'about')
+ for(const s of await page.locator('.abSets summary').all())await s.click()
+ await expect(page.locator('.abLinks').last()).toContainText('CC BY 3.0');await page.locator('#theme').click();await fits(page);await accessible(page,'about in light')
+})
+test('about page is one step from the start page, help and cases',async({page})=>{
+ await page.goto('index.html?hub=home');await page.locator('.vxHub').getByRole('button',{name:'Despre Voxira'}).click();await expect(page.locator('h1')).toHaveText('Despre Voxira')
+ await page.locator('#site a').first().click();await expect(page.locator('.vxTabs .active')).toHaveText('Anatomie')
+ await openAtlas(page);await page.locator('#info').click();await expect(page.locator('#modal a[href^="about.html"]')).toBeVisible()
+ await page.goto('native.html?lang=en');await page.locator('#about').click();await expect(page.locator('h1')).toHaveText('About Voxira')
+})
+test('clear all also removes blind reading results',async({page})=>{
+ await page.goto('index.html?hub=home');await page.evaluate(()=>{localStorage.setItem('voxira.read.v1','{"r1":{}}');localStorage.setItem('voxira.seen','1')})
+ page.on('dialog',d=>d.accept());await page.locator('.localBox summary').click();await page.locator('.localBox').getByRole('button',{name:'Șterge tot'}).click()
+ expect(await page.evaluate(()=>localStorage.getItem('voxira.read.v1'))).toBeNull()
+})
+test('about page header fits a phone',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('about.html');await accessible(page,'about on a phone')
+ // A wide font, as on some phones.
+ await page.evaluate(()=>{for(const e of document.querySelectorAll('header *'))e.style.fontFamily='"DejaVu Sans",Verdana,sans-serif'})
+ expect(await page.locator('#site').evaluate(n=>n.scrollWidth-n.clientWidth),'hidden part of the menu').toBeLessThanOrEqual(0)
+})

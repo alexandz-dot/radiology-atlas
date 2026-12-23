@@ -384,6 +384,7 @@
    const whole=vol.loaded===vol.hash.length,foot=el('div',page,'','vxActions')
    if('serviceWorker' in navigator)button(foot,whole?'check':'save',whole?tr('CT disponibil offline','CT available offline'):tr('Descarcă CT-ul pentru offline','Download the CT for offline use'),()=>{if(!whole){loadAll();message(tr('Se descarcă tot CT-ul…','Downloading the whole CT…'))}}).disabled=whole
    button(foot,'info',tr('Scurtături','Shortcuts'),keysSheet)
+   button(foot,'book',tr('Despre Voxira','About Voxira'),()=>{location.href='about.html?lang='+tr('ro','en')})
    vxLocal.panel(page,()=>hub(view))
    el('small',page,tr('Doar educațional, fără validare clinică.','Teaching only, not clinically validated.'),'vxNote')
   }else if(view==='anatomy'){

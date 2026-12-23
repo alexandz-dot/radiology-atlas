@@ -9,7 +9,7 @@ base=git('merge-base',base,'HEAD').trim()
 const old=f=>{try{return git('show',base+':'+f)}catch{return ''}}
 const changed=new Set(git('diff','--name-only',base).split('\n').filter(f=>/^[\w-]+\.(js|css)$/.test(f)))
 const problems=[]
-for(const page of ['index.html','native.html','guide.html']){
+for(const page of ['index.html','native.html','guide.html','about.html']){
  const now=fs.readFileSync(page,'utf8'),before=old(page)
  for(const f of changed){
   const v=s=>s.match(new RegExp('"'+f.replace('.','\\.')+'(\\?v=\\d+)?"'))

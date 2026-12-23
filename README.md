@@ -1,6 +1,6 @@
 # Voxira 4.2 Preview · CT și anatomie 3D
 
-[Deschide aplicația](https://alexandz-dot.github.io/radiology-atlas/) · [English](https://alexandz-dot.github.io/radiology-atlas/?lang=en) · [Ghid de raport](https://alexandz-dot.github.io/radiology-atlas/guide.html#report)
+[Deschide aplicația](https://alexandz-dot.github.io/radiology-atlas/) · [English](https://alexandz-dot.github.io/radiology-atlas/?lang=en) · [Ghid de raport](https://alexandz-dot.github.io/radiology-atlas/guide.html#report) · [Despre: surse, licențe, limite](https://alexandz-dot.github.io/radiology-atlas/about.html)
 
 [PET/CT și comparații](https://alexandz-dot.github.io/radiology-atlas/?pet=1) · [Criterii](https://alexandz-dot.github.io/radiology-atlas/?pet=criteria) · [Raport fictiv](https://alexandz-dot.github.io/radiology-atlas/?pet=report) · [CT normal și patologic](https://alexandz-dot.github.io/radiology-atlas/?compare=brain)
 
@@ -17,6 +17,8 @@ Instrument de studiu pe cazuri de referință. Fără validare clinică. Nu se f
 - [Variante și comparații](./?hub=compare) solicită imaginile externe numai după acțiunea utilizatorului. Autorii, licențele și fișierele originale sunt indicate la fiecare imagine. Cazurile nu sunt înregistrate anatomic.
 - [CT de înaltă rezoluție](./native.html) încarcă la cerere exemplele NiiVue CT_Electrodes și CT_Philips de pe GitHub sau citește local un NIfTI-1 tridimensional pe 16 biți, în mm, fără oblicitate. Folosiți exclusiv date educaționale dezidentificate. Nu există import DICOM sau legătură cu dosare clinice. Verificați orientarea și scalarea. Pasul voxelizării nu confirmă grosimea de achiziție. MIP folosește maximul din secțiunile aflate în banda selectată, limitată la capetele volumului. Rigla funcționează numai pe MPR.
 - Reținerea progresului este opțională. Stocarea locală conține identificatori de trasee, poziții și bife pentru cele două cazuri de studiu. Dezactivarea opțiunii șterge progresul stocat. Niciun text de raport sau fișier local nu este inclus.
+
+Pagina [Despre](./about.html) (`about.js`) adună sursele, licențele, originea contururilor, edițiile criteriilor și limitele. Un caz sau un prag nou trebuie adăugat și acolo; `tests/about.test.cjs` verifică.
 
 Testele de calcul se rulează cu `node --test tests/*.cjs`.
 

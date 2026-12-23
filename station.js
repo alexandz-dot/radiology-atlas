@@ -679,10 +679,7 @@ $('info').onclick=()=>{
   'Contours and surfaces use visual smoothing. Values and picking use source voxels. Labels may be incomplete. Slice spacing does not establish acquisition thickness.',
   'For learning only. No clinical validation. Do not enter identifiers. Download your notes before reloading.'
  ]))el('p',modal,line)
- choice('info','Wasserthal et al. · TotalSegmentator','s1380 / s1397 · CC BY 4.0 · Y. Yao · NIfTI → HU / 3D','https://doi.org/10.5281/zenodo.10047292')
- choice('info',tr('Segmente Couinaud · TotalSegmentator','Couinaud segments · TotalSegmentator'),tr('Model liver_segments, Apache-2.0, aliniat la masca ficatului. Estimare, fără verificare clinică.','liver_segments model, Apache-2.0, fitted to the liver mask. An estimate, not clinically verified.'),'https://doi.org/10.1007/978-3-030-32692-0_32')
- choice('info',tr('Segmente bronhopulmonare · s1380','Bronchopulmonary segments · s1380'),tr('Estimare prin reguli din lobii pulmonari și arborele bronșic (TotalSegmentator lung_vessels). Fără verificare clinică.','Rule-based estimate from the lung lobes and the airway tree (TotalSegmentator lung_vessels). Not clinically verified.'),'https://github.com/alexandz-dot/radiology-atlas/tree/main/tools/lungseg')
- const a=el('a',modal,'CC BY 4.0');a.href='https://creativecommons.org/licenses/by/4.0/';a.target='_blank';a.rel='noopener'
+ choice('info',tr('Despre Voxira','About Voxira'),tr('Surse, licențe, contururi, criterii și limite','Sources, licences, outlines, criteria and limits'),'about.html?lang='+tr('ro','en'))
 }
 function slider(label,min,max,value,fn){
  const row=el('label',modal,'','opt');el('span',row,label)

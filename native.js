@@ -7,6 +7,7 @@ $('back').href='./?hub=home&lang='+t('ro','en')
 for(const [page,ro,enx] of [['anatomy','Anatomie','Anatomy'],['cases','Cazuri','Cases'],['report','Raport','Report']]){
  const a=document.createElement('a');a.textContent=t(ro,enx);a.href=page==='cases'?'?lang='+t('ro','en'):'./?lang='+t('ro','en')+'&hub='+page;if(page==='cases')a.setAttribute('aria-current','page');$('site').append(a)
 }
+$('about').textContent=t('Despre Voxira: surse, licențe și limite','About Voxira: sources, licences and limits');$('about').href='about.html?lang='+t('ro','en')
 $('site').setAttribute('aria-label',t('Secțiuni Voxira','Voxira sections'))
 const themed=()=>{
  const light=vxTheme.light(),name=light?t('Temă întunecată','Dark theme'):t('Temă deschisă','Light theme')
