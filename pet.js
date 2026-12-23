@@ -42,19 +42,19 @@
   const a=el('a',p,title+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer'
  }
  const btn=(p,title,fn,on)=>mark(button(p,'',t(title),fn),on)
- let consent=false,key='nodes',back='read'
+ let consent=false,key='nodes',back='report'
  function links(p,from){
   button(p,'read',tr('PET/CT · exemple și raport','PET/CT · examples & report'),()=>open('nodes',from)).className='petLink'
   button(p,'duet',tr('CT · normal și patologic','CT · normal vs abnormal'),()=>open('brain',from))
  }
- function open(page,from='read'){
+ function open(page,from='report'){
   back=from
   if(Object.hasOwn(pairs,page))key=page
   else if(!['criteria','report','gallery'].includes(page))key='nodes'
   const tab=['report','criteria'].includes(page)?page:'gallery'
   sheet(tr('PET/CT și anatomie comparată','PET/CT & comparative anatomy'))
   const root=el('div',modal,'','pet42'), nav=el('div',root,'','ptNav')
-  button(nav,'left',back[0].toUpperCase()+back.slice(1),()=>vxRead.hub(back))
+  button(nav,'left',vxRead.pageName(back),()=>vxRead.hub(back))
   for(const [id,title] of [['gallery','Compară|Compare'],['criteria','Criterii FDG|FDG criteria'],['report','Raport PET/CT|PET/CT report']]){
    const b=btn(nav,title,()=>open(id,back),id===tab);b.dataset.pet=id
   }

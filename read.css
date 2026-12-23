@@ -1,8 +1,6 @@
 /* Exam pathways and learning workspace */
 #wordmark{cursor:pointer}
 #wordmark:focus-visible{outline:2px solid #cbb2ff}
-#modes #readTool{color:#dbccff;background:#262035}
-#modes #readTool:hover{background:#39304e}
 #modal:has(.vxHub){width:min(910px,96vw);max-width:96vw;max-height:95dvh;padding:0;overscroll-behavior:contain;background:#15141c}
 #modal:has(.vxHub) .sheetTitle{padding:14px 22px 10px;margin:0;gap:12px}
 #modal:has(.vxHub) .sheetTitle strong{font-size:23px;letter-spacing:-.9px}
@@ -197,5 +195,29 @@ body.working .vxRail .vxFlag{display:none}
 .vxPaths button:hover{background:#392c52;border-color:#655282}
 #modal .vxPaths .primary{background:#ceb7ff;color:#251939;border-color:#ceb7ff}
 
-.vxQuiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0 0 18px}.vxQuiz button{display:grid;justify-items:start;gap:2px;padding:12px 14px;text-align:left;background:#1d1c27;border:1px solid #373545;border-radius:12px;color:#ece6ff;font-weight:600}.vxQuiz button:hover{border-color:#a78bfa}.vxQuiz small{font-weight:400;color:#b6b2c7}.vxQuiz .due{border-color:#5fbf9a}.vxQuiz .due small{color:#a8e1d3}
+.vxQuiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0 0 18px}.vxQuiz button{display:grid;justify-items:start;justify-content:start;gap:2px;padding:12px 14px;text-align:left;background:#1d1c27;border:1px solid #373545;border-radius:12px;color:#ece6ff;font-weight:600}.vxQuiz button:hover{border-color:#a78bfa}.vxQuiz small{font-weight:400;color:#b6b2c7}.vxQuiz .due{border-color:#5fbf9a}.vxQuiz .due small{color:#a8e1d3}
 .feedback p{margin:4px 0 0;line-height:1.5}.quizFact{border:1px solid #373545;border-radius:10px;padding:9px 12px;margin:6px 0}.quizFact summary{cursor:pointer}.quizFact.correct{border-color:#268969}.quizFact.wrong{border-color:#865254}
+
+/* Start page: three doors, then one page for each */
+.vxHome .vxPage{padding-top:4px}
+#modal .vxLead{margin:0 0 18px;font-size:15px;color:#c6c1d6}
+.vxDoors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#modal .vxDoor{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;min-height:190px;padding:22px 20px;text-align:left;white-space:normal;background:#201f2a;border:1px solid #3b3749;border-radius:18px;color:#ece8f8}
+#modal .vxDoor:hover{background:#2f2841;border-color:#8066ae}
+.vxDoor svg{width:30px;height:30px;margin-bottom:8px;color:#c5a9ff}
+.vxDoor strong{font-size:20px;font-weight:620;letter-spacing:-.4px}
+.vxDoor span{font-size:13.5px;line-height:1.45;font-weight:400;color:#b9b5c8}
+.vxDoor small{margin-top:auto;padding:4px 10px;border-radius:999px;background:#163a32;color:#b7f0d9;font-size:12px}
+#modal .vxContinue{width:100%;justify-content:flex-start;margin:0 0 12px;padding:12px 16px;border-radius:12px;background:#ceb7ff;color:#251939;font-size:14px;font-weight:600;white-space:normal;text-align:left}
+#modal .vxFind{width:100%;justify-content:flex-start;margin:14px 0 0;padding:12px 16px;border-radius:12px;background:#17161f;border:1px solid #3b3749;color:#bdb8cc;font-size:14px;font-weight:400;white-space:normal;text-align:left}
+#modal .vxFind:hover{border-color:#8066ae;color:#ece8f8}
+.vxPage h3{margin:20px 0 9px;font-size:15px;font-weight:620;color:#d9d0ff}
+.vxPage h3+.vxActions{margin-top:0}
+.vxQuiz+.vxMore{margin-top:0;padding-top:14px;border-top:1px solid #302d3a}
+@media(min-width:681px){.vxThree{grid-template-columns:repeat(3,minmax(0,1fr))}.vxThree .vxCard{gap:12px}}
+@media(max-width:680px){
+ .vxDoors{grid-template-columns:1fr;gap:8px}
+ #modal .vxDoor{display:grid;grid-template-columns:auto 1fr;column-gap:15px;row-gap:3px;align-items:center;min-height:0;padding:15px}
+ .vxDoor svg{grid-row:span 2;margin:0}.vxDoor strong{font-size:17px}.vxDoor span{font-size:12.5px;grid-column:2}.vxDoor small{grid-column:2;justify-self:start;margin-top:5px}
+ #modal .vxLead{font-size:13.5px;margin-bottom:12px}
+}
