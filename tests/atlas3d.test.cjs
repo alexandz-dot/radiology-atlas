@@ -40,3 +40,15 @@ test('axial section at the kidneys: areas in a plausible range, nothing outside 
  assert.ok(cm2('Right kidney')>12&&cm2('Right kidney')<45,String(cm2('Right kidney')));assert.ok(cm2('Skin')>450&&cm2('Skin')<1300,String(cm2('Skin')))
  let seen=0;for(const id of r.ids)if(id)seen++;assert.ok(seen/1e2<=cm2('Skin')*1.03)
 })
+test('thyroid and nodal stations: in place, with the text of the CT stations',()=>{
+ const mid=(n,k)=>{const [a,b]=mm(by(n),k);return (a+b)/2},ml=n=>B.parts.find(p=>p[1]===n)[6]
+ assert.ok(mid('Right lobe of thyroid gland',0)<mid('Trachea',0)&&mid('Left lobe of thyroid gland',0)>mid('Trachea',0));assert.ok(mid('Isthmus of thyroid gland',1)<mid('Trachea',1))
+ const total=ml('Right lobe of thyroid gland')+ml('Left lobe of thyroid gland')+ml('Isthmus of thyroid gland');assert.ok(total>6&&total<25,String(total))
+ const text=Object.fromEntries(fs.readFileSync(path.join(dir,'../nodes.js'),'utf8').split('\n').map(l=>l.split('|')).filter(p=>p.length===7&&/^[0-3]$/.test(p[0])).map(p=>[p[1],p])),list=B.parts.filter(p=>p[2]==='node')
+ for(const p of list){const s=text[p[8]];assert.ok(s,p[1]);assert.deepEqual(B.stations[p[8]],[s[5],s[6]],p[8]);assert.ok(p[0].toLowerCase().includes(s[2].toLowerCase()),p[0])}
+ for(const c of 'Ia Ib IIa IIb III IVa IVb Va Vb Vc VIa VIb 1R 1L 2R 2L 3A 3P 4R 4L 5 6 7 8 10R 10L AxI AxII AxIII IM RC CE PG HP PP HS ME PRE AC PA PC IC IE IInt OB PR MR IN'.split(' '))assert.ok(list.some(p=>p[8]===c),c)
+ const z=(c,k=2)=>{const l=list.filter(p=>p[8]===c);return l.reduce((a,p)=>a+mid(p[1],k),0)/l.length}
+ for(const chain of [['IIa','III','IVa','IVb'],['2R','4R','7','8','CE','PA','IC','IE','IN'],['AxIII','AxII','AxI']])for(let i=1;i<chain.length;i++)assert.ok(z(chain[i-1])>z(chain[i]),chain[i-1]+' above '+chain[i])
+ assert.ok(z('5',0)>0&&z('4R',0)<z('4L',0)&&z('PC',0)<z('AC',0)&&z('AC',0)<z('PA',0));assert.ok(z('IIb',1)>z('IIa',1)&&z('3A',1)<z('2R',1)&&z('2R',1)<z('3P',1))
+ for(const p of list)if(/^Right/.test(p[1]))assert.ok(mid(p[1],0)<0,p[1]);else if(/^Left/.test(p[1]))assert.ok(mid(p[1],0)>0,p[1])
+})

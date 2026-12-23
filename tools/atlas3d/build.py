@@ -97,7 +97,8 @@ RULES = [('skin', isin('skin', 'eyebrow', 'external ear')), ('eye', isin('eyebal
  ('lung', {e for n in byname if re.search(r'bronch(us|ial tree)|trachea$', n) and 'artery' not in n for e in byname[n]}),
  ('uro', isin('urinary system', 'genital system', 'male genital system') | {e for n in byname if re.search(r'kidney$|ureter$|urethra|urinary bladder|prostate|seminal|deferent|epididymis|testis|penis$', n) for e in byname[n]}),
  ('digest', isin('alimentary system', 'sublingual gland') - isin('muscle organ')), ('muscle', set(M))]
-COLOUR = dict(skin='#d8a78f', bone='#e6dac0', muscle='#b0524a', artery='#d8342f', vein='#4a68c8', nerve='#e8c65a', heart='#b8433f', lung='#d99a9a', digest='#cf8f63', uro='#b5694c', gland='#9a6fb0', eye='#cfd8e2')
+COLOUR = dict(skin='#d8a78f', bone='#e6dac0', muscle='#b0524a', artery='#d8342f', vein='#4a68c8', nerve='#e8c65a', heart='#b8433f', lung='#d99a9a', digest='#cf8f63', uro='#b5694c', gland='#9a6fb0', eye='#cfd8e2', node='#8fd18a')
+SHADES = ['#8fd18a', '#e3b34f', '#5fb8c9', '#d98bb4', '#a8b83e', '#8f9be8', '#e08a5b'] # neighbouring territories differ
 TINT = [(r'^Grăsime', '#cda75c'), (r'^Segment hepatic|Lob caudat', '#8e3f33'), (r'^Lob .*plămân', '#e0a3a8'), (r'[Cc]olecist|biliar|[Dd]uct(e)? (cistic|hepatic)|Duct al lobului caudat', '#5f9e4f'), (r'^Pancreas|pancreatic', '#e3b765'), (r'Splin', '#7a3b63'), (r'suprarenal', '#e0b04a'), (r'Vezic', '#e0c070'), (r'Rinichi', '#a4503c'), (r'[Cc]artilaj|^Disc |[Ee]piglot|Cornet', '#a9c6d3'), (r'[Ll]igament|[Tt]endon|[Mm]embran|[Rr]etinacul|[Tt]ract iliotibial|[Ff]ascia|[Aa]ponevroz|[Ll]inia alb|Rafeu|Con elastic|Arc tendinos', '#d9cdb8'), (r'Incisiv|Canin|Premolar|Molar', '#f7f3e6'), (r'[Tt]rahee|[Bb]ronhie', '#9fc4cf'), (r'[Vv]entriculul (III|IV)|Ventricul lateral|[Aa]peduct|[Cc]anal central|[Oo]rificiu interv', '#6fb7e0'),
  (r'[Gg]ir(us|i) |[Ll]ob occ|[Ll]obul par|Insul', '#e3b9a6'), (r'Cerebel|Punte|Bulb|Peduncul|Coli|Măduva', '#dba98c'), (r'[Ss]ubstanță alb|Corp calos|Capsul', '#efe4d2'), (r'Dura|Cortul', '#c9b8a6'), (r'Splin', '#7a3b63')]
 OXY = lambda s, n: ('vein' if re.search(r'pulmonar|[Ll]ob(ar|ul)', n) and s == 'artery' else 'artery' if s == 'vein' else s) # pulmonary arteries blue, pulmonary veins red
@@ -184,10 +185,27 @@ def cord():
     return v.astype('f4'), np.array(f, 'i4')
 add('spinal cord', 'nerve', *cord(), by='voxira')
 
+# ---------- thyroid, neck vessels and nodal territories: made by neck.py and nodes.py from an earlier build of this atlas
+NODES = {}
+if (src/'neck.npz').exists():
+    z = np.load(src/'neck.npz')
+    for n in sorted(k[:-2] for k in z.files if k.endswith('/v')): add(n if 'gland' in n else n+' (upper part)', 'gland' if 'gland' in n else 'vein' if 'vein' in n else 'artery', z[n+'/v'], z[n+'/f'], by='voxira')
+if (src/'nodes.npz').exists():
+    z = np.load(src/'nodes.npz'); text = {}
+    for l in (here.parent.parent/'nodes.js').read_text(encoding='utf8').split('\n'):
+        p = l.split('|')
+        if len(p) == 7 and p[0] in '0123': text[p[0], p[1]] = p[2:4]+p[5:]
+    for i, k in enumerate(k[:-2] for k in z.files if k.endswith('/v')): # in the order of nodes.js: from the head down
+        g, code, s = k.split('|'); r, e, *tips = text[g, code]; w = {'R': ' drepți', 'L': ' stângi', '': ''}[s]; x = {'R': 'Right ', 'L': 'Left ', '': ''}[s]; low = lambda q: q[0].lower()+q[1:]
+        if g == '0': ro, en = f"Nivel {code}{w.replace('drepți', 'drept').replace('stângi', 'stâng')} · {r}", f'{x}{"level" if x else "Level"} {code} · {e}'
+        elif g == '1' and not s: ro, en = f'Stația {code} · {r}', f'Station {code} · {e}'
+        else: ro, en = f'Ganglioni {low(r)}{w}', f'{x}{low(e) if x and not code.startswith("Ax") else "axillary level "+code[2:] if x else e} nodes'
+        P[ro, 'node'] = dict(ro=ro, en=en, s=None, sys='node', v=[z[k+'/v']], f=[z[k+'/f']], by='voxira', pulm=False, code=code, at=i); NODES[code] = tips
+
 # ---------- fewer triangles: the edge length follows the thickness of the part
 def area(v, f): return np.linalg.norm(np.cross(v[f[:, 1]]-v[f[:, 0]], v[f[:, 2]]-v[f[:, 0]]), axis=1).sum()/2
 def volume(v, f): return abs(np.einsum('ij,ij->i', v[f[:, 0]], np.cross(v[f[:, 1]], v[f[:, 2]])).sum())/6
-FINE = dict(skin=(6, 6, 9e4), bone=(1.5, 4.2, 9e3), muscle=(2.6, 6, 6e3), nerve=(1.3, 3.6, 12e3), artery=(1.4, 4, 5e3), vein=(1.4, 4, 6e3), heart=(1.6, 3.4, 2e4), lung=(1.4, 4.5, 14e3), digest=(1.8, 4.5, 14e3), uro=(1.3, 3.5, 9e3), gland=(1, 3, 6e3), eye=(.6, 1.6, 2500))
+FINE = dict(skin=(6, 6, 9e4), bone=(1.5, 4.2, 9e3), muscle=(2.6, 6, 6e3), nerve=(1.3, 3.6, 12e3), artery=(1.4, 4, 5e3), vein=(1.4, 4, 6e3), heart=(1.6, 3.4, 2e4), lung=(1.4, 4.5, 14e3), digest=(1.8, 4.5, 14e3), uro=(1.3, 3.5, 9e3), gland=(1, 3, 6e3), eye=(.6, 1.6, 2500), node=(2.2, 4, 2600))
 def simplify(p):
     v, f = np.concatenate(p['v']).astype('f4'), np.concatenate(p['f']); q, back = np.unique(np.round(v*50), axis=0, return_inverse=True); v = (q/50).astype('f4'); f = back.ravel()[f].astype('i4'); f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])]
     if np.einsum('ij,ij->i', v[f[:, 0]], np.cross(v[f[:, 1]], v[f[:, 2]])).sum() < 0: f = f[:, ::-1]
@@ -196,7 +214,7 @@ def simplify(p):
     q, back = np.unique(np.round(v*GRID).astype('i4'), axis=0, return_inverse=True); f = back.ravel()[f]; f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])]
     return q, f, volume(q/GRID, f)/1000
 if __name__ == '__main__':
-    parts = sorted(P.values(), key=lambda p: (list(COLOUR).index(p['sys']), p['ro'])); shut = Pool(4).map(simplify, parts, 8); org = np.min([q.min(0) for q, *_ in shut], 0)
+    parts = sorted(P.values(), key=lambda p: (list(COLOUR).index(p['sys']), p.get('at', 0), p['ro'])); shut = Pool(4).map(simplify, parts, 8); org = np.min([q.min(0) for q, *_ in shut], 0)
     # ---------- files: one per system; vertices in order of first use, stored as differences, low and high bytes apart
     zig = lambda a: ((a << 1) ^ (a >> 31)).astype('u4')
     def planes(a, n): a = a.astype('u4'); return b''.join(((a >> 8*k) & 255).astype('u1').tobytes() for k in range(n))
@@ -207,9 +225,10 @@ if __name__ == '__main__':
             if p['sys'] != s: continue
             f = f[np.lexsort((f.min(1),))]; order = np.unique(f.ravel(), return_index=True); rank = np.empty(len(q), 'i4'); u = order[0][np.argsort(order[1])]; rank[u] = np.arange(len(u)); q, f = q[u]-org, rank[f]
             colour = next((c for r, c in TINT if re.search(r, p['ro']) and s not in ('artery', 'vein')), COLOUR[OXY(s, p['ro']) if p['pulm'] else s])
-            meta.append([p['ro'], p['en'], s, colour, len(q), len(f), round(cm3, 2 if cm3 < 10 else 0), p['by']]); V.append(q); F.append(f + 0)
+            if s == 'node': colour = SHADES[p['at'] % len(SHADES)]
+            meta.append([p['ro'], p['en'], s, colour, len(q), len(f), round(cm3, 2 if cm3 < 10 else 0), p['by']]+([p['code']] if s == 'node' else [])); V.append(q); F.append(f + 0)
         v = np.concatenate(V); dv = zig(np.diff(v, axis=0, prepend=np.zeros((1, 3), 'i4')).astype('i4')); f = np.concatenate(F).ravel().astype('i4'); df = zig(np.diff(f, prepend=0).astype('i4'))
         raw = planes(dv.T.ravel(), 2)+planes(df, 3); z = gzip.compress(raw, 9, mtime=0); (out/f'{s}.bin').write_bytes(z); files[s] = [len(v), len(f)//3, hashlib.sha256(raw).hexdigest()[:16]]
         print(f"{s:7} {sum(m[2] == s for m in meta):5} parts {len(f)//3:8} triangles {len(z)/1e6:6.2f} MB")
-    (out/'body.json').write_text(json.dumps(dict(grid=GRID, origin=org.tolist(), files=files, parts=meta), ensure_ascii=False, separators=(',', ':')).replace('],["', '],\n["')+'\n')
+    (out/'body.json').write_text(json.dumps(dict(grid=GRID, origin=org.tolist(), files=files, stations=NODES, parts=meta), ensure_ascii=False, separators=(',', ':')).replace('],["', '],\n["')+'\n')
     print(len(meta), 'parts', sum(m[5] for m in meta), 'triangles', sum((out/f'{s}.bin').stat().st_size for s in COLOUR)/1e6, 'MB')

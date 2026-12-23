@@ -391,7 +391,7 @@
    el('small',page,tr('Doar educațional, fără validare clinică.','Teaching only, not clinically validated.'),'vxNote')
   }else if(view==='anatomy'){
    const body3=el('button',page,'','vxBody3');body3.onclick=()=>{location.href='atlas3d.html?lang='+tr('ro','en')};{const i=el('img',body3);i.src='atlas3d/cover.webp';i.alt='';i.width=800;i.height=420}
-   {const d=el('div',body3);el('strong',d,tr('Atlas 3D al corpului','3D body atlas'));el('span',d,tr('Peste 1.700 de structuri, secțiuni la orice nivel și test','Over 1,700 structures, sections at any level and a quiz'))}
+   {const d=el('div',body3);el('strong',d,tr('Atlas 3D al corpului','3D body atlas'));el('span',d,tr('Peste 1.700 de structuri, stații ganglionare, secțiuni și test','Over 1,700 structures, nodal stations, sections and a quiz'))}
    studyHead(tr('Alege regiunea','Choose a region'),tr('CT de referință cu structuri conturate','Reference CT with outlined structures'))
    const grid=el('div',page,'','vxCards vxThree')
    zones.forEach((zone,i)=>{photoCard(grid,plans[i].cover,txt(zone.slice(1,3)),'','',()=>go(()=>{leave();selectZone(i)})).dataset.zone=i})

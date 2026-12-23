@@ -20,7 +20,7 @@ Instrument de studiu pe cazuri de referință. Fără validare clinică. Nu se f
 
 [Ecografie](./eco.html) (`eco.js`, `eco-regions.js`, `sono.js`) mută o sondă virtuală pe corpul unui pacient real, la abdomen (sondă convexă) sau la gât (sondă liniară). Corpul 3D, secțiunea CT și ecografia simulată vin din același CT etichetat, construit cu `tools/eco`.
 
-[Atlas 3D](./atlas3d.html) (`atlas3d.js`, `cut3d.js`) arată corpul întreg din BodyParts3D: peste 1.700 de structuri cu nume în română și engleză, căutare, straturi, secțiuni axiale, coronale și sagitale la orice nivel și un test. Datele sunt construite cu `tools/atlas3d`. `?s=Right%20kidney` deschide o structură după numele englezesc, iar `?mode=cut` și `?mode=quiz` deschid un mod.
+[Atlas 3D](./atlas3d.html) (`atlas3d.js`, `cut3d.js`) arată corpul întreg din BodyParts3D: peste 1.700 de structuri cu nume în română și engleză, căutare, straturi, secțiuni axiale, coronale și sagitale la orice nivel și un test. Tiroida, partea superioară a carotidelor comune și a jugularelor interne și 66 de teritorii ganglionare lipsesc din sursă și sunt adăugate de Voxira; stațiile se văd cu **Ganglioni** și au descrierea din `nodes.js`. Datele sunt construite cu `tools/atlas3d`. `?s=Right%20kidney` deschide o structură după numele englezesc, iar `?mode=cut` și `?mode=quiz` deschid un mod.
 
 Pagina [Despre](./about.html) (`about.js`) adună sursele, licențele, originea contururilor, edițiile criteriilor și limitele. Un caz sau un prag nou trebuie adăugat și acolo; `tests/about.test.cjs` verifică.
 

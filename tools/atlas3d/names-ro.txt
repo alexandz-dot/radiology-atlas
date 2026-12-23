@@ -523,6 +523,8 @@ corpus spongiosum of penis|-|corp spongios al penisului
 glans penis|-|gland penian
 adrenal gland|f|glandă suprarenală
 lobe of thymus|m|lob ~ al timusului
+lobe of thyroid gland|m|lob ~ al tiroidei
+isthmus of thyroid gland|-|istmul tiroidei
 spleen|-|splină
 # ---- surface
 skin|-|piele
@@ -598,6 +600,7 @@ upper lobar artery|f|arteră lobară superioară
 lobar artery|f|arteră lobară pulmonară
 # ---- arteries: head and neck
 common carotid artery|f|arteră carotidă comună
+common carotid artery (upper part)|f|arteră carotidă comună ~, partea superioară
 internal carotid artery|f|arteră carotidă internă
 vertebral artery|f|arteră vertebrală
 basilar artery|-|arteră bazilară
@@ -834,6 +837,7 @@ hemiazygos vein|-|venă hemiazygos
 accessory hemiazygos vein|-|venă hemiazygos accesorie
 brachiocephalic vein|f|venă brahiocefalică
 internal jugular vein|f|venă jugulară internă
+internal jugular vein (upper part)|f|venă jugulară internă ~, partea superioară
 subclavian vein|f|venă subclaviculară
 suprascapular vein|f|venă suprascapulară
 internal thoracic vein|f|venă toracică internă (mamară internă)
