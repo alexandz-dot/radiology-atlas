@@ -79,3 +79,28 @@ for(const id of ['lung','lymphoma','psma'])test('PET files of '+id,()=>{
  assert.ok(info.foci.some(f=>f.is==='lesion')&&info.foci.some(f=>f.is==='trap'))
  for(const l of ['ro','en'])for(const s of Object.values(info.lesions))assert.ok(info.report[l].includes('SUVmax '+(l==='ro'?String(s).replace('.',','):s)),l+' '+s)
 })
+
+// Cases that exist only for blind reading.
+for(const id of ['r1','r2','r3','r4','r5','r6'])test('reading-only case '+id,()=>{
+ const dir=path.join(root,id),c=JSON.parse(fs.readFileSync(dir+'/case.json','utf8')),[ct,lab]=['ct','labels'].map(n=>nifti(path.join(dir,n+'.nii.gz'))),both=o=>o?.ro&&o.en
+ assert.ok(c.reading&&both(c.title)&&both(c.read)&&both(c.about)&&c.window.length===2);assert.ok(!c.questions&&!c.report,'no questions or model report')
+ assert.match(c.source.license,/^CC BY [34]\.0$/);assert.ok(both(c.source.segmentation)&&both(c.source.processing)&&both(c.source.citation)&&c.source.links.some(l=>l[1].startsWith('https://doi.org/')))
+ assert.deepEqual(ct.shape,lab.shape)
+ // every label is described and every described lesion is in the volume, with its centre inside
+ const seen=new Set(),n=ct.shape[0]*ct.shape[1]*ct.shape[2];for(let i=0;i<n;i++)seen.add(lab.value(i))
+ assert.deepEqual([...seen].filter(Boolean).sort(),c.structures.map(s=>s.label).sort())
+ for(const s of c.structures){assert.equal(lab.value(lab.index(s.center)),s.label);assert.ok(both(s.name)&&both(s.location)&&s.kind==='lesion'&&s.measures.long>=s.measures.short)}
+ let traps=c.traps||[]
+ if(c.pet){
+  const info=JSON.parse(fs.readFileSync(dir+'/pet.json','utf8')),[pet,kinds]=['pet','anatomy'].map(n=>nifti(path.join(dir,n+'.nii.gz'))),p=make(pet,ct,info.offset)
+  pet.origin.forEach((o,j)=>close(o-ct.origin[j],info.offset[j],.01));assert.deepEqual(kinds.shape,pet.shape)
+  for(const j of [0,1,2])assert.ok(info.offset[j]>=0&&(ct.shape[j]-1)*ct.spacing[j]+info.offset[j]<=(pet.shape[j]-1)*pet.spacing[j]+.01,'axis '+j)
+  assert.ok(info.blood<=info.liver&&info.liver>1&&info.liver<4);for(const [l,s] of Object.entries(info.lesions))assert.ok(s>2*info.liver,'lesion '+l)
+  for(const f of info.foci)close(p.sphere(f.at,4).max,f.suv,.06);traps=[...traps,...info.foci]
+ }
+ for(const f of traps){
+  assert.ok(both(f.why)&&f.at.every((n,j)=>n>=0&&n<ct.shape[j]))
+  // an explained pitfall stays away from the outlined lesions
+  for(const s of c.structures)assert.ok(Math.hypot(...f.at.map((x,j)=>(x-s.center[j])*ct.spacing[j]))>15,f.at+' near lesion '+s.label)
+ }
+})

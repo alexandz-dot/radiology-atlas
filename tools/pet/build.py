@@ -79,7 +79,11 @@ full=sg[np.ix_(*[np.clip(i,0,n-1) for i,n in zip(fi,sg.shape)])]
 liver=ndi.binary_erosion(full==3,iterations=6);depth=ndi.distance_transform_edt(liver,sampling=sp);c=np.array(np.unravel_index(depth.argmax(),depth.shape))
 q=np.stack(np.meshgrid(*[np.arange(n) for n in suv.shape],indexing='ij'));ball=(((q-c[:,None,None,None])*sp[:,None,None,None])**2).sum(0)<=15**2
 assert (full[ball]==3).mean()>.98
-aorta=ndi.binary_erosion(L=={'lung':17,'lymphoma':12,'psma':11}[case],iterations=3)
+label={'lung':17,'lymphoma':12,'psma':11}.get(case)
+if label:aorta=ndi.binary_erosion(L==label,iterations=3)
+else:   # reading-only cases have no landmarks: take the aorta from the segmentation, on the PET grid
+    raw=view(seg)[0]==next(k for k,n in class_map['total'].items() if n=='aorta')
+    aorta=ndi.binary_erosion(raw[np.ix_(*[np.clip(i,0,n-1) for i,n in zip(idx,raw.shape)])]&ok[0][:,None,None]&ok[1][None,:,None]&ok[2][None,None,:],iterations=3)
 out=dict(geo,uptake=round(wait/60),liver=dict(mean=round(float(suv[ball].mean()),1),sd=round(float(suv[ball].std()),2)),blood=round(float(crop[aorta].mean()),1),blood_n=int(aorta.sum()),lesions={})
 for l in sorted(set(np.unique(lab[lab<10]).tolist())-{0}):
     out['lesions'][l]=round(float(crop[L==l].max()),1)

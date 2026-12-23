@@ -1,0 +1,220 @@
+{
+ "offset": [
+  4.06,
+  3.785,
+  4.0
+ ],
+ "mip": {
+  "pixel": [
+   2.0364,
+   3.0
+  ],
+  "origin": [
+   42.75,
+   175.0
+  ]
+ },
+ "uptake": 60,
+ "liver": 3.1,
+ "blood": 2.5,
+ "lesions": {
+  "1": 9.5
+ },
+ "foci": [
+  {
+   "at": [
+    206,
+    102,
+    9
+   ],
+   "suv": 5.8,
+   "is": "trap",
+   "why": {
+    "ro": "Glanda tiroidă, cu captare difuză în ambii lobi și istm, fără să fie conturată ca leziune. Captarea difuză apare adesea în tiroidită; se corelează cu TSH și, la nevoie, cu ecografia.",
+    "en": "The thyroid gland, with diffuse uptake in both lobes and the isthmus, not outlined as a lesion. Diffuse uptake is common in thyroiditis; correlate with TSH and, if needed, ultrasound."
+   }
+  },
+  {
+   "at": [
+    189,
+    114,
+    12
+   ],
+   "suv": 9.3,
+   "is": "trap",
+   "why": {
+    "ro": "Glanda tiroidă, cu captare difuză în ambii lobi și istm, fără să fie conturată ca leziune. Captarea difuză apare adesea în tiroidită; se corelează cu TSH și, la nevoie, cu ecografia.",
+    "en": "The thyroid gland, with diffuse uptake in both lobes and the isthmus, not outlined as a lesion. Diffuse uptake is common in thyroiditis; correlate with TSH and, if needed, ultrasound."
+   }
+  },
+  {
+   "at": [
+    228,
+    108,
+    16
+   ],
+   "suv": 9.0,
+   "is": "trap",
+   "why": {
+    "ro": "Glanda tiroidă, cu captare difuză în ambii lobi și istm, fără să fie conturată ca leziune. Captarea difuză apare adesea în tiroidită; se corelează cu TSH și, la nevoie, cu ecografia.",
+    "en": "The thyroid gland, with diffuse uptake in both lobes and the isthmus, not outlined as a lesion. Diffuse uptake is common in thyroiditis; correlate with TSH and, if needed, ultrasound."
+   }
+  },
+  {
+   "at": [
+    193,
+    110,
+    18
+   ],
+   "suv": 7.9,
+   "is": "trap",
+   "why": {
+    "ro": "Glanda tiroidă, cu captare difuză în ambii lobi și istm, fără să fie conturată ca leziune. Captarea difuză apare adesea în tiroidită; se corelează cu TSH și, la nevoie, cu ecografia.",
+    "en": "The thyroid gland, with diffuse uptake in both lobes and the isthmus, not outlined as a lesion. Diffuse uptake is common in thyroiditis; correlate with TSH and, if needed, ultrasound."
+   }
+  },
+  {
+   "at": [
+    198,
+    125,
+    19
+   ],
+   "suv": 9.9,
+   "is": "trap",
+   "why": {
+    "ro": "Glanda tiroidă, cu captare difuză în ambii lobi și istm, fără să fie conturată ca leziune. Captarea difuză apare adesea în tiroidită; se corelează cu TSH și, la nevoie, cu ecografia.",
+    "en": "The thyroid gland, with diffuse uptake in both lobes and the isthmus, not outlined as a lesion. Diffuse uptake is common in thyroiditis; correlate with TSH and, if needed, ultrasound."
+   }
+  },
+  {
+   "at": [
+    202,
+    104,
+    21
+   ],
+   "suv": 7.5,
+   "is": "trap",
+   "why": {
+    "ro": "Glanda tiroidă, cu captare difuză în ambii lobi și istm, fără să fie conturată ca leziune. Captarea difuză apare adesea în tiroidită; se corelează cu TSH și, la nevoie, cu ecografia.",
+    "en": "The thyroid gland, with diffuse uptake in both lobes and the isthmus, not outlined as a lesion. Diffuse uptake is common in thyroiditis; correlate with TSH and, if needed, ultrasound."
+   }
+  },
+  {
+   "at": [
+    230,
+    110,
+    25
+   ],
+   "suv": 8.3,
+   "is": "trap",
+   "why": {
+    "ro": "Glanda tiroidă, cu captare difuză în ambii lobi și istm, fără să fie conturată ca leziune. Captarea difuză apare adesea în tiroidită; se corelează cu TSH și, la nevoie, cu ecografia.",
+    "en": "The thyroid gland, with diffuse uptake in both lobes and the isthmus, not outlined as a lesion. Diffuse uptake is common in thyroiditis; correlate with TSH and, if needed, ultrasound."
+   }
+  },
+  {
+   "at": [
+    218,
+    104,
+    27
+   ],
+   "suv": 7.1,
+   "is": "trap",
+   "why": {
+    "ro": "Glanda tiroidă, cu captare difuză în ambii lobi și istm, fără să fie conturată ca leziune. Captarea difuză apare adesea în tiroidită; se corelează cu TSH și, la nevoie, cu ecografia.",
+    "en": "The thyroid gland, with diffuse uptake in both lobes and the isthmus, not outlined as a lesion. Diffuse uptake is common in thyroiditis; correlate with TSH and, if needed, ultrasound."
+   }
+  },
+  {
+   "at": [
+    250,
+    100,
+    66
+   ],
+   "suv": 7.4,
+   "is": "trap",
+   "why": {
+    "ro": "Miocardul ventriculului stâng captează FDG în mod normal, cu intensitate foarte variabilă.",
+    "en": "The left ventricular myocardium normally takes up FDG, with very variable intensity."
+   }
+  },
+  {
+   "at": [
+    295,
+    88,
+    73
+   ],
+   "suv": 7.6,
+   "is": "trap",
+   "why": {
+    "ro": "Miocardul ventriculului stâng captează FDG în mod normal, cu intensitate foarte variabilă.",
+    "en": "The left ventricular myocardium normally takes up FDG, with very variable intensity."
+   }
+  },
+  {
+   "at": [
+    285,
+    118,
+    75
+   ],
+   "suv": 7.8,
+   "is": "trap",
+   "why": {
+    "ro": "Miocardul ventriculului stâng captează FDG în mod normal, cu intensitate foarte variabilă.",
+    "en": "The left ventricular myocardium normally takes up FDG, with very variable intensity."
+   }
+  },
+  {
+   "at": [
+    273,
+    112,
+    78
+   ],
+   "suv": 7.1,
+   "is": "trap",
+   "why": {
+    "ro": "Miocardul ventriculului stâng captează FDG în mod normal, cu intensitate foarte variabilă.",
+    "en": "The left ventricular myocardium normally takes up FDG, with very variable intensity."
+   }
+  },
+  {
+   "at": [
+    271,
+    169,
+    108
+   ],
+   "suv": 9.8,
+   "is": "trap",
+   "why": {
+    "ro": "FDG se elimină prin urină: rinichiul și calicele sunt intens captante în mod normal.",
+    "en": "FDG is excreted in urine: the kidney and calyces are normally intense."
+   }
+  },
+  {
+   "at": [
+    279,
+    173,
+    110
+   ],
+   "suv": 12.9,
+   "is": "trap",
+   "why": {
+    "ro": "FDG se elimină prin urină: rinichiul și calicele sunt intens captante în mod normal.",
+    "en": "FDG is excreted in urine: the kidney and calyces are normally intense."
+   }
+  },
+  {
+   "at": [
+    303,
+    167,
+    115
+   ],
+   "suv": 11.3,
+   "is": "trap",
+   "why": {
+    "ro": "FDG se elimină prin urină: rinichiul și calicele sunt intens captante în mod normal.",
+    "en": "FDG is excreted in urine: the kidney and calyces are normally intense."
+   }
+  }
+ ]
+}

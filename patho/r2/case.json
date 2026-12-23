@@ -1,0 +1,78 @@
+{
+ "title": {
+  "ro": "Melanom: ganglion axilar stâng mic",
+  "en": "Melanoma: small left axillary node"
+ },
+ "reading": true,
+ "read": {
+  "ro": "Gât, torace și abdomen superior · PET/CT cu FDG, femeie, 68 de ani",
+  "en": "Neck, chest and upper abdomen · FDG PET/CT, woman, 68"
+ },
+ "ct": "ct.nii.gz",
+ "labels": "labels.nii.gz",
+ "pet": true,
+ "window": [
+  400,
+  50
+ ],
+ "structures": [
+  {
+   "label": 1,
+   "kind": "lesion",
+   "color": "#ff5a5a",
+   "name": {
+    "ro": "Ganglion axilar stâng",
+    "en": "Left axillary node"
+   },
+   "location": {
+    "ro": "Axila stângă, aproximativ 1 cm, SUVmax 9,5",
+    "en": "Left axilla, about 1 cm, SUVmax 9.5"
+   },
+   "measures": {
+    "long": 10.9,
+    "short": 9.8,
+    "volume": 0.5
+   },
+   "center": [
+    341,
+    124,
+    35
+   ]
+  }
+ ],
+ "about": {
+  "ro": "Pacientă cu melanom. Setul de date conturează un singur focar, în axila stângă. Pe CT îi corespunde un ganglion mic; captarea se proiectează cu câțiva milimetri lateral de el, decalaj obișnuit între PET și CT prin mișcare. Dimensiunile sunt ale conturului de pe PET. Pe CT singur, ganglionul ar trece ușor neobservat. Tiroida captează difuz și este capcana cazului. Explicațiile sunt scrise pentru exercițiu, nu provin din raportul clinic.",
+  "en": "A woman with melanoma. The dataset outlines a single focus, in the left axilla. On CT it matches a small node; the uptake projects a few millimetres lateral to it, a usual PET to CT offset from motion. Sizes are those of the PET outline. On CT alone the node would be easy to miss. The thyroid takes up FDG diffusely and is the trap of this case. The explanations were written for practice; they do not come from the clinical report."
+ },
+ "source": {
+  "collection": "FDG-PET-CT-Lesions",
+  "subject": "PETCT_41fadf6520",
+  "license": "CC BY 4.0",
+  "segmentation": {
+   "ro": "Conturare manuală a leziunilor avide FDG (setul de date) · repere anatomice PET cu TotalSegmentator",
+   "en": "Manual outlines of FDG-avid lesions (dataset) · PET anatomy with TotalSegmentator"
+  },
+  "processing": {
+   "ro": "Decupat pe gât, torace și abdomen superior, reeșantionat la 1 × 1 × 2,5 mm, aer din afara corpului setat la −1024 HU",
+   "en": "Cropped to the neck, chest and upper abdomen, resampled to 1 × 1 × 2.5 mm, air outside the body set to −1024 HU"
+  },
+  "links": [
+   [
+    "TCIA · FDG-PET-CT-Lesions",
+    "https://doi.org/10.7937/gkr0-xv29"
+   ],
+   [
+    "TotalSegmentator",
+    "https://github.com/wasserth/TotalSegmentator"
+   ],
+   [
+    "NCI Imaging Data Commons",
+    "https://portal.imaging.datacommons.cancer.gov/"
+   ]
+  ],
+  "citation": {
+   "ro": "Gatidis S, Kuestner T. A whole-body FDG-PET/CT dataset with manually annotated tumor lesions (FDG-PET-CT-Lesions). The Cancer Imaging Archive, 2022. Wasserthal J et al. TotalSegmentator. Radiology: AI 2023.",
+   "en": "Gatidis S, Kuestner T. A whole-body FDG-PET/CT dataset with manually annotated tumor lesions (FDG-PET-CT-Lesions). The Cancer Imaging Archive, 2022. Wasserthal J et al. TotalSegmentator. Radiology: AI 2023."
+  }
+ }
+}
