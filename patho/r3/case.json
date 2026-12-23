@@ -1,0 +1,180 @@
+{
+ "title": {
+  "ro": "Trei noduli pulmonari mici",
+  "en": "Three small lung nodules"
+ },
+ "reading": true,
+ "read": {
+  "ro": "Torace · CT fără contrast, vârstă și sex nepublicate",
+  "en": "Chest · unenhanced CT, age and sex not published"
+ },
+ "ct": "ct.nii.gz",
+ "labels": "labels.nii.gz",
+ "window": [
+  1500,
+  -600
+ ],
+ "structures": [
+  {
+   "label": 1,
+   "kind": "lesion",
+   "color": "#ff5a5a",
+   "name": {
+    "ro": "Nodul pulmonar anterior",
+    "en": "Anterior lung nodule"
+   },
+   "location": {
+    "ro": "Lobul mediu, subpleural anterior, aproximativ 9 × 8 mm",
+    "en": "Middle lobe, anterior subpleural, about 9 × 8 mm"
+   },
+   "measures": {
+    "long": 9.5,
+    "short": 8.3,
+    "volume": 0.12
+   },
+   "center": [
+    109,
+    93,
+    62
+   ]
+  },
+  {
+   "label": 2,
+   "kind": "lesion",
+   "color": "#ff5a5a",
+   "name": {
+    "ro": "Nodul pulmonar mijlociu",
+    "en": "Middle lung nodule"
+   },
+   "location": {
+    "ro": "Lobul mediu, aproximativ 8 × 7 mm",
+    "en": "Middle lobe, about 8 × 7 mm"
+   },
+   "measures": {
+    "long": 7.9,
+    "short": 6.7,
+    "volume": 0.12
+   },
+   "center": [
+    103,
+    112,
+    59
+   ]
+  },
+  {
+   "label": 3,
+   "kind": "lesion",
+   "color": "#ff5a5a",
+   "name": {
+    "ro": "Nodul pulmonar superior",
+    "en": "Upper lung nodule"
+   },
+   "location": {
+    "ro": "Lângă fisura orizontală, la limita dintre lobul superior drept și lobul mediu, aproximativ 7 × 6 mm",
+    "en": "Next to the horizontal fissure, between the right upper and middle lobes, about 7 × 6 mm"
+   },
+   "measures": {
+    "long": 7.4,
+    "short": 5.6,
+    "volume": 0.09
+   },
+   "center": [
+    110,
+    131,
+    56
+   ]
+  }
+ ],
+ "traps": [
+  {
+   "at": [
+    175,
+    195,
+    51
+   ],
+   "why": {
+    "ro": "Ganglion mediastinal sau hilar calcificat, foarte dens. Setul de date nu îl conturează. Calcificarea densă, completă, sugerează de obicei o boală granulomatoasă veche.",
+    "en": "A calcified mediastinal or hilar node, very dense. The dataset does not outline it. Dense, complete calcification usually suggests old granulomatous disease."
+   }
+  },
+  {
+   "at": [
+    188,
+    198,
+    47
+   ],
+   "why": {
+    "ro": "Ganglion mediastinal sau hilar calcificat, foarte dens. Setul de date nu îl conturează. Calcificarea densă, completă, sugerează de obicei o boală granulomatoasă veche.",
+    "en": "A calcified mediastinal or hilar node, very dense. The dataset does not outline it. Dense, complete calcification usually suggests old granulomatous disease."
+   }
+  },
+  {
+   "at": [
+    164,
+    192,
+    55
+   ],
+   "why": {
+    "ro": "Ganglion mediastinal sau hilar calcificat, foarte dens. Setul de date nu îl conturează. Calcificarea densă, completă, sugerează de obicei o boală granulomatoasă veche.",
+    "en": "A calcified mediastinal or hilar node, very dense. The dataset does not outline it. Dense, complete calcification usually suggests old granulomatous disease."
+   }
+  },
+  {
+   "at": [
+    214,
+    196,
+    56
+   ],
+   "why": {
+    "ro": "Ganglion mediastinal sau hilar calcificat, foarte dens. Setul de date nu îl conturează. Calcificarea densă, completă, sugerează de obicei o boală granulomatoasă veche.",
+    "en": "A calcified mediastinal or hilar node, very dense. The dataset does not outline it. Dense, complete calcification usually suggests old granulomatous disease."
+   }
+  },
+  {
+   "at": [
+    218,
+    184,
+    67
+   ],
+   "why": {
+    "ro": "Ganglion mediastinal sau hilar calcificat, foarte dens. Setul de date nu îl conturează. Calcificarea densă, completă, sugerează de obicei o boală granulomatoasă veche.",
+    "en": "A calcified mediastinal or hilar node, very dense. The dataset does not outline it. Dense, complete calcification usually suggests old granulomatous disease."
+   }
+  }
+ ],
+ "about": {
+  "ro": "Cei trei noduli au fost conturați de toți cei patru radiologi care au citit studiul. Conturul afișat este zona marcată de cel puțin doi dintre ei. Diagnosticul nu este publicat: nodulii pot fi benigni, iar ganglionii calcificați din mediastin și hil sugerează o boală granulomatoasă veche. Pe grosimea de aici (2,5 mm) nodulii ocupă doar două sau trei secțiuni, deci derularea lentă sau proiecția MIP ajută.",
+  "en": "All three nodules were outlined by all four radiologists who read the study. The outline shown is the area marked by at least two of them. The diagnosis is not published: the nodules may be benign, and the calcified mediastinal and hilar nodes suggest old granulomatous disease. At this slice thickness (2.5 mm) the nodules span only two or three slices, so slow scrolling or a MIP slab helps."
+ },
+ "source": {
+  "collection": "LIDC-IDRI",
+  "subject": "LIDC-IDRI-0434",
+  "license": "CC BY 3.0",
+  "segmentation": {
+   "ro": "Contururile a patru radiologi (LIDC), zona comună a cel puțin doi · lobi verificați cu TotalSegmentator",
+   "en": "Outlines of four radiologists (LIDC), area shared by at least two · lobes checked with TotalSegmentator"
+  },
+  "processing": {
+   "ro": "Decupat pe torace, reeșantionat la 1 × 1 × 2,5 mm, aer din afara corpului setat la −1024 HU",
+   "en": "Cropped to the chest, resampled to 1 × 1 × 2.5 mm, air outside the body set to −1024 HU"
+  },
+  "links": [
+   [
+    "TCIA · LIDC-IDRI",
+    "https://doi.org/10.7937/K9/TCIA.2015.LO9QL9SX"
+   ],
+   [
+    "TCIA · DICOM-LIDC-IDRI-Nodules",
+    "https://doi.org/10.7937/TCIA.2018.h7umfurq"
+   ],
+   [
+    "NCI Imaging Data Commons",
+    "https://portal.imaging.datacommons.cancer.gov/"
+   ]
+  ],
+  "citation": {
+   "ro": "Armato SG III et al. Data From LIDC-IDRI. The Cancer Imaging Archive, 2015. Fedorov A et al. DICOM re-encoding of volumetrically annotated Lung Imaging Database Consortium (LIDC) nodules. Medical Physics 2020.",
+   "en": "Armato SG III et al. Data From LIDC-IDRI. The Cancer Imaging Archive, 2015. Fedorov A et al. DICOM re-encoding of volumetrically annotated Lung Imaging Database Consortium (LIDC) nodules. Medical Physics 2020."
+  }
+ }
+}

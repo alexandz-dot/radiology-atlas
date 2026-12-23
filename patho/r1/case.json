@@ -1,0 +1,54 @@
+{
+ "title": {
+  "ro": "Fără leziuni conturate: grăsime brună activă",
+  "en": "No outlined lesion: active brown fat"
+ },
+ "reading": true,
+ "read": {
+  "ro": "Gât și torace · PET/CT cu FDG, femeie, 57 de ani",
+  "en": "Neck and chest · FDG PET/CT, woman, 57"
+ },
+ "ct": "ct.nii.gz",
+ "labels": "labels.nii.gz",
+ "pet": true,
+ "window": [
+  400,
+  50
+ ],
+ "structures": [],
+ "about": {
+  "ro": "Studiul este marcat negativ în setul de date: nicio leziune conturată. Captarea intensă din gât, din fosele supraclaviculare și de-a lungul coloanei este simetrică și stă pe grăsime, aspect tipic de grăsime brună activă. În lingulă se vede o bandă lineară, fără captare. Capcana cazului este să numești leziune un focar doar pentru că este intens. Explicațiile focarelor sunt scrise pentru exercițiu, nu provin din raportul clinic.",
+  "en": "The study is labelled negative in the dataset: no outlined lesion. The intense uptake in the neck, supraclavicular fossae and along the spine is symmetric and lies over fat, typical of active brown fat. The lingula shows a linear band without uptake. The trap is to call a focus a lesion only because it is intense. The explanations of the foci were written for practice; they do not come from the clinical report."
+ },
+ "source": {
+  "collection": "FDG-PET-CT-Lesions",
+  "subject": "PETCT_182bdeba22",
+  "license": "CC BY 4.0",
+  "segmentation": {
+   "ro": "Set de date: studiu fără leziuni avide FDG · repere anatomice PET cu TotalSegmentator",
+   "en": "Dataset: study without FDG-avid lesions · PET anatomy with TotalSegmentator"
+  },
+  "processing": {
+   "ro": "Decupat pe gât și torace, reeșantionat la 1 × 1 × 2,5 mm, aer din afara corpului setat la −1024 HU",
+   "en": "Cropped to the neck and chest, resampled to 1 × 1 × 2.5 mm, air outside the body set to −1024 HU"
+  },
+  "links": [
+   [
+    "TCIA · FDG-PET-CT-Lesions",
+    "https://doi.org/10.7937/gkr0-xv29"
+   ],
+   [
+    "TotalSegmentator",
+    "https://github.com/wasserth/TotalSegmentator"
+   ],
+   [
+    "NCI Imaging Data Commons",
+    "https://portal.imaging.datacommons.cancer.gov/"
+   ]
+  ],
+  "citation": {
+   "ro": "Gatidis S, Kuestner T. A whole-body FDG-PET/CT dataset with manually annotated tumor lesions (FDG-PET-CT-Lesions). The Cancer Imaging Archive, 2022. Wasserthal J et al. TotalSegmentator. Radiology: AI 2023.",
+   "en": "Gatidis S, Kuestner T. A whole-body FDG-PET/CT dataset with manually annotated tumor lesions (FDG-PET-CT-Lesions). The Cancer Imaging Archive, 2022. Wasserthal J et al. TotalSegmentator. Radiology: AI 2023."
+  }
+ }
+}

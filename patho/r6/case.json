@@ -1,0 +1,142 @@
+{
+ "title": {
+  "ro": "Ganglioni măriți inghinal și iliac drept",
+  "en": "Enlarged right inguinal and iliac nodes"
+ },
+ "reading": true,
+ "read": {
+  "ro": "Abdomen inferior și pelvis · CT cu contrast, bărbat, 61 de ani",
+  "en": "Lower abdomen and pelvis · contrast CT, man, 61"
+ },
+ "ct": "ct.nii.gz",
+ "labels": "labels.nii.gz",
+ "window": [
+  350,
+  50
+ ],
+ "structures": [
+  {
+   "label": 1,
+   "kind": "lesion",
+   "color": "#ff5a5a",
+   "name": {
+    "ro": "Ganglion iliac extern drept",
+    "en": "Right external iliac node"
+   },
+   "location": {
+    "ro": "Lateral și anterior de vasele iliace externe, aproximativ 27 × 17 mm",
+    "en": "Lateral and anterior to the external iliac vessels, about 27 × 17 mm"
+   },
+   "measures": {
+    "long": 26.5,
+    "short": 16.6,
+    "volume": 4.3
+   },
+   "center": [
+    114,
+    87,
+    55
+   ]
+  },
+  {
+   "label": 2,
+   "kind": "lesion",
+   "color": "#ff5a5a",
+   "name": {
+    "ro": "Ganglion femural drept",
+    "en": "Right femoral node"
+   },
+   "location": {
+    "ro": "Medial de vena femurală, aproximativ 15 × 12 mm",
+    "en": "Medial to the femoral vein, about 15 × 12 mm"
+   },
+   "measures": {
+    "long": 14.6,
+    "short": 11.9,
+    "volume": 1.2
+   },
+   "center": [
+    127,
+    89,
+    78
+   ]
+  },
+  {
+   "label": 3,
+   "kind": "lesion",
+   "color": "#ff5a5a",
+   "name": {
+    "ro": "Ganglion inghinal drept, medial",
+    "en": "Right inguinal node, medial"
+   },
+   "location": {
+    "ro": "Inghinal superficial, aproximativ 16 × 13 mm",
+    "en": "Superficial inguinal, about 16 × 13 mm"
+   },
+   "measures": {
+    "long": 15.9,
+    "short": 13.4,
+    "volume": 2.4
+   },
+   "center": [
+    116,
+    75,
+    99
+   ]
+  },
+  {
+   "label": 4,
+   "kind": "lesion",
+   "color": "#ff5a5a",
+   "name": {
+    "ro": "Ganglion inghinal drept, lateral",
+    "en": "Right inguinal node, lateral"
+   },
+   "location": {
+    "ro": "Inghinal superficial, aproximativ 18 × 16 mm",
+    "en": "Superficial inguinal, about 18 × 16 mm"
+   },
+   "measures": {
+    "long": 17.8,
+    "short": 16.0,
+    "volume": 3.3
+   },
+   "center": [
+    105,
+    63,
+    98
+   ]
+  }
+ ],
+ "about": {
+  "ro": "Setul de date conturează ganglionii măriți, fără diagnostic: cauza poate fi inflamatorie, infecțioasă sau tumorală. Toți sunt pe partea dreaptă, deci membrul inferior, perineul și regiunea genitală de aceeași parte merită verificate. Ganglionul de lângă vena femurală se confundă ușor cu un vas: urmărește vena pe secțiunile vecine. Volumul se termină la nivelul ganglionilor inghinali, ca în examinarea originală.",
+  "en": "The dataset outlines enlarged nodes without a diagnosis: the cause may be inflammatory, infectious or tumour. All lie on the right, so the lower limb, perineum and genital region of the same side deserve a check. The node next to the femoral vein is easily taken for a vessel: follow the vein through nearby slices. The volume ends at the inguinal nodes, as in the original examination."
+ },
+ "source": {
+  "collection": "CT Lymph Nodes",
+  "subject": "ABD_LYMPH_023",
+  "license": "CC BY 3.0",
+  "segmentation": {
+   "ro": "Conturare manuală a ganglionilor măriți (setul de date)",
+   "en": "Manual outlines of enlarged nodes (dataset)"
+  },
+  "processing": {
+   "ro": "Decupat pe abdomenul inferior și pelvis, reeșantionat la 1 × 1 × 2,5 mm, aer din afara corpului setat la −1024 HU",
+   "en": "Cropped to the lower abdomen and pelvis, resampled to 1 × 1 × 2.5 mm, air outside the body set to −1024 HU"
+  },
+  "links": [
+   [
+    "TCIA · CT Lymph Nodes",
+    "https://doi.org/10.7937/K9/TCIA.2015.AQIIDCNM"
+   ],
+   [
+    "NCI Imaging Data Commons",
+    "https://portal.imaging.datacommons.cancer.gov/"
+   ]
+  ],
+  "citation": {
+   "ro": "A new 2.5 D representation for lymph node detection in CT (CT Lymph Nodes). The Cancer Imaging Archive, 2015. Roth HR et al. A new 2.5D representation for lymph node detection using random sets of deep convolutional neural network observations. MICCAI 2014. Seff A et al. Leveraging mid-level semantic boundary cues for automated lymph node detection. MICCAI 2015.",
+   "en": "A new 2.5 D representation for lymph node detection in CT (CT Lymph Nodes). The Cancer Imaging Archive, 2015. Roth HR et al. A new 2.5D representation for lymph node detection using random sets of deep convolutional neural network observations. MICCAI 2014. Seff A et al. Leveraging mid-level semantic boundary cues for automated lymph node detection. MICCAI 2015."
+  }
+ }
+}

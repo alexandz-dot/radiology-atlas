@@ -1,0 +1,123 @@
+{
+ "title": {
+  "ro": "Trei metastaze hepatice colorectale",
+  "en": "Three colorectal liver metastases"
+ },
+ "reading": true,
+ "read": {
+  "ro": "Abdomen superior și mijlociu · CT cu contrast, fază portală, 53 de ani",
+  "en": "Upper and mid abdomen · contrast CT, portal venous phase, age 53"
+ },
+ "ct": "ct.nii.gz",
+ "labels": "labels.nii.gz",
+ "window": [
+  200,
+  100
+ ],
+ "structures": [
+  {
+   "label": 1,
+   "kind": "lesion",
+   "color": "#ff5a5a",
+   "name": {
+    "ro": "Metastază hepatică 1",
+    "en": "Liver metastasis 1"
+   },
+   "location": {
+    "ro": "Segmentul VI, lângă segmentul V, aproximativ 24 × 21 mm",
+    "en": "Segment VI, next to segment V, about 24 × 21 mm"
+   },
+   "measures": {
+    "long": 23.6,
+    "short": 21.2,
+    "volume": 5.2
+   },
+   "center": [
+    65,
+    161,
+    36
+   ]
+  },
+  {
+   "label": 2,
+   "kind": "lesion",
+   "color": "#ff5a5a",
+   "name": {
+    "ro": "Metastază hepatică 2",
+    "en": "Liver metastasis 2"
+   },
+   "location": {
+    "ro": "Segmentul VII, aproximativ 16 × 15 mm",
+    "en": "Segment VII, about 16 × 15 mm"
+   },
+   "measures": {
+    "long": 15.7,
+    "short": 14.7,
+    "volume": 1.6
+   },
+   "center": [
+    99,
+    208,
+    20
+   ]
+  },
+  {
+   "label": 3,
+   "kind": "lesion",
+   "color": "#ff5a5a",
+   "name": {
+    "ro": "Metastază hepatică 3",
+    "en": "Liver metastasis 3"
+   },
+   "location": {
+    "ro": "Segmentul IV, lângă hil, aproximativ 14 × 12 mm",
+    "en": "Segment IV, near the hilum, about 14 × 12 mm"
+   },
+   "measures": {
+    "long": 13.7,
+    "short": 11.9,
+    "volume": 0.6
+   },
+   "center": [
+    135,
+    86,
+    21
+   ]
+  }
+ ],
+ "about": {
+  "ro": "Examinare înainte de rezecția unor metastaze hepatice colorectale, după chimioterapie. A treia leziune se distinge greu de parenchim: o fereastră hepatică îngustă ajută. Segmentele au fost atribuite automat cu TotalSegmentator și sunt orientative la limite. Sexul nu este afișat, fiindcă sursele datelor nu concordă.",
+  "en": "Examination before resection of colorectal liver metastases, after chemotherapy. The third lesion is hard to tell from the parenchyma: a narrow liver window helps. Segments were assigned automatically with TotalSegmentator and are approximate at their borders. Sex is not shown because the data sources disagree."
+ },
+ "source": {
+  "collection": "Colorectal-Liver-Metastases",
+  "subject": "CRLM-CT-1029",
+  "license": "CC BY 4.0",
+  "segmentation": {
+   "ro": "Conturare manuală a tumorilor (setul de date) · segmente Couinaud cu TotalSegmentator",
+   "en": "Manual tumour outlines (dataset) · Couinaud segments with TotalSegmentator"
+  },
+  "processing": {
+   "ro": "Decupat pe abdomen, reeșantionat la 1 × 1 × 2,5 mm, aer din afara corpului setat la −1024 HU",
+   "en": "Cropped to the abdomen, resampled to 1 × 1 × 2.5 mm, air outside the body set to −1024 HU"
+  },
+  "links": [
+   [
+    "TCIA · Colorectal-Liver-Metastases",
+    "https://doi.org/10.7937/QXK2-QG03"
+   ],
+   [
+    "TotalSegmentator",
+    "https://github.com/wasserth/TotalSegmentator"
+   ],
+   [
+    "NCI Imaging Data Commons",
+    "https://portal.imaging.datacommons.cancer.gov/"
+   ]
+  ],
+  "citation": {
+   "ro": "Simpson AL et al. Preoperative CT and survival data for patients undergoing resection of colorectal liver metastases. Scientific Data 2024 / The Cancer Imaging Archive. Wasserthal J et al. TotalSegmentator. Radiology: AI 2023.",
+   "en": "Simpson AL et al. Preoperative CT and survival data for patients undergoing resection of colorectal liver metastases. Scientific Data 2024 / The Cancer Imaging Archive. Wasserthal J et al. TotalSegmentator. Radiology: AI 2023."
+  }
+ }
+}

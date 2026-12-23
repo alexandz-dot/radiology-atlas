@@ -47,7 +47,7 @@ const results=()=>{try{return JSON.parse(localStorage.getItem(STORE))||{}}catch{
 const clock=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 // ctx: {c, ct, labels, panel, el, t, L, fmt, paint, open(id, blind), leave}
 function start(ctx){
- now={...ctx,marks:[],lesions:ctx.c.structures.filter(s=>s.kind==='lesion').map(s=>s.label),track:tracker(ctx.ct.shape[2]),result:null,ask:false}
+ now={...ctx,marks:[],lesions:ctx.c.structures.filter(s=>s.kind==='lesion').map(s=>s.label),track:tracker(ctx.ct.shape[2]),traps:ctx.c.traps||[],result:null,ask:false}
  active=0;since=performance.now();pins()
 }
 function stop(){now=null}
@@ -79,10 +79,10 @@ async function finish(){
  vxMPR.idle();vxMPR.unmeasure();pins();me.paint();render()
  me.panel.scrollTop=0;me.panel.querySelector('h1').focus()
  if(!off())try{localStorage.setItem(STORE,JSON.stringify({...results(),[me.c.id]:{found:me.result.found.length,total:me.lesions.length,extra:me.result.extra.length,sec:Math.round(active/1000)}}))}catch{}
- // The physiologic foci of the PET exercise explain some of the extra marks.
+ // The physiologic foci of the PET study explain some of the extra marks.
  if(me.c.pet&&me.result.extra.length)try{
   const r=await fetch('patho/'+me.c.id+'/pet.json',{credentials:'omit'}),foci=r.ok?(await r.json()).foci.filter(f=>f.is==='trap'):[]
-  me.traps=foci;if(now===me)render()
+  me.traps=[...me.traps,...foci];if(now===me)render()
  }catch{}
 }
 const colour=l=>!now?.result?null:now.result.found.includes(l)?COLOR.ok:'#ff6b6b'
@@ -98,7 +98,7 @@ function render(){
   const head=el('div',panel,null,'cpHead');el('h1',head,t('Citire fără indicii','Blind reading'));el('p',head,L(c.read))
   if(c.pet)vxPetCt.bar(panel)
   const body=el('div',panel,null,'cpBody')
-  el('p',body,t('Pune reperul pe fiecare leziune suspectă de tumoră, apoi apasă „Marchează”'+(touch?'':' (tasta M)')+'. Numărul leziunilor nu este spus.','Put the crosshair on each lesion you suspect is tumour, then press “Mark”'+(touch?'':' (key M)')+'. The number of lesions is not given.'),'cpNote')
+  el('p',body,t('Pune reperul pe fiecare leziune suspectă, apoi apasă „Marchează”'+(touch?'':' (tasta M)')+'. Numărul leziunilor nu este spus; poate fi și zero.','Put the crosshair on each suspicious lesion, then press “Mark”'+(touch?'':' (key M)')+'. The number of lesions is not given; it may be zero.'),'cpNote')
   const add=el('button',body,t('＋ Marchează','＋ Mark'),'rdMark');add.classList.add('primary');add.onclick=mark
   if(c.pet&&vxPetCt.ready())vxPetCt.mip(body)
   el('h2',body,t('Marcajele mele · ','My marks · ')+now.marks.length)
@@ -117,7 +117,7 @@ function render(){
   }else el('button',end,t('Încheie citirea','Finish reading'),'rdEnd').onclick=()=>{now.ask=true;render();panel.querySelector('.cpCheck .primary').focus()}
  }
  function report(){
-  const r=now.result,lesion=l=>c.structures.find(s=>s.label===l),head=el('div',panel,null,'cpHead'),h=el('h1',head,t('Rezultat: ','Result: ')+r.found.length+' / '+now.lesions.length+t(' leziuni găsite',' lesions found'));h.tabIndex=-1
+  const r=now.result,lesion=l=>c.structures.find(s=>s.label===l),head=el('div',panel,null,'cpHead'),h=el('h1',head,t('Rezultat: ','Result: ')+(now.lesions.length?r.found.length+' / '+now.lesions.length+t(' leziuni găsite',' lesions found'):r.extra.length?t('caz fără leziuni conturate','a case with no outlined lesion'):t('corect, nicio leziune','correct, no lesion')));h.tabIndex=-1
   el('p',head,L(c.title))
   if(c.pet)vxPetCt.bar(panel)
   const body=el('div',panel,null,'cpBody'),facts=el('dl',body,null,'rdFacts')
@@ -136,15 +136,21 @@ function render(){
   if(r.extra.length){
    el('h2',body,t('Marcate în plus','Extra marks'))
    for(const i of r.extra){
-    const p=now.marks[i],l=now.labels.value(now.labels.index(p)),s=l>10&&lesion(l),mm=q=>Math.hypot(...q.map((x,j)=>(x-p[j])*now.ct.spacing[j])),trap=now.traps?.filter(f=>mm(f.at)<=12).sort((a,b)=>mm(a.at)-mm(b.at))[0]
+    const p=now.marks[i],l=now.labels.value(now.labels.index(p)),s=l>10&&lesion(l),mm=q=>Math.hypot(...q.map((x,j)=>(x-p[j])*now.ct.spacing[j])),trap=now.traps.filter(f=>mm(f.at)<=12).sort((a,b)=>mm(a.at)-mm(b.at))[0]
     const b=goButton(body,t('Marcajul ','Mark ')+(i+1)+(s?' · '+L(s.name):''),trap?L(trap.why):t('Neconturat în setul de date.','Not outlined in the dataset.'),p);b.classList.add('rdExtra')
    }
-   el('p',body,t('„În plus” nu înseamnă greșit: setul de date conturează doar leziunile socotite tumorale și poate omite altele.','“Extra” does not mean wrong: the dataset outlines only lesions judged to be tumour and may leave others out.'),'cpNote')
+   el('p',body,t('„În plus” nu înseamnă greșit: setul de date conturează doar leziunile urmărite de autorii lui și poate omite altele.','“Extra” does not mean wrong: the dataset outlines only the lesions its authors looked for and may leave others out.'),'cpNote')
   }
   el('p',body,t('Un marcaj se potrivește cu leziunea cea mai apropiată, la cel mult ','A mark matches the closest lesion, up to ')+REACH+t(' mm de contur. Pe imagine: verde găsit, roșu omis, portocaliu în plus.',' mm from its outline. On the image: green found, red missed, orange extra.'),'cpNote')
-  el('p',body,t('Sursă: ','Source: ')+c.source.collection+' · '+c.source.license,'cpNote')
+  if(c.reading){
+   // No full case behind it, so the explanation and the whole source are shown here.
+   el('h2',body,t('Despre caz','About this case'));el('p',body,L(c.about))
+   const more=el('details',body,null,'rdSource'),s=c.source;el('summary',more,t('Sursă: ','Source: ')+s.collection+' · '+s.license)
+   for(const x of [t('Pacient (anonimizat): ','Subject (de-identified): ')+s.subject,L(s.segmentation),L(s.processing),L(s.citation)])el('p',more,x,'cpNote')
+   for(const [text,url] of s.links){const a=el('a',el('p',more),text+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer'}
+  }else el('p',body,t('Sursă: ','Source: ')+c.source.collection+' · '+c.source.license,'cpNote')
   const row=el('div',body,null,'cpRow')
-  el('button',row,t('Deschide cazul complet','Open the full case'),'primary').onclick=()=>now.open(c.id,false)
+  if(!c.reading)el('button',row,t('Deschide cazul complet','Open the full case'),'primary').onclick=()=>now.open(c.id,false)
   el('button',row,t('Citește din nou','Read again')).onclick=()=>now.open(c.id,true)
   el('button',row,t('Alt caz','Another case')).onclick=now.leave
  }
@@ -156,7 +162,7 @@ function chooser(before,ready,{el,t,L,open},button){
  el('p',box,t('Alege un caz fără să-i vezi diagnosticul. Marchezi leziunile suspecte, apoi vezi ce ai găsit, ce ai omis și ce ai marcat în plus. Se măsoară și timpul.','Pick a case without seeing its diagnosis. Mark the suspicious lesions, then see what you found, missed and added. Your time is measured too.'))
  const list=el('div',box,null,'rdList'),past=results()
  for(const c of ready.filter(c=>c.read)){
-  const b=el('button',list),r=past[c.id];el('strong',b,L(c.read));el('small',b,r?t('Ultima citire: ','Last reading: ')+r.found+' / '+r.total+' · '+clock(r.sec*1000):t('Necitit','Not read yet'));b.onclick=()=>open(c.id,true)
+  const b=el('button',list),r=past[c.id];el('strong',b,L(c.read));el('small',b,r?t('Ultima citire: ','Last reading: ')+(r.total?r.found+' / '+r.total:r.extra?r.extra+(r.extra===1?t(' marcaj în plus',' extra mark'):t(' marcaje în plus',' extra marks')):t('corect','correct'))+' · '+clock(r.sec*1000):t('Necitit','Not read yet'));b.onclick=()=>open(c.id,true)
  }
  const row=el('div',box,null,'cpRow'),fresh=ready.filter(c=>c.read&&!past[c.id]),pool=fresh.length?fresh:ready.filter(c=>c.read)
  el('button',row,t('Caz la întâmplare','Random case'),'primary').onclick=()=>open(pool[Math.floor(Math.random()*pool.length)].id,true)

@@ -8,6 +8,8 @@ const el=(tag,parent,text,cls)=>{const e=document.createElement(tag);if(text!=nu
 const WORK='voxira.work.',off=()=>localStorage.getItem('voxira.local.off')
 const LEVELS=[null,['Începător','Beginner'],['Intermediar','Intermediate'],['Avansat','Advanced']]
 const LIST=['lung','lymphoma','psma','liver','kidney','followup']
+// Cases only for blind reading: no card, questions or model report. The address uses the position in BLIND, so only add at the end.
+const READING=['r1','r2','r3','r4','r5','r6'],BLIND=[...LIST,...READING]
 // A collection is only a link: ?list=lung,liver&name=Title. Nothing is stored on a server.
 const params=new URLSearchParams(location.search)
 const collection=(()=>{
@@ -17,7 +19,7 @@ const collection=(()=>{
 const listQuery=c=>c?'list='+c.ids.join(',')+(c.name?'&name='+encodeURIComponent(c.name):''):''
 const address=(...parts)=>{const q=[...parts,en?'lang=en':'',listQuery(collection)].filter(Boolean).join('&');return '?'+q}
 const solved=id=>{try{return localStorage.getItem('voxira.case.'+id)}catch{return null}}
-let index=[],current=null,labels=null,state=null,visits=[]
+let index=[],extras=null,current=null,labels=null,state=null,visits=[]
 // A follow-up case has two examinations; structures keep the second one under "next".
 const at=(s,v=state.visit)=>v&&s.next||s
 const visitName=v=>L(current.followup.names[v])
@@ -39,7 +41,7 @@ async function cards(){
  else el('p',box,t('CT-uri publice cu leziunile conturate de experți. Navighează, măsoară, răspunde la întrebări și compară cu raportul model.','Public CTs with expert-drawn lesions. Browse, measure, answer questions and compare with the model report.'),'lead')
  const grid=el('div',box,null,'caseGrid')
  const extra=el('div',box,null,'learnRow')
- index=await Promise.all((collection?.ids||LIST).map(id=>json('patho/'+id+'/case.json').then(c=>({...c,id})).catch(()=>null)))
+ index=await Promise.all((collection?.ids||LIST).map(load))
  const ready=index.filter(Boolean),day=!collection&&ready.length&&vxExam.caseOfDay(ready)
  for(const c of ready){
   const b=el('button',grid,null,'caseCard')
@@ -58,7 +60,14 @@ async function cards(){
  }
  if(!collection){maker(extra,grid,ready);reviewBox(box);vxExam.skills(box,{el,t})}
 }
-const pick=()=>{const b=document.querySelector('.rdStart');if(b&&!b.disabled)vxReader.chooser(document.querySelector('.caseGrid'),index.filter(Boolean),{el,t,L,open},b)}
+const load=id=>json('patho/'+id+'/case.json').then(c=>({...c,id})).catch(()=>null)
+async function pick(){
+ const b=document.querySelector('.rdStart');if(!b||b.disabled)return
+ b.disabled=true
+ if(!collection&&!extras){const found=await Promise.all(READING.map(load));if(found.every(Boolean))extras=found;else return show(found)}
+ show(extras||[])
+ function show(more){if(b.isConnected)vxReader.chooser(document.querySelector('.caseGrid'),[...index,...more].filter(Boolean),{el,t,L,open},b)}
+}
 function collectionHead(box){
  const n=collection.ids.filter(solved).length,all=collection.ids.length
  el('p',box,t('Listă de cazuri pregătită pentru tine. Rezolvate: ','A list of cases prepared for you. Solved: ')+n+' / '+all+'.','lead')
@@ -121,7 +130,8 @@ function reviewBox(box){
  const go=el('button',wrap,t('Începe repetarea','Start review'));go.className='primary';go.onclick=start
 }
 async function open(id,blind=false){
- const c=index.find(x=>x?.id===id)||{...await json('patho/'+id+'/case.json'),id}
+ const c=[...index,...extras||[]].find(x=>x?.id===id)||{...await json('patho/'+id+'/case.json'),id}
+ blind||=!!c.reading
  const status=$('state');status.textContent=t('Se încarcă cazul…','Loading case…')
  try{
   const [ct,lab]=await Promise.all([volume('patho/'+id+'/'+c.ct),volume('patho/'+id+'/'+c.labels)])
@@ -139,7 +149,7 @@ async function open(id,blind=false){
   if(blind){
    vxReader.start({c,ct,labels:lab,panel,el,t,L,paint,open,leave:()=>{$('reset').click();closing.then(pick)}})
    vxMPR.onMeasure(null);vxMPR.onView(p=>{vxReader.seen(p);vxPetCt.view(p)})
-   paint();vxReader.render();history.replaceState(null,'',address('read='+(LIST.indexOf(id)+1)));return
+   paint();vxReader.render();history.replaceState(null,'',address('read='+(BLIND.indexOf(id)+1)));return
   }
   const side=visits.length?drawOther:c.atlas?drawAtlas:null
   vxMPR.onView((...a)=>{side?.(...a);vxPetCt.view(a[0])});vxMPR.onMeasure(m=>{if(m.suv===null)return;if(!m.roi&&!m.suv){state.before=state.last;state.last=m.mm}state.fresh=m;render('measure')})
@@ -400,9 +410,9 @@ const fmt=x=>en?String(x):String(x).replace('.',',')
 let closing=null
 document.addEventListener('click',e=>{if(e.target.id==='reset'){document.body.classList.remove('case');vxDictate.stop();vxMPR.onMeasure(null);vxMPR.onView(null);vxPetCt.close();vxReader.stop();visits=[];panel.hidden=true;current=null;closing=refresh();history.replaceState(null,'',address())}},true)
 cards().then(()=>{
- const q=new URLSearchParams(location.search),id=q.get('case'),blind=LIST[q.get('read')-1]
+ const q=new URLSearchParams(location.search),id=q.get('case'),blind=BLIND[q.get('read')-1]
  if((collection?.ids||LIST).includes(id))open(id)
- else if((collection?.ids||LIST).includes(blind))open(blind,true)
+ else if((collection?.ids||BLIND).includes(blind))open(blind,true)
  else if(q.has('reading')){history.replaceState(null,'',address());pick()}
  else if(q.has('exam')){history.replaceState(null,'',en?'?lang=en':'?');document.querySelector('.learnRow .primary')?.click()}
 })

@@ -1,0 +1,146 @@
+{
+ "title": {
+  "ro": "Adenocarcinom de cap pancreatic și o leziune hepatică neprecizată",
+  "en": "Pancreatic head adenocarcinoma and an undetermined liver lesion"
+ },
+ "reading": true,
+ "read": {
+  "ro": "Abdomen · CT cu contrast, fază arterială, femeie, 69 de ani",
+  "en": "Abdomen · contrast CT, arterial phase, woman, 69"
+ },
+ "ct": "ct.nii.gz",
+ "labels": "labels.nii.gz",
+ "window": [
+  350,
+  60
+ ],
+ "structures": [
+  {
+   "label": 1,
+   "kind": "lesion",
+   "color": "#ff5a5a",
+   "name": {
+    "ro": "Tumora pancreatică",
+    "en": "Pancreatic tumour"
+   },
+   "location": {
+    "ro": "Capul pancreasului, aproximativ 22 × 17 mm",
+    "en": "Head of the pancreas, about 22 × 17 mm"
+   },
+   "measures": {
+    "long": 22.0,
+    "short": 17.3,
+    "volume": 3.2
+   },
+   "center": [
+    146,
+    120,
+    66
+   ]
+  },
+  {
+   "label": 2,
+   "kind": "lesion",
+   "color": "#ff5a5a",
+   "name": {
+    "ro": "Leziune hepatică de natură neprecizată",
+    "en": "Liver lesion of undetermined nature"
+   },
+   "location": {
+    "ro": "Lobul hepatic drept, posterior, aproximativ 11 × 8 mm",
+    "en": "Right liver lobe, posterior, about 11 × 8 mm"
+   },
+   "measures": {
+    "long": 11.4,
+    "short": 8.3,
+    "volume": 0.5
+   },
+   "center": [
+    75,
+    197,
+    31
+   ]
+  }
+ ],
+ "traps": [
+  {
+   "at": [
+    122,
+    120,
+    48
+   ],
+   "why": {
+    "ro": "Structură cu densitate de lichid în hilul hepatic: căi biliare dilatate, lângă colul veziculei biliare. Este un semn indirect al obstrucției din capul pancreasului, nu o leziune focală.",
+    "en": "A fluid-density structure at the liver hilum: dilated bile ducts, next to the gallbladder neck. An indirect sign of the obstruction in the pancreatic head, not a focal lesion."
+   }
+  },
+  {
+   "at": [
+    116,
+    115,
+    45
+   ],
+   "why": {
+    "ro": "Structură cu densitate de lichid în hilul hepatic: căi biliare dilatate, lângă colul veziculei biliare. Este un semn indirect al obstrucției din capul pancreasului, nu o leziune focală.",
+    "en": "A fluid-density structure at the liver hilum: dilated bile ducts, next to the gallbladder neck. An indirect sign of the obstruction in the pancreatic head, not a focal lesion."
+   }
+  },
+  {
+   "at": [
+    108,
+    125,
+    60
+   ],
+   "why": {
+    "ro": "Vezicula biliară, destinsă, cu conținut lichidian. Nu este o leziune.",
+    "en": "The gallbladder, distended, with fluid content. Not a lesion."
+   }
+  },
+  {
+   "at": [
+    102,
+    122,
+    66
+   ],
+   "why": {
+    "ro": "Vezicula biliară, destinsă, cu conținut lichidian. Nu este o leziune.",
+    "en": "The gallbladder, distended, with fluid content. Not a lesion."
+   }
+  }
+ ],
+ "about": {
+  "ro": "Tumora este puțin mai hipodensă decât pancreasul din jur în faza arterială. Semnele indirecte ajută: căi biliare dilatate și veziculă biliară destinsă. Leziunea hepatică este conturată în setul de date, dar natura ei nu este precizată; poate fi și un chist mic, deci se compară cu alte faze sau cu IRM.",
+  "en": "The tumour is slightly less dense than the pancreas around it in the arterial phase. Indirect signs help: dilated bile ducts and a distended gallbladder. The liver lesion is outlined in the dataset, but its nature is not stated; it may also be a small cyst, so compare with other phases or MRI."
+ },
+ "source": {
+  "collection": "CPTAC-PDA",
+  "subject": "C3L-03628",
+  "license": "CC BY 4.0",
+  "segmentation": {
+   "ro": "Conturare manuală a leziunilor (CPTAC-PDA-Tumor-Annotations)",
+   "en": "Manual lesion outlines (CPTAC-PDA-Tumor-Annotations)"
+  },
+  "processing": {
+   "ro": "Decupat pe abdomen, reeșantionat la 1 × 1 × 2 mm, aer din afara corpului setat la −1024 HU",
+   "en": "Cropped to the abdomen, resampled to 1 × 1 × 2 mm, air outside the body set to −1024 HU"
+  },
+  "links": [
+   [
+    "TCIA · CPTAC-PDA",
+    "https://doi.org/10.7937/K9/TCIA.2018.SC20FO18"
+   ],
+   [
+    "TCIA · CPTAC-PDA-Tumor-Annotations",
+    "https://doi.org/10.7937/BW9V-BX61"
+   ],
+   [
+    "NCI Imaging Data Commons",
+    "https://portal.imaging.datacommons.cancer.gov/"
+   ]
+  ],
+  "citation": {
+   "ro": "National Cancer Institute Clinical Proteomic Tumor Analysis Consortium (CPTAC). CPTAC-PDA. The Cancer Imaging Archive, 2018. Rozenfeld M, Jordan P. Annotations for the CPTAC-PDA Collection (CPTAC-PDA-Tumor-Annotations). The Cancer Imaging Archive, 2023.",
+   "en": "National Cancer Institute Clinical Proteomic Tumor Analysis Consortium (CPTAC). CPTAC-PDA. The Cancer Imaging Archive, 2018. Rozenfeld M, Jordan P. Annotations for the CPTAC-PDA Collection (CPTAC-PDA-Tumor-Annotations). The Cancer Imaging Archive, 2023."
+  }
+ }
+}

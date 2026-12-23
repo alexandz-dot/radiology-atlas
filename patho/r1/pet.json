@@ -1,0 +1,413 @@
+{
+ "offset": [
+  3.065,
+  3.047,
+  5.0
+ ],
+ "mip": {
+  "pixel": [
+   2.0364,
+   3.0
+  ],
+  "origin": [
+   39.72,
+   230.0
+  ]
+ },
+ "uptake": 60,
+ "liver": 2.2,
+ "blood": 1.5,
+ "lesions": {},
+ "foci": [
+  {
+   "at": [
+    186,
+    109,
+    3
+   ],
+   "suv": 7.8,
+   "is": "trap",
+   "why": {
+    "ro": "Captare simetrică în musculatura laringelui, de obicei după vorbit. Variantă fiziologică.",
+    "en": "Symmetric uptake in the laryngeal muscles, usually after talking. A physiologic variant."
+   }
+  },
+  {
+   "at": [
+    203,
+    107,
+    3
+   ],
+   "suv": 7.7,
+   "is": "trap",
+   "why": {
+    "ro": "Captare simetrică în musculatura laringelui, de obicei după vorbit. Variantă fiziologică.",
+    "en": "Symmetric uptake in the laryngeal muscles, usually after talking. A physiologic variant."
+   }
+  },
+  {
+   "at": [
+    146,
+    144,
+    10
+   ],
+   "suv": 7.3,
+   "is": "trap",
+   "why": {
+    "ro": "Captare în grăsimea cervicală, supraclaviculară sau axilară, pe ambele părți, printre mușchi și vase. Pe CT nu se vede un nodul la acest nivel. Setul de date nu o conturează. Cel mai probabil grăsime brună activă; ea poate ascunde ganglioni mici, deci fiecare focar se verifică pe CT.",
+    "en": "Uptake in cervical, supraclavicular or axillary fat, on both sides, between muscles and vessels. CT shows no nodule at this level. The dataset does not outline it. Most likely active brown fat; it can hide small nodes, so check every focus on CT."
+   }
+  },
+  {
+   "at": [
+    319,
+    80,
+    12
+   ],
+   "suv": 6.1,
+   "is": "trap",
+   "why": {
+    "ro": "Traseu liniar în partea medială a brațului stâng, lângă vase, fără nodul pe CT. Cel mai probabil trasor în vena de injectare sau grăsime brună.",
+    "en": "A linear track in the medial left arm, next to the vessels, with no nodule on CT. Most likely tracer in the injected vein or brown fat."
+   }
+  },
+  {
+   "at": [
+    158,
+    115,
+    15
+   ],
+   "suv": 6.2,
+   "is": "trap",
+   "why": {
+    "ro": "Captare în grăsimea cervicală, supraclaviculară sau axilară, pe ambele părți, printre mușchi și vase. Pe CT nu se vede un nodul la acest nivel. Setul de date nu o conturează. Cel mai probabil grăsime brună activă; ea poate ascunde ganglioni mici, deci fiecare focar se verifică pe CT.",
+    "en": "Uptake in cervical, supraclavicular or axillary fat, on both sides, between muscles and vessels. CT shows no nodule at this level. The dataset does not outline it. Most likely active brown fat; it can hide small nodes, so check every focus on CT."
+   }
+  },
+  {
+   "at": [
+    227,
+    137,
+    18
+   ],
+   "suv": 6.4,
+   "is": "trap",
+   "why": {
+    "ro": "Captare în grăsimea cervicală, supraclaviculară sau axilară, pe ambele părți, printre mușchi și vase. Pe CT nu se vede un nodul la acest nivel. Setul de date nu o conturează. Cel mai probabil grăsime brună activă; ea poate ascunde ganglioni mici, deci fiecare focar se verifică pe CT.",
+    "en": "Uptake in cervical, supraclavicular or axillary fat, on both sides, between muscles and vessels. CT shows no nodule at this level. The dataset does not outline it. Most likely active brown fat; it can hide small nodes, so check every focus on CT."
+   }
+  },
+  {
+   "at": [
+    133,
+    170,
+    20
+   ],
+   "suv": 6.1,
+   "is": "trap",
+   "why": {
+    "ro": "Captare în grăsimea cervicală, supraclaviculară sau axilară, pe ambele părți, printre mușchi și vase. Pe CT nu se vede un nodul la acest nivel. Setul de date nu o conturează. Cel mai probabil grăsime brună activă; ea poate ascunde ganglioni mici, deci fiecare focar se verifică pe CT.",
+    "en": "Uptake in cervical, supraclavicular or axillary fat, on both sides, between muscles and vessels. CT shows no nodule at this level. The dataset does not outline it. Most likely active brown fat; it can hide small nodes, so check every focus on CT."
+   }
+  },
+  {
+   "at": [
+    160,
+    140,
+    20
+   ],
+   "suv": 6.5,
+   "is": "trap",
+   "why": {
+    "ro": "Captare în grăsimea cervicală, supraclaviculară sau axilară, pe ambele părți, printre mușchi și vase. Pe CT nu se vede un nodul la acest nivel. Setul de date nu o conturează. Cel mai probabil grăsime brună activă; ea poate ascunde ganglioni mici, deci fiecare focar se verifică pe CT.",
+    "en": "Uptake in cervical, supraclavicular or axillary fat, on both sides, between muscles and vessels. CT shows no nodule at this level. The dataset does not outline it. Most likely active brown fat; it can hide small nodes, so check every focus on CT."
+   }
+  },
+  {
+   "at": [
+    288,
+    119,
+    23
+   ],
+   "suv": 6.6,
+   "is": "trap",
+   "why": {
+    "ro": "Captare în grăsimea cervicală, supraclaviculară sau axilară, pe ambele părți, printre mușchi și vase. Pe CT nu se vede un nodul la acest nivel. Setul de date nu o conturează. Cel mai probabil grăsime brună activă; ea poate ascunde ganglioni mici, deci fiecare focar se verifică pe CT.",
+    "en": "Uptake in cervical, supraclavicular or axillary fat, on both sides, between muscles and vessels. CT shows no nodule at this level. The dataset does not outline it. Most likely active brown fat; it can hide small nodes, so check every focus on CT."
+   }
+  },
+  {
+   "at": [
+    97,
+    127,
+    24
+   ],
+   "suv": 6.9,
+   "is": "trap",
+   "why": {
+    "ro": "Captare în grăsimea cervicală, supraclaviculară sau axilară, pe ambele părți, printre mușchi și vase. Pe CT nu se vede un nodul la acest nivel. Setul de date nu o conturează. Cel mai probabil grăsime brună activă; ea poate ascunde ganglioni mici, deci fiecare focar se verifică pe CT.",
+    "en": "Uptake in cervical, supraclavicular or axillary fat, on both sides, between muscles and vessels. CT shows no nodule at this level. The dataset does not outline it. Most likely active brown fat; it can hide small nodes, so check every focus on CT."
+   }
+  },
+  {
+   "at": [
+    168,
+    150,
+    26
+   ],
+   "suv": 9.7,
+   "is": "trap",
+   "why": {
+    "ro": "Focar la marginea coloanei, între capetele posterioare ale coastelor. Se repetă simetric pe mai multe niveluri, iar pe CT nu există nodul sau liză osoasă. Setul de date nu îl conturează. Cel mai probabil grăsime brună activă.",
+    "en": "A focus at the edge of the spine, between the posterior ends of the ribs. It repeats symmetrically over many levels, with no nodule or bone lysis on CT. The dataset does not outline it. Most likely active brown fat."
+   }
+  },
+  {
+   "at": [
+    223,
+    152,
+    26
+   ],
+   "suv": 6.8,
+   "is": "trap",
+   "why": {
+    "ro": "Focar la marginea coloanei, între capetele posterioare ale coastelor. Se repetă simetric pe mai multe niveluri, iar pe CT nu există nodul sau liză osoasă. Setul de date nu îl conturează. Cel mai probabil grăsime brună activă.",
+    "en": "A focus at the edge of the spine, between the posterior ends of the ribs. It repeats symmetrically over many levels, with no nodule or bone lysis on CT. The dataset does not outline it. Most likely active brown fat."
+   }
+  },
+  {
+   "at": [
+    213,
+    97,
+    26
+   ],
+   "suv": 6.3,
+   "is": "trap",
+   "why": {
+    "ro": "Captare în grăsimea cervicală, supraclaviculară sau axilară, pe ambele părți, printre mușchi și vase. Pe CT nu se vede un nodul la acest nivel. Setul de date nu o conturează. Cel mai probabil grăsime brună activă; ea poate ascunde ganglioni mici, deci fiecare focar se verifică pe CT.",
+    "en": "Uptake in cervical, supraclavicular or axillary fat, on both sides, between muscles and vessels. CT shows no nodule at this level. The dataset does not outline it. Most likely active brown fat; it can hide small nodes, so check every focus on CT."
+   }
+  },
+  {
+   "at": [
+    170,
+    158,
+    35
+   ],
+   "suv": 6.3,
+   "is": "trap",
+   "why": {
+    "ro": "Focar la marginea coloanei, între capetele posterioare ale coastelor. Se repetă simetric pe mai multe niveluri, iar pe CT nu există nodul sau liză osoasă. Setul de date nu îl conturează. Cel mai probabil grăsime brună activă.",
+    "en": "A focus at the edge of the spine, between the posterior ends of the ribs. It repeats symmetrically over many levels, with no nodule or bone lysis on CT. The dataset does not outline it. Most likely active brown fat."
+   }
+  },
+  {
+   "at": [
+    170,
+    164,
+    42
+   ],
+   "suv": 8.7,
+   "is": "trap",
+   "why": {
+    "ro": "Focar la marginea coloanei, între capetele posterioare ale coastelor. Se repetă simetric pe mai multe niveluri, iar pe CT nu există nodul sau liză osoasă. Setul de date nu îl conturează. Cel mai probabil grăsime brună activă.",
+    "en": "A focus at the edge of the spine, between the posterior ends of the ribs. It repeats symmetrically over many levels, with no nodule or bone lysis on CT. The dataset does not outline it. Most likely active brown fat."
+   }
+  },
+  {
+   "at": [
+    223,
+    166,
+    42
+   ],
+   "suv": 8.2,
+   "is": "trap",
+   "why": {
+    "ro": "Focar la marginea coloanei, între capetele posterioare ale coastelor. Se repetă simetric pe mai multe niveluri, iar pe CT nu există nodul sau liză osoasă. Setul de date nu îl conturează. Cel mai probabil grăsime brună activă.",
+    "en": "A focus at the edge of the spine, between the posterior ends of the ribs. It repeats symmetrically over many levels, with no nodule or bone lysis on CT. The dataset does not outline it. Most likely active brown fat."
+   }
+  },
+  {
+   "at": [
+    207,
+    113,
+    42
+   ],
+   "suv": 6.1,
+   "is": "trap",
+   "why": {
+    "ro": "Focar în grăsimea mediastinală sau din jurul aortei, fără nodul pe CT. Setul de date nu îl conturează. Cel mai probabil grăsime brună activă.",
+    "en": "A focus in mediastinal or periaortic fat, with no nodule on CT. The dataset does not outline it. Most likely active brown fat."
+   }
+  },
+  {
+   "at": [
+    219,
+    172,
+    52
+   ],
+   "suv": 7.3,
+   "is": "trap",
+   "why": {
+    "ro": "Focar la marginea coloanei, între capetele posterioare ale coastelor. Se repetă simetric pe mai multe niveluri, iar pe CT nu există nodul sau liză osoasă. Setul de date nu îl conturează. Cel mai probabil grăsime brună activă.",
+    "en": "A focus at the edge of the spine, between the posterior ends of the ribs. It repeats symmetrically over many levels, with no nodule or bone lysis on CT. The dataset does not outline it. Most likely active brown fat."
+   }
+  },
+  {
+   "at": [
+    162,
+    178,
+    58
+   ],
+   "suv": 8.0,
+   "is": "trap",
+   "why": {
+    "ro": "Focar la marginea coloanei, între capetele posterioare ale coastelor. Se repetă simetric pe mai multe niveluri, iar pe CT nu există nodul sau liză osoasă. Setul de date nu îl conturează. Cel mai probabil grăsime brună activă.",
+    "en": "A focus at the edge of the spine, between the posterior ends of the ribs. It repeats symmetrically over many levels, with no nodule or bone lysis on CT. The dataset does not outline it. Most likely active brown fat."
+   }
+  },
+  {
+   "at": [
+    219,
+    176,
+    60
+   ],
+   "suv": 7.5,
+   "is": "trap",
+   "why": {
+    "ro": "Focar la marginea coloanei, între capetele posterioare ale coastelor. Se repetă simetric pe mai multe niveluri, iar pe CT nu există nodul sau liză osoasă. Setul de date nu îl conturează. Cel mai probabil grăsime brună activă.",
+    "en": "A focus at the edge of the spine, between the posterior ends of the ribs. It repeats symmetrically over many levels, with no nodule or bone lysis on CT. The dataset does not outline it. Most likely active brown fat."
+   }
+  },
+  {
+   "at": [
+    158,
+    180,
+    68
+   ],
+   "suv": 10.8,
+   "is": "trap",
+   "why": {
+    "ro": "Focar la marginea coloanei, între capetele posterioare ale coastelor. Se repetă simetric pe mai multe niveluri, iar pe CT nu există nodul sau liză osoasă. Setul de date nu îl conturează. Cel mai probabil grăsime brună activă.",
+    "en": "A focus at the edge of the spine, between the posterior ends of the ribs. It repeats symmetrically over many levels, with no nodule or bone lysis on CT. The dataset does not outline it. Most likely active brown fat."
+   }
+  },
+  {
+   "at": [
+    215,
+    178,
+    70
+   ],
+   "suv": 9.6,
+   "is": "trap",
+   "why": {
+    "ro": "Focar la marginea coloanei, între capetele posterioare ale coastelor. Se repetă simetric pe mai multe niveluri, iar pe CT nu există nodul sau liză osoasă. Setul de date nu îl conturează. Cel mai probabil grăsime brună activă.",
+    "en": "A focus at the edge of the spine, between the posterior ends of the ribs. It repeats symmetrically over many levels, with no nodule or bone lysis on CT. The dataset does not outline it. Most likely active brown fat."
+   }
+  },
+  {
+   "at": [
+    156,
+    178,
+    78
+   ],
+   "suv": 8.2,
+   "is": "trap",
+   "why": {
+    "ro": "Focar la marginea coloanei, între capetele posterioare ale coastelor. Se repetă simetric pe mai multe niveluri, iar pe CT nu există nodul sau liză osoasă. Setul de date nu îl conturează. Cel mai probabil grăsime brună activă.",
+    "en": "A focus at the edge of the spine, between the posterior ends of the ribs. It repeats symmetrically over many levels, with no nodule or bone lysis on CT. The dataset does not outline it. Most likely active brown fat."
+   }
+  },
+  {
+   "at": [
+    158,
+    174,
+    88
+   ],
+   "suv": 6.2,
+   "is": "trap",
+   "why": {
+    "ro": "Focar la marginea coloanei, între capetele posterioare ale coastelor. Se repetă simetric pe mai multe niveluri, iar pe CT nu există nodul sau liză osoasă. Setul de date nu îl conturează. Cel mai probabil grăsime brună activă.",
+    "en": "A focus at the edge of the spine, between the posterior ends of the ribs. It repeats symmetrically over many levels, with no nodule or bone lysis on CT. The dataset does not outline it. Most likely active brown fat."
+   }
+  },
+  {
+   "at": [
+    249,
+    99,
+    89
+   ],
+   "suv": 12.1,
+   "is": "trap",
+   "why": {
+    "ro": "Miocardul ventriculului stâng captează FDG în mod normal, cu intensitate foarte variabilă.",
+    "en": "The left ventricular myocardium normally takes up FDG, with very variable intensity."
+   }
+  },
+  {
+   "at": [
+    213,
+    174,
+    90
+   ],
+   "suv": 6.5,
+   "is": "trap",
+   "why": {
+    "ro": "Focar la marginea coloanei, între capetele posterioare ale coastelor. Se repetă simetric pe mai multe niveluri, iar pe CT nu există nodul sau liză osoasă. Setul de date nu îl conturează. Cel mai probabil grăsime brună activă.",
+    "en": "A focus at the edge of the spine, between the posterior ends of the ribs. It repeats symmetrically over many levels, with no nodule or bone lysis on CT. The dataset does not outline it. Most likely active brown fat."
+   }
+  },
+  {
+   "at": [
+    260,
+    68,
+    93
+   ],
+   "suv": 13.8,
+   "is": "trap",
+   "why": {
+    "ro": "Miocardul ventriculului stâng captează FDG în mod normal, cu intensitate foarte variabilă.",
+    "en": "The left ventricular myocardium normally takes up FDG, with very variable intensity."
+   }
+  },
+  {
+   "at": [
+    219,
+    85,
+    94
+   ],
+   "suv": 15.2,
+   "is": "trap",
+   "why": {
+    "ro": "Miocardul ventriculului stâng captează FDG în mod normal, cu intensitate foarte variabilă.",
+    "en": "The left ventricular myocardium normally takes up FDG, with very variable intensity."
+   }
+  },
+  {
+   "at": [
+    205,
+    140,
+    108
+   ],
+   "suv": 6.9,
+   "is": "trap",
+   "why": {
+    "ro": "Focar în grăsimea mediastinală sau din jurul aortei, fără nodul pe CT. Setul de date nu îl conturează. Cel mai probabil grăsime brună activă.",
+    "en": "A focus in mediastinal or periaortic fat, with no nodule on CT. The dataset does not outline it. Most likely active brown fat."
+   }
+  },
+  {
+   "at": [
+    241,
+    135,
+    123
+   ],
+   "suv": 8.7,
+   "is": "trap",
+   "why": {
+    "ro": "FDG se elimină prin urină: rinichiul și calicele sunt intens captante în mod normal.",
+    "en": "FDG is excreted in urine: the kidney and calyces are normally intense."
+   }
+  }
+ ]
+}
