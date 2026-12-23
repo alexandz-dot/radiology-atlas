@@ -1,6 +1,6 @@
 'use strict'
 // Voxira · Atlas 3D: the whole body from BodyParts3D (atlas3d/, built by tools/atlas3d). Every system is one mesh;
-// a small texture tells the shader the colour and the visibility of each part, so 1,700 parts need a dozen draw calls.
+// a small texture tells the shader the colour and the visibility of each part, so 1,800 parts need a dozen draw calls.
 ;(()=>{
 const $=i=>document.getElementById(i),q0=new URLSearchParams(location.search),en=q0.get('lang')==='en',t=(a,b)=>en?b:a,lang=t('ro','en')
 const {unpack,split,section}=vxCut,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,phone=matchMedia('(max-width:740px)')
@@ -17,14 +17,16 @@ const themed=()=>{const light=vxTheme.light(),name=light?t('Temă întunecată',
 $('theme').onclick=()=>{vxTheme.toggle();themed()};themed()
 
 // key, name, dot, grey level in the section "as on CT"
-const SYS=[['skin',t('Piele','Skin'),'#d8a78f',70],['bone',t('Oase și cartilaje','Bones and cartilage'),'#e6dac0',238],['muscle',t('Mușchi și ligamente','Muscles and ligaments'),'#b0524a',132],['artery',t('Artere','Arteries'),'#d8342f',208],['vein',t('Vene','Veins'),'#4a68c8',190],['heart',t('Inimă','Heart'),'#b8433f',150],['lung',t('Plămâni și bronhii','Lungs and bronchi'),'#d99a9a',22],['digest',t('Digestiv','Digestive'),'#cf8f63',150],['uro',t('Urinar și genital','Urinary and genital'),'#b5694c',165],['gland',t('Splină și glande','Spleen and glands'),'#9a6fb0',160],['nerve',t('Creier și nervi','Brain and nerves'),'#e8c65a',142],['eye',t('Ochi','Eye'),'#cfd8e2',120]]
-const ALL=SYS.map(s=>s[0]),sysName=Object.fromEntries(SYS),ORGANS=['heart','lung','digest','uro','gland']
-const PRESETS=[[t('Tot','All'),ALL,'body'],[t('Schelet','Skeleton'),['bone'],'body'],[t('Vase','Vessels'),['artery','vein','heart'],'body'],[t('Organe','Organs'),[...ORGANS,'artery','vein'],'trunk'],[t('Creier','Brain'),['nerve','eye'],'head']]
+const SYS=[['skin',t('Piele','Skin'),'#d8a78f',70],['bone',t('Oase și cartilaje','Bones and cartilage'),'#e6dac0',238],['muscle',t('Mușchi și ligamente','Muscles and ligaments'),'#b0524a',132],['artery',t('Artere','Arteries'),'#d8342f',208],['vein',t('Vene','Veins'),'#4a68c8',190],['heart',t('Inimă','Heart'),'#b8433f',150],['lung',t('Plămâni și bronhii','Lungs and bronchi'),'#d99a9a',22],['digest',t('Digestiv','Digestive'),'#cf8f63',150],['uro',t('Urinar și genital','Urinary and genital'),'#b5694c',165],['gland',t('Splină și glande','Spleen and glands'),'#9a6fb0',160],['nerve',t('Creier și nervi','Brain and nerves'),'#e8c65a',142],['eye',t('Ochi','Eye'),'#cfd8e2',120],['node',t('Stații ganglionare','Nodal stations'),'#8fd18a',84]]
+const ALL=SYS.map(s=>s[0]).filter(s=>s!=='node'),sysName=Object.fromEntries(SYS),ORGANS=['heart','lung','digest','uro','gland']
+const NODAL=['bone','artery','vein','node']
+const PRESETS=[[t('Tot','All'),ALL,'body'],[t('Schelet','Skeleton'),['bone'],'body'],[t('Vase','Vessels'),['artery','vein','heart'],'body'],[t('Organe','Organs'),[...ORGANS,'artery','vein'],'trunk'],[t('Creier','Brain'),['nerve','eye'],'head'],[t('Ganglioni','Nodes'),NODAL,'torso']]
 // Camera targets in mm: x to the patient's left, z to the head, half of the visible height.
-const ZONES=[['body',t('Corp','Body'),0,785,900],['head',t('Cap','Head'),0,1530,135],['neck',t('Gât','Neck'),0,1405,95],['chest',t('Torace','Chest'),0,1235,195],['abdomen','Abdomen',0,1050,180],['pelvis','Pelvis',0,865,150],['arm',t('Braț','Arm'),-255,1035,390],['leg',t('Picior','Leg'),-95,390,490],['trunk','',0,1110,330]]
+const ZONES=[['body',t('Corp','Body'),0,785,900],['head',t('Cap','Head'),0,1530,135],['neck',t('Gât','Neck'),0,1405,95],['chest',t('Torace','Chest'),0,1235,195],['abdomen','Abdomen',0,1050,180],['pelvis','Pelvis',0,865,150],['arm',t('Braț','Arm'),-255,1035,390],['leg',t('Picior','Leg'),-95,390,490],['trunk','',0,1110,330],['torso','',0,1115,385]]
 const VIEWS=[[t('Față','Front'),0,0],[t('Spate','Back'),180,0],[t('Dreapta','Right'),-90,0],[t('Stânga','Left'),90,0]]
 // The same structure on the reference CT (s1380): id and centre from data.js.
 const CT={'Spleen':'1:187,143,295','Right kidney':'2:105,149,335','Left kidney':'3:187,150,321','Stomach':'6:163,110,302','Pancreas':'7:170,114,327','Right adrenal gland':'8:123,131,320','Left adrenal gland':'9:158,130,312','Upper lobe of left lung':'10:173,121,220','Lower lobe of left lung':'11:175,149,282','Upper lobe of right lung':'12:93,131,212','Middle lobe of right lung':'13:83,110,257','Lower lobe of right lung':'14:88,144,294','Esophagus':'15:141,117,295','Trachea':'16:121,129,227','Duodenum':'19:115,117,363','Transverse colon':'20:136,85,409','Ascending colon':'20:136,85,409','Descending and sigmoid colon':'20:136,85,409','Urinary bladder':'21:151,120,478','Sacrum':'25:144,159,422','Ventricular myocardium':'51:148,103,271','Arch of aorta':'52:135,110,213','Ascending aorta':'52:135,110,213','Descending thoracic aorta':'52:135,110,213','Abdominal aorta':'52:135,110,213','Brachiocephalic artery':'54:132,103,192','Right subclavian artery':'55:121,113,182','Left subclavian artery':'56:149,117,186','Right common carotid artery':'57:128,104,187','Left common carotid artery':'58:148,110,170','Left brachiocephalic vein':'59:128,96,203','Right brachiocephalic vein':'60:120,102,193','Superior vena cava':'62:118,107,213','Inferior vena cava':'63:119,113,293','Portal vein':'64:122,107,336','Trunk of portal vein':'64:122,107,336','Splenic vein':'64:122,107,336','Left common iliac artery':'65:169,125,415','Right common iliac artery':'66:144,115,393','Left common iliac vein':'67:154,125,395','Right common iliac vein':'68:135,125,396','Left humerus':'69:220,132,173','Right humerus':'70:62,111,151','Left scapula':'71:215,141,190','Right scapula':'72:63,122,169','Left clavicle':'73:202,150,163','Right clavicle':'74:125,92,185','Left femur':'75:201,135,480','Right femur':'76:87,128,481','Left hip bone':'77:225,125,405','Right hip bone':'78:69,109,409','Left gluteus maximus':'80:213,166,477','Right gluteus maximus':'81:70,164,477','Left gluteus medius':'82:227,145,441','Right gluteus medius':'83:63,136,441','Left gluteus minimus':'84:219,115,430','Right gluteus minimus':'85:75,116,451','Left psoas major':'88:180,129,420','Right psoas major':'89:112,125,420','Left iliacus':'88:180,129,420','Right iliacus':'89:112,125,420','Body of sternum':'116:137,87,201','Manubrium of sternum':'116:137,87,201'}
+CT['Right lobe of thyroid gland']=CT['Left lobe of thyroid gland']=CT['Isthmus of thyroid gland']='17:131,99,176'
 for(const [k,at] of Object.entries({T12:'32:134,157,298',T11:'33:129,163,284',T10:'34:128,167,270',T9:'35:124,171,256',T8:'36:121,172,239',T7:'37:121,171,226',T6:'38:122,167,217',T5:'39:123,161,205',T4:'40:125,173,190',T3:'41:128,161,177',T2:'42:124,143,169',T1:'43:125,133,163',L1:'31:138,148,314',L2:'30:144,139,331',L3:'29:148,134,349',L4:'28:145,131,365',L5:'27:146,135,386'}))CT['Vertebra '+k]=at
 
 // Whole organs made of several parts: Romanian, English, system, English names of the parts.
@@ -32,7 +34,7 @@ const side=f=>[f('Right','drept','dreaptă','drepți','drepte'),f('Left','stâng
 const WHOLE=[['Ficat','Liver','digest',/^Liver segment|^Caudate lobe/],['Căi biliare','Biliary tree','digest',/bile duct|hepatic duct|gallbladder|cystic duct/i],['Intestin subțire','Small bowel','digest',/duodenum|jejunum|ileum/i],['Colon și rect','Colon and rectum','digest',/colon$|^cecum|^rectum|^appendix/i],
  ['Plămân drept','Right lung','lung',/lobe of right lung/],['Plămân stâng','Left lung','lung',/lobe of left lung/],['Arbore bronșic','Bronchial tree','lung',/trachea|bronch/i],['Inimă','Heart','heart',/./],['Artere coronare','Coronary arteries','artery',/coronary|^posterior interventricular/i],['Aortă','Aorta','artery',/aorta$/i,/branch/],
  ['Creier','Brain','nerve',/./,/spinal|nerve|tentorium|falx/i],['Trunchi cerebral','Brainstem','nerve',/^Pons|^Medulla|colliculus|peduncle$|midbrain/i],['Poligonul Willis','Circle of Willis','artery',/communicating artery|^basilar|(right|left) anterior cerebral artery|\(P[12]\)|internal carotid/i,/branch/],
- ['Craniu','Skull','bone',/(frontal|parietal|occipital|temporal|sphenoid|ethmoid|nasal|lacrimal|zygomatic|palatine) bone|maxilla|mandible|vomer|concha/i],['Coloană vertebrală','Spine','bone',/^vertebra |^atlas|^axis|sacrum|coccyx|disc/i],['Coaste','Ribs','bone',/ rib /],['Laringe','Larynx','bone',/thyroid cartilage|cricoid|arytenoid|epiglott|corniculate|cuneiform cart/i],['Timus','Thymus','gland',/thymus/],
+ ['Craniu','Skull','bone',/(frontal|parietal|occipital|temporal|sphenoid|ethmoid|nasal|lacrimal|zygomatic|palatine) bone|maxilla|mandible|vomer|concha/i],['Coloană vertebrală','Spine','bone',/^vertebra |^atlas|^axis|sacrum|coccyx|disc/i],['Coaste','Ribs','bone',/ rib /],['Laringe','Larynx','bone',/thyroid cartilage|cricoid|arytenoid|epiglott|corniculate|cuneiform cart/i],['Timus','Thymus','gland',/thymus/],['Glanda tiroidă','Thyroid gland','gland',/thyroid gland$/],
  ...side((E,m,f,p,q)=>[['Cvadriceps '+m,E+' quadriceps','muscle',RegExp(E+' (rectus femoris|vastus)','i')],['Coafa rotatorilor '+f,E+' rotator cuff','muscle',RegExp(E+' (supraspinatus|infraspinatus|teres minor|subscapularis)')],['Mușchi ischiogambieri '+p,E+' hamstrings','muscle',RegExp(E+' (semitendinosus|semimembranosus|biceps femoris)','i')],
   ['Oase carpiene '+q,E+' carpal bones','bone',RegExp(E+' (scaphoid|lunate|triquetral|pisiform|trapezi|trapezoid|capitate|hamate)')],['Oase tarsiene '+q,E+' tarsal bones','bone',RegExp(E+' (talus|calcaneus|cuboid|.*cuneiform bone|foot)$','i'),/phalan|metatars/i]])]
 let wholes=[],grp=null
@@ -41,7 +43,8 @@ let axis=2,level=10500,grey=false,solid=true,cutDirty=true,cutView=null,ids=null
 const store={on:()=>{try{return localStorage.getItem('voxira.local.off')!=='1'}catch{return false}},get(){try{return new Set(JSON.parse(localStorage.getItem('voxira.work.atlas3d.v1'))||[])}catch{return new Set()}},set(v){try{if(this.on())localStorage.setItem('voxira.work.atlas3d.v1',JSON.stringify([...v]))}catch{}}}
 const known=store.on()?store.get():new Set()
 const fat=i=>parts[i].en==='Fat and connective tissue',shown=i=>!fat(i)&&(on.has(parts[i].sys)&&!hidden.has(i)&&(!iso||iso.has(i)))||i===sel&&mode!=='quiz'
-const ghost=i=>i!==sel&&!grp?.set.has(i)&&(focus||parts[i].sys==='skin'&&(iso||[...on].some(s=>s!=='skin')))
+// The skin is see-through over anything else; so are the bones in front of the nodal territories.
+const ghost=i=>i!==sel&&!grp?.set.has(i)&&(focus||parts[i].sys==='skin'&&(iso||[...on].some(s=>s!=='skin'))||parts[i].sys==='bone'&&on.has('node')&&!on.has('muscle')&&mode!=='cut'&&!iso)
 
 // ---------- panel
 $('a3Title').textContent=t('Atlas 3D','3D atlas');$('a3Modes').setAttribute('aria-label',t('Mod','Mode'))
@@ -64,7 +67,7 @@ const showAll=button($('a3Layers'),t('Arată tot ce am ascuns','Show everything 
 
 function setMode(m){
  mode=m;document.body.dataset.mode=m;for(const k in modeB)press(modeB[k],k===m);iso=null;focus=false;$('a3Hits').textContent='';query.value=''
- if(m==='quiz'){select(-1,false);ask()}else{if(quiz){quiz=null;on=new Set(ALL);select(-1,false)}card()}
+ if(m==='quiz'){select(-1,false);ask()}else{if(quiz){quiz=null;on=new Set(ALL);hidden.clear();select(-1,false)}card()}
  if(m==='cut'){if(spot())level=spot()[axis];cutView=cutAim=null;axes();V3?.side(axis)}
  refresh();requestAnimationFrame(()=>V3?.size())
 }
@@ -81,13 +84,18 @@ function card(){
   const d=el('div',box);press(button(d,t('Izolează','Isolate'),()=>{iso=iso?null:grp.set;focus=!iso&&mode!=='cut';refresh();card()}),iso);button(d,t('Apropie','Zoom in'),()=>V3?.go(grp));if(mode!=='cut')button(d,t('Secțiune aici','Section here'),()=>setMode('cut'));return}
  if(sel<0){if(mode==='explore'&&phone.matches)el('p',box,$('a3Hint').textContent);if(mode==='cut')el('p',box,t('Mută cursorul de sub imagine sau atinge o structură din secțiune.','Move the slider under the image or tap a structure in the section.'));return}
  const p=parts[sel],f=fat(sel);el('h2',box,p.name);el('p',box,en?p.ro:p.en,'a3Alt').lang=t('en','ro');const s=el('p',box,'','a3Sys');el('i',s).style.background=p.colour;s.append(sysName[p.sys])
- if(p.by==='voxira')el('p',box,t('Reconstruită de Voxira din canalul vertebral. Nu face parte din modelul sursă.','Rebuilt by Voxira from the vertebral canal. Not part of the source model.'),'a3Alt')
+ if(p.code)el('p',box,B.stations[p.code][en?1:0]).style.marginTop='8px'
+ if(p.by==='voxira')el('p',box,p.code?t('Teritoriu estimat de Voxira după repere publicate, neverificat de un radiolog. Arată unde se caută, nu ganglioni.','Territory estimated by Voxira from published landmarks, not verified by a radiologist. It shows where to look, not nodes.')
+  :p.sys==='nerve'?t('Reconstruită de Voxira din canalul vertebral. Nu face parte din modelul sursă.','Rebuilt by Voxira from the vertebral canal. Not part of the source model.')
+  :p.sys==='gland'?t('Adăugată de Voxira: forma vine dintr-un CT de gât, așezată lângă traheea modelului'+(/^Ist/.test(p.ro)?', iar istmul este desenat după repere':'')+'. Nu face parte din modelul sursă.','Added by Voxira: the shape comes from a neck CT and is placed beside the trachea of the model'+(/^Ist/.test(p.ro)?'; the isthmus is drawn by landmarks':'')+'. Not part of the source model.')
+  :t('Segment lipsă din modelul sursă, completat de Voxira după traseul de pe un CT de gât.','Segment missing from the source model, completed by Voxira along its course on a neck CT.'),'a3Alt')
  if(f)return;const d=el('div',box),toggle=(n,v,fn)=>press(button(d,n,()=>{fn();refresh();card()}),v)
  toggle(t('Izolează','Isolate'),iso,()=>{iso=iso?null:new Set([sel]);focus=false})
  toggle(t('Restul transparent','Fade the rest'),focus,()=>{focus=!focus;iso=null})
  button(d,t('Ascunde','Hide'),hide);button(d,t('Apropie','Zoom in'),()=>V3?.go(sel))
  if(mode!=='cut')button(d,t('Secțiune aici','Section here'),()=>setMode('cut'))
  const ct=CT[p.en];if(ct){const [id,at]=ct.split(':'),a=el('a',d,t('Vezi pe CT real','See on a real CT'),'btn');a.href='./?lang='+lang+'&case=s1380&at='+at+'&axis=0&focus='+id}
+ if(p.code){const a=el('a',d,t('Vezi pe CT real','See on a real CT'),'btn');a.href='./?lang='+lang+'&nod='+encodeURIComponent(p.code)}
 }
 function whole(g){
  query.value='';$('a3Hits').textContent='';select(-1);const b=g.ids.map(i=>geo[i]).filter(Boolean);g.lo=[0,1,2].map(k=>Math.min(...b.map(x=>x.lo[k])));g.hi=[0,1,2].map(k=>Math.max(...b.map(x=>x.hi[k])))
@@ -111,19 +119,21 @@ query.oninput=()=>{const box=$('a3Hits');box.textContent='';if(!query.value.trim
  if(!hits.length&&!big.length)el('p',box,t('Nicio structură cu acest nume.','No structure with this name.'))}
 query.onkeydown=e=>{if(e.key==='Enter')$('a3Hits').querySelector('button')?.click();if(e.key==='Escape'){query.value='';query.oninput()}}
 function open(i){
- query.value='';$('a3Hits').textContent='';hidden.delete(i);on.add(parts[i].sys);iso=null;focus=true;select(i)
+ query.value='';$('a3Hits').textContent='';hidden.delete(i);if(parts[i].code&&!on.has('node'))on=new Set(NODAL);on.add(parts[i].sys);iso=null;focus=true;select(i)
  if(mode==='cut'){level=mid(i)[axis];cutView=cutAim=null;axes()}
  V3?.go(i)
 }
 
 // ---------- quiz: name the highlighted structure
-const TOPICS=[['bone',t('Oase','Bones'),p=>p.sys==='bone'&&p.cm3>1.5&&!/falang|sesamoid|incisiv|canin|molar|disc |costal/i.test(p.ro)],['muscle',t('Mușchi','Muscles'),p=>p.sys==='muscle'&&p.cm3>8&&!/intercostal|ligament|membran|fascia|tract|linia|tendon/i.test(p.ro)],['vessel',t('Vase','Vessels'),p=>(p.sys==='artery'||p.sys==='vein')&&p.cm3>.7&&!/ram|afluent|segment|trunchi al|digital|metacarp|metatars|perforant/i.test(p.ro)],['organ',t('Organe','Organs'),p=>ORGANS.includes(p.sys)&&p.cm3>1.5&&!/tenia|mezo|gingie|perete|bronhie segm|duct biliar|porțiunea/i.test(p.ro)],['brain',t('Creier','Brain'),p=>p.sys==='nerve'&&p.cm3>.25]]
+const TOPICS=[['bone',t('Oase','Bones'),p=>p.sys==='bone'&&p.cm3>1.5&&!/falang|sesamoid|incisiv|canin|molar|disc |costal/i.test(p.ro)],['muscle',t('Mușchi','Muscles'),p=>p.sys==='muscle'&&p.cm3>8&&!/intercostal|ligament|membran|fascia|tract|linia|tendon/i.test(p.ro)],['vessel',t('Vase','Vessels'),p=>(p.sys==='artery'||p.sys==='vein')&&p.cm3>.7&&!/ram|afluent|segment|trunchi al|digital|metacarp|metatars|perforant|partea sup/i.test(p.ro)],['organ',t('Organe','Organs'),p=>ORGANS.includes(p.sys)&&p.cm3>1.5&&!/tenia|mezo|gingie|perete|bronhie segm|duct biliar|porțiunea/i.test(p.ro)],['brain',t('Creier','Brain'),p=>p.sys==='nerve'&&p.cm3>.25],['node',t('Ganglioni','Nodes'),p=>p.sys==='node']]
 const bare=p=>p.ro.replace(/ (drept|dreaptă|drepte|drepți|stâng|stângă|stângi)\b/g,'')
+// Stations 1R and 1L cover the same place as the lower neck levels, so they are never offered together.
+const same=(a,b)=>bare(a)===bare(b)||[[a,b],[b,a]].some(([x,y])=>/^1[RL]$/.test(x.code)&&/^(IV|V)/.test(y.code))
 function ask(){
  const pool=parts.map((p,i)=>i).filter(i=>TOPICS.find(x=>x[0]===topic)[2](parts[i])),fresh=pool.filter(i=>!known.has(parts[i].en)&&i!==quiz?.i),from=fresh.length?fresh:pool,i=from[Math.random()*from.length|0],c=mid(i)
- const near=pool.filter(j=>bare(parts[j])!==bare(parts[i])).map(j=>[j,Math.hypot(...mid(j).map((x,k)=>x-c[k]))]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]),opts=[i],names=new Set([bare(parts[i])])
- for(const j of near.slice(0,9).sort(()=>Math.random()-.5))if(opts.length<4&&!names.has(bare(parts[j]))){opts.push(j);names.add(bare(parts[j]))}
- quiz={i,opts:opts.sort(()=>Math.random()-.5),got:-1,pool};on=new Set(topic==='brain'?['nerve','bone']:ORGANS.includes(parts[i].sys)?['bone',...ORGANS]:['bone',parts[i].sys]);hidden.clear();focus=true;sel=i;question();refresh();V3?.go(i,true)
+ const near=pool.filter(j=>!same(parts[j],parts[i])).map(j=>[j,Math.hypot(...mid(j).map((x,k)=>x-c[k]))]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]),opts=[i]
+ for(const j of near.slice(0,9).sort(()=>Math.random()-.5))if(opts.length<4&&!opts.some(o=>same(parts[o],parts[j])))opts.push(j)
+ quiz={i,opts:opts.sort(()=>Math.random()-.5),got:-1,pool};on=new Set(topic==='node'?NODAL:topic==='brain'?['nerve','bone']:ORGANS.includes(parts[i].sys)?['bone',...ORGANS]:['bone',parts[i].sys]);hidden=new Set(topic==='node'?pool.filter(j=>j!==i):[]);focus=true;sel=i;question();refresh();V3?.go(i,true)
 }
 function question(){
  const box=$('a3Say');box.textContent='';const tabs=el('div',box,'','a3Row')
@@ -154,7 +164,7 @@ function drawCut(){
  if(cut.width!==W||cut.height!==H){cut.width=W;cut.height=H;cutView=null}
  if(!cutView){const c=cutAim||spot()||[3341,1500,level],[a,b,s]=vxCut.AXES[axis],span=cutAim?[cutAim[3]*.7,cutAim[3]]:axis===2?[4000,2900]:axis===1?[5200,6200]:[3100,6200],k=Math.max(span[0]/W,span[1]/H);let u=axis===0?1500:cutAim?c[0]:3341,v=axis===2?1500:c[2];if(axis!==2&&!spot()&&!cutAim)v=11400
   cutView={k,x0:u-W/2*k,y0:v*s-H/2*k}}
- const {ids:out}=section(geo.filter(Boolean),axis,level,{W,H,...cutView},ids?.length===W*H?ids:new Uint16Array(W*H));ids=out
+ const {ids:out}=section(geo.filter(g=>g&&(on.has('node')||parts[g.id].sys!=='node')),axis,level,{W,H,...cutView},ids?.length===W*H?ids:new Uint16Array(W*H));ids=out
  const im=xc.createImageData(W,H),px=new Uint32Array(im.data.buffer),bg=0xff0b0808,s=sel+1
  for(let y=0,o=0;y<H;y++)for(let x=0;x<W;x++,o++){const i=out[o];if(!i){px[o]=bg;continue}
   let c=grey?look[i-1][1]:look[i-1][0];if(s&&i===s)c=0xffa8ff6e;else if(grp&&!grp.set.has(i-1))c=0xff000000|(c>>1&0x7f7f7f);else if(!grey&&(x&&out[o-1]!==i||y&&out[o-W]!==i))c=0xff000000|(c>>1&0x7f7f7f);px[o]=c}
@@ -234,17 +244,17 @@ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.close
 const file=async s=>{const r=await fetch('atlas3d/'+s+'.bin?h='+B.files[s][2]);if(!r.ok)throw Error('HTTP '+r.status);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}
 function loop(now){if(cutDirty&&mode==='cut'&&geo.length){cutDirty=false;drawCut()}V3?.render(now);requestAnimationFrame(loop)}
 async function boot(){
- B=await (await fetch('atlas3d/body.json?h=7666a4003360')).json()
- parts=B.parts.map(([ro,enx,sys,colour,nv,nf,cm3,by])=>({ro,en:enx,name:en?enx:ro,sys,colour,nv,nf,cm3,by,rgb:[1,3,5].map(k=>parseInt(colour.slice(k,k+2),16)),key:' '+plain((en?enx+' '+ro:ro+' '+enx).replace(/[(),·/–-]/g,' ')).replace(/\s+/g,' ')}))
+ B=await (await fetch('atlas3d/body.json?h=91759028b238')).json()
+ parts=B.parts.map(([ro,enx,sys,colour,nv,nf,cm3,by,code])=>({ro,code,en:enx,name:en?enx:ro,sys,colour,nv,nf,cm3,by,rgb:[1,3,5].map(k=>parseInt(colour.slice(k,k+2),16)),key:' '+plain((en?enx+' '+ro:ro+' '+enx).replace(/[(),·/–-]/g,' ')).replace(/\s+/g,' ')}))
  const dens=Object.fromEntries(SYS.map(s=>[s[0],s[3]]));look=parts.map(p=>{const g=/^(Lob .*plăm|Trahee|Bronh)/.test(p.ro)?18:/cavitate/.test(p.ro)?205:/^Grăsime/.test(p.ro)?52:/^Piele/.test(p.ro)?96:/[Ll]igament|[Tt]endon|[Dd]isc/.test(p.ro)?120:dens[p.sys];return [rgb(p.colour),0xff000000|g*65793]})
  wholes=WHOLE.map(([ro,enx,sys,yes,no])=>{const ids=parts.map((p,i)=>i).filter(i=>parts[i].sys===sys&&yes.test(parts[i].en)&&!no?.test(parts[i].en));return {name:t(ro,enx),other:t(enx,ro),sys,ids,set:new Set(ids),key:' '+plain(ro+' '+enx)}})
- spine=parts.map((p,i)=>i).filter(i=>/^Vertebra |^Atlas|^Axis/.test(parts[i].en));geo=Array(parts.length);$('a3Count').textContent=t('Straturi · ','Layers · ')+parts.length.toLocaleString(lang)+t(' de structuri',' structures')
+ spine=parts.map((p,i)=>i).filter(i=>/^Vertebra |^Atlas|^Axis/.test(parts[i].en));geo=Array(parts.length);$('a3Count').textContent=t('Straturi · ','Layers · ')+parts.filter(p=>!p.code).length.toLocaleString(lang)+t(' de structuri',' structures')
  $('a3Side').dataset.on=1;select(-1,false);other.href='?lang='+t('en','ro');document.body.dataset.mode='explore';press(modeB.explore,true)
  const first=parts.findIndex(p=>p.en===q0.get('s')),gl=scene().catch(e=>{console.warn(e);$('a3Load').textContent=t('Modelul 3D nu poate porni aici. Secțiunile și căutarea funcționează.','The 3D model cannot start here. Sections and search still work.')})
  requestAnimationFrame(loop)
  const load=async s=>{const list=parts.map((p,i)=>[i,p.nv,p.nf]).filter(x=>parts[x[0]].sys===s),raw=unpack(await file(s),B.files[s][0],B.files[s][1]),g=split(raw,list);await gl;for(const p of g)geo[p.id]=p;V3?.add(s,raw,g);ready.add(s);cutDirty=true;if(V3)$('a3Load').hidden=true;document.body.dataset.ready=ready.size;if(first>=0&&parts[first].sys===s)open(first)}
  // the skeleton first, then the rest three at a time
- await load('bone');const queue=['muscle','digest','heart','lung','artery','vein','uro','gland','nerve','skin','eye'];await Promise.all([0,1,2].map(async()=>{while(queue.length)await load(queue.shift())}))
+ await load('bone');const queue=['muscle','digest','heart','lung','artery','vein','uro','gland','nerve','skin','eye','node'];await Promise.all([0,1,2].map(async()=>{while(queue.length)await load(queue.shift())}))
  if(q0.get('mode')==='cut'||q0.get('mode')==='quiz')setMode(q0.get('mode'));document.body.dataset.ready='all'
 }
 new ResizeObserver(()=>cutDirty=true).observe($('a3Cut'))

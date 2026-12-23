@@ -33,5 +33,20 @@ test('quiz: a right answer is kept, a wrong one shows the right one',async({page
 })
 test('from the anatomy page to the atlas and on to the CT',async({page})=>{
  await page.goto('index.html?hub=anatomy');await page.getByRole('button',{name:/Atlas 3D al corpului/}).click();await expect(page).toHaveURL(/atlas3d\.html/);await expect(page.locator('body')).toHaveAttribute('data-ready','all',{timeout:60000})
- await page.goto('atlas3d.html?s=Right%20kidney');await page.getByRole('link',{name:/CT real/}).click({timeout:60000});await expect(page).toHaveURL(/case=s1380/);await page.waitForFunction(()=>vol&&!vol.busy,null,{timeout:45000})
+ await page.goto('atlas3d.html?s=Right%20kidney');await page.getByRole('link',{name:/CT real/}).click({timeout:60000});await expect(page).toHaveURL(/case=s1380/);await page.waitForFunction(()=>typeof vol!=='undefined'&&vol&&!vol.busy,null,{timeout:45000})
+})
+test('nodal stations: off at first, own view, card with its limits, on to the CT',async({page})=>{
+ await open(page);const layer=page.getByRole('button',{name:'Stații ganglionare'});await expect(layer).toHaveAttribute('aria-pressed','false');await expect(page.getByRole('button',{name:'Tot',exact:true})).toHaveAttribute('aria-pressed','true')
+ await page.getByRole('button',{name:'Ganglioni',exact:true}).click();await expect(layer).toHaveAttribute('aria-pressed','true')
+ await page.locator('#a3Query').fill('4R');await page.locator('#a3Hits button').first().click();await expect(page.locator('#a3Say h2')).toHaveText('Stația 4R · Paratraheali inferiori drepți');await expect(page.locator('#a3Say')).toContainText('neverificat de un radiolog');await accessible(page,'station card')
+ await page.getByRole('button',{name:'Secțiune aici'}).click();await expect.poll(()=>colours(page)).toBeGreaterThan(8);const on=await sum(page);await layer.click();await expect.poll(()=>sum(page)).not.toBe(on)
+ await page.getByRole('link',{name:/CT real/}).click();await expect(page).toHaveURL(/nod=4R/);await page.waitForFunction(()=>typeof nodal!=='undefined'&&nodal?.code==='4R',null,{timeout:45000})
+})
+test('quiz about nodal stations shows one territory; the layers come back after it',async({page})=>{
+ await open(page,'?mode=quiz');await page.getByRole('button',{name:'Ganglioni',exact:true}).click();const q=await page.evaluate(()=>vxAtlas3d.quiz);expect(q.options.every(o=>/^(Nivel|Stația|Ganglioni)/.test(o))).toBe(true)
+ await page.getByRole('button',{name:'Explorează',exact:true}).click();await expect(page.getByRole('button',{name:'Arată tot ce am ascuns'})).toBeHidden();await expect(page.getByRole('button',{name:'Tot',exact:true})).toHaveAttribute('aria-pressed','true')
+})
+test('the thyroid as one organ says where it comes from',async({page})=>{
+ await open(page);await page.locator('#a3Query').fill('tiroida');await page.locator('#a3Hits button').first().click();await expect(page.locator('#a3Say h2')).toHaveText('Glanda tiroidă');await expect(page.locator('#a3Say')).toContainText('3 structuri')
+ await page.goto('atlas3d.html?s=Right%20lobe%20of%20thyroid%20gland');await expect(page.locator('#a3Say')).toContainText('dintr-un CT de gât',{timeout:60000})
 })
