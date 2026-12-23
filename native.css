@@ -137,4 +137,5 @@ body.about{line-height:1.6}.about .grow{flex:1}.about #other{font-size:13px;font
 .abSets summary:hover{background:#1c1d28}.abSets summary span{flex:1;min-width:0}.abSets strong{display:block;color:#e9e4ff;font-weight:600;overflow-wrap:anywhere}.abSets small{color:#a9a7ba;font-size:12.5px}.abSets em{flex:none;font-style:normal;font-size:12px;color:#a8e1d3}
 .abSets details>p{margin:0 0 10px 27px;font-size:13px}.abLinks{display:flex;flex-wrap:wrap;gap:6px 18px}
 .abCriteria{margin:14px 0}.abCriteria>div{display:grid;grid-template-columns:190px 1fr;gap:4px 16px;padding:11px 4px;border-top:1px solid #30313f}.abCriteria dt{color:#e9e4ff;font-weight:600}.abCriteria dd{margin:0;display:flex;flex-wrap:wrap;gap:6px 18px}
-@media(max-width:740px){.abCriteria>div{grid-template-columns:1fr}.abLimits{padding:14px 15px}.about #other{padding:9px 5px}.about .grow{display:none}.about header{gap:6px}.about #back{font-size:17px}.about #site{flex:1;gap:0}.about #site a{padding:7px 4px}}
+@media(max-width:740px){.abCriteria>div{grid-template-columns:1fr}.abLimits{padding:14px 15px}.about #other{padding:9px 5px}.about .grow{display:none}.about header{gap:6px}.about #site{flex:1;gap:0}.about #site a{padding:7px 4px}}
+@media(max-width:480px){#site a{padding:7px 4px}body:not(.case) #back span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}

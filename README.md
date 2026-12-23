@@ -18,6 +18,8 @@ Instrument de studiu pe cazuri de referință. Fără validare clinică. Nu se f
 - [CT de înaltă rezoluție](./native.html) încarcă la cerere exemplele NiiVue CT_Electrodes și CT_Philips de pe GitHub sau citește local un NIfTI-1 tridimensional pe 16 biți, în mm, fără oblicitate. Folosiți exclusiv date educaționale dezidentificate. Nu există import DICOM sau legătură cu dosare clinice. Verificați orientarea și scalarea. Pasul voxelizării nu confirmă grosimea de achiziție. MIP folosește maximul din secțiunile aflate în banda selectată, limitată la capetele volumului. Rigla funcționează numai pe MPR.
 - Reținerea progresului este opțională. Stocarea locală conține identificatori de trasee, poziții și bife pentru cele două cazuri de studiu. Dezactivarea opțiunii șterge progresul stocat. Niciun text de raport sau fișier local nu este inclus.
 
+[Ecografie](./eco.html) (`eco.js`, `sono.js`) mută o sondă virtuală pe corpul unui pacient real. Corpul 3D, secțiunea CT și ecografia simulată vin din același CT etichetat, construit cu `tools/eco`.
+
 Pagina [Despre](./about.html) (`about.js`) adună sursele, licențele, originea contururilor, edițiile criteriilor și limitele. Un caz sau un prag nou trebuie adăugat și acolo; `tests/about.test.cjs` verifică.
 
 Testele de calcul se rulează cu `node --test tests/*.cjs`.

@@ -7,7 +7,7 @@ const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..')
 const sets={
  'light.css':{files:['station','atlas','voxira','reference-search','report','read','oncology','work','pet'],
   dark:'.viewport,#projection,#preview,canvas,.rpPrint',text:'#f4f3fc'},
- 'native-light.css':{files:['native'],dark:'#planes article>canvas,.cpOther canvas,#printDoc',text:'#e3e1ee',back:'#030406'}
+ 'native-light.css':{files:['native','eco'],dark:'#planes article>canvas,.cpOther canvas,#printDoc,.ecView',text:'#e3e1ee',back:'#030406'}
 }
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
 const lin=c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4,gam=c=>c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055
