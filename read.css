@@ -221,3 +221,5 @@ body.working .vxRail .vxFlag{display:none}
  .vxDoor svg{grid-row:span 2;margin:0}.vxDoor strong{font-size:17px}.vxDoor span{font-size:12.5px;grid-column:2}.vxDoor small{grid-column:2;justify-self:start;margin-top:5px}
  #modal .vxLead{font-size:13.5px;margin-bottom:12px}
 }
+.vxBody3{position:relative;display:block;width:100%;padding:0;overflow:hidden;border:1px solid #403a52;border-radius:16px;background:#15141b;text-align:left;margin:4px 0 22px}.vxBody3:hover{border-color:#8066ae}
+.vxBody3 img{display:block;width:100%;height:190px;object-fit:cover;object-position:50% 30%}.vxBody3 div{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 13px;background:linear-gradient(#15141b00,#15141bf2 60%)}.vxBody3 strong{display:block;font-size:18px;letter-spacing:-.3px;color:#f6f2ff}.vxBody3 span{font-size:13px;color:#d3cfe2}

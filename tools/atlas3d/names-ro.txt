@@ -1,0 +1,1013 @@
+# English name without the side | agreement of the side word (m f g p q, - for none) | Romanian name | optional better English name
+# ~ marks where the side word goes; without it the side goes last. g: feminine genitive, p/q: masculine/feminine plural
+# ---- bones, teeth, cartilage
+atlas|-|atlas (C1)|atlas (C1)
+axis|-|axis (C2)|axis (C2)
+sacrum|-|sacru
+hip bone|m|os coxal
+patella|f|rotulă
+femur|m|femur
+tibia|f|tibie
+fibula|f|fibulă (peroneu)
+talus|m|talus (astragal)
+calcaneus|m|calcaneu
+cuboid bone|m|os cuboid
+navicular bone of foot|m|os navicular al piciorului
+medial cuneiform bone|m|cuneiform medial
+intermediate cuneiform bone|m|cuneiform intermediar
+lateral cuneiform bone|m|cuneiform lateral
+sesamoid bone of foot|m|os sesamoid al piciorului
+clavicle|f|claviculă
+scapula|f|scapulă (omoplat)
+humerus|m|humerus
+radius|m|radius
+ulna|f|ulnă
+scaphoid|m|os scafoid
+lunate|m|os semilunar
+triquetral|m|os piramidal
+pisiform|m|os pisiform
+trapezium|m|os trapez
+trapezoid|m|os trapezoid
+capitate|m|os capitat
+hamate|m|os hamat (cu cârlig)
+manubrium|-|manubriu sternal|manubrium of sternum
+body of sternum|-|corp sternal
+xiphoid process|-|apendice xifoid
+frontal bone|-|os frontal
+parietal bone|m|os parietal
+temporal bone|m|os temporal
+occipital bone|-|os occipital
+occipital part of head|-|os occipital|occipital bone
+sphenoid bone|-|os sfenoid
+ethmoid|-|os etmoid
+maxilla|m|maxilar
+mandible|-|mandibulă
+zygomatic bone|m|os zigomatic
+nasal bone|m|os nazal
+lacrimal bone|m|os lacrimal
+palatine bone|m|os palatin
+inferior nasal concha|m|cornet nazal inferior
+septum of internal nose|-|vomer (septul nazal osos)|vomer
+septal nasal cartilage|-|cartilajul septului nazal
+lateral nasal cartilage|m|cartilaj nazal lateral
+major alar cartilage|m|cartilaj alar mare
+hyoid bone|-|os hioid
+thyroid cartilage|-|cartilaj tiroid
+cricoid cartilage|-|cartilaj cricoid
+arytenoid cartilage|m|cartilaj aritenoid
+corniculate cartilage|m|cartilaj corniculat
+cuneiform cartilage|m|cartilaj cuneiform
+epiglottis|-|epiglotă
+upper central secondary incisor tooth|m|incisiv central superior|upper central incisor
+upper lateral secondary incisor tooth|m|incisiv lateral superior|upper lateral incisor
+upper secondary canine tooth|m|canin superior|upper canine
+upper first secondary premolar tooth|m|premolar 1 superior|upper first premolar
+upper second secondary premolar tooth|m|premolar 2 superior|upper second premolar
+upper first secondary molar tooth|m|molar 1 superior|upper first molar
+upper second secondary molar tooth|m|molar 2 superior|upper second molar
+lower central secondary incisor tooth|m|incisiv central inferior|lower central incisor
+lower lateral secondary incisor tooth|m|incisiv lateral inferior|lower lateral incisor
+lower secondary canine tooth|m|canin inferior|lower canine
+lower first secondary premolar tooth|m|premolar 1 inferior|lower first premolar
+lower second secondary premolar tooth|m|premolar 2 inferior|lower second premolar
+lower first secondary molar tooth|m|molar 1 inferior|lower first molar
+lower second secondary molar tooth|m|molar 2 inferior|lower second molar
+# ---- ligaments, fasciae, membranes
+calcaneal tendon|m|tendon ahilian (calcanean)|calcaneal (Achilles) tendon
+long plantar ligament|m|ligament plantar lung
+interosseous membrane of forearm|m|membrană interosoasă a antebrațului
+interosseous membrane of leg|g|membrană interosoasă a gambei
+flexor retinaculum of wrist|m|retinacul flexor al mâinii
+iliotibial tract|m|tract iliotibial
+fascia lata of thigh|f|fascia lata
+linea alba|-|linia albă
+stylohyoid ligament|m|ligament stilohioidian
+cricothyroid ligament|-|ligament cricotiroidian
+median cricothyroid ligament|-|ligament cricotiroidian median
+conus elasticus|m|con elastic
+thyrohyoid membrane|f|membrană tirohioidiană
+median thyrohyoid ligament|-|ligament tirohioidian median
+lateral thyrohyoid ligament|m|ligament tirohioidian lateral
+hyo-epiglottic ligament|-|ligament hioepiglotic
+thyro-epiglottic ligament|-|ligament tiroepiglotic
+extrinsic ligament of larynx|-|ligament extrinsec al laringelui
+intrinsic ligament of larynx|-|ligament intrinsec al laringelui
+vocal ligament|m|ligament vocal
+pharyngeal raphe|-|rafeu faringian
+pterygomandibular raphe|m|rafeu pterigomandibular
+tendinous arch of levator ani|m|arc tendinos al ridicătorului anal
+intermediate tendon|m|tendon intermediar
+# ---- muscles: head and neck
+sternocleidomastoid|m|mușchi sternocleidomastoidian
+platysma|m|platisma
+digastric|m|mușchi digastric
+stylohyoid|m|mușchi stilohioidian
+mylohyoid|m|mușchi milohioidian
+geniohyoid|m|mușchi geniohioidian
+genioglossus|m|mușchi genioglos
+hyoglossus|m|mușchi hioglos
+sternohyoid|m|mușchi sternohioidian
+sternothyroid|m|mușchi sternotiroidian
+thyrohyoid|m|mușchi tirohioidian
+omohyoid|m|mușchi omohioidian
+scalenus anterior|m|mușchi scalen anterior
+scalenus medius|m|mușchi scalen mijlociu
+scalenus posterior|m|mușchi scalen posterior
+longus capitis|m|mușchi lung al capului
+superior oblique part of longus colli|-|mușchi lung al gâtului, porțiunea oblică superioară
+inferior oblique part of longus colli|-|mușchi lung al gâtului, porțiunea oblică inferioară
+vertical intermediate part of longus colli|-|mușchi lung al gâtului, porțiunea verticală
+rectus capitis anterior|m|mușchi drept anterior al capului
+rectus capitis lateralis|m|mușchi drept lateral al capului
+rectus capitis posterior major|m|mușchi mare drept posterior al capului
+rectus capitis posterior minor|m|mușchi mic drept posterior al capului
+obliquus capitis superior|m|mușchi oblic superior al capului
+obliquus capitis inferior|m|mușchi oblic inferior al capului
+superior pharyngeal constrictor|m|constrictor superior al faringelui
+middle pharyngeal constrictor|m|constrictor mijlociu al faringelui
+inferior pharyngeal constrictor|m|constrictor inferior al faringelui
+stylopharyngeus|m|mușchi stilofaringian
+palatopharyngeus|m|mușchi palatofaringian
+salpingopharyngeus|m|mușchi salpingofaringian
+levator veli palatini|m|ridicător al vălului palatin
+tensor veli palatini|m|tensor al vălului palatin
+uvular muscle|-|mușchi al uvulei
+oblique part of cricothyroid|m|mușchi cricotiroidian ~, porțiunea oblică
+straight part of cricothyroid|m|mușchi cricotiroidian ~, porțiunea dreaptă
+posterior crico-arytenoid|m|mușchi cricoaritenoidian posterior
+lateral crico-arytenoid|m|mușchi cricoaritenoidian lateral
+thyro-arytenoid|m|mușchi tiroaritenoidian
+oblique arytenoid|m|mușchi aritenoidian oblic
+transverse arytenoid|-|mușchi aritenoidian transvers
+aryepiglotticus|m|mușchi ariepiglotic
+vocalis|m|mușchi vocal
+superior rectus|m|drept superior (orbită)|superior rectus (orbit)
+inferior rectus|m|drept inferior (orbită)|inferior rectus (orbit)
+medial rectus|m|drept medial (orbită)|medial rectus (orbit)
+lateral rectus|m|drept lateral (orbită)|lateral rectus (orbit)
+superior oblique|m|oblic superior (orbită)|superior oblique (orbit)
+inferior oblique|m|oblic inferior (orbită)|inferior oblique (orbit)
+levator palpebrae superioris|m|ridicător al pleoapei superioare
+tendon of levator palpebrae superioris|m|tendon al ridicătorului pleoapei superioare
+trochlea of superior oblique|f|trohlee a oblicului superior
+common tendinous ring|m|inel tendinos comun
+check ligament of lateral rectus|-|ligament de control al dreptului lateral
+check ligament of medial rectus|-|ligament de control al dreptului medial
+# ---- muscles: back and trunk
+ascending part of trapezius|m|trapez ~, porțiunea ascendentă
+transverse part of trapezius|m|trapez ~, porțiunea transversă
+descending part of trapezius|m|trapez ~, porțiunea descendentă
+levator scapulae|m|ridicător al scapulei
+rhomboid major|m|mușchi romboid mare
+rhomboid minor|m|mușchi romboid mic
+splenius capitis|m|splenius al capului
+splenius cervicis|m|splenius al gâtului
+semispinalis capitis|m|semispinal al capului
+semispinalis cervicis|m|semispinal al gâtului
+semispinalis thoracis|m|semispinal al toracelui
+spinalis|m|mușchi spinal
+spinalis thoracis|m|spinal al toracelui
+longissimus capitis|m|longissimus al capului
+longissimus cervicis|m|longissimus al gâtului
+longissimus thoracis|m|longissimus al toracelui
+iliocostalis cervicis|m|iliocostal cervical
+iliocostalis thoracis|m|iliocostal toracic
+iliocostalis lumborum|m|iliocostal lombar
+cervical rotator|p|mușchi rotatori cervicali|cervical rotators
+thoracic rotator|p|mușchi rotatori toracici|thoracic rotators
+lumbar rotator|p|mușchi rotatori lombari|lumbar rotators
+interspinalis thoracis|p|mușchi interspinali toracici
+set of interspinales cervicis|-|mușchi interspinali cervicali|interspinales cervicis
+set of interspinales lumborum|-|mușchi interspinali lombari|interspinales lumborum
+set of anterior cervical intertransversarii|-|mușchi intertransversari cervicali anteriori|anterior cervical intertransversarii
+set of posterior cervical intertransversarii|-|mușchi intertransversari cervicali posteriori|posterior cervical intertransversarii
+lateral lumbar intertransversarius|p|mușchi intertransversari lombari laterali
+medial lumbar intertransversarius|p|mușchi intertransversari lombari mediali
+set of levatores costarum breves|p|mușchi ridicători scurți ai coastelor|levatores costarum breves
+set of levatores costarum longi|p|mușchi ridicători lungi ai coastelor|levatores costarum longi
+serratus posterior superior|m|dințat posterior superior
+serratus posterior inferior|m|dințat posterior inferior
+serratus anterior|m|dințat anterior
+external intercostal muscle|p|mușchi intercostali externi|external intercostal muscles
+internal intercostal muscle|p|mușchi intercostali interni|internal intercostal muscles
+innermost intercostal muscle|p|mușchi intercostali intimi|innermost intercostal muscles
+transversus thoracis|m|mușchi transvers al toracelui
+subclavius|m|mușchi subclavicular
+diaphragm|-|diafragm
+clavicular part of pectoralis major|m|pectoral mare ~, porțiunea claviculară
+sternocostal part of pectoralis major|m|pectoral mare ~, porțiunea sternocostală
+abdominal part of pectoralis major|m|pectoral mare ~, porțiunea abdominală
+pectoralis minor|m|pectoral mic
+external oblique|m|oblic extern al abdomenului|external oblique (abdomen)
+psoas major|m|psoas mare
+iliacus|m|mușchi iliac
+coccygeus|m|mușchi coccigian
+iliococcygeus|m|mușchi iliococcigian
+pubococcygeus|m|mușchi pubococcigian
+puborectalis|m|mușchi puborectal
+external anal sphincter|-|sfincter anal extern
+# ---- muscles: upper limb
+clavicular part of deltoid|m|deltoid ~, porțiunea claviculară
+acromial part of deltoid|m|deltoid ~, porțiunea acromială
+spinal part of deltoid|m|deltoid ~, porțiunea spinală
+supraspinatus|m|supraspinos
+infraspinatus muscle|m|infraspinos|infraspinatus
+teres minor|m|rotund mic
+teres major|m|rotund mare
+subscapularis|m|subscapular
+coracobrachialis|m|coracobrahial
+long head of biceps brachii|m|biceps brahial ~, capul lung
+short head of biceps brachii|m|biceps brahial ~, capul scurt
+brachialis|m|mușchi brahial
+long head of triceps brachii|m|triceps brahial ~, capul lung
+lateral head of triceps brachii|m|triceps brahial ~, capul lateral
+medial head of triceps brachii|m|triceps brahial ~, capul medial
+anconeus|m|anconeu
+brachioradialis|m|brahioradial
+pronator quadratus|m|pronator pătrat
+humeral head of pronator teres|m|pronator rotund ~, capul humeral
+ulnar head of pronator teres|m|pronator rotund ~, capul ulnar
+supinator|m|supinator
+flexor carpi radialis|m|flexor radial al carpului
+humeral head of flexor carpi ulnaris|m|flexor ulnar al carpului ~, capul humeral
+ulnar head of flexor carpi ulnaris|m|flexor ulnar al carpului ~, capul ulnar
+palmaris longus|m|palmar lung
+flexor digitorum superficialis|m|flexor superficial al degetelor
+flexor digitorum profundus|m|flexor profund al degetelor
+flexor pollicis longus|m|flexor lung al policelui
+flexor pollicis brevis|m|flexor scurt al policelui
+superficial head of flexor pollicis brevis|m|flexor scurt al policelui ~, capul superficial
+extensor carpi radialis longus|m|extensor radial lung al carpului
+extensor carpi radialis brevis|m|extensor radial scurt al carpului
+extensor carpi ulnaris|m|extensor ulnar al carpului
+extensor digitorum|m|extensor al degetelor
+extensor digiti minimi|m|extensor al degetului mic
+extensor indicis|m|extensor al indexului
+extensor pollicis longus|m|extensor lung al policelui
+extensor pollicis brevis|m|extensor scurt al policelui
+abductor pollicis longus|m|abductor lung al policelui
+abductor pollicis brevis|m|abductor scurt al policelui
+opponens pollicis|m|opozant al policelui
+oblique head of adductor pollicis|m|adductor al policelui ~, capul oblic
+transverse head of adductor pollicis|m|adductor al policelui ~, capul transvers
+abductor digiti minimi of hand|m|abductor al degetului mic (mână)
+flexor digiti minimi brevis of hand|m|flexor scurt al degetului mic (mână)
+opponens digiti minimi of hand|m|opozant al degetului mic (mână)
+set of lumbricals of hand|p|mușchi lombricali ai mâinii|lumbricals of hand
+set of dorsal interossei of hand|p|mușchi interosoși dorsali ai mâinii|dorsal interossei of hand
+set of palmar interossei of hand|p|mușchi interosoși palmari ai mâinii|palmar interossei of hand
+# ---- muscles: lower limb
+gluteus maximus|m|fesier mare
+gluteus medius|m|fesier mijlociu
+gluteus minimus|m|fesier mic
+piriformis|m|piriform
+gemellus superior|m|gemen superior
+gemellus inferior|m|gemen inferior
+obturator internus|m|obturator intern
+obturator externus|m|obturator extern
+quadratus femoris|m|pătrat femural
+tensor fasciae latae|m|tensor al fasciei lata
+sartorius|m|croitor
+rectus femoris|m|drept femural
+vastus lateralis|m|vast lateral
+vastus medialis|m|vast medial
+vastus intermedius|m|vast intermediar
+pectineus|m|pectineu
+gracilis|m|gracilis
+adductor longus|m|adductor lung
+adductor brevis|m|adductor scurt
+adductor magnus|m|adductor mare
+adductor minimus|m|adductor minim
+long head of biceps femoris|m|biceps femural ~, capul lung
+short head of biceps femoris|m|biceps femural ~, capul scurt
+semitendinosus|m|semitendinos
+semimembranosus|m|semimembranos
+popliteus|m|popliteu
+plantaris|m|plantar
+soleus|m|solear
+lateral head of gastrocnemius|m|gastrocnemian ~, capul lateral
+medial head of gastrocnemius|m|gastrocnemian ~, capul medial
+tibialis anterior|m|tibial anterior
+tibialis posterior|m|tibial posterior
+fibularis longus|m|peronier lung
+fibularis brevis|m|peronier scurt
+fibularis tertius|m|al treilea peronier
+flexor digitorum longus|m|flexor lung al degetelor (picior)|flexor digitorum longus (foot)
+flexor hallucis longus|m|flexor lung al halucelui
+flexor digitorum brevis|m|flexor scurt al degetelor (picior)|flexor digitorum brevis (foot)
+flexor accessorius|m|pătrat plantar|quadratus plantae (flexor accessorius)
+extensor digitorum longus|m|extensor lung al degetelor (picior)|extensor digitorum longus (foot)
+extensor hallucis longus|m|extensor lung al halucelui
+extensor hallucis brevis|m|extensor scurt al halucelui
+abductor hallucis|m|abductor al halucelui
+lateral head of flexor hallucis brevis|m|flexor scurt al halucelui ~, capul lateral
+medial head of flexor hallucis brevis|m|flexor scurt al halucelui ~, capul medial
+oblique head of adductor hallucis|m|adductor al halucelui ~, capul oblic
+transverse head of adductor hallucis|m|adductor al halucelui ~, capul transvers
+abductor digiti minimi of foot|m|abductor al degetului mic (picior)
+flexor digiti minimi brevis of foot|m|flexor scurt al degetului mic (picior)
+opponens digiti minimi of foot|m|opozant al degetului mic (picior)
+# ---- heart
+wall of atrium|m|perete al atriului
+cavity of atrium|m|atriu ~ (cavitate)|atrium (cavity)
+cavity of ventricle|m|ventricul ~ (cavitate)|ventricle (cavity)
+wall of ventricle|-|miocard ventricular|ventricular myocardium
+anterior wall of ventricle|m|perete anterior al ventriculului
+inferior wall of ventricle|m|perete inferior al ventriculului
+wall of inflow part of ventricle|m|perete al tractului de umplere al ventriculului
+anterior papillary muscle of ventricle|m|mușchi papilar anterior al ventriculului
+posterior papillary muscle of ventricle|m|mușchi papilar posterior al ventriculului
+septal papillary muscle of ventricle|m|mușchi papilar septal al ventriculului
+anterolateral head of lateral papillary muscle of ventricle|m|mușchi papilar anterolateral al ventriculului|anterolateral papillary muscle of ~ ventricle
+anterior leaflet of mitral valve|-|cuspă anterioară a valvei mitrale
+posterior leaflet of mitral valve|-|cuspă posterioară a valvei mitrale
+anterior leaflet of tricuspid valve|-|cuspă anterioară a valvei tricuspide
+posterior leaflet of tricuspid valve|-|cuspă posterioară a valvei tricuspide
+septal leaflet of tricuspid valve|-|cuspă septală a valvei tricuspide
+anterior cusp of aortic valve|f|valvulă anterioară ~ a valvei aortice
+posterior cusp of aortic valve|f|valvulă posterioară ~ a valvei aortice
+anterior cusp of pulmonary valve|f|valvulă anterioară ~ a valvei pulmonare
+posterior cusp of pulmonary valve|f|valvulă posterioară ~ a valvei pulmonare
+# ---- brain
+precentral gyrus|m|girus precentral
+postcentral gyrus|m|girus postcentral
+superior frontal gyrus|m|girus frontal superior
+middle frontal gyrus|m|girus frontal mijlociu
+inferior frontal gyrus|m|girus frontal inferior
+orbital gyrus|p|giri orbitali|orbital gyri
+anterior part of superior temporal gyrus|m|girus temporal superior ~, porțiunea anterioară
+posterior part of superior temporal gyrus|m|girus temporal superior ~, porțiunea posterioară
+middle temporal gyrus|m|girus temporal mijlociu
+inferior temporal gyrus|m|girus temporal inferior
+fusiform gyrus|m|girus fuziform
+parahippocampal gyrus|m|girus parahipocampic
+cingulate gyrus|m|girus cingular
+angular gyrus|m|girus angular
+supramarginal gyrus|m|girus supramarginal
+superior parietal lobule|m|lobul parietal superior
+occipital lobe|m|lob occipital
+insula|f|insulă
+hippocampus|m|hipocamp
+amygdala|f|amigdală (corp amigdaloid)
+archicortex|m|arhicortex
+cerebral white matter|f|substanță albă cerebrală
+white matter of cerebral hemisphere|g|substanță albă a emisferei cerebrale
+corpus callosum|-|corp calos
+septum of telencephalon|-|sept pelucid|septum pellucidum
+fornix of forebrain|m|fornix|fornix
+commissure of fornix of forebrain|-|comisura fornixului|commissure of fornix
+anterior commissure|-|comisura anterioară
+posterior commissure|-|comisura posterioară
+habenula|f|habenulă
+caudate nucleus|m|nucleu caudat
+putamen|m|putamen
+globus pallidus|m|globus pallidus
+thalamus|m|talamus
+hypothalamus|-|hipotalamus
+intermediate hypothalamic region|-|regiune hipotalamică intermediară
+internal capsule|f|capsulă internă
+stria terminalis|f|stria terminală
+stria medullaris of thalamus|m|stria medulară a talamusului
+lamina terminalis|-|lamina terminală
+mammillary body|m|corp mamilar
+tuber cinereum|-|tuber cinereum
+pituitary gland|-|hipofiză
+pineal body|-|glandă pineală (epifiză)|pineal gland
+lateral geniculate body|m|corp geniculat lateral
+medial geniculate body|m|corp geniculat medial
+peduncle of midbrain|m|peduncul cerebral|cerebral peduncle
+superior colliculus|m|colicul superior
+inferior colliculus|m|colicul inferior
+brachium of superior colliculus|m|braț al coliculului superior
+brachium of inferior colliculus|m|braț al coliculului inferior
+pons|-|punte
+medulla oblongata|-|bulb rahidian (medulla oblongata)
+cerebellum|-|cerebel
+interpeduncular fossa|-|fosă interpedunculară
+lateral ventricle|m|ventricul lateral
+interventricular foramen|m|orificiu interventricular (Monro)|interventricular foramen (Monro)
+third ventricle|-|ventriculul III
+cerebral aqueduct|-|apeduct cerebral (Sylvius)|cerebral aqueduct (Sylvius)
+fourth ventricle|-|ventriculul IV
+central canal of spinal cord|-|canal central al măduvei spinării
+cavity of neuraxis|-|canal central al măduvei spinării|central canal of spinal cord
+choroid plexus of cerebral hemisphere|-|plex coroid al ventriculilor laterali|choroid plexus of lateral ventricles
+region of dura mater|-|dura mater
+tentorium cerebelli|-|cortul cerebelului
+# ---- eye and nerves
+optic nerve|m|nerv optic (II)|optic nerve (II)
+optic chiasm|-|chiasmă optică
+optic tract|m|tract optic
+superior branch of oculomotor nerve|m|ram superior al nervului oculomotor
+inferior branch of oculomotor nerve|m|ram inferior al nervului oculomotor
+trochlear nerve|m|nerv trohlear (IV)|trochlear nerve (IV)
+ophthalmic nerve|m|nerv oftalmic (V1)|ophthalmic nerve (V1)
+frontal nerve|m|nerv frontal
+supra-orbital nerve|m|nerv supraorbitar
+supratrochlear nerve|m|nerv supratrohlear
+infratrochlear nerve|m|nerv infratrohlear
+lacrimal nerve|m|nerv lacrimal
+nasociliary nerve|m|nerv nazociliar
+anterior ethmoidal nerve|m|nerv etmoidal anterior
+posterior ethmoidal nerve|m|nerv etmoidal posterior
+long ciliary nerve|p|nervi ciliari lungi|long ciliary nerves
+short ciliary nerve|p|nervi ciliari scurți|short ciliary nerves
+branch of ciliary ganglion|p|nervi ciliari scurți|short ciliary nerves
+ciliary ganglion|m|ganglion ciliar
+communicating branch of nasociliary nerve with ciliary ganglion|m|ram comunicant nazociliar al ganglionului ciliar
+cornea|f|cornee
+sclera|f|scleră
+choroid|f|coroidă
+iris|m|iris
+corona ciliaris|f|coroană ciliară
+optic part of retina|f|retină|retina
+lens|m|cristalin
+suspensory ligament of lens|f|zonulă ciliară (ligament suspensor al cristalinului)
+vitreous body|m|corp vitros
+anterior chamber of eyeball|m|cameră anterioară a ochiului
+upper eyelid|f|pleoapă superioară
+lower eyelid|f|pleoapă inferioară
+tarsal plate of upper eyelid|m|tars superior
+tarsal plate of lower eyelid|m|tars inferior
+lacrimal gland|f|glandă lacrimală
+lacrimal sac|m|sac lacrimal
+lacrimal lake|m|lac lacrimal
+lacrimal canaliculus|m|canalicul lacrimal
+nasolacrimal duct|m|canal nazolacrimal
+# ---- airways
+trachea|-|trahee
+main bronchus|f|bronhie principală
+main bronchus proper|f|bronhie principală|main bronchus
+apical segmental bronchial tree|f|bronhie segmentară apicală|apical segmental bronchus
+posterior segmental bronchial tree|f|bronhie segmentară posterioară|posterior segmental bronchus
+anterior segmental bronchial tree|f|bronhie segmentară anterioară|anterior segmental bronchus
+lateral segmental bronchial tree|f|bronhie segmentară laterală|lateral segmental bronchus
+medial segmental bronchial tree|f|bronhie segmentară medială|medial segmental bronchus
+superior segmental bronchial tree|f|bronhie segmentară apicală inferioară (superioară)|superior segmental bronchus
+medial basal segmental bronchial tree|f|bronhie segmentară bazală medială|medial basal segmental bronchus
+anterior basal segmental bronchial tree|f|bronhie segmentară bazală anterioară|anterior basal segmental bronchus
+lateral basal segmental bronchial tree|f|bronhie segmentară bazală laterală|lateral basal segmental bronchus
+posterior basal segmental bronchial tree|f|bronhie segmentară bazală posterioară|posterior basal segmental bronchus
+superior lingular bronchial tree|-|bronhie lingulară superioară|superior lingular bronchus
+inferior lingular bronchial tree|-|bronhie lingulară inferioară|inferior lingular bronchus
+# ---- digestive tract and glands
+upper jaw|-|gingie superioară|upper gum
+gingiva of upper jaw|-|gingie superioară|upper gum
+gingiva of lower jaw|-|gingie inferioară|lower gum
+lip|-|buze|lips
+tongue|-|limbă
+submandibular gland|f|glandă submandibulară
+sublingual gland|f|glandă sublinguală
+esophagus|-|esofag
+stomach|-|stomac
+duodenum|-|duoden
+proximal part of jejunum|-|jejun, porțiunea proximală
+middle part of jejunum|-|jejun, porțiunea mijlocie
+distal part of jejunum|-|jejun, porțiunea distală
+proximal part of ileum|-|ileon, porțiunea proximală
+middle part of ileum|-|ileon, porțiunea mijlocie
+distal part of ileum|-|ileon, porțiunea distală
+ileocecal junction|-|joncțiune ileocecală
+cecum|-|cec
+appendix|-|apendice vermiform
+mesoappendix|-|mezoapendice
+ascending colon|-|colon ascendent
+transverse colon|-|colon transvers
+descending colon|-|colon descendent și sigmoid|descending and sigmoid colon
+rectum|-|rect
+taenia libera|-|tenia liberă
+taenia mesocolica|-|tenia mezocolică
+taenia omentalis|-|tenia omentală
+mesentery of small intestine|-|mezenter
+transverse mesocolon|-|mezocolon transvers
+hepatovenous segment i|-|segment hepatic I|liver segment I
+hepatovenous segment ii|-|segment hepatic II|liver segment II
+hepatovenous segment iii|-|segment hepatic III|liver segment III
+hepatovenous segment iv|-|segment hepatic IV|liver segment IV
+hepatovenous segment v|-|segment hepatic V|liver segment V
+hepatovenous segment vi|-|segment hepatic VI|liver segment VI
+hepatovenous segment vii|-|segment hepatic VII|liver segment VII
+hepatovenous segment viii|-|segment hepatic VIII|liver segment VIII
+hepatovenous segment ix|-|segment hepatic IX|liver segment IX
+caudate lobe of liver|-|lob caudat (segment hepatic I)|caudate lobe (liver segment I)
+gallbladder|-|colecist
+cystic duct|-|duct cistic
+hepatic duct|m|duct hepatic
+common hepatic duct|-|duct hepatic comun
+duct of caudate lobe of liver|m|duct al lobului caudat
+caudate lobe tributary of hepatic biliary tree|m|afluent biliar ~ al lobului caudat|caudate lobe bile duct
+anterior inferior tributary of hepatic biliary tree|-|duct biliar pentru segmentul V (anteroinferior)|bile duct of segment V (anterior inferior)
+anterior superior tributary of hepatic biliary tree|-|duct biliar pentru segmentul VIII (anterosuperior)|bile duct of segment VIII (anterior superior)
+posterior inferior tributary of hepatic biliary tree|-|duct biliar pentru segmentul VI (posteroinferior)|bile duct of segment VI (posterior inferior)
+posterior superior tributary of hepatic biliary tree|-|duct biliar pentru segmentul VII (posterosuperior)|bile duct of segment VII (posterior superior)
+lateral inferior tributary of hepatic biliary tree|-|duct biliar pentru segmentul III (lateral inferior)|bile duct of segment III (lateral inferior)
+lateral superior tributary of hepatic biliary tree|-|duct biliar pentru segmentul II (lateral superior)|bile duct of segment II (lateral superior)
+medial inferior tributary of hepatic biliary tree|-|duct biliar pentru segmentul IV inferior|bile duct of segment IV, inferior
+medial superior tributary of hepatic biliary tree|-|duct biliar pentru segmentul IV superior|bile duct of segment IV, superior
+parenchyma of pancreas|-|pancreas|pancreas
+pancreas|-|pancreas
+pancreatic duct|-|duct pancreatic principal (Wirsung)|main pancreatic duct (Wirsung)
+pancreatic duct tree|-|ducte pancreatice|pancreatic ducts
+# ---- urinary, genital, glands, spleen
+kidney|m|rinichi
+ureter|m|ureter
+urinary bladder|-|vezică urinară
+urethra|-|uretră
+prostate|-|prostată
+seminal vesicle|f|veziculă seminală
+deferent duct|m|duct deferent
+epididymis|m|epididim
+testis|m|testicul
+corpus cavernosum of penis|-|corp cavernos al penisului
+corpus spongiosum of penis|-|corp spongios al penisului
+glans penis|-|gland penian
+adrenal gland|f|glandă suprarenală
+lobe of thymus|m|lob ~ al timusului
+spleen|-|splină
+# ---- surface
+skin|-|piele
+hair of head|-|păr
+hair of trunk|-|pilozitate a trunchiului
+pubic hair|-|pilozitate pubiană
+subcutaneous fat|-|grăsime și țesut conjunctiv|fat and connective tissue
+eyebrow|-|sprâncene|eyebrows
+external ear|-|urechi externe|external ears
+# ---- arteries: heart and great vessels
+ascending aorta|-|aortă ascendentă
+arch of aorta|-|crosă aortică
+descending thoracic aorta|-|aortă toracică descendentă
+descending aorta|-|aortă descendentă
+abdominal aorta|-|aortă abdominală
+content of abdomen|-|aortă abdominală|abdominal aorta
+pulmonary trunk|-|trunchi pulmonar
+pulmonary arterial trunk|-|trunchi pulmonar|pulmonary trunk
+pulmonary artery|f|arteră pulmonară
+brachiocephalic artery|-|trunchi brahiocefalic arterial
+trunk of coronary artery|f|arteră coronară|coronary artery
+circumflex branch of coronary artery|-|arteră circumflexă (coronară stângă)|circumflex branch of coronary artery
+trunk of anterior interventricular branch of coronary artery|-|arteră interventriculară anterioară (LAD)|anterior interventricular branch of coronary artery (LAD)
+diagonal branch of anterior descending branch of coronary artery|-|ramuri diagonale ale LAD|diagonal branches of LAD
+first anterior branch of anterior interventricular branch of coronary artery|-|prima ramură anterioară a LAD|first anterior branch of LAD
+second anterior branch of anterior interventricular branch of coronary artery|-|a doua ramură anterioară a LAD|second anterior branch of LAD
+third anterior branch of anterior interventricular branch of coronary artery|-|a treia ramură anterioară a LAD|third anterior branch of LAD
+septal branch of anterior interventricular artery|-|ramuri septale ale LAD|septal branches of LAD
+conus branch of anterior interventricular branch of coronary artery|-|ramură a conului din LAD|conus branch of LAD
+conus artery|-|arteră a conului
+marginal branch of coronary artery|g|ramură marginală a arterei coronare
+first anterior ventricular branch of coronary artery|g|prima ramură ventriculară anterioară a arterei coronare
+first posterior ventricular branch of coronary artery|g|prima ramură ventriculară posterioară a arterei coronare
+posterior ventricular branch of coronary artery|g|ramuri ventriculare posterioare ale arterei coronare
+posterior interventricular branch of coronary artery|-|arteră interventriculară posterioară (PDA)|posterior interventricular artery (PDA)
+first septal branch of posterior interventricular artery|-|prima ramură septală a PDA|first septal branch of PDA
+second septal branch of posterior interventricular artery|-|a doua ramură septală a PDA|second septal branch of PDA
+bronchial artery|f|arteră bronșică
+bronchial branch of arch of aorta|-|ramură bronșică a crosei aortice
+esophageal artery|-|artere esofagiene|esophageal arteries
+set of oesophageal branches of thoracic aorta|-|ramuri esofagiene ale aortei toracice|esophageal branches of thoracic aorta
+# ---- arteries: lung
+apical segmental artery|f|arteră pulmonară segmentară apicală
+apical part of apical segmental artery|f|arteră segmentară apicală ~, ramura apicală
+anterior part of apical segmental artery|f|arteră segmentară apicală ~, ramura anterioară
+posterior segmental artery|f|arteră pulmonară segmentară posterioară
+apical part of posterior segmental artery|f|arteră segmentară posterioară ~, ramura apicală
+posterior part of posterior segmental artery|f|arteră segmentară posterioară ~, ramura posterioară
+anterior segmental artery|f|arteră pulmonară segmentară anterioară
+anterior branch of anterior segmental artery|f|arteră segmentară anterioară ~, ramura anterioară
+posterior branch of anterior segmental artery|f|arteră segmentară anterioară ~, ramura posterioară
+anterior branch of lateral segmental artery|f|arteră segmentară laterală ~, ramura anterioară
+posterior branch of lateral segmental artery|f|arteră segmentară laterală ~, ramura posterioară
+superior branch of medial segmental artery|f|arteră segmentară medială ~, ramura superioară
+inferior branch of medial segmental artery|f|arteră segmentară medială ~, ramura inferioară
+superior segmental artery|f|arteră segmentară apicală inferioară (superioară)
+superior branch of superior segmental artery|f|arteră segmentară superioară ~, ramura superioară
+medial branch of superior segmental artery|f|arteră segmentară superioară ~, ramura medială
+lateral branch of superior segmental artery|f|arteră segmentară superioară ~, ramura laterală
+medial basal segmental artery|f|arteră segmentară bazală medială
+anterior basal segmental artery|f|arteră segmentară bazală anterioară
+lateral branch of anterior basal segmental artery|f|arteră segmentară bazală anterioară ~, ramura laterală
+basal branch of anterior basal segmental artery|f|arteră segmentară bazală anterioară ~, ramura bazală
+lateral basal segmental artery|f|arteră segmentară bazală laterală
+lateral branch of lateral basal segmental artery|f|arteră segmentară bazală laterală ~, ramura laterală
+posterior basal segmental artery|f|arteră segmentară bazală posterioară
+laterobasal branch of posterior basal segmental artery|f|arteră segmentară bazală posterioară ~, ramura laterobazală
+mediobasal branch of posterior basal segmental artery|f|arteră segmentară bazală posterioară ~, ramura mediobazală
+accessory subsuperior branch of posterior basal segmental artery|f|arteră segmentară bazală posterioară ~, ramura subsuperioară accesorie
+superior lingular artery|-|arteră lingulară superioară
+inferior lingular artery|-|arteră lingulară inferioară
+upper lobar artery|f|arteră lobară superioară
+lobar artery|f|arteră lobară pulmonară
+# ---- arteries: head and neck
+common carotid artery|f|arteră carotidă comună
+internal carotid artery|f|arteră carotidă internă
+vertebral artery|f|arteră vertebrală
+basilar artery|-|arteră bazilară
+anterior spinal artery|f|arteră spinală anterioară
+posterior inferior cerebellar artery|f|arteră cerebeloasă posteroinferioară (PICA)|posterior inferior cerebellar artery (PICA)
+anterior inferior cerebellar artery|f|arteră cerebeloasă anteroinferioară (AICA)|anterior inferior cerebellar artery (AICA)
+superior cerebellar artery|f|arteră cerebeloasă superioară (SCA)|superior cerebellar artery (SCA)
+lateral branch of superior cerebellar artery|g|ramură laterală a arterei cerebeloase superioare
+medial branch of superior cerebellar artery|g|ramură medială a arterei cerebeloase superioare
+superior vermian branch of medial branch of superior cerebellar artery|g|ramură vermiană superioară a arterei cerebeloase superioare
+lateral branch of pontine artery|q|artere pontine laterale|lateral pontine arteries
+medial branch of pontine artery|q|artere pontine mediale|medial pontine arteries
+precommunicating part of posterior cerebral artery|f|arteră cerebrală posterioară ~, P1|precommunicating part (P1) of ~ posterior cerebral artery
+postcommunicating part of posterior cerebral artery|f|arteră cerebrală posterioară ~, P2|postcommunicating part (P2) of ~ posterior cerebral artery
+posteromedial central branch of posterior cerebral artery|g|ramuri centrale posteromediale ale arterei cerebrale posterioare
+posterior communicating artery|f|arteră comunicantă posterioară
+hypothalamic branch of posterior communicating artery|g|ramură hipotalamică a arterei comunicante posterioare
+anterior communicating artery|-|arteră comunicantă anterioară
+anterior cerebral artery|f|arteră cerebrală anterioară
+sphenoid part of middle cerebral artery|f|arteră cerebrală medie ~, M1|sphenoid part (M1) of ~ middle cerebral artery
+insular part of middle cerebral artery|f|arteră cerebrală medie ~, M2|insular part (M2) of ~ middle cerebral artery
+trunk of inferior terminal branch of middle cerebral artery|g|trunchi inferior al arterei cerebrale medii
+anterolateral central branch of middle cerebral artery|q|artere lenticulostriate|lenticulostriate branches of ~ middle cerebral artery
+middle temporal branch of middle cerebral artery|g|ramură temporală mijlocie a arterei cerebrale medii
+posterior temporal branch of middle cerebral artery|g|ramură temporală posterioară a arterei cerebrale medii
+temporo-occipital branch of middle cerebral artery|g|ramură temporooccipitală a arterei cerebrale medii
+branch of middle cerebral artery to angular gyrus|f|arteră a girusului angular
+anterior temporal artery|f|arteră temporală anterioară
+polar temporal artery|f|arteră temporală polară
+anterior parietal artery|f|arteră parietală anterioară
+posterior parietal artery|f|arteră parietală posterioară
+prefrontal artery|f|arteră prefrontală
+lateral frontobasal artery|f|arteră frontobazală laterală
+medial frontobasal artery|f|arteră frontobazală medială
+artery of precentral sulcus|f|arteră a șanțului precentral
+artery of central sulcus|f|arteră a șanțului central
+artery of postcentral sulcus|f|arteră a șanțului postcentral
+pericallosal artery|f|arteră pericaloasă
+precuneal branch of pericallosal artery|g|ramură precuneală a arterei pericaloase
+callosomarginal artery|f|arteră calosomarginală
+intermediomedial branch of callosomarginal artery|g|ramură intermediomedială a arterei calosomarginale
+posteromedial branch of callosomarginal artery|g|ramură posteromedială a arterei calosomarginale
+paracentral branch of callosomarginal artery|g|ramură paracentrală a arterei calosomarginale
+splenial artery|f|arteră a spleniului
+anterior choroidal artery|f|arteră coroidiană anterioară
+posterior choroidal artery|f|arteră coroidiană posterioară
+posterior medial choroidal artery|f|arteră coroidiană posteromedială
+branch of anterior choroidal artery to posterior limb of internal capsule|g|ramură pentru brațul posterior al capsulei interne din artera coroidiană anterioară ~|branch of anterior choroidal artery to posterior limb of internal capsule
+thalamogeniculate artery|f|arteră talamogeniculată
+thalamoperforating artery|f|arteră talamoperforantă
+lateral occipital artery|f|arteră occipitală laterală
+medial occipital artery|f|arteră occipitală medială
+anterior temporal branch of lateral occipital artery|g|ramură temporală anterioară a arterei occipitale laterale
+middle temporal branch of lateral occipital artery|g|ramură temporală mijlocie a arterei occipitale laterale
+set of posterior temporal branches of lateral occipital artery|g|ramuri temporale posterioare ale arterei occipitale laterale|posterior temporal branches of lateral occipital artery
+ophthalmic artery|f|arteră oftalmică
+inferior thyroid artery|f|arteră tiroidiană inferioară
+thyrocervical trunk|m|trunchi tirocervical
+costocervical trunk|m|trunchi costocervical
+deep cervical artery|f|arteră cervicală profundă
+superficial cervical artery|f|arteră cervicală superficială
+transverse cervical artery|f|arteră cervicală transversă
+# ---- arteries: chest wall and upper limb
+subclavian artery|f|arteră subclaviculară
+suprascapular artery|f|arteră suprascapulară
+dorsal scapular artery|f|arteră dorsală a scapulei
+internal thoracic artery|f|arteră toracică internă (mamară internă)
+superior intercostal artery|f|arteră intercostală supremă
+first posterior intercostal artery|f|prima arteră intercostală posterioară
+second posterior intercostal artery|f|a doua arteră intercostală posterioară
+posterior intercostal arteries|-|artere intercostale posterioare
+subcostal artery|f|arteră subcostală
+musculophrenic artery|f|arteră musculofrenică
+superior epigastric artery|f|arteră epigastrică superioară
+axillary artery|f|arteră axilară
+trunk of thoraco-acromial artery|f|arteră toracoacromială|thoraco-acromial artery
+acromial branch of thoraco-acromial artery|g|ramură acromială a arterei toracoacromiale
+deltoid branch of thoraco-acromial artery|g|ramură deltoidiană a arterei toracoacromiale
+pectoral branch of thoraco-acromial artery|g|ramură pectorală a arterei toracoacromiale
+lateral thoracic artery|f|arteră toracică laterală
+subscapular artery|f|arteră subscapulară
+circumflex scapular artery|f|arteră circumflexă a scapulei
+thoracodorsal artery|f|arteră toracodorsală
+anterior circumflex humeral artery|f|arteră circumflexă humerală anterioară
+posterior circumflex humeral artery|f|arteră circumflexă humerală posterioară
+brachial artery|f|arteră brahială
+deep brachial artery|f|arteră brahială profundă
+middle collateral branch of deep brachial artery|f|arteră colaterală medie
+radial collateral branch of deep brachial artery|f|arteră colaterală radială
+superior ulnar collateral artery|f|arteră colaterală ulnară superioară
+inferior ulnar collateral artery|f|arteră colaterală ulnară inferioară
+radial artery|f|arteră radială
+radial recurrent artery|f|arteră recurentă radială
+ulnar artery|f|arteră ulnară
+anterior ulnar recurrent artery|f|arteră recurentă ulnară anterioară
+posterior ulnar recurrent artery|f|arteră recurentă ulnară posterioară
+common interosseous artery|f|arteră interosoasă comună
+anterior interosseous artery|f|arteră interosoasă anterioară
+recurrent interosseous artery|f|arteră interosoasă recurentă
+dorsal carpal branch of radial artery|g|ramură carpiană dorsală a arterei radiale
+dorsal carpal branch of ulnar artery|g|ramură carpiană dorsală a arterei ulnare
+deep palmar arch|f|arcadă palmară profundă
+superficial palmar arterial arch|f|arcadă palmară superficială
+arteria princeps pollicis|f|arteră principală a policelui
+arteria radialis indicis|f|arteră radială a indexului
+palmar metacarpal artery|q|artere metacarpiene palmare|palmar metacarpal arteries
+set of dorsal metacarpal arteries|q|artere metacarpiene dorsale|dorsal metacarpal arteries
+first common palmar digital artery|f|prima arteră digitală palmară comună
+second common palmar digital artery|f|a doua arteră digitală palmară comună
+third common palmar digital artery|f|a treia arteră digitală palmară comună
+fourth common palmar digital artery|f|a patra arteră digitală palmară comună
+lateral proper palmar digital artery of little finger|f|arteră digitală palmară proprie ~, laterală, deget mic
+lateral proper palmar digital artery of middle finger|f|arteră digitală palmară proprie ~, laterală, deget mijlociu
+lateral proper palmar digital artery of ring finger|f|arteră digitală palmară proprie ~, laterală, inelar
+medial proper palmar digital artery of index finger|f|arteră digitală palmară proprie ~, medială, index
+medial proper palmar digital artery of middle finger|f|arteră digitală palmară proprie ~, medială, deget mijlociu
+medial proper palmar digital artery of ring finger|f|arteră digitală palmară proprie ~, medială, inelar
+# ---- arteries: abdomen and pelvis
+celiac trunk|-|trunchi celiac
+celiac artery|-|trunchi celiac|celiac trunk
+inferior phrenic artery|f|arteră frenică inferioară
+inferior suprarenal artery|f|arteră suprarenală inferioară
+middle suprarenal artery|f|arteră suprarenală mijlocie
+gastric artery|f|arteră gastrică
+gastro-epiploic artery|f|arteră gastroepiploică
+splenic artery|-|arteră splenică
+common hepatic artery|-|arteră hepatică comună
+hepatic artery proper|-|arteră hepatică proprie|proper hepatic artery
+trunk of hepatic artery|f|arteră hepatică|hepatic artery
+lobe branch of hepatic artery|-|ramură lobară a arterei hepatice|lobar branch of hepatic artery
+caudate lobe branch of hepatic artery|f|ramură ~ a arterei hepatice pentru lobul caudat
+anterior inferior segmental hepatic artery|-|arteră hepatică pentru segmentul V|hepatic artery of segment V (anterior inferior)
+anterior superior segmental hepatic artery|-|arteră hepatică pentru segmentul VIII|hepatic artery of segment VIII (anterior superior)
+posterior inferior segmental hepatic artery|-|arteră hepatică pentru segmentul VI|hepatic artery of segment VI (posterior inferior)
+posterior superior segmental hepatic artery|-|arteră hepatică pentru segmentul VII|hepatic artery of segment VII (posterior superior)
+lateral inferior segmental hepatic artery|-|arteră hepatică pentru segmentul III|hepatic artery of segment III (lateral inferior)
+lateral superior segmental hepatic artery|-|arteră hepatică pentru segmentul II|hepatic artery of segment II (lateral superior)
+medial inferior segmental hepatic artery|-|arteră hepatică pentru segmentul IV inferior|hepatic artery of segment IV, inferior
+medial superior segmental hepatic artery|-|arteră hepatică pentru segmentul IV superior|hepatic artery of segment IV, superior
+gastroduodenal artery|-|arteră gastroduodenală
+trunk of gastroduodenal artery|-|arteră gastroduodenală|gastroduodenal artery
+anterior superior pancreaticoduodenal artery|-|arteră pancreaticoduodenală anterosuperioară
+posterior superior pancreaticoduodenal artery|-|arteră pancreaticoduodenală posterosuperioară
+anterior inferior pancreaticoduodenal artery|-|arteră pancreaticoduodenală anteroinferioară
+posterior inferior pancreaticoduodenal artery|-|arteră pancreaticoduodenală posteroinferioară
+inferior pancreaticoduodenal artery|-|arteră pancreaticoduodenală inferioară
+dorsal pancreatic artery|-|arteră pancreatică dorsală
+great pancreatic artery|-|arteră pancreatică mare
+inferior pancreatic artery|-|arteră pancreatică inferioară
+caudal pancreatic artery|-|arteră a cozii pancreasului|artery of tail of pancreas
+superior mesenteric artery|-|arteră mezenterică superioară
+trunk of superior mesenteric artery|-|arteră mezenterică superioară|superior mesenteric artery
+ileal artery|-|artere ileale|ileal arteries
+middle colic artery|-|arteră colică medie
+colic artery|f|arteră colică
+ascending branch of colic artery|g|ramură ascendentă a arterei colice
+descending branch of colic artery|g|ramură descendentă a arterei colice
+marginal artery of colon|-|arcadă marginală a colonului|marginal artery of colon
+marginal colic artery|-|arcadă marginală a colonului|marginal artery of colon
+ileocolic artery|-|arteră ileocolică
+ascending branch of inferior branch of ileocolic artery|-|ramură ascendentă a arterei ileocolice|ascending branch of ileocolic artery
+ileal branch of inferior branch of ileocolic artery|-|ramură ileală a arterei ileocolice|ileal branch of ileocolic artery
+anterior cecal artery|-|arteră cecală anterioară
+posterior cecal artery|-|arteră cecală posterioară
+appendicular artery|-|arteră apendiculară
+inferior mesenteric artery|-|arteră mezenterică inferioară
+sigmoid artery|-|artere sigmoidiene|sigmoid arteries
+superior rectal artery|-|arteră rectală superioară
+renal artery|f|arteră renală
+trunk of renal artery|f|arteră renală|renal artery
+anterior division of renal artery|g|ramură anterioară a arterei renale
+posterior division of renal artery|g|ramură posterioară a arterei renale
+superior segmental branch of renal artery|g|ramură segmentară superioară a arterei renale
+inferior segmental branch of renal artery|g|ramură segmentară inferioară a arterei renale
+posterior segmental branch of renal artery|g|ramură segmentară posterioară a arterei renale
+ureteric segment of renal artery|g|ramură ureterică a arterei renale|ureteric branch of renal artery
+testicular artery|f|arteră testiculară
+lumbar artery|q|artere lombare|lumbar arteries
+common iliac artery|f|arteră iliacă comună
+external iliac artery|f|arteră iliacă externă
+internal iliac artery|f|arteră iliacă internă
+inferior epigastric artery|f|arteră epigastrică inferioară
+superficial epigastric artery|f|arteră epigastrică superficială
+dorsal artery of penis|f|arteră dorsală a penisului
+# ---- arteries: lower limb
+femoral artery|f|arteră femurală
+lateral circumflex femoral artery|f|arteră circumflexă femurală laterală
+descending branch of lateral circumflex femoral artery|g|ramură descendentă a arterei circumflexe femurale laterale
+set of perforating arteries|q|artere perforante|perforating arteries
+distal perforating artery|f|arteră perforantă distală
+descending genicular artery|f|arteră geniculată descendentă
+superior lateral genicular artery|f|arteră geniculată superolaterală
+lateral superior genicular artery|f|arteră geniculată superolaterală
+medial superior genicular artery|f|arteră geniculată superomedială
+inferior lateral genicular artery|f|arteră geniculată inferolaterală
+inferior medial genicular artery|f|arteră geniculată inferomedială
+middle genicular artery|f|arteră geniculată mijlocie
+popliteal artery|f|arteră poplitee
+anterior tibial artery|f|arteră tibială anterioară
+anterior tibial recurrent artery|f|arteră recurentă tibială anterioară
+posterior tibial artery|f|arteră tibială posterioară
+set of calcaneal branches of posterior tibial artery|g|ramuri calcaneene ale arterei tibiale posterioare|calcaneal branches of posterior tibial artery
+dorsalis pedis artery|f|arteră dorsală a piciorului
+arcuate artery|f|arteră arcuată a piciorului|arcuate artery of foot
+lateral tarsal artery|f|arteră tarsiană laterală
+deep plantar artery|f|arteră plantară profundă
+lateral plantar artery|f|arteră plantară laterală
+branch of lateral plantar artery|g|ramură a arterei plantare laterale
+medial plantar artery|f|arteră plantară medială
+superficial medial plantar artery|g|ramură superficială a arterei plantare mediale
+plantar arch|f|arcadă plantară
+plantar metatarsal artery|q|artere metatarsiene plantare|plantar metatarsal arteries
+digital artery of foot|q|artere digitale ale piciorului|digital arteries of foot
+dorsal digital artery of foot|q|artere digitale dorsale ale piciorului|dorsal digital arteries of foot
+set of dorsal digital arteries|q|artere digitale dorsale|dorsal digital arteries
+set of common plantar digital arteries|q|artere digitale plantare comune|common plantar digital arteries
+set of plantar digital arteries proper|q|artere digitale plantare proprii|proper plantar digital arteries
+# ---- veins: heart, chest, neck
+superior vena cava|-|venă cavă superioară
+inferior vena cava|-|venă cavă inferioară
+coronary sinus|-|sinus coronar
+great cardiac vein|-|venă cardiacă mare
+middle cardiac vein|-|venă cardiacă medie
+small cardiac vein|-|venă cardiacă mică
+anterior cardiac vein|-|vene cardiace anterioare|anterior cardiac veins
+anterior cardiac venous tree|-|vene cardiace anterioare|anterior cardiac veins
+anterior interventricular vein|-|venă interventriculară anterioară
+posterior vein of ventricle|m|venă posterioară a ventriculului
+marginal vein|f|venă marginală (inimă)|marginal vein (heart)
+inferior pulmonary vein|f|venă pulmonară inferioară
+superior pulmonary vein|f|venă pulmonară superioară
+azygos vein|-|venă azygos
+hemiazygos vein|-|venă hemiazygos
+accessory hemiazygos vein|-|venă hemiazygos accesorie
+brachiocephalic vein|f|venă brahiocefalică
+internal jugular vein|f|venă jugulară internă
+subclavian vein|f|venă subclaviculară
+suprascapular vein|f|venă suprascapulară
+internal thoracic vein|f|venă toracică internă (mamară internă)
+lateral thoracic vein|f|venă toracică laterală
+superior intercostal vein|f|venă intercostală superioară
+set of anterior intercostal veins|q|vene intercostale anterioare|anterior intercostal veins
+subcostal vein|f|venă subcostală
+musculophrenic vein|f|venă musculofrenică
+superior epigastric vein|f|venă epigastrică superioară
+superior phrenic vein|-|vene frenice superioare|superior phrenic veins
+inferior phrenic vein|f|venă frenică inferioară
+# ---- veins: lung
+apical segmental vein|f|venă pulmonară segmentară apicală
+trunk of apical segmental vein|f|trunchi al venei segmentare apicale
+apical part of apical segmental vein|f|venă segmentară apicală ~, ramura apicală
+anterior part of apical segmental vein|f|venă segmentară apicală ~, ramura anterioară
+posterior segmental vein|f|venă pulmonară segmentară posterioară
+anterior segmental vein|f|venă pulmonară segmentară anterioară
+superior part of anterior segmental vein|f|venă segmentară anterioară ~, ramura superioară
+inferior part of anterior segmental vein|f|venă segmentară anterioară ~, ramura inferioară
+anterior part of lateral segmental vein|f|venă segmentară laterală ~, ramura anterioară
+posterior part of lateral segmental vein|f|venă segmentară laterală ~, ramura posterioară
+superior part of medial segmental vein|f|venă segmentară medială ~, ramura superioară
+inferior part of medial segmental vein|f|venă segmentară medială ~, ramura inferioară
+superior segmental vein|f|venă segmentară apicală inferioară (superioară)
+medial basal segmental vein|f|venă segmentară bazală medială
+anterior basal segmental vein|f|venă segmentară bazală anterioară
+lateral basal segmental vein|f|venă segmentară bazală laterală
+posterior basal segmental vein|f|venă segmentară bazală posterioară
+inferior basal vein|f|venă bazală inferioară
+superior lingular vein|-|venă lingulară superioară
+inferior lingular vein|-|venă lingulară inferioară
+# ---- veins: upper limb
+axillary vein|f|venă axilară
+subscapular vein|f|venă subscapulară
+circumflex scapular vein|f|venă circumflexă a scapulei
+thoracodorsal vein|f|venă toracodorsală
+anterior circumflex humeral vein|f|venă circumflexă humerală anterioară
+cephalic vein|f|venă cefalică
+basilic vein|f|venă bazilică
+median cubital vein|f|venă mediană a cotului
+median antebrachial vein|f|venă mediană a antebrațului
+medial brachial vein|f|venă brahială medială
+radial vein|f|venă radială
+ulnar vein|f|venă ulnară
+deep palmar venous arch|f|arcadă venoasă palmară profundă
+superficial palmar venous arch|f|arcadă venoasă palmară superficială
+palmar metacarpal vein|q|vene metacarpiene palmare|palmar metacarpal veins
+dorsal metacarpal vein|q|vene metacarpiene dorsale|dorsal metacarpal veins
+common palmar digital vein|q|vene digitale palmare comune|common palmar digital veins
+proper palmar digital vein of index finger|f|venă digitală palmară proprie ~, index
+proper palmar digital vein of middle finger|f|venă digitală palmară proprie ~, deget mijlociu
+proper palmar digital vein of ring finger|f|venă digitală palmară proprie ~, inelar
+proper palmar digital vein of little finger|f|venă digitală palmară proprie ~, deget mic
+dorsal venous network of hand|f|rețea venoasă dorsală a mâinii
+# ---- veins: abdomen and pelvis
+hepatic portal vein|-|venă portă|portal vein
+portal vein|-|venă portă
+pre-hepatic portal vein|-|venă portă|portal vein
+trunk of portal vein|-|trunchi al venei porte
+anterior inferior segmental branch of portal vein|-|ram portal pentru segmentul V|portal branch of segment V (anterior inferior)
+anterior superior segmental branch of portal vein|-|ram portal pentru segmentul VIII|portal branch of segment VIII (anterior superior)
+posterior inferior segmental branch of portal vein|-|ram portal pentru segmentul VI|portal branch of segment VI (posterior inferior)
+posterior superior segmental branch of portal vein|-|ram portal pentru segmentul VII|portal branch of segment VII (posterior superior)
+lateral inferior segmental branch of portal vein|-|ram portal pentru segmentul III|portal branch of segment III (lateral inferior)
+lateral superior segmental branch of portal vein|-|ram portal pentru segmentul II|portal branch of segment II (lateral superior)
+medial inferior segmental branch of portal vein|-|ram portal pentru segmentul IV inferior|portal branch of segment IV, inferior
+medial superior segmental branch of portal vein|-|ram portal pentru segmentul IV superior|portal branch of segment IV, superior
+caudate lobe branch of portal vein|-|ram portal pentru lobul caudat
+hepatic vein|f|venă hepatică (suprahepatică)
+middle hepatic vein|-|venă hepatică mijlocie (suprahepatică)
+tributary of middle hepatic vein|-|afluent al venei hepatice mijlocii
+anterior inferior segmental tributary of middle hepatic vein|-|venă hepatică din segmentul V|hepatic vein tributary of segment V
+anterior superior segmental tributary of hepatic vein|-|venă hepatică din segmentul VIII|hepatic vein tributary of segment VIII
+posterior inferior segmental tributary of hepatic vein|-|venă hepatică din segmentul VI|hepatic vein tributary of segment VI
+posterior superior segmental tributary of hepatic vein|-|venă hepatică din segmentul VII|hepatic vein tributary of segment VII
+lateral inferior segmental tributary of hepatic vein|-|venă hepatică din segmentul III|hepatic vein tributary of segment III
+lateral superior segmental tributary of hepatic vein|-|venă hepatică din segmentul II|hepatic vein tributary of segment II
+medial inferior segmental tributary of middle hepatic vein|-|venă hepatică din segmentul IV inferior|hepatic vein tributary of segment IV, inferior
+medial superior segmental tributary of hepatic vein|-|venă hepatică din segmentul IV superior|hepatic vein tributary of segment IV, superior
+splenic vein|-|venă splenică
+gastric vein|f|venă gastrică
+gastroepiploic vein|f|venă gastroepiploică
+pancreaticoduodenal vein|-|venă pancreaticoduodenală
+superior mesenteric vein|-|venă mezenterică superioară
+inferior mesenteric vein|-|venă mezenterică inferioară
+ileal vein|-|vene ileale|ileal veins
+ileocolic vein|-|venă ileocolică
+middle colic vein|-|venă colică medie
+colic vein|f|venă colică
+sigmoid vein|-|vene sigmoidiene|sigmoid veins
+superior rectal vein|-|venă rectală superioară
+renal vein|f|venă renală
+suprarenal vein|f|venă suprarenală
+testicular vein|f|venă testiculară
+ascending lumbar vein|f|venă lombară ascendentă
+lumbar vein|q|vene lombare|lumbar veins
+iliolumbar vein|f|venă iliolombară
+common iliac vein|f|venă iliacă comună
+external iliac vein|f|venă iliacă externă
+internal iliac vein|f|venă iliacă internă
+superior gluteal vein|f|venă fesieră superioară
+inferior gluteal vein|f|venă fesieră inferioară
+internal pudendal vein|f|venă rușinoasă internă
+obturator vein|f|venă obturatorie
+lateral sacral vein|f|venă sacrată laterală
+median sacral vein|-|venă sacrată mediană
+inferior epigastric vein|f|venă epigastrică inferioară
+superficial epigastric vein|f|venă epigastrică superficială
+deep dorsal vein of penis|-|venă dorsală profundă a penisului
+superficial dorsal vein of penis|-|venă dorsală superficială a penisului
+# ---- veins: lower limb
+femoral vein|f|venă femurală
+deep femoral vein|f|venă femurală profundă
+lateral circumflex femoral vein|f|venă circumflexă femurală laterală
+medial circumflex femoral vein|f|venă circumflexă femurală medială
+set of perforating veins|q|vene perforante|perforating veins
+great saphenous vein|f|venă safenă mare
+small saphenous vein|f|venă safenă mică
+popliteal vein|f|venă poplitee
+genicular vein|q|vene geniculate|genicular veins
+anterior tibial vein|f|venă tibială anterioară
+posterior tibial vein|f|venă tibială posterioară
+fibular vein|f|venă peronieră (fibulară)
+dorsal venous arch of foot|f|arcadă venoasă dorsală a piciorului
+plantar venous arch of foot|f|arcadă venoasă plantară
+tributary of plantar venous arch|g|afluent al arcadei venoase plantare
+plantar metatarsal vein|q|vene metatarsiene plantare|plantar metatarsal veins
+set of dorsal digital veins|q|vene digitale dorsale|dorsal digital veins
+set of plantar digital veins|q|vene digitale plantare|plantar digital veins
+# ---- parts that only release 3.0 has
+upper lobe of left lung|-|lob superior al plămânului stâng
+lower lobe of left lung|-|lob inferior al plămânului stâng
+upper lobe of right lung|-|lob superior al plămânului drept
+middle lobe of lung|-|lob mijlociu al plămânului drept|middle lobe of right lung
+lower lobe of right lung|-|lob inferior al plămânului drept
+latissimus dorsi|m|mare dorsal
+rectus abdominis|m|drept abdominal
+internal oblique|m|oblic intern al abdomenului|internal oblique (abdomen)
+transversus abdominis|m|transvers al abdomenului
+pyramidalis|m|piramidal al abdomenului
+quadratus lumborum|m|pătrat lombar
+multifidus|m|multifid
+spinalis cervicis|m|spinal al gâtului
+inguinal ligament|m|ligament inghinal
+superficial part of masseter|m|maseter ~, porțiunea superficială
+deep part of masseter|m|maseter ~, porțiunea profundă
+temporalis|m|mușchi temporal
+temporoparietalis|m|mușchi temporoparietal
+medial pterygoid|m|pterigoidian medial
+upper head of lateral pterygoid|m|pterigoidian lateral ~, capul superior
+lower head of lateral pterygoid|m|pterigoidian lateral ~, capul inferior
+buccinator|m|buccinator
+orbicularis oris|-|orbicular al buzelor
+orbital part of orbicularis oculi|m|orbicular al ochiului ~, porțiunea orbitală
+palpebral part of orbicularis oculi|m|orbicular al ochiului ~, porțiunea palpebrală
+frontalis|m|mușchi frontal
+occipitalis|m|mușchi occipital
+aponeurosis of epicranius|-|aponevroză epicraniană|epicranial aponeurosis
+corrugator supercilii|m|corugator al sprâncenei
+depressor anguli oris|m|coborâtor al unghiului gurii
+depressor labii inferioris|m|coborâtor al buzei inferioare
+levator anguli oris|m|ridicător al unghiului gurii
+levator labii superioris|m|ridicător al buzei superioare
+levator labii superioris alaeque nasi|m|ridicător al buzei superioare și al aripii nasului
+depressor septi nasi|m|coborâtor al septului nazal
+nasalis|m|mușchi nazal
+procerus|m|mușchi procerus
+mentalis|m|mușchi mental
+risorius|m|mușchi rizorius
+zygomaticus major|m|zigomatic mare
+zygomaticus minor|m|zigomatic mic
+extensor digitorum brevis|m|extensor scurt al degetelor (picior)|extensor digitorum brevis (foot)
+deep head of flexor pollicis brevis|m|flexor scurt al policelui ~, capul profund
+set of dorsal interossei of foot|p|mușchi interosoși dorsali ai piciorului|dorsal interossei of foot
+# ---- added by Voxira (see README.md)
+spinal cord|-|măduva spinării

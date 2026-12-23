@@ -32,11 +32,15 @@ const vxAbout=(()=>{
   ['CT Lymph Nodes','CC BY 3.0',[reading,'Ecografie abdominală|Abdominal ultrasound'],
    'Roth HR et al. A new 2.5D representation for lymph node detection in CT. The Cancer Imaging Archive, 2015; MICCAI 2014. Seff A et al. MICCAI 2015.',cropped,[['TCIA','https://doi.org/10.7937/K9/TCIA.2015.AQIIDCNM']]],
   ['VAREPOP-APOLLO','CC BY 4.0',['Ecografie de gât|Neck ultrasound'],
-   'Research for Precision Oncology Program și/and APOLLO Research Network. VA Research Precision Oncology Program – APOLLO (VAREPOP-APOLLO). The Cancer Imaging Archive, 2024.',cropped,[['TCIA','https://doi.org/10.7937/GHKN-MD15']]]
+   'Research for Precision Oncology Program și/and APOLLO Research Network. VA Research Precision Oncology Program – APOLLO (VAREPOP-APOLLO). The Cancer Imaging Archive, 2024.',cropped,[['TCIA','https://doi.org/10.7937/GHKN-MD15']]],
+  ['BodyParts3D','CC BY 4.0',['Atlas 3D|3D atlas'],
+   'BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. Mitsuhashi N et al. Nucleic Acids Research, 2009.',
+   'Versiunea 4.0, completată cu 81 de structuri din versiunea 3.0 (lobii pulmonari, mușchi ai feței și ai abdomenului), aliniate automat după oase. Modelele sunt simplificate. Numele românești și culorile sunt adăugate de Voxira. Structurile modelate de două ori apar o singură dată, iar segmentul hepatic VII are numele corectat. Măduva spinării este reconstruită din canalul vertebral.|Release 4.0, completed with 81 structures from release 3.0 (lung lobes, muscles of the face and abdomen), aligned automatically by the bones. The models are simplified. Romanian names and colours were added by Voxira. Structures modelled twice appear once, and the name of liver segment VII is corrected. The spinal cord is rebuilt from the vertebral canal.',
+   [['Set de date|Dataset','https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html'],['Articol|Article','https://pmc.ncbi.nlm.nih.gov/articles/PMC2686534']]]
  ]
  const other=[
   ['Exemple de înaltă rezoluție|High-resolution examples','CT_Electrodes (Seg3DData, University of Utah, MIT) și CT_Philips (Philips Medical), prin NiiVue. Se descarcă de pe GitHub doar când le alegi.|CT_Electrodes (Seg3DData, University of Utah, MIT) and CT_Philips (Philips Medical), through NiiVue. Downloaded from GitHub only when you choose them.','https://github.com/neurolabusc/niivue-images/tree/87579783591ae33603452ba48f1e20cc80a860f6#licenses'],
-  ['three.js','Desenează corpul 3D din Ecografie. Licență MIT, copie în aplicație.|Draws the 3D body in Ultrasound. MIT licence, copy included in the app.','https://github.com/mrdoob/three.js/tree/r170'],
+  ['three.js','Desenează corpul 3D din Atlas 3D și din Ecografie. Licență MIT, copie în aplicație.|Draws the 3D body in the 3D atlas and in Ultrasound. MIT licence, copy included in the app.','https://github.com/mrdoob/three.js/tree/r170'],
   ['Ilustrații din Wikimedia Commons|Wikimedia Commons illustrations','Folosite la comparații și la exemplele PET. Autorul și licența sunt scrise lângă fiecare imagine.|Used in the comparisons and the PET examples. Author and licence are shown next to each image.','https://commons.wikimedia.org/']
  ]
  // colour, title, who made them, what they cover
@@ -99,6 +103,7 @@ else{
   'Nu caută leziuni și nu pune un stadiu. Pragurile arată doar în ce interval cade o mărime aleasă de tine.|It does not look for lesions or assign a stage. The thresholds only show which range a size you chose falls in.',
   'CT-urile de referință nu sunt un etalon de normalitate. s1397 are în metadate o tumoră osoasă.|The reference CTs are not a standard of normality. The metadata of s1397 list a bone tumour.',
   'Imaginile din Ecografie sunt calculate dintr-un CT, nu înregistrate cu un ecograf. CT-ul abdominal vine dintr-un set cu ganglioni măriți. CT-ul de gât vine dintr-un set oncologic și arată o formațiune la nivelul laringelui. Nu sunt etaloane de normalitate.|The images in Ultrasound are computed from a CT, not recorded with a scanner. The abdominal CT comes from a dataset with enlarged lymph nodes. The neck CT comes from an oncology dataset and shows a mass at the level of the larynx. They are not standards of normality.',
+  'Atlasul 3D arată un singur bărbat adult, cu anatomie idealizată. Lipsesc tiroida, ganglionii limfatici, nervii membrelor și anatomia feminină. Numele românești nu sunt încă verificate de un radiolog.|The 3D atlas shows a single adult man with idealised anatomy. The thyroid, lymph nodes, nerves of the limbs and female anatomy are missing. The Romanian names are not yet verified by a radiologist.',
   'Întrebările, explicațiile și rapoartele model sunt scrise pentru exercițiu. Nu sunt rapoartele clinice originale.|The questions, explanations and model reports are written as exercises. They are not the original clinical reports.'])
 
  head('outlines',t('Cine a făcut contururile','Who made the outlines'),t('Nu toate contururile au aceeași greutate. Sunt de trei feluri:','Not all outlines carry the same weight. There are three kinds:'))
