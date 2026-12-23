@@ -3,13 +3,19 @@
 // Each scan line marches through the body: tissue scatters (speckle), interfaces reflect, everything behind them
 // receives what is left. Shadow, enhancement and gas reverberation follow from that; none is drawn by hand.
 const vxSono=(()=>{
-const CONVEX={radius:50,half:31*Math.PI/180}
+// Two probes. The linear one, for shallow structures, is drawn as a very large circle: 38 mm wide and flat to 0.1 mm.
+// push: how far it is pressed into the skin (mm); grain, texture: points per mm of the speckle and of the coarser tissue pattern;
+// width: beam width at the focus (mm at 1 MHz); field: depth of focus (mm); fade: how fast echoes behind gas die out;
+// echo: backscatter (dB) that replaces the general value, because muscle and fat look darker at high frequency.
+const PROBES={convex:{radius:50,half:31*Math.PI/180,push:6,grain:2.3,texture:.45,fibre:1,field:55,width:3.3,haze:.03,ring:7,fade:1,echo:{}},
+ linear:{radius:2000,half:19/2000,push:4,grain:6.1,texture:1.15,fibre:2.3,field:16,width:2.1,haze:.006,ring:4,fade:7,echo:{fat:-14,muscle:-27,blood:-62,gut:-21}}}
 // name: backscatter dB, attenuation dB/cm/MHz, impedance MRayl, texture amount
 const T=[
  ['out',-90,0,1.5,0],['fat',-11.5,.5,1.40,5],['muscle',-19,.62,1.66,6],['liver',-14.5,.5,1.65,1.4],['spleen',-12.5,.5,1.655,1],
  ['kidney',-21,.45,1.62,1.6],['fluid',-75,.1,1.52,0],['blood',-52,.12,1.60,1],['gut',-14,.6,1.62,7],['gas',-60,30,.0004,0],
  ['bone',-16,14,5.2,2],['pancreas',-10.5,.55,1.63,3],['prostate',-15,.6,1.63,2.5],['heart',-20,.4,1.64,3],['lung',-60,30,.0004,0],
- ['sinus',-7.5,.55,1.45,4],['hepaticVessel',-46,.12,1.60,1]]
+ ['sinus',-7.5,.55,1.45,4],['hepaticVessel',-46,.12,1.60,1],
+ ['thyroid',-8.5,.5,1.58,.9],['gland',-10.5,.55,1.59,1.8],['cartilage',-30,1.6,1.9,1.5],['skin',-9,.9,1.7,2],['subfat',-23,.5,1.45,4],['wall',-9,.7,1.72,2]]
 const B=T.map(t=>t[1]),A=T.map(t=>t[2]),Z=T.map(t=>t[3]),X=T.map(t=>t[4])
 const N=64,N2=N*N,N3=N2*N,re=new Float32Array(N3),im=new Float32Array(N3),soft=new Float32Array(N3)
 { // seeded noise: the same place in the body always shows the same speckle
@@ -36,7 +42,7 @@ function frame(p){
 class Scanner{
  // vol: {tissue, ids, size, mm}. Fewer lines and samples give a faster image with the same content.
  constructor(vol,lines=192,samples=440){
-  Object.assign(this,vol);this.p=CONVEX;this.lines=lines;this.samples=samples
+  Object.assign(this,vol);this.p=PROBES[vol.probe||'convex'];this.B=B.map((b,i)=>this.p.echo[T[i][0]]??b);this.lines=lines;this.samples=samples
   const n=lines*samples
   this.a=new Float32Array(n);this.b=new Float32Array(n);this.c=new Float32Array(n);this.d=new Float32Array(n)
   this.gain=new Float32Array(n);this.lab=new Uint8Array(n);this.see=new Float32Array(n);this.out=new Uint8ClampedArray(n);this.env=new Float32Array(n)
@@ -53,11 +59,11 @@ class Scanner{
   for(let n=0;n<8;n++){const u=t[Q[n]];let v=0,far=n;for(let l=0;l<8;l++)if(t[Q[l]]===u){v+=W[l];if(W[l]>W[far])far=l}if(v>best){best=v;bi=far}}
   return Q[bi]
  }
- // Pushes the probe 6 mm into the skin, as a hand does, so that the curved face touches along its length.
- geometry(pose){const f=frame(pose),R=this.p.radius;return {...f,apex:add(pose.point,f.d,6-R),R,half:this.p.half}}
+ // Pushes the probe a little into the skin, as a hand does, so that its face touches along its length.
+ geometry(pose){const f=frame(pose),R=this.p.radius;return {...f,apex:add(pose.point,f.d,this.p.push-R),R,half:this.p.half}}
  scan(pose,depth=160,gainDb=0,mhz=3.5){
   const {tissue:ti,ids,mm,lines:LINES,samples:SAMPLES}=this,g=this.geometry(pose),ds=depth/SAMPLES,{a,b,lab,see,gain}=this
-  const [W,H]=this.size;let contact=0
+  const {grain:G,texture:F,fibre,haze,ring,field,fade,width}=this.p,B=this.B,fine=G>3;let contact=0
   const refl=new Float32Array(SAMPLES)
   for(let l=0,o=0;l<LINES;l++){
    const f=(l/(LINES-1)*2-1)*g.half,c=Math.cos(f),s=-Math.sin(f)
@@ -65,7 +71,8 @@ class Scanner{
    let db=0,k=-1,touch=-1,gasAt=-1,gasAmp=0;refl.fill(0)
    for(let i=0;i<SAMPLES;i++,o++){
     const r=g.R+i*ds,x=g.apex[0]+dx*r,y=g.apex[1]+dy*r,z=g.apex[2]+dz*r
-    const n=((z*2.3&63)*N+(y*2.3&63))*N+(x*2.3&63),n2=((z*.45&63)*N+(y*.45&63))*N+(x*.45&63)
+    let n=((z*G&63)*N+(y*G&63))*N+(x*G&63);const n2=((z*F&63)*N+(y*F&63))*N+(x*F&63)
+    if(fine)n=n+Math.imul((z*G>>6)*73+(y*G>>6)*179+(x*G>>6)*283,7919)&N3-1 // fine speckle: another part of the noise every 10 mm, so no pattern repeats
     const j=.13*mm,q=this.vote(x+soft[n]*j,y+soft[(n+977)%N3]*j,z+soft[(n+5381)%N3]*j)
     let t=q<0?0:ti[q],id=q<0?0:ids[q]
     if(touch<0){ // coupling gel until the skin, at most 9 mm of it
@@ -90,15 +97,15 @@ class Scanner{
     db-=2*A[t]*mhz*ds/10
     const T=db<-85?0:Math.exp(db*.115129)
     const tgc=Math.min(60,.5*mhz*2*(i-touch)*ds/10) // no scanner amplifies without limit: high frequencies fade with depth
-    let amp=Math.exp((B[t]+X[t]*soft[n2]*.8)*.115129)*T+.03*Math.exp(-(i-touch)*ds/9)
-    if(t===2)amp*=1+.55*Math.sin((x*.35+y*1.9+z*.55)+soft[n2]*1.4)  // muscle fibres
+    let amp=Math.exp((B[t]+X[t]*soft[n2]*.8)*.115129)*T+haze*Math.exp(-(i-touch)*ds/9)
+    if(t===2)amp*=1+.55*Math.sin((x*.35+y*1.9+z*.55)*fibre+soft[n2]*1.4)  // muscle fibres
     if(t===1)amp*=soft[(n2+171)%N3]>1.5?2.2:1                          // septa in fat
     if(gasAt>=0){ // dirty shadow with fading reverberations of the gas surface
-     const m=(i-gasAt)*ds,per=Math.max(7,Math.min(28,(gasAt-touch)*ds)),w=m%per
-     amp+=Math.exp(-tgc*.115129)*Math.min(1,gasAmp*Math.exp((gasAt-touch)*ds*.0403))*(.17*Math.exp(-m/60)*(1+soft[n2]*.5)+(m>3&&w<1.1?.22*Math.exp(-m/28):0))
+     const m=(i-gasAt)*ds,per=Math.max(ring,Math.min(28,(gasAt-touch)*ds)),w=m%per
+     amp+=Math.exp(-tgc*.115129)*Math.min(1,gasAmp*Math.exp((gasAt-touch)*ds*.0403))*(.17*Math.exp(-m*fade/60)*(1+soft[n2]*.5)+(m>3/fade&&w<1.1/fade?.22*Math.exp(-m*fade/28):0))
     }
     a[o]=re[n]*amp*.72+spec*2.4;b[o]=im[n]*amp*.72
-    lab[o]=id;see[o]=T;gain[o]=tgc // time-gain compensation for average soft tissue
+    lab[o]=id;see[o]=fine&&t===9&&(i-gasAt)*ds<5?gasAmp:T;gain[o]=tgc // time-gain compensation for average soft tissue
    }
   }
   // beam blur: short along the line, wider across, widest far from the focus
@@ -107,7 +114,7 @@ class Scanner{
   for(let l=0;l<LINES;l++)for(let i=0,o=l*SAMPLES;i<SAMPLES;i++,o++){let x=0,y=0;for(let j=-3;j<=3;j++){const e=i+j;if(e<0||e>=SAMPLES)continue;x+=a[o+j]*ka[j+3];y+=b[o+j]*ka[j+3]}c1[o]=x/sa;d1[o]=y/sa}
   const {env,out,see:sv}=this,focus=depth*.5
   for(let i=0;i<SAMPLES;i++){
-   const r=i*ds,pitch=(g.R+r)*2*g.half/(LINES-1),w=Math.max(.55,3.3/mhz*Math.sqrt(1+((r-focus)/55)**2)/pitch),m=Math.min(7,Math.ceil(2*w)),kl=[]
+   const r=i*ds,pitch=(g.R+r)*2*g.half/(LINES-1),w=Math.max(.55,width/mhz*Math.sqrt(1+((r-focus)/field)**2)/pitch),m=Math.min(7,Math.ceil(2*w)),kl=[]
    let sl=0;for(let j=-m;j<=m;j++){const x=Math.exp(-j*j/(2*w*w));kl.push(x);sl+=x*x}sl=Math.sqrt(sl)
    for(let l=0;l<LINES;l++){let x=0,y=0;for(let j=-m;j<=m;j++){const e=l+j;if(e<0||e>=LINES)continue;const o=e*SAMPLES+i;x+=c1[o]*kl[j+m];y+=d1[o]*kl[j+m]}
     const o=l*SAMPLES+i;env[o]=4.342945*Math.log((x*x+y*y)/(sl*sl)+1e-10)+gain[o]}

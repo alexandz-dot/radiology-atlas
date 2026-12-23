@@ -30,7 +30,9 @@ const vxAbout=(()=>{
    'National Cancer Institute, CPTAC. CPTAC-PDA. The Cancer Imaging Archive, 2018. Rozenfeld M, Jordan P. CPTAC-PDA-Tumor-Annotations, 2023.',cropped,
    [['TCIA','https://doi.org/10.7937/K9/TCIA.2018.SC20FO18'],['Contururi|Outlines','https://doi.org/10.7937/BW9V-BX61']]],
   ['CT Lymph Nodes','CC BY 3.0',[reading,'Ecografie abdominală|Abdominal ultrasound'],
-   'Roth HR et al. A new 2.5D representation for lymph node detection in CT. The Cancer Imaging Archive, 2015; MICCAI 2014. Seff A et al. MICCAI 2015.',cropped,[['TCIA','https://doi.org/10.7937/K9/TCIA.2015.AQIIDCNM']]]
+   'Roth HR et al. A new 2.5D representation for lymph node detection in CT. The Cancer Imaging Archive, 2015; MICCAI 2014. Seff A et al. MICCAI 2015.',cropped,[['TCIA','https://doi.org/10.7937/K9/TCIA.2015.AQIIDCNM']]],
+  ['VAREPOP-APOLLO','CC BY 4.0',['Ecografie de gât|Neck ultrasound'],
+   'Research for Precision Oncology Program și/and APOLLO Research Network. VA Research Precision Oncology Program – APOLLO (VAREPOP-APOLLO). The Cancer Imaging Archive, 2024.',cropped,[['TCIA','https://doi.org/10.7937/GHKN-MD15']]]
  ]
  const other=[
   ['Exemple de înaltă rezoluție|High-resolution examples','CT_Electrodes (Seg3DData, University of Utah, MIT) și CT_Philips (Philips Medical), prin NiiVue. Se descarcă de pe GitHub doar când le alegi.|CT_Electrodes (Seg3DData, University of Utah, MIT) and CT_Philips (Philips Medical), through NiiVue. Downloaded from GitHub only when you choose them.','https://github.com/neurolabusc/niivue-images/tree/87579783591ae33603452ba48f1e20cc80a860f6#licenses'],
@@ -47,7 +49,7 @@ const vxAbout=(()=>{
    'Structurile CT-urilor de referință: 113 la s1380 și 115 la s1397. Vin din setul de date, unde au fost făcute cu modelul și corectate de autori. Pot fi incomplete.|The structures of the reference CTs: 113 in s1380 and 115 in s1397. They come from the dataset, where they were made with the model and corrected by its authors. They may be incomplete.',
    'Segmentele hepatice Couinaud. Segmentul IV nu este împărțit în IVa și IVb.|Couinaud liver segments. Segment IV is not divided into IVa and IVb.',
    'Organele și vasele din jurul leziunilor și reperele anatomice de pe PET.|Organs and vessels around the lesions, and the anatomy labels on PET.',
-   'Structurile CT-ului din Ecografie. Vasele din ficat și din mezenter sunt separate după densitate. Nu sunt încă verificate de un radiolog.|The structures of the CT used in Ultrasound. Vessels in the liver and mesentery are separated by density. Not yet verified by a radiologist.',
+   'Structurile CT-urilor din Ecografie, la abdomen și la gât. Vasele mici sunt separate după densitate. Nu sunt încă verificate de un radiolog.|The structures of the CTs used in Ultrasound, abdomen and neck. Small vessels are separated by density. Not yet verified by a radiologist.',
    'Cele 20 de structuri estimate pe CT-ul propriu, cu un model mai grosier, de 6 mm.|The 20 structures estimated on your own CT, with a coarser 6 mm model.']],
   ['rule','Estimate prin reguli|Estimated by rules','Construite pentru Voxira, după repere publicate. Nu sunt încă verificate de un radiolog.|Built for Voxira from published landmarks. Not yet verified by a radiologist.',[
    'Teritoriile stațiilor ganglionare de pe s1380. Arată unde se caută o stație, nu ganglioni și nu volume de tratament.|Nodal station territories on s1380. They show where to look for a station, not nodes and not treatment volumes.',
@@ -96,7 +98,7 @@ else{
   'Nu este dispozitiv medical și nu are validare clinică. Nu se folosește pentru diagnostic, stadializare, planificare sau tratament.|It is not a medical device and has no clinical validation. Do not use it for diagnosis, staging, planning or treatment.',
   'Nu caută leziuni și nu pune un stadiu. Pragurile arată doar în ce interval cade o mărime aleasă de tine.|It does not look for lesions or assign a stage. The thresholds only show which range a size you chose falls in.',
   'CT-urile de referință nu sunt un etalon de normalitate. s1397 are în metadate o tumoră osoasă.|The reference CTs are not a standard of normality. The metadata of s1397 list a bone tumour.',
-  'Imaginile din Ecografie sunt calculate dintr-un CT, nu înregistrate cu un ecograf. CT-ul vine dintr-un set cu ganglioni măriți, deci nu este un abdomen garantat normal.|The images in Ultrasound are computed from a CT, not recorded with a scanner. The CT comes from a dataset with enlarged lymph nodes, so it is not guaranteed to be a normal abdomen.',
+  'Imaginile din Ecografie sunt calculate dintr-un CT, nu înregistrate cu un ecograf. CT-ul abdominal vine dintr-un set cu ganglioni măriți. CT-ul de gât vine dintr-un set oncologic și arată o formațiune la nivelul laringelui. Nu sunt etaloane de normalitate.|The images in Ultrasound are computed from a CT, not recorded with a scanner. The abdominal CT comes from a dataset with enlarged lymph nodes. The neck CT comes from an oncology dataset and shows a mass at the level of the larynx. They are not standards of normality.',
   'Întrebările, explicațiile și rapoartele model sunt scrise pentru exercițiu. Nu sunt rapoartele clinice originale.|The questions, explanations and model reports are written as exercises. They are not the original clinical reports.'])
 
  head('outlines',t('Cine a făcut contururile','Who made the outlines'),t('Nu toate contururile au aceeași greutate. Sunt de trei feluri:','Not all outlines carry the same weight. There are three kinds:'))

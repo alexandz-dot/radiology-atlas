@@ -1,5 +1,5 @@
 'use strict'
-// Voxira · Ecografie: a virtual convex probe on the body of a real patient. The 3D model, the CT slice and the
+// Voxira · Ecografie: a virtual probe on the body of a real patient. The 3D model, the CT slice and the
 // simulated ultrasound image all come from the same labelled CT (tools/eco), so they always agree.
 ;(()=>{
 const $=i=>document.getElementById(i),en=new URLSearchParams(location.search).get('lang')==='en',t=(a,b)=>en?b:a,lang=t('ro','en')
@@ -11,61 +11,23 @@ document.documentElement.lang=lang;document.title=t('Voxira · Ecografie','Voxir
 $('back').href='./?hub=home&lang='+lang
 for(const [ro,enx,href] of [['Anatomie','Anatomy','./?hub=anatomy&lang='],['Ecografie','Ultrasound',''],['Cazuri','Cases','native.html?lang='],['Raport','Report','./?hub=report&lang=']]){const a=el('a',$('site'),t(ro,enx));a.href=href?href+lang:'?lang='+lang;if(!href)a.setAttribute('aria-current','page')}
 $('site').setAttribute('aria-label',t('Secțiuni Voxira','Voxira sections'))
-const other=$('other');other.textContent=t('EN','RO');other.title=t('English','Română');other.href='?lang='+t('en','ro');other.lang=t('en','ro')
+const other=$('other');other.textContent=t('EN','RO');other.title=t('English','Română');other.lang=t('en','ro')
 const themed=()=>{const light=vxTheme.light(),name=light?t('Temă întunecată','Dark theme'):t('Temă deschisă','Light theme')
  $('theme').innerHTML='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(light?'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z':'M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 1 0 0-9M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5')+'"/></svg>';$('theme').title=name;$('theme').setAttribute('aria-label',name)}
 $('theme').onclick=()=>{vxTheme.toggle();themed()};themed()
 
-// key, title, where to put the probe, what to look for, common mistake. Probe positions are in eco/abdomen.json.
-const WINDOWS=[
- ['rightkidney',t('Ficat – rinichi drept','Liver – right kidney'),
-  t('Flancul drept, linia axilară medie sau posterioară, printre ultimele coaste. Markerul spre cap, rotit puțin spre spate, ca sonda să stea în lungul coastelor.','Right flank, mid or posterior axillary line, between the lower ribs. Marker to the head, turned slightly to the back so the probe lies along the ribs.'),
-  t('Ficatul este fereastra. Rinichiul drept stă imediat sub el: cortex mai întunecat, sinus central luminos. Între ele trece spațiul Morison, unde se adună lichidul liber.','The liver is the window. The right kidney lies just deep to it: darker cortex, bright central sinus. Between them runs Morison’s pouch, where free fluid collects.'),
-  t('Dungile negre verticale sunt umbre de coastă. Rotește sonda sau alunecă un spațiu intercostal.','Vertical black bands are rib shadows. Rotate the probe or slide by one intercostal space.')],
- ['gallbladder',t('Colecist','Gallbladder'),
-  t('Sub rebordul costal drept, pe linia medioclaviculară. Găsește ficatul, apoi înclină sonda până apare o structură neagră.','Below the right costal margin, midclavicular line. Find the liver, then tilt until a black structure appears.'),
-  t('Colecistul este anecogen, cu margini netede. Țesutul din spatele lui apare mai luminos (întărire posterioară), pentru că bila atenuează puțin.','The gallbladder is anechoic with a smooth outline. Tissue behind it looks brighter (posterior enhancement), because bile attenuates little.'),
-  t('Duodenul cu gaz stă lângă colecist și poate imita calculi. Schimbă unghiul. La pacient ajută inspirul profund și decubitul lateral stâng.','The gas-filled duodenum lies next to the gallbladder and can mimic stones. Change the angle. In a patient, deep inspiration and left lateral decubitus help.')],
- ['portal',t('Vena portă','Portal vein'),
-  t('Subcostal drept, aproape de linia mediană, transversal, cu markerul spre dreapta pacientului. Îndreaptă sonda spre hilul hepatic.','Right subcostal, close to the midline, transverse, marker to the patient’s right. Aim the probe at the porta hepatis.'),
-  t('Vena portă este un tub negru care intră în ficat. Mai profund stau vena cavă inferioară și coloana.','The portal vein is a black tube entering the liver. The inferior vena cava and the spine lie deeper.'),
-  t('Fără Doppler, aici nu poți verifica direcția fluxului. Calibrul se măsoară perpendicular pe vas.','There is no Doppler here, so flow direction cannot be checked. Measure the calibre perpendicular to the vessel.')],
- ['epigastric',t('Epigastru: pancreas','Epigastrium: pancreas'),
-  t('Epigastru, transversal, markerul spre dreapta pacientului. Folosește lobul hepatic stâng ca fereastră.','Epigastrium, transverse, marker to the patient’s right. Use the left liver lobe as a window.'),
-  t('Caută întâi vena splenică: pancreasul stă imediat în fața ei. Aorta și vena cavă sunt lângă coloană.','Look for the splenic vein first: the pancreas lies just in front of it. The aorta and vena cava are next to the spine.'),
-  t('Gazul din stomac și colon ascunde des pancreasul. Mută sonda sau înclin-o spre cap ori spre picioare.','Gas in the stomach and colon often hides the pancreas. Move the probe or tilt it to the head or feet.')],
- ['aorta',t('Aortă longitudinal','Aorta, long axis'),
-  t('Linia mediană, deasupra ombilicului, markerul spre cap.','Midline above the umbilicus, marker to the head.'),
-  t('Aorta este un tub negru în fața coloanei. Din ea pleacă în față trunchiul celiac și artera mezenterică superioară. Corpii vertebrali dau linii luminoase cu umbră în spate.','The aorta is a black tube in front of the spine. The coeliac trunk and the superior mesenteric artery leave its front wall. The vertebral bodies give bright lines with shadow behind.'),
-  t('Banda gri care întrerupe aorta vine de la gazul din stomac: apasă ușor sau mută sonda. Diametrul se măsoară în secțiune transversală pe axul vasului. Vena cavă inferioară stă în dreapta aortei; nu le confunda.','The grey band that interrupts the aorta comes from gas in the stomach: press gently or move the probe. Measure the diameter in a cross-section perpendicular to the vessel. The inferior vena cava lies to the right of the aorta; do not mix them up.')],
- ['spleen',t('Splină','Spleen'),
-  t('Flancul stâng, mai sus și mai posterior decât pe dreapta, cu markerul spre cap și rotit puțin spre spate.','Left flank, higher and more posterior than on the right, marker to the head and turned slightly to the back.'),
-  t('Splina este omogenă și stă sub diafragm. Mai jos și mai profund apare rinichiul stâng.','The spleen is homogeneous and lies below the diaphragm. The left kidney appears lower and deeper.'),
-  t('Fereastra este îngustă, între coaste, plămân și colon. O sondă pusă prea anterior vede doar gaz.','The window is narrow, between ribs, lung and colon. A probe placed too far forward sees only gas.')],
- ['leftkidney',t('Rinichi stâng','Left kidney'),
-  t('Flancul stâng, linia axilară posterioară, sub nivelul splinei. Markerul spre cap.','Left flank, posterior axillary line, below the level of the spleen. Marker to the head.'),
-  t('Rinichiul are cortexul mai întunecat și sinusul central luminos. Compară-l cu cel drept: formă, dimensiune, ecogenitate.','The kidney has a darker cortex and a bright central sinus. Compare it with the right one: shape, size, echogenicity.'),
-  t('Pe stânga lipsește fereastra largă a ficatului. Colonul descendent cu gaz acoperă ușor rinichiul; mută sonda mai posterior.','The left side lacks the wide window of the liver. The gas-filled descending colon easily covers the kidney; move the probe further back.')],
- ['bladder',t('Vezică transversal','Bladder, transverse'),
-  t('Suprapubian, pe linia mediană, markerul spre dreapta pacientului. Înclină sonda spre picioare.','Suprapubic, midline, marker to the patient’s right. Tilt the probe towards the feet.'),
-  t('Vezica plină este neagră și servește drept fereastră pentru organele pelvine din spatele ei.','The full bladder is black and serves as a window to the pelvic organs behind it.'),
-  t('Simfiza pubiană face umbră dacă sonda stă prea jos. În spatele vezicii, câștigul prea mare poate ascunde lichidul liber.','The pubic symphysis casts a shadow if the probe is too low. Behind the bladder, too much gain can hide free fluid.')],
- ['bladderlong',t('Vezică longitudinal','Bladder, long axis'),
-  t('Suprapubian, pe linia mediană, markerul spre cap.','Suprapubic, midline, marker to the head.'),
-  t('Vezica se vede în lungul ei: partea dinspre cap în stânga imaginii, colul vezical în dreapta.','The bladder is seen along its length: the head side on the left of the image, the bladder neck on the right.'),
-  t('Pentru volum se măsoară trei diametre, în cele două planuri perpendiculare.','For volume, measure three diameters in the two perpendicular planes.')]
-]
-// Practice: label id, window that shows it, name in the task
-const TASKS=[[4,'gallbladder',t('vezica biliară','the gallbladder')],[2,'rightkidney',t('rinichiul drept','the right kidney')],[21,'bladder',t('vezica urinară','the bladder')],[1,'spleen',t('splina','the spleen')],[52,'aorta',t('aorta','the aorta')],[64,'portal',t('vena portă','the portal vein')],[3,'leftkidney',t('rinichiul stâng','the left kidney')],[7,'epigastric',t('pancreasul','the pancreas')]]
+const REGIONS=vxEcoRegions(t),asked=new URLSearchParams(location.search).get('region'),region=Object.hasOwn(REGIONS,asked)?asked:'abdomen'
+const {title:TITLE,windows:WINDOWS,tasks:TASKS,base:BASE,start:START,step:STEP,depth:DEPTH,mhz:MHZ,tick:TICK,inside:INSIDE,zoom:ZOOM,view:VIEW}=REGIONS[region]
 const SLIDERS=[['turn',t('Rotire','Rotate'),-180,180,'°'],['tilt',t('Înclinare','Tilt'),-60,60,'°'],['rock',t('Basculare','Rock'),-40,40,'°']]
-const SCAN=[['depth',t('Adâncime','Depth'),80,220,' mm'],['gain',t('Amplificare','Gain'),-15,15,' dB'],['mhz',t('Frecvență','Frequency'),2,6,' MHz']]
+const SCAN=[['depth',t('Adâncime','Depth'),...DEPTH,' mm'],['gain',t('Amplificare','Gain'),-15,15,' dB'],['mhz',t('Frecvență','Frequency'),...MHZ,' MHz']]
 let info,full,fast,S,ct,view3,names={},colors={},cur='',mode='learn',goal=null,won=false,tags=true,cal=null,dirty=false,moveAt=0,anim=0,step=0,shown=null
-let st={turn:0,tilt:0,rock:0,depth:150,gain:0,mhz:3.5,point:null,normal:null}
+let st={turn:0,tilt:0,rock:0,...BASE,gain:0,point:null,normal:null}
 const store={on:()=>{try{return localStorage.getItem('voxira.local.off')!=='1'}catch{return false}},get(){try{return new Set(JSON.parse(localStorage.getItem('voxira.work.eco.v1'))||[])}catch{return new Set()}},set(v){try{if(this.on())localStorage.setItem('voxira.work.eco.v1',JSON.stringify([...v]))}catch{}}}
 const found=store.on()?store.get():new Set()
 
 // ---------- panel
-$('ecTitle').textContent=t('Ecografie abdominală','Abdominal ultrasound')
+$('ecTitle').textContent=TITLE;document.body.dataset.region=region;other.href='?region='+region+'&lang='+t('en','ro');$('ecRegions').setAttribute('aria-label',t('Regiune','Region'))
+for(const [k,r] of Object.entries(REGIONS)){const a=el('a',$('ecRegions'),r.tab);a.href='?region='+k+'&lang='+lang;if(k===region)a.setAttribute('aria-current','page')}
 $('ecModes').setAttribute('aria-label',t('Mod','Mode'))
 const learnB=button($('ecModes'),t('Ferestre','Windows'),()=>setMode('learn')),quizB=button($('ecModes'),t('Exercițiu','Practice'),()=>setMode('quiz'))
 const slider=(box,[k,name,a,b,u])=>{const r=el('div',box);r.className='ecRow';const l=el('label',r,name),i=el('input',r),o=el('output',r);l.htmlFor=i.id='ec-'+k;i.type='range';i.min=a;i.max=b;i.step=k==='mhz'?.5:1;o.htmlFor=i.id;o.dataset.u=u
@@ -75,7 +37,7 @@ $('ecPad').setAttribute('aria-label',t('Mută sonda','Move the probe'));$('ecToo
 el('span',$('ecPad'),t('Mută spre:','Move to:'))
 for(const [n,long,a,b] of [[t('Cap','Head'),t('Mută sonda spre cap','Move the probe to the head'),1,0],[t('Picioare','Feet'),t('Mută sonda spre picioare','Move the probe to the feet'),-1,0],[t('Dreapta','Right'),t('Mută sonda spre dreapta pacientului','Move the probe to the patient’s right'),0,1],[t('Stânga','Left'),t('Mută sonda spre stânga pacientului','Move the probe to the patient’s left'),0,-1]]){const x=button($('ecPad'),n,()=>slide(a,b));x.title=long;x.setAttribute('aria-label',long)}
 const tagB=button($('ecTools'),t('Etichete','Labels'),()=>{tags=!tags;changed()}),calB=button($('ecTools'),t('Măsoară','Measure'),()=>{cal=cal?null:[];changed()})
-button($('ecTools'),t('Resetează','Reset'),()=>{Object.assign(st,{gain:0,mhz:3.5,depth:shown?.depth||150});changed()})
+button($('ecTools'),t('Resetează','Reset'),()=>{Object.assign(st,BASE,{gain:0,depth:shown?.depth||BASE.depth});changed()})
 const LAYERS=[['skin',t('Piele','Skin'),1],['bone',t('Oase','Bones'),1],['organ',t('Organe','Organs'),1],['vessel',t('Vase','Vessels'),1],['muscle',t('Mușchi','Muscles'),0]]
 for(const [k,n,on] of LAYERS)press(button($('ecLayers'),n,e=>{const g=view3?.layers[k];if(!g)return;g.visible=!g.visible;press(e.currentTarget,g.visible);view3.touch()}),on)
 $('ecDrag').textContent=t('Trage pe corp ca să muți sonda, pe fundal ca să rotești','Drag on the body to move the probe, on the background to rotate')
@@ -105,10 +67,10 @@ function setMode(m){
 function ask(i){
  const q=TASKS[i];goal=q;won=false;cur='';step=0;shown=null;cal=null
  // Reference: how large the structure is in its own window, measured by the same scanner.
- const w=info.windows[q[1]];full.scan(w,w.depth,0,3.5);goal.share=full.seen().get(q[0])?.share||.02
- cancelAnimationFrame(anim);Object.assign(st,start(i),{turn:0,tilt:0,rock:0,depth:150,gain:0,mhz:3.5});view3?.look(st.normal);list();prompt();changed()
+ const w=info.windows[q[1]];full.scan(w,w.depth,0,BASE.mhz);goal.share=full.seen().get(q[0])?.share||.02
+ cancelAnimationFrame(anim);Object.assign(st,start(i),{turn:region==='neck'?90:0,tilt:0,rock:0,...BASE,gain:0});view3?.look(st.normal);list();prompt();changed()
 }
-const start=i=>{const c=info.size.map(x=>x*info.mm/2);return skin(full,[c[0],c[1],c[2]+(i%2?-10:35)],[i%3-1,-3,0])}
+const start=i=>skin(full,...START(i,info.size.map(x=>x*info.mm/2)))
 function prompt(){
  const q=goal,w=WINDOWS.find(w=>w[0]===q[1]),n=TASKS.filter(q=>found.has(q[0])).length,i=TASKS.indexOf(q)
  const next=[t('Următorul','Next'),()=>ask((i+1)%TASKS.length),'primary'],count=n+t(' din ',' of ')+TASKS.length+t(' găsite',' found')
@@ -121,12 +83,12 @@ const w0=q=>info.windows[q[1]]
 function changed(){for(const [k,i,o] of inputs){i.value=st[k];o.textContent=(k==='mhz'?st[k].toLocaleString(lang):Math.round(st[k]))+o.dataset.u}press(tagB,tags);press(calB,cal);$('us').classList.toggle('cal',!!cal);dirty=true;moveAt=performance.now()}
 function moved(){if(cur){cur='';list()}if(cal)cal=[];changed()}
 function place(p){const z=p.point[2]/info.mm;if(z<12||z>info.size[2]-12)return;st.point=p.point;st.normal=p.normal;moved()}
-function slide(a,b,mm=6){if(!S)return;cancelAnimationFrame(anim);const n=st.normal,h=unit(add([0,0,-1],n,n[2])),r=cross(h,n);place(skin(full,add(add(add(st.point,n,-50),h,a*mm),r,b*mm),n))}
+function slide(a,b,mm=STEP){if(!S)return;cancelAnimationFrame(anim);const n=st.normal,h=unit(add([0,0,-1],n,n[2])),r=cross(h,n);place(skin(full,add(add(add(st.point,n,10-INSIDE),h,a*mm),r,b*mm),n))}
 function go(to){
  const from=structuredClone(st),t0=performance.now();cancelAnimationFrame(anim);if(cal)cal=[];view3?.look(to.normal)
  const f=now=>{const q=calm||!from.point?1:Math.min(1,(now-t0)/600),e=q*q*(3-2*q),m=(a,b)=>a+(b-a)*e
   for(const a of ['turn','tilt','rock','depth'])st[a]=m(from[a],to[a])
-  if(q<1){const n=unit(from.normal.map((x,i)=>m(x,to.normal[i])+(i===1?-1e-3:0))),c=from.point.map((x,i)=>m(x-from.normal[i]*60,to.point[i]-to.normal[i]*60));Object.assign(st,skin(full,c,n));anim=requestAnimationFrame(f)}
+  if(q<1){const n=unit(from.normal.map((x,i)=>m(x,to.normal[i])+(i===1?-1e-3:0))),c=from.point.map((x,i)=>m(x-from.normal[i]*INSIDE,to.point[i]-to.normal[i]*INSIDE));Object.assign(st,skin(full,c,n));anim=requestAnimationFrame(f)}
   else{st.point=[...to.point];st.normal=[...to.normal]}
   changed()}
  f(t0)
@@ -153,12 +115,12 @@ function draw(s){
  xu.putImageData(iu,0,0)
  const at=(l,i)=>{const f=(l/(L-1)*2-1)*g.half,r=g.R+i/N*depth;return [Math.sin(f)*r/mm+W/2,(Math.cos(f)*r-top)/mm]}
  const px=1/Math.min(2,Math.max(.4,Math.min(cu.clientWidth/W,cu.clientHeight/H)||1)) // canvas pixels per screen pixel
- const [mx,my]=at(0,0);xu.fillStyle='#ff9a62';xu.beginPath();xu.arc(mx-12*px,my+5*px,5*px,0,7);xu.fill() // the side of the probe marker
+ const [mx,my]=at(0,0);xu.fillStyle='#ff9a62';xu.beginPath();xu.arc(...(info.probe==='linear'?[mx+6*px,my-9*px]:[mx-12*px,my+5*px]),5*px,0,7);xu.fill() // the side of the probe marker
  xu.font=`500 ${12*px}px `+font;xu.textAlign='right';xu.fillStyle='#c4c2d4'
- for(let c=2;c*10<=depth;c+=2){const y=(g.R+c*10-top)/mm;xu.fillRect(W-10,y-1,8,2);xu.fillText(c,W-14,y+4*px)}
+ for(let c=TICK;c*10<=depth;c+=TICK){const y=(g.R+c*10-top)/mm;xu.fillRect(W-10,y-1,8,2);xu.fillText(c,W-14,y+4*px)}
  const seen=s.seen()
  xu.textAlign='center';xu.lineWidth=3*px;xu.lineJoin='round';xu.strokeStyle='#050508'
- if(!off)label([...seen].filter(([id,q])=>q.share>.006&&id!==119&&colors[id]&&!info.quiet.includes(id)).sort((a,b)=>b[1].share-a[1].share).slice(0,cu.clientWidth<500?6:8).map(q=>q[0]),px,(x,y)=>{
+ if(!off)label([...seen].filter(([id,q])=>q.share>.006&&id!==119&&colors[id]&&!info.quiet.includes(id)).sort((a,b)=>b[1].share-a[1].share).slice(0,cu.clientWidth<500?(region==='neck'?5:6):8).map(q=>q[0]),px,(x,y)=>{
   const X=(x-W/2)*mm,Y=y*mm+top,r=Math.sqrt(X*X+Y*Y),l=Math.round((Math.atan2(X,Y)/g.half+1)/2*(L-1)),i=Math.round((r-g.R)/depth*N);return l<0||l>=L||i<0||i>=N||see[l*N+i]<.006?0:lab[l*N+i]},
   y=>Math.tan(g.half)*(y*mm+top)/mm)
  if(contact<.35){xu.font=`600 ${13*px}px `+font;xu.fillStyle='#ffb48c';xu.fillText(t('Sonda nu mai atinge pielea','The probe has lost contact'),W/2,H-18)}
@@ -179,10 +141,10 @@ function label(ids,px,at,half){
  const write=(s,x,y,id)=>{xu.lineWidth=3*px;xu.strokeStyle='#050508';xu.strokeText(s,x,y);xu.fillStyle=colors[id];xu.fillText(s,x,y)}
  for(const id of ids){
   const o=best.get(id);if(o===undefined)continue
-  const cx=o%w,cy=o/w|0,n=Math.ceil((xu.measureText(names[id]).width/2+4*px)/q),v=Math.ceil(8*px/q);let inside=true
-  for(let y=cy-v;y<=cy+v&&inside;y+=2)for(let x=cx-n;x<=cx+n;x+=2)if(m[y*w+x]!==id){inside=false;break}
-  if(inside){xu.textAlign='center';write(names[id],cx*q,cy*q+4.5*px,id);continue}
-  const words=names[id].split(' '),cut=names[id].length>12&&words.length>1?Math.ceil(words.length/2):words.length,rows=[words.slice(0,cut).join(' '),words.slice(cut).join(' ')].filter(Boolean)
+  const cx=o%w,cy=o/w|0,words=names[id].split(' '),cut=names[id].length>12&&words.length>1?Math.ceil(words.length/2):words.length,rows=[words.slice(0,cut).join(' '),words.slice(cut).join(' ')].filter(Boolean)
+  const room=lines=>{const n=Math.ceil((Math.max(...lines.map(s=>xu.measureText(s).width))/2+4*px)/q),v=Math.ceil(lines.length*8*px/q);for(let y=cy-v;y<=cy+v;y+=2)for(let x=cx-n;x<=cx+n;x+=2)if(m[y*w+x]!==id)return false;return true}
+  const inside=[[names[id]],rows].find(room)
+  if(inside){xu.textAlign='center';inside.forEach((s,i)=>write(s,cx*q,cy*q+4.5*px+(i-(inside.length-1)/2)*line,id));continue}
   side[cx*q<W/2?0:1].push({id,x:cx*q,y:cy*q,rows,w:Math.max(...rows.map(r=>xu.measureText(r).width))})
  }
  side.forEach((list,r)=>{
@@ -198,7 +160,7 @@ function label(ids,px,at,half){
  xu.textAlign='center'
 }
 function slice(g,depth,off){
- const W=cc.width,H=cc.height,{mm,top}=fit(g,depth,W,H),[w,h,d]=info.size,m=info.mm,s=w*h,row=new Uint8Array(W),ids=full.ids,k0=g.apex.map((a,k)=>a/m-.5),tan=Math.tan(g.half)
+ const W=cc.width,H=cc.height,{mm:m0,top}=fit(g,depth,W,H),mm=m0*ZOOM,[w,h,d]=info.size,m=info.mm,s=w*h,row=new Uint8Array(W),ids=full.ids,k0=g.apex.map((a,k)=>a/m-.5),tan=Math.tan(g.half)
  for(let y=0,p=0;y<H;y++){const Y=y*mm+top;let prev=0;for(let x=0;x<W;x++,p++){
   const X=(x-W/2)*mm,a=k0[0]+(g.d[0]*Y-g.u[0]*X)/m,b=k0[1]+(g.d[1]*Y-g.u[1]*X)/m,c=k0[2]+(g.d[2]*Y-g.u[2]*X)/m,i=Math.floor(a),j=Math.floor(b),k=Math.floor(c)
   if(i<0||j<0||k<0||i>=w-1||j>=h-1||k>=d-1){pc[p]=0xff080505;row[x]=prev=0;continue}
@@ -225,10 +187,12 @@ async function body(){
   const L=layers[m.g]||=new T.Group();L.add(me);if(!L.parent)scene.add(L)
  }
  for(const [k,,on] of LAYERS)if(layers[k])layers[k].visible=!!on
- // convex probe: same face radius as the scanner, an orange ridge on the marker side
- const probe=new T.Group(),sh=new T.Shape();sh.absarc(0,-50,50,Math.PI/2-.54,Math.PI/2+.54,false);sh.lineTo(-24,-36);sh.lineTo(-13,-72);sh.lineTo(-12,-118);sh.lineTo(12,-118);sh.lineTo(13,-72);sh.lineTo(24,-36)
- const pg=new T.ExtrudeGeometry(sh,{depth:15,bevelEnabled:true,bevelSize:2,bevelThickness:2,bevelSegments:3,curveSegments:16});pg.translate(0,0,-7.5);probe.add(new T.Mesh(pg,new T.MeshStandardMaterial({color:'#f4f2ee',roughness:.35})))
- const mk=new T.Mesh(new T.CapsuleGeometry(2.6,16,4,10),new T.MeshStandardMaterial({color:'#ff7a45',emissive:'#ff7a45',emissiveIntensity:.5}));mk.position.set(25,-46,0);probe.add(mk);probe.matrixAutoUpdate=false;scene.add(probe)
+ // the probe, with the same face as the scanner and an orange ridge on the marker side
+ const flat=info.probe==='linear',thick=flat?8:15,probe=new T.Group(),sh=new T.Shape()
+ if(flat){sh.moveTo(20,0);sh.lineTo(-20,0);sh.lineTo(-20,-22);sh.lineTo(-10,-40);sh.lineTo(-9,-82);sh.lineTo(9,-82);sh.lineTo(10,-40);sh.lineTo(20,-22)}
+ else{sh.absarc(0,-50,50,Math.PI/2-.54,Math.PI/2+.54,false);sh.lineTo(-24,-36);sh.lineTo(-13,-72);sh.lineTo(-12,-118);sh.lineTo(12,-118);sh.lineTo(13,-72);sh.lineTo(24,-36)}
+ const pg=new T.ExtrudeGeometry(sh,{depth:thick,bevelEnabled:true,bevelSize:2,bevelThickness:2,bevelSegments:3,curveSegments:16});pg.translate(0,0,-thick/2);probe.add(new T.Mesh(pg,new T.MeshStandardMaterial({color:'#f4f2ee',roughness:.35})))
+ const mk=new T.Mesh(new T.CapsuleGeometry(flat?1.7:2.6,flat?10:16,4,10),new T.MeshStandardMaterial({color:'#ff7a45',emissive:'#ff7a45',emissiveIntensity:.5}));mk.position.set(flat?21:25,flat?-12:-46,0);probe.add(mk);probe.matrixAutoUpdate=false;scene.add(probe)
  // the ultrasound image itself, standing in the body
  const n=48,tex=new Map(),fg=new T.BufferGeometry(),fp=new Float32Array((n+1)*6),uv=new Float32Array((n+1)*4),ix=[]
  const texture=s=>{let x=tex.get(s);if(!x){x=new T.DataTexture(new Uint8Array(s.out.length),s.samples,s.lines,T.RedFormat);x.minFilter=x.magFilter=T.LinearFilter;tex.set(s,x)}x.image.data.set(s.out);x.needsUpdate=true;return x}
@@ -237,7 +201,7 @@ async function body(){
  const fm=new T.ShaderMaterial({uniforms:{t:{value:null}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform sampler2D t;varying vec2 u;void main(){float g=texture2D(t,u).r;gl_FragColor=vec4(vec3(1.,.86,.76)*(g*1.1+.06),.82);}',side:T.DoubleSide,transparent:true,depthTest:false})
  const fan=new T.Mesh(fg,fm);fan.frustumCulled=false;fan.renderOrder=6;scene.add(fan)
  let need=true,aim=null,drag=false;con.addEventListener('change',()=>need=true)
- const span=info.size[2]*info.mm,dist=()=>span*.62/Math.tan(cam.fov*Math.PI/360)/Math.min(1,cam.aspect*1.25)
+ const span=info.size[2]*info.mm*VIEW,dist=()=>span*.62/Math.tan(cam.fov*Math.PI/360)/Math.min(1,cam.aspect*1.25)
  const goal3=n=>{const v=V(n);return new T.Vector3(v[0]+(v[0]<0?-.35:.35),.22,v[2]+.6).normalize()}
  const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();need=true},ro=new ResizeObserver(size);ro.observe(box);size()
  cam.position.copy(goal3(st.normal||[0,-1,0]).multiplyScalar(dist())).add(con.target);con.update()
@@ -250,8 +214,8 @@ async function body(){
  // Dragging on the body moves the probe: the pointer ray is followed through the voxels to the skin.
  const ray=new T.Raycaster(),aimRay=e=>{const b=cv.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),cam)}
  const hit=()=>{const o=ray.ray.origin,d=ray.ray.direction,O=[o.x,-o.z,-o.y],D=[d.x,-d.z,-d.y];for(let s=100;s<2200;s+=1.5){const p=add(O,D,s),q=full.at(...p);if(q>=0&&full.tissue[q])return p}return null}
- const near=h=>{const n=[0,0,0];for(let a=-4;a<=4;a++)for(let b=-4;b<=4;b++)for(let c=-4;c<=4;c++){const q=full.at(h[0]+a*5,h[1]+b*5,h[2]+c*5);if(q<0||!full.tissue[q]){n[0]+=a;n[1]+=b;n[2]+=c}}return unit(n)}
- const drop=h=>{const n=near(h);n[2]*=.5;place(skin(full,add(h,unit(n),-40),unit(n)))}
+ const reach=INSIDE/12,near=h=>{const n=[0,0,0];for(let a=-4;a<=4;a++)for(let b=-4;b<=4;b++)for(let c=-4;c<=4;c++){const q=full.at(h[0]+a*reach,h[1]+b*reach,h[2]+c*reach);if(q<0||!full.tissue[q]){n[0]+=a;n[1]+=b;n[2]+=c}}return unit(n)}
+ const drop=h=>{const n=near(h);n[2]*=.5;place(skin(full,add(h,unit(n),20-INSIDE),unit(n)))}
  cv.addEventListener('pointerdown',e=>{aim=null;if(e.button||!e.isPrimary)return;aimRay(e);const h=hit(),p=ray.intersectObject(probe,true).length;if(!h&&!p)return;drag=true;con.enabled=false;cancelAnimationFrame(anim);cv.setPointerCapture(e.pointerId);cv.classList.add('on');if(h&&!p)drop(h)},true)
  cv.addEventListener('pointermove',e=>{if(!drag||!e.isPrimary)return;aimRay(e);const h=hit();if(h)drop(h)})
  for(const k of ['pointerup','pointercancel'])cv.addEventListener(k,()=>{drag=false;con.enabled=true;cv.classList.remove('on')})
@@ -259,7 +223,7 @@ async function body(){
 }
 addEventListener('keydown',e=>{if(!S||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,textarea'))return;const m={ArrowUp:[1,0],ArrowDown:[-1,0],ArrowLeft:[0,1],ArrowRight:[0,-1]}[e.key];if(m){e.preventDefault();slide(...m)}})
 // ---------- data
-const file=async n=>{const r=await fetch('eco/abdomen-'+n+'.bin?h='+info.hash[n].slice(0,16));if(!r.ok)throw Error('HTTP '+r.status);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}
+const file=async n=>{const r=await fetch('eco/'+region+'-'+n+'.bin?h='+info.hash[n].slice(0,16));if(!r.ok)throw Error('HTTP '+r.status);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}
 // While something moves, a lighter image is drawn if this device needs it; the full one follows at rest.
 let slow=false
 function loop(now){
@@ -269,8 +233,8 @@ function loop(now){
 }
 let rest=false,cost=0
 async function boot(){
- info=await (await fetch('eco/abdomen.json?v=1')).json();for(const s of info.names){names[s[0]]=t(s[1],s[2]);colors[s[0]]=s[3]}
- const [tissue,ids]=(await Promise.all([file('tissue'),file('ids')])).map(b=>new Uint8Array(b)),vol={tissue,ids,size:info.size,mm:info.mm};full=new Scanner(vol);fast=new Scanner(vol,112,260)
+ info=await (await fetch('eco/'+region+'.json?v=1')).json();for(const s of info.names){names[s[0]]=t(s[1],s[2]);colors[s[0]]=s[3]}
+ const [tissue,ids]=(await Promise.all([file('tissue'),file('ids')])).map(b=>new Uint8Array(b)),vol={tissue,ids,size:info.size,mm:info.mm,probe:info.probe};full=new Scanner(vol);fast=new Scanner(vol,112,260)
  $('ecLoad').textContent=t('Se încarcă modelul 3D…','Loading the 3D model…');shown=info.windows[WINDOWS[0][0]];Object.assign(st,structuredClone(shown));open(WINDOWS[0][0]);requestAnimationFrame(loop)
  body().catch(e=>{console.warn(e);$('ecLoad').textContent=t('Modelul 3D nu poate porni aici. Mută sonda cu butoanele de mai jos.','The 3D model cannot start here. Move the probe with the buttons below.')})
  file('ct').then(b=>{ct=new Uint8Array(b);$('ecCtCap').textContent=t('CT în același plan','CT in the same plane');document.body.dataset.ready='ct';dirty=true},()=>$('ecCtCap').textContent=t('CT-ul nu s-a încărcat','The CT did not load'))

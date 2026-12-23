@@ -8,7 +8,7 @@ test('every case has its dataset, licence and data links on the About page',()=>
   assert.equal(row[2].includes('Citire fără indicii|Blind reading')||!c.reading,true,c.title.ro)
   for(const [,url] of c.source.links.filter(l=>/10\.7937/.test(l[1])))assert.ok(row[5].some(l=>l[1].toLowerCase()===url.toLowerCase()),url)
  }
- const used=new Set(cases.map(c=>c.source.collection));for(const d of about.datasets.slice(1))assert.ok(used.has(d[0]),d[0]+' is not used by any case')
+ const used=new Set([...cases.map(c=>c.source.collection),'VAREPOP-APOLLO'/* neck ultrasound */]);for(const d of about.datasets.slice(1))assert.ok(used.has(d[0]),d[0]+' is not used by any case')
 })
 test('blind reading answers are not given away',()=>{
  const text=JSON.stringify(about);for(const c of cases.filter(c=>c.reading)){assert.ok(!text.includes(c.source.subject));assert.ok(!text.includes(c.title.ro))}
