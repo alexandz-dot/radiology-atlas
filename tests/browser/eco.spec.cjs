@@ -26,3 +26,10 @@ test('measuring two points gives millimetres',async({page})=>{
  await open(page);await page.waitForTimeout(800);await page.getByRole('button',{name:'Măsoară'}).click();const b=await page.locator('#us').boundingBox()
  await page.mouse.click(b.x+b.width/2,b.y+b.height*.4);await expect(page.locator('#ecRead')).toHaveText('Alege două puncte');await page.mouse.click(b.x+b.width/2,b.y+b.height*.6);await expect(page.locator('#ecRead')).toHaveText(/^\d+,\d mm$/)
 })
+test('neck: linear probe, its own settings, practice and the way back to the abdomen',async({page})=>{
+ await open(page,'?region=neck');await expect(page.locator('h1')).toHaveText('Ecografie de gât');await expect(page.locator('#ecList button')).toHaveCount(7);await expect(page.locator('#ec-mhz')).toHaveValue('10')
+ expect(await sum(page,'us')).toBeGreaterThan(1e6);await accessible(page,'neck ultrasound');await fits(page)
+ await page.getByRole('button',{name:'Exercițiu'}).click();await expect(page.locator('#ecSay h2')).toHaveText('Găsește: lobul tiroidian drept')
+ await page.getByRole('button',{name:'Arată-mi'}).click();await expect(page.locator('#ecSay .ok')).toHaveText('Găsit.',{timeout:15000})
+ await expect(page.locator('#other')).toHaveAttribute('href',/region=neck/);await page.locator('#ecRegions a').first().click();await expect(page.locator('h1')).toHaveText('Ecografie abdominală')
+})

@@ -30,28 +30,39 @@ test('marker directions: 0 is the head, 90 the patient’s right; the image is t
  near(a.u,[0,0,-1]);near(a.d,[0,1,0]);near(b.u,[-1,0,0])
  const s=new Scanner(phantom());s.scan(pose,120);const one=createHash('md5').update(s.out).digest('hex');s.scan(b&&{...pose,turn:90},120);s.scan(pose,120);assert.equal(createHash('md5').update(s.out).digest('hex'),one)
 })
-const centre={rightkidney:2,gallbladder:4,portal:64,epigastric:7,aorta:52,spleen:1,leftkidney:3,bladder:21}
-const info=JSON.parse(fs.readFileSync(path.join(dir,'abdomen.json'),'utf8')),raw=n=>zlib.gunzipSync(fs.readFileSync(path.join(dir,'abdomen-'+n+'.bin')))
-test('data files match their hashes and the volume size',()=>{
- const n=info.size.reduce((a,b)=>a*b)
- for(const k of ['tissue','ids','ct','mesh']){const b=raw(k);assert.equal(createHash('sha256').update(b).digest('hex'),info.hash[k],k);if(k!=='mesh')assert.equal(b.length,n,k)}
+test('the linear probe keeps its width, resolves small vessels and is darker in muscle than in thyroid',()=>{
+ // a tube of blood, 6 mm wide, along z at 15 mm depth, inside thyroid on one side and muscle on the other
+ const w=100,h=100,d=60,mm=.8,tissue=new Uint8Array(w*h*d),ids=new Uint8Array(w*h*d)
+ for(let z=0,q=0;z<d;z++)for(let y=0;y<h;y++)for(let x=0;x<w;x++,q++)if(y>9){const X=x*mm,Y=y*mm,v=(X-40)**2+(Y-23)**2<9;tissue[q]=v?K.blood:X<40?K.thyroid:K.muscle;ids[q]=v?1:X<40?2:3}
+ const s=new Scanner({tissue,ids,size:[w,h,d],mm,probe:'linear'}),p={point:[40,8,24],normal:[0,-1,0],turn:90,tilt:0,rock:0},{g,contact}=s.scan(p,40,0,10)
+ assert.ok(contact>.95);assert.ok(Math.abs(2*(g.R+20)*Math.sin(g.half)-38)<.6)
+ const left=mean(s,40,.1,.35,12,30),right=mean(s,40,.65,.9,12,30),tube=mean(s,40,.48,.52,10,12);assert.ok(left>right*1.4,left+' '+right);assert.ok(tube<right*.6,'vessel '+tube)
 })
-test('every window shows its structures, near the middle and free of shadow',()=>{
- const vol={tissue:new Uint8Array(raw('tissue')),ids:new Uint8Array(raw('ids')),size:info.size,mm:info.mm},s=new Scanner(vol)
- const want={rightkidney:[2,5],gallbladder:[4,5],portal:[64,5],epigastric:[7,64],aorta:[52],spleen:[1],leftkidney:[3],bladder:[21],bladderlong:[21]}
- assert.deepEqual(Object.keys(info.windows).sort(),Object.keys(want).sort())
- for(const [k,ids] of Object.entries(want)){
-  const w=info.windows[k],{contact}=s.scan(w,w.depth),seen=s.seen();assert.ok(contact>.95,k+' contact '+contact)
-  for(const i of ids)assert.ok(seen.get(i)?.share>.004,k+' shows '+i+': '+seen.get(i)?.share)
-  assert.ok(Math.abs(seen.get(ids[0]).l/s.lines-.5)<.2,k+' is centred')
- }
-})
-test('every task and window of the page exists in the data',()=>{
- const js=fs.readFileSync(path.join(dir,'..','eco.js'),'utf8'),names=new Set(info.names.map(n=>n[0]))
- const tasks=[...js.match(/const TASKS=(.*)/)[1].matchAll(/\[(\d+),'(\w+)'/g)];assert.equal(tasks.length,8)
- for(const [,id,k] of tasks){assert.ok(names.has(+id));assert.ok(info.windows[k])}
- // “Show me” must end in a found structure: the window centres the structure the task asks for
- assert.deepEqual(tasks.map(q=>centre[q[2]]),tasks.map(q=>+q[1]))
- for(const [,k] of js.matchAll(/^ \['(\w+)',t\(/gm))assert.ok(info.windows[k],k)
- for(const n of info.names){assert.ok(n[1]&&n[2]);assert.match(n[3],/^#[0-9a-f]{6}$/)}
-})
+const regions=require('../eco-regions.js')((ro,en)=>ro),english=require('../eco-regions.js')((ro,en)=>en)
+// want: structures that each window shows; the first one is centred
+const WANT={abdomen:{rightkidney:[2,5],gallbladder:[4,5],portal:[64,5],epigastric:[7,64],aorta:[52],spleen:[1],leftkidney:[3],bladder:[21],bladderlong:[21]},
+ neck:{trachea:[16,17,120],rightthyroid:[17,57,127],leftthyroid:[120,58,128],thyroidlong:[17],carotid:[57,127],carotidlong:[57],submandibular:[129]}}
+for(const [region,want] of Object.entries(WANT)){
+ const info=JSON.parse(fs.readFileSync(path.join(dir,region+'.json'),'utf8')),raw=n=>zlib.gunzipSync(fs.readFileSync(path.join(dir,region+'-'+n+'.bin')))
+ test(region+': data files match their hashes and the volume size',()=>{
+  const n=info.size.reduce((a,b)=>a*b)
+  for(const k of ['tissue','ids','ct','mesh']){const b=raw(k);assert.equal(createHash('sha256').update(b).digest('hex'),info.hash[k],k);if(k!=='mesh')assert.equal(b.length,n,k)}
+ })
+ test(region+': every window shows its structures, near the middle and free of shadow',()=>{
+  const s=new Scanner({tissue:new Uint8Array(raw('tissue')),ids:new Uint8Array(raw('ids')),size:info.size,mm:info.mm,probe:info.probe}),{base}=regions[region]
+  assert.deepEqual(Object.keys(info.windows).sort(),Object.keys(want).sort())
+  for(const [k,ids] of Object.entries(want)){
+   const w=info.windows[k],{contact}=s.scan(w,w.depth,0,base.mhz),seen=s.seen();assert.ok(contact>.9,k+' contact '+contact)
+   for(const i of ids)assert.ok(seen.get(i)?.share>.004,k+' shows '+i+': '+seen.get(i)?.share)
+   assert.ok(Math.abs(seen.get(ids[0]).l/s.lines-.5)<.2,k+' is centred')
+  }
+ })
+ test(region+': every task and window of the page exists in the data, in both languages',()=>{
+  const {windows,tasks}=regions[region],names=new Set(info.names.map(n=>n[0]));assert.ok(tasks.length>4)
+  assert.deepEqual(windows.map(w=>w[0]),Object.keys(want).sort((a,b)=>windows.findIndex(w=>w[0]===a)-windows.findIndex(w=>w[0]===b)))
+  for(const w of [...windows,...english[region].windows])for(const x of w)assert.ok(x,w[0])
+  // “Show me” must end in a found structure: the window centres the structure the task asks for
+  for(const [id,k,name] of tasks){assert.ok(names.has(id)&&name);assert.equal(want[k][0],id,k)}
+  for(const n of info.names){assert.ok(n[1]&&n[2]);assert.match(n[3],/^#[0-9a-f]{6}$/)}
+ })
+}

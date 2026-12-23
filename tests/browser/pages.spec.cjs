@@ -42,9 +42,9 @@ test('guide opens',async({page})=>{await page.goto('guide.html');await page.wait
 
 for(const lang of ['ro','en'])test('about page '+lang,async({page})=>{
  await page.goto('about.html?lang='+lang);await expect(page.locator('h1')).toHaveText(lang==='en'?'About Voxira':'Despre Voxira')
- await expect(page.locator('.abSets details')).toHaveCount(9);await fits(page);await accessible(page,'about')
+ await expect(page.locator('.abSets details')).toHaveCount(10);await fits(page);await accessible(page,'about')
  for(const s of await page.locator('.abSets summary').all())await s.click()
- await expect(page.locator('.abLinks').last()).toContainText('CC BY 3.0');await page.locator('#theme').click();await fits(page);await accessible(page,'about in light')
+ await expect(page.locator('.abLinks').last()).toContainText('CC BY 4.0');await page.locator('#theme').click();await fits(page);await accessible(page,'about in light')
 })
 test('about page is one step from the start page, help and cases',async({page})=>{
  await page.goto('index.html?hub=home');await page.locator('.vxHub').getByRole('button',{name:'Despre Voxira'}).click();await expect(page.locator('h1')).toHaveText('Despre Voxira')
