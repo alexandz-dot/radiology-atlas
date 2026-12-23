@@ -63,8 +63,9 @@ test('about page header fits a phone',async({page})=>{
  await page.evaluate(()=>{for(const e of document.querySelectorAll('header *'))e.style.fontFamily='"DejaVu Sans",Verdana,sans-serif'})
  expect(await page.locator('#site').evaluate(n=>n.scrollWidth-n.clientWidth),'hidden part of the menu').toBeLessThanOrEqual(0)
 })
-for(const file of ['eco.html','native.html'])test(file+' menu fits a small phone',async({page})=>{
+for(const file of ['eco.html','atlas3d.html','native.html'])test(file+' menu fits a small phone',async({page})=>{
  await page.setViewportSize({width:360,height:740});await page.goto(file);await expect(page.locator('#site a')).toHaveCount(4)
+ if(file!=='native.html')await page.evaluate(()=>{for(const e of document.querySelectorAll('header *'))e.style.fontFamily='Verdana,"DejaVu Sans",sans-serif'}) // a wide font, as on some phones
  expect(await page.locator('#site').evaluate(n=>n.scrollWidth-n.clientWidth),'hidden part of the menu').toBeLessThanOrEqual(0)
 })
 test('ultrasound opens from the start page and leads back',async({page})=>{
