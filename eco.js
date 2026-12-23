@@ -115,7 +115,7 @@ function draw(s){
  xu.putImageData(iu,0,0)
  const at=(l,i)=>{const f=(l/(L-1)*2-1)*g.half,r=g.R+i/N*depth;return [Math.sin(f)*r/mm+W/2,(Math.cos(f)*r-top)/mm]}
  const px=1/Math.min(2,Math.max(.4,Math.min(cu.clientWidth/W,cu.clientHeight/H)||1)) // canvas pixels per screen pixel
- const [mx,my]=at(0,0);xu.fillStyle='#ff9a62';xu.beginPath();xu.arc(mx-12*px,my+(info.probe==='linear'?20:5)*px,5*px,0,7);xu.fill() // the side of the probe marker
+ const [mx,my]=at(0,0);xu.fillStyle='#ff9a62';xu.beginPath();xu.arc(...(info.probe==='linear'?[mx+6*px,my-9*px]:[mx-12*px,my+5*px]),5*px,0,7);xu.fill() // the side of the probe marker
  xu.font=`500 ${12*px}px `+font;xu.textAlign='right';xu.fillStyle='#c4c2d4'
  for(let c=TICK;c*10<=depth;c+=TICK){const y=(g.R+c*10-top)/mm;xu.fillRect(W-10,y-1,8,2);xu.fillText(c,W-14,y+4*px)}
  const seen=s.seen()
