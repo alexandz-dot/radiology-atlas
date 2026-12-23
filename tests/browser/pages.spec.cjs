@@ -57,3 +57,7 @@ test('clear all also removes blind reading results',async({page})=>{
  page.on('dialog',d=>d.accept());await page.locator('.localBox summary').click();await page.locator('.localBox').getByRole('button',{name:'Șterge tot'}).click()
  expect(await page.evaluate(()=>localStorage.getItem('voxira.read.v1'))).toBeNull()
 })
+test('about page header fits a phone',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('about.html');await accessible(page,'about on a phone')
+ expect(await page.locator('#site').evaluate(n=>n.scrollWidth-n.clientWidth),'hidden part of the menu').toBeLessThanOrEqual(0)
+})
