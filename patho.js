@@ -39,8 +39,8 @@ async function cards(){
  el('h2',box,collection?collection.name||t('Colecție de cazuri','Case collection'):t('Cazuri cu patologie reală','Real pathology cases'))
  if(collection)collectionHead(box)
  else el('p',box,t('CT-uri publice cu leziunile conturate de experți. Navighează, măsoară, răspunde la întrebări și compară cu raportul model.','Public CTs with expert-drawn lesions. Browse, measure, answer questions and compare with the model report.'),'lead')
- const grid=el('div',box,null,'caseGrid')
  const extra=el('div',box,null,'learnRow')
+ const grid=el('div',box,null,'caseGrid')
  index=await Promise.all((collection?.ids||LIST).map(load))
  const ready=index.filter(Boolean),day=!collection&&ready.length&&vxExam.caseOfDay(ready)
  for(const c of ready){
@@ -58,7 +58,7 @@ async function cards(){
   go.onclick=()=>vxExam.start(ready,{el,t,L,schedule,open,done:refresh})
   el('small',extra,collection?t('Întrebări amestecate din cazurile colecției. Răspunsurile corecte apar la final.','Mixed questions from the cases in this collection. Answers are shown at the end.'):t('Întrebări amestecate din toate cazurile. Răspunsurile corecte apar la final.','Mixed questions from every case. Answers are shown at the end.'))
  }
- if(!collection){maker(extra,grid,ready);reviewBox(box);vxExam.skills(box,{el,t})}
+ if(!collection){maker(el('div',box,null,'learnRow'),grid,ready);reviewBox(box);vxExam.skills(box,{el,t})}
 }
 const load=id=>json('patho/'+id+'/case.json').then(c=>({...c,id})).catch(()=>null)
 async function pick(){

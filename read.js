@@ -304,14 +304,6 @@
    result.textContent=tr('Media ','Mean ')+String(mean).replace('.',tr(',','.'))+' mm → '+Math.round(mean)+' mm'
   }
  }
- const pathoCases=[
-  ['lung','Cancer pulmonar și ganglioni','Lung cancer and nodes','Stațiile 7 și 4L · TNM 9','Stations 7 and 4L · TNM 9'],
-  ['lymphoma','Limfom mediastinal','Mediastinal lymphoma','Lugano · boală voluminoasă','Lugano · bulky disease'],
-  ['psma','Cancer de prostată · PSMA','Prostate cancer · PSMA','PET/CT nativ · ganglioni, M1a','Unenhanced PET/CT · nodes, M1a'],
-  ['liver','Metastaze hepatice','Liver metastases','Couinaud · RECIST 1.1','Couinaud · RECIST 1.1'],
-  ['kidney','Masă renală','Renal mass','Stadiu T · scor RENAL','T stage · RENAL score'],
-  ['followup','Control oncologic · RECIST','Oncology follow-up · RECIST','Două CT-uri · ținte și răspuns','Two CTs · targets and response']
- ]
  // One list of every key, opened with "?".
  function keysSheet(){
   sheet(tr('Scurtături de tastatură','Keyboard shortcuts'))
@@ -324,116 +316,120 @@
   if(e.key!=='?'||modal.open||e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input:not([type=range]),textarea,select,[contenteditable]'))return
   e.preventDefault();keysSheet()
  })
- function hub(view='read'){
+ // Three doors: anatomy, cases (native.html) and report. Everything else sits on the page it belongs to.
+ const pages={anatomy:['body','Anatomie','Anatomy'],cases:['target','Cazuri','Cases'],report:['report','Raport','Report']}
+ const parent={compare:'anatomy',reference:'report'}
+ // Older links: ?hub=explore, nodes, learn, read.
+ const moved={explore:'anatomy',nodes:'anatomy',learn:'anatomy',read:'home'}
+ const pageName=v=>v==='compare'?tr('Comparații','Comparisons'):v==='reference'?tr('Fișe de referință','Reference cards'):pages[v]?tr(pages[v][1],pages[v][2]):tr('Acasă','Home')
+ const casesUrl=()=>'native.html?lang='+tr('ro','en')
+ function hub(view='home'){
+  view=moved[view]||view
+  if(view==='cases'){location.href=casesUrl();return}
+  if(!pages[view]&&!parent[view])view='home'
+  const home=view==='home'
   sheet('Voxira')
   const root=el('div',modal,'','vxHub')
+  if(home)root.classList.add('vxHome')
   const bar=modal.querySelector('.sheetTitle')
-  el('small',bar,view==='read'?'':caseId(),'vxVersion')
+  el('span',bar,'','vxVersion')
   const language=button(bar,'globe',lang?'RO':'EN',()=>{$('language').click();hub(view)})
   bar.querySelector('button').before(bar.querySelector('.vxVersion'),language)
-  const tabs=el('div',root,'','vxTabs')
-  for(const [key,iconName,title] of [['explore','body',tr('Explorează','Explore')],['read','read',tr('Citire','Read')],['nodes','nodes',tr('Ganglioni','Nodes')],['reference','book',tr('Referințe','Reference')],['learn','school',tr('Învață','Learn')]]){
-   const b=mark(button(tabs,iconName,title,()=>hub(key)),view===key)
-   b.dataset.view=key
+  if(!home){
+   const tabs=el('div',root,'','vxTabs')
+   button(tabs,'left',tr('Acasă','Home'),()=>hub()).dataset.view='home'
+   for(const [key,[iconName]] of Object.entries(pages)){
+    const b=mark(button(tabs,iconName,pageName(key),()=>hub(key)),(parent[view]||view)===key)
+    b.dataset.view=key
+   }
   }
   const page=el('div',root,'','vxPage')
-  const heading=(title,desc)=>{el('h2',page,title);el('p',page,desc)}
+  const heading=(title,desc)=>{el('h2',page,title);if(desc)el('p',page,desc)}
   const go=fn=>{modal.close();showList(false);fn()}
   const p=current()
-  if(view==='read'){
-   // 5.2: the three things people come for, before the long lists.
-   const paths=el('div',page,'','vxPaths')
-   if(p)button(paths,'read',tr('Continuă · ','Continue · ')+modeName(p)+' · '+position(p),()=>begin(p)).className='primary'
-   button(paths,'target',tr('Cazuri cu patologie','Pathology cases'),()=>caseHead.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}))
-   button(paths,'search',tr('Citire fără indicii','Blind reading'),()=>{location.href='native.html?reading=1&lang='+tr('ro','en')})
-   button(paths,'school',tr('Examen · 10 întrebări','Exam · 10 questions'),()=>{location.href='native.html?exam=1&lang='+tr('ro','en')})
-   const top=el('div',page,'','vxStart')
-   const caption=el('div',top)
-   el('h2',caption,tr('Alege examinarea','Choose an exam'))
-   el('small',caption,tr('Cap–pelvis · pas de 1,5 mm · rapoarte separate','Head to pelvis · 1.5 mm spacing · separate reports'))
+  const due=atlas=>{try{return vxExam.due().filter(k=>k.startsWith('atlas:')===atlas).length}catch{return 0}}
+  // Heading with the choice between the two CTs.
+  const studyHead=(title,desc)=>{
+   const top=el('div',page,'','vxStart'),caption=el('div',top)
+   el('h2',caption,title);el('small',caption,desc)
    const study=el('div',top,'','vxCases')
    study.setAttribute('role','group');study.setAttribute('aria-label',tr('Caz CT','CT case'))
    for(const i of studyIds){
     const b=mark(button(study,'',studyTitle(i),()=>{if(studyIndex()!==i){changeStudy(i);hub(view)}}),i===studyIndex())
     b.dataset.study=i;b.removeAttribute('aria-label');el('small',b,studies[i])
    }
-   if(male)el('small',page,tr('Segmentele detaliate și harta ganglionară sunt disponibile pe s1380.','Detailed segments and the nodal map are on s1380.'),'vxMale')
-   const grid=el('div',page,'','vxCards')
+  }
+  const photoCard=(grid,cover,title,desc,note,fn)=>{
+   const b=el('button',grid,'','vxCard'),media=el('div',b,'','vxPhoto')
+   thumbnail(media,cover,studyIndex())
+   const text=el('div',b);el('b',text,title);if(desc)el('span',text,desc);if(note)el('small',text,note)
+   b.onclick=fn;return b
+  }
+  if(home){
+   el('p',page,tr('Anatomie CT și citire oncologică. Alege ce vrei să faci.','CT anatomy and oncology reading. Choose what you want to do.'),'vxLead')
+   if(p)button(page,'read',tr('Continuă · ','Continue · ')+modeName(p)+' · '+position(p),()=>begin(p)).className='vxContinue'
+   const doors=el('div',page,'','vxDoors')
+   for(const [key,ro,en,n] of [
+    ['anatomy','CT de referință pe regiuni, segmente, stații ganglionare și test','Reference CT by region, segments, nodal stations and a quiz',due(true)],
+    ['cases','Cazuri reale cu leziuni conturate, citire fără indicii, examen și CT propriu','Real cases with outlined lesions, blind reading, exam and your own CT',due(false)],
+    ['report','Citire ghidată pas cu pas, raport, RECIST și fișe de referință','Step-by-step guided reading, report, RECIST and reference cards',0]
+   ]){
+    const b=el('button',doors,'','vxDoor');b.dataset.view=key
+    b.insertAdjacentHTML('beforeend',icon(pages[key][0],30))
+    el('strong',b,pageName(key));el('span',b,tr(ro,en))
+    if(n)el('small',b,n+tr(' de repetat azi',' due for review today'))
+    b.onclick=()=>hub(key)
+   }
+   button(page,'search',tr('Caută o structură, o stație sau un criteriu…','Search a structure, a station or a criterion…'),finder).className='vxFind'
+   const whole=vol.loaded===vol.hash.length,foot=el('div',page,'','vxActions')
+   if('serviceWorker' in navigator)button(foot,whole?'check':'save',whole?tr('CT disponibil offline','CT available offline'):tr('Descarcă CT-ul pentru offline','Download the CT for offline use'),()=>{if(!whole){loadAll();message(tr('Se descarcă tot CT-ul…','Downloading the whole CT…'))}}).disabled=whole
+   button(foot,'info',tr('Scurtături','Shortcuts'),keysSheet)
+   vxLocal.panel(page,()=>hub(view))
+   el('small',page,tr('Doar educațional, fără validare clinică.','Teaching only, not clinically validated.'),'vxNote')
+  }else if(view==='anatomy'){
+   studyHead(tr('Alege regiunea','Choose a region'),tr('CT de referință cu structuri conturate','Reference CT with outlined structures'))
+   const grid=el('div',page,'','vxCards vxThree')
+   zones.forEach((zone,i)=>{photoCard(grid,plans[i].cover,txt(zone.slice(1,3)),'','',()=>go(()=>{leave();selectZone(i)})).dataset.zone=i})
+   photoCard(grid,plans[5].cover,tr('Tot corpul','Whole body'),'','',()=>go(leave))
+   el('h3',page,tr('Hărți','Maps'))
+   const maps=el('div',page,'','vxActions')
+   button(maps,'nodes',tr('Stații ganglionare','Nodal stations'),()=>go(()=>{rememberAtlas();openNodes()}))
+   button(maps,'segments',tr('Segmente hepatice','Liver segments'),()=>go(()=>openFocus('liver')))
+   button(maps,'segments',tr('Segmente pulmonare','Lung segments'),()=>go(()=>openFocus('lung')))
+   button(maps,'duet',tr('Compară două stații','Compare two stations'),()=>vxPair())
+   if(male)el('small',page,tr('Hărțile se deschid pe CT-ul feminin, s1380.','The maps open on the female CT, s1380.'),'vxMale')
+   el('h3',page,tr('Test de anatomie','Anatomy quiz'))
+   const tests=el('div',page,'','vxQuiz')
+   for(const [i,z] of zones.entries()){
+    const again=vxExam.due('atlas:'+i+':').length,b=button(tests,'',tr(z[1],z[2]),()=>startQuiz(i));b.dataset.region=z[0]
+    b.removeAttribute('aria-label')
+    el('small',b,again?again+tr(' de repetat',' to review'):quizRegions[i].filter(id=>items[id]).length+quizFacts[i].length+tr(' întrebări',' questions'))
+    if(again)b.classList.add('due')
+   }
+   const actions=el('div',page,'','vxActions vxMore')
+   button(actions,'duet',tr('Variante și comparații','Variants and comparisons'),()=>hub('compare'))
+   button(actions,'book',tr('Ghiduri','Guides'),guidesSheet)
+   button(actions,'layers',tr('Despre CT-urile de referință','About the reference CTs'),studyMenu)
+  }else if(view==='report'){
+   studyHead(tr('Citire ghidată','Guided reading'),tr('Pași de verificat și raport separat pentru fiecare examinare','Steps to check and a separate report for each exam'))
+   const grid=el('div',page,'','vxCards vxThree')
    for(const plan of plans){
-    const b=el('button',grid,'','vxCard')
+    const b=photoCard(grid,plan.cover,modeName(plan),label(plan.caption),stateFor(plan)?tr('Reia · ','Resume · ')+position(plan):plan.steps.length+tr(' pași',' steps'),()=>begin(plan))
     b.dataset.plan=plan.key
-    const media=el('div',b,'','vxPhoto')
-    thumbnail(media,plan.cover,studyIndex())
-    const body=el('div',b)
-    el('b',body,modeName(plan));el('span',body,label(plan.caption))
-    el('small',body,stateFor(plan)?tr('Reia · ','Resume · ')+position(plan):plan.steps.length+tr(' pași',' steps'))
-    b.insertAdjacentHTML('beforeend',icon('right',16))
-    b.onclick=()=>begin(plan)
     if(p===plan)b.classList.add('active')
    }
-   // 5.1: real pathology cases sit on the start page, not only under Learn.
-   const caseHead=el('div',page,'','vxStart')
-   const caseCaption=el('div',caseHead)
-   el('h2',caseCaption,tr('Cazuri cu patologie','Pathology cases'))
-   el('small',caseCaption,tr('CT reale · leziuni conturate · întrebări și raport model','Real CTs · outlined lesions · questions and model report'))
-   let dueNow=0
-   try{dueNow=vxExam.due().filter(k=>!k.startsWith('atlas:')).length}catch{}
-   if(dueNow){const a=el('a',caseHead,dueNow+tr(' de repetat azi',' due for review today'),'vxDue');a.href='native.html?lang='+tr('ro','en')}
-   const caseGrid=el('div',page,'','vxCards')
-   for(const [id,ro,en,dro,den] of pathoCases){
-    const b=el('button',caseGrid,'','vxCard')
-    b.dataset.case=id
-    const media=el('div',b,'','vxPhoto')
-    const img=el('img',media);img.alt='';img.loading='lazy';img.src='patho/'+id+'/thumb.webp'
-    const body=el('div',b)
-    el('b',body,tr(ro,en));el('span',body,tr(dro,den))
-    const done=localStorage.getItem('voxira.case.'+id)
-    el('small',body,done?tr('Rezolvat · ','Solved · ')+done:tr('Caz real · CT','Real case · CT'))
-    b.insertAdjacentHTML('beforeend',icon('right',16))
-    b.onclick=()=>{location.href='native.html?case='+id+'&lang='+tr('ro','en')}
-   }
-   const actions=el('div',page,'','vxActions')
-   // 5.0: PET/CT and comparisons live in Learn, high-resolution CT in Explore, RECIST in Reference.
-   button(actions,'side',tr('Spațiu de lucru','Workspace'),()=>go(()=>vxWork.show('path'))).className='primary'
-   button(actions,'atlas',tr('Explorare liberă','Free exploration'),()=>go(leave))
-   if(p)button(actions,'check',tr('Progres','Progress')+' · '+position(p),()=>outline(p))
-   button(actions,'report',tr('Raport CT','CT report'),()=>voxiraReport.open(p?part(p).section:0))
-   const whole=vol.loaded===vol.hash.length
-   if('serviceWorker' in navigator)button(actions,whole?'check':'save',whole?tr('CT disponibil offline','CT available offline'):tr('Descarcă CT-ul pentru offline','Download the CT for offline use'),()=>{if(!whole){loadAll();message(tr('Se descarcă tot CT-ul…','Downloading the whole CT…'))}}).disabled=whole
-   button(actions,'info',tr('Scurtături','Shortcuts'),keysSheet)
-   vxLocal.panel(page,()=>hub(view))
-   el('small',page,tr('Exerciții pe cazuri de studiu, fără validare clinică.','Teaching cases only, not clinically validated.'),'vxNote')
-  }else if(view==='explore'){
-   heading(tr('Explorează anatomia','Explore anatomy'),tr('Deschide o regiune în cazul activ sau alege un alt CT.','Open a region in the active study or choose another CT.'))
-   const grid=el('div',page,'','vxCards')
-   zones.forEach((zone,i)=>{
-    const b=button(grid,'target',txt(zone.slice(1,3)),()=>go(()=>{leave();selectZone(i)}))
-    b.className='vxOption'
-   })
-   const actions=el('div',page,'','vxActions')
-   button(actions,'stack',tr('CT propriu (DICOM / NIfTI) · local','Your own CT (DICOM / NIfTI) · local'),()=>window.open('native.html?lang='+tr('ro','en'),'_blank','noopener,noreferrer')).className='primary'
-   button(actions,'layers',tr('Cazuri și acoperire','Cases and coverage'),studyMenu)
-   button(actions,'search',tr('Caută în atlas','Search atlas'),finder)
-   button(actions,'ruler',tr('Măsoară','Measure'),measureSheet)
-  }else if(view==='nodes'){
-   heading(tr('Grupe ganglionare','Nodal groups'),tr('58 de grupe pe s1380. Comparațiile folosesc repere și teritorii estimative, fără detecție sau stadializare.','58 groups on s1380. Comparisons use approximate landmarks and regions, without detection or staging.'))
-   const grid=el('div',page,'','vxCards')
-   for(const [a,b] of [['4R','10R'],['4L','5'],['IIa','IIb'],['7','8'],['PA','AC'],['IE','OB']]){
-    const link=el('a',grid,a+'  /  '+b+'   ↗','vxOption')
-    link.href='?pair='+a+','+b+'&lang='+tr('ro','en');link.target='_blank';link.rel='noopener'
-   }
-   const actions=el('div',page,'','vxActions')
-   button(actions,'nodes',tr('Deschide harta','Open map'),()=>go(()=>{rememberAtlas();openNodes()}))
-   button(actions,'duet',tr('Compară','Compare'),()=>vxPair())
-   button(actions,'report',tr('Sistem limfatic','Lymphatic system'),()=>voxiraReport.open(5))
+   const write=el('div',page,'','vxActions')
+   button(write,'report',tr('Deschide raportul CT','Open the CT report'),()=>voxiraReport.open(p?part(p).section:0)).className='primary'
+   button(write,'side',tr('Spațiu de lucru','Workspace'),()=>go(()=>vxWork.show('path')))
+   if(p)button(write,'check',tr('Progres','Progress')+' · '+position(p),()=>outline(p))
+   el('h3',page,tr('Măsurători și criterii','Measurements and criteria'))
+   const tools=el('div',page,'','vxActions')
+   oncologyLink(tools)
+   button(tools,'book','PET/CT · Deauville & PERCIST',()=>vxPet.open('criteria','report'))
+   button(tools,'ruler',tr('Distanță și ROI','Length and ROI'),measureSheet)
+   button(tools,'book',tr('Fișe de referință','Reference cards'),()=>hub('reference'))
   }else if(view==='reference'){
-   heading(tr('Referințe','Reference'),tr('Fișe de orientare și surse originale. Verifică ediția și criteriile complete înainte de utilizare. Fără încadrare automată.','Orientation cards and primary sources. Check editions and full criteria before use. No automatic classification.'))
-   const actions=el('div',page,'','vxActions')
-   oncologyLink(actions)
-   button(actions,'book','PET/CT · Deauville & PERCIST',()=>vxPet.open('criteria','reference'))
-   button(actions,'ruler',tr('Distanță și ROI','Length and ROI'),measureSheet)
-   button(actions,'duet',tr('Stații ganglionare','Nodal stations'),()=>vxPair())
-   if(p)button(actions,'read',modeName(p),()=>outline(p))
+   heading(tr('Fișe de referință','Reference cards'),tr('Fișe de orientare și surse originale. Verifică ediția și criteriile complete înainte de utilizare. Fără încadrare automată.','Orientation cards and primary sources. Check editions and full criteria before use. No automatic classification.'))
    const tools=el('div',page,'','vxFilter')
    const search=el('input',tools)
    search.type='search';search.autocomplete='off'
@@ -495,19 +491,9 @@
    }
    search.oninput=filter;scope.onchange=filter
   }else{
-   // 5.0: the quiz and guides left the side rail, so they lead this page.
-   heading(tr('Test de anatomie','Anatomy quiz'),tr('6 întrebări pe regiune, cu explicații. Greșelile revin la repetare.','6 questions per region, with explanations. Mistakes come back for review.'))
-   const tests=el('div',page,'','vxQuiz')
-   for(const [i,z] of zones.entries()){
-    const again=vxExam.due('atlas:'+i+':').length,b=button(tests,'',tr(z[1],z[2]),()=>startQuiz(i));b.dataset.region=z[0]
-    b.removeAttribute('aria-label')
-    el('small',b,again?again+tr(' de repetat',' to review'):quizRegions[i].filter(id=>items[id]).length+quizFacts[i].length+tr(' întrebări',' questions'))
-    if(again)b.classList.add('due')
-   }
+   heading(tr('Variante și comparații','Variants and comparisons'))
    const actions=el('div',page,'','vxActions')
-   button(actions,'book',tr('Ghiduri','Guides'),guidesSheet)
-   button(actions,'stack',tr('Cazuri cu patologie · plămân, limfom, prostată, ficat, rinichi','Pathology cases · lung, lymphoma, prostate, liver, kidney'),()=>window.open('native.html?lang='+tr('ro','en'),'_blank','noopener,noreferrer'))
-   vxPet.links(actions,'learn')
+   vxPet.links(actions,'compare')
    window.vxCases?.mount(page)
    heading(tr('Repere și exemple','Landmarks and examples'),tr('Compară două persoane la repere similare. Miniaturile nu sunt înregistrate anatomic și nu reprezintă un standard de normalitate. Variantele și patologia se deschid la sursa externă.','Compare two people at similar landmarks. Thumbnails are not anatomically registered or certified normal. Variants and pathology open at the external source.'))
    for(const [,title,index,url] of examples){
@@ -548,18 +534,19 @@
    }
   }
  }catch{}
- window.vxRead={library,plans,steps,current,part,stateFor,showStep,renderRail,begin,hub,leave,phrase,position,modeName}
+ window.vxRead={library,plans,steps,current,part,stateFor,showStep,renderRail,begin,hub,pageName,leave,phrase,position,modeName}
  const setup=setupVoxira
  let initial=true,lastStudy=-1
  function install(){
   if(studyIndex()!==lastStudy){activePlans[studyIndex()]=null;lastStudy=studyIndex()}
   icons.read='M3 5h4v4H3zM3 15h4v4H3zM11 7h10M11 17h10M4 12h2'
-  const b=tool($('readTool'),'read',tr('Citire','Read'))
-  b.hidden=false;b.onclick=()=>hub();b.title=tr('Trasee și module','Paths and modules')
-  tool($('learnTool'),'school',tr('Învață','Learn')).onclick=()=>hub('learn')
-  $('learnTool').title=tr('Teste, ghiduri, PET/CT și comparații','Quizzes, guides, PET/CT and comparisons')
+  icons.home='M4 11l8-7 8 7v9h-5v-6H9v6H4z'
+  const b=tool($('readTool'),'home',tr('Acasă','Home'))
+  b.hidden=false;b.onclick=()=>hub();b.title=tr('Pagina de start','Start page')
+  tool($('learnTool'),'target',tr('Cazuri','Cases')).onclick=()=>hub('cases')
+  $('learnTool').title=tr('Cazuri reale, citire fără indicii și examen','Real cases, blind reading and exam')
   const home=$('wordmark')
-  home.setAttribute('role','button');home.tabIndex=0;home.title=tr('Module Voxira','Voxira modules')
+  home.setAttribute('role','button');home.tabIndex=0;home.title=tr('Pagina de start','Start page')
   home.onclick=()=>hub()
   home.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();hub()}}
   const report=$('report'),standard=report.onclick
@@ -583,7 +570,7 @@
     }
     const plan=plans.find(x=>x.key===param.get('read')),page=param.get('hub')
     if(plan)begin(plan)
-    else if(page!=='off'&&(page||!seen()))hub(['explore','nodes','learn','reference'].includes(page)?page:'read')
+    else if(page!=='off'&&(page||!seen()))hub(page||'home')
    })
   }
  }

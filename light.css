@@ -512,8 +512,6 @@ html[data-theme=light]{--deep:#f5f5f9;--panel:#ededf3;--well:#f2f2f7;--line:#ded
 }
 :where(html[data-theme=light]) #report[data-count]:not([data-count=""]):where(:not(.viewport,#projection,#preview,canvas,.rpPrint,:is(.viewport,#projection,#preview,canvas,.rpPrint) *)):after{background:#e9e1fa;color:#3b304d}
 :where(html[data-theme=light]) #wordmark:focus-visible:where(:not(.viewport,#projection,#preview,canvas,.rpPrint,:is(.viewport,#projection,#preview,canvas,.rpPrint) *)){outline:2px solid #6b4d9d}
-:where(html[data-theme=light]) #modes #readTool:where(:not(.viewport,#projection,#preview,canvas,.rpPrint,:is(.viewport,#projection,#preview,canvas,.rpPrint) *)){color:#40325b;background:#e6e2f2}
-:where(html[data-theme=light]) #modes #readTool:hover:where(:not(.viewport,#projection,#preview,canvas,.rpPrint,:is(.viewport,#projection,#preview,canvas,.rpPrint) *)){background:#dbd6eb}
 :where(html[data-theme=light]) #modal:has(.vxHub):where(:not(.viewport,#projection,#preview,canvas,.rpPrint,:is(.viewport,#projection,#preview,canvas,.rpPrint) *)){background:#eeeef4}
 :where(html[data-theme=light]) #modal:has(.vxHub) .sheetTitle strong:where(:not(.viewport,#projection,#preview,canvas,.rpPrint,:is(.viewport,#projection,#preview,canvas,.rpPrint) *)):before{background:linear-gradient(140deg,#53446f,#996dfe);color:#fcfbff}
 :where(html[data-theme=light]) .vxVersion:where(:not(.viewport,#projection,#preview,canvas,.rpPrint,:is(.viewport,#projection,#preview,canvas,.rpPrint) *)){color:#564f5e}
@@ -591,6 +589,17 @@ html[data-theme=light]{--deep:#f5f5f9;--panel:#ededf3;--well:#f2f2f7;--line:#ded
 :where(html[data-theme=light]) .quizFact:where(:not(.viewport,#projection,#preview,canvas,.rpPrint,:is(.viewport,#projection,#preview,canvas,.rpPrint) *)){border:1px solid #d8d7e2}
 :where(html[data-theme=light]) .quizFact.correct:where(:not(.viewport,#projection,#preview,canvas,.rpPrint,:is(.viewport,#projection,#preview,canvas,.rpPrint) *)){border-color:#44b58f}
 :where(html[data-theme=light]) .quizFact.wrong:where(:not(.viewport,#projection,#preview,canvas,.rpPrint,:is(.viewport,#projection,#preview,canvas,.rpPrint) *)){border-color:#d29092}
+:where(html[data-theme=light]) #modal .vxLead:where(:not(.viewport,#projection,#preview,canvas,.rpPrint,:is(.viewport,#projection,#preview,canvas,.rpPrint) *)){color:#464253}
+:where(html[data-theme=light]) #modal .vxDoor:where(:not(.viewport,#projection,#preview,canvas,.rpPrint,:is(.viewport,#projection,#preview,canvas,.rpPrint) *)){background:#e6e6ee;border:1px solid #d7d5e1;color:#302d39}
+:where(html[data-theme=light]) #modal .vxDoor:hover:where(:not(.viewport,#projection,#preview,canvas,.rpPrint,:is(.viewport,#projection,#preview,canvas,.rpPrint) *)){background:#e0dcee;border-color:#aa8be2}
+:where(html[data-theme=light]) .vxDoor svg:where(:not(.viewport,#projection,#preview,canvas,.rpPrint,:is(.viewport,#projection,#preview,canvas,.rpPrint) *)){color:#543783}
+:where(html[data-theme=light]) .vxDoor span:where(:not(.viewport,#projection,#preview,canvas,.rpPrint,:is(.viewport,#projection,#preview,canvas,.rpPrint) *)){color:#4d495a}
+:where(html[data-theme=light]) .vxDoor small:where(:not(.viewport,#projection,#preview,canvas,.rpPrint,:is(.viewport,#projection,#preview,canvas,.rpPrint) *)){background:#cbe1db;color:#003f2e}
+:where(html[data-theme=light]) #modal .vxContinue:where(:not(.viewport,#projection,#preview,canvas,.rpPrint,:is(.viewport,#projection,#preview,canvas,.rpPrint) *)){background:#674c96;color:#fcfbff}
+:where(html[data-theme=light]) #modal .vxFind:where(:not(.viewport,#projection,#preview,canvas,.rpPrint,:is(.viewport,#projection,#preview,canvas,.rpPrint) *)){background:#edecf4;border:1px solid #d7d5e1;color:#4c4758}
+:where(html[data-theme=light]) #modal .vxFind:hover:where(:not(.viewport,#projection,#preview,canvas,.rpPrint,:is(.viewport,#projection,#preview,canvas,.rpPrint) *)){border-color:#aa8be2;color:#302d39}
+:where(html[data-theme=light]) .vxPage h3:where(:not(.viewport,#projection,#preview,canvas,.rpPrint,:is(.viewport,#projection,#preview,canvas,.rpPrint) *)){color:#3b3258}
+:where(html[data-theme=light]) .vxQuiz+.vxMore:where(:not(.viewport,#projection,#preview,canvas,.rpPrint,:is(.viewport,#projection,#preview,canvas,.rpPrint) *)){border-top:1px solid #dedce5}
 :where(html[data-theme=light]) #modal .ocLink:where(:not(.viewport,#projection,#preview,canvas,.rpPrint,:is(.viewport,#projection,#preview,canvas,.rpPrint) *)),:where(html[data-theme=light]) .vxRail .ocLink:where(:not(.viewport,#projection,#preview,canvas,.rpPrint,:is(.viewport,#projection,#preview,canvas,.rpPrint) *)){color:#004d3f;background:#d0e1e0;border:1px solid #bbd0cd}
 :where(html[data-theme=light]) #modal .ocLink:hover:where(:not(.viewport,#projection,#preview,canvas,.rpPrint,:is(.viewport,#projection,#preview,canvas,.rpPrint) *)),:where(html[data-theme=light]) .vxRail .ocLink:hover:where(:not(.viewport,#projection,#preview,canvas,.rpPrint,:is(.viewport,#projection,#preview,canvas,.rpPrint) *)){background:#c4d9d7;color:#003a30}
 :where(html[data-theme=light]) #modal:has(.ocPanel):where(:not(.viewport,#projection,#preview,canvas,.rpPrint,:is(.viewport,#projection,#preview,canvas,.rpPrint) *)){background:#edecf3}

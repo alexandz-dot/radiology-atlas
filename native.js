@@ -2,10 +2,10 @@
 ;(()=>{
 const $=id=>document.getElementById(id),one=s=>document.querySelector(s),en=new URLSearchParams(location.search).get('lang')==='en',t=(a,b)=>en?b:a
 document.documentElement.lang=en?'en':'ro'
-$('back').href='./?lang='+t('ro','en')
-// Same sections, in the same order, as the start page of the main viewer.
-for(const [hub,ro,enx] of [['explore','Explorează','Explore'],['read','Citire','Read'],['nodes','Ganglioni','Nodes'],['reference','Referințe','Reference'],['learn','Învață','Learn']]){
- const a=document.createElement('a');a.textContent=t(ro,enx);a.href='./?lang='+t('ro','en')+'&hub='+hub;$('site').append(a)
+$('back').href='./?hub=home&lang='+t('ro','en')
+// The same three doors as the start page of the main viewer; this page is the second one.
+for(const [page,ro,enx] of [['anatomy','Anatomie','Anatomy'],['cases','Cazuri','Cases'],['report','Raport','Report']]){
+ const a=document.createElement('a');a.textContent=t(ro,enx);a.href=page==='cases'?'?lang='+t('ro','en'):'./?lang='+t('ro','en')+'&hub='+page;if(page==='cases')a.setAttribute('aria-current','page');$('site').append(a)
 }
 $('site').setAttribute('aria-label',t('Secțiuni Voxira','Voxira sections'))
 const themed=()=>{

@@ -14,7 +14,7 @@ Instrument de studiu pe cazuri de referință. Fără validare clinică. Nu se f
 - [Torace](./?read=chest&desk=path) include pași, căutare în cazul activ, măști vecine pe secțiune, opacități și formulări editabile în română sau engleză. Textul este adăugat în raport doar după verificare.
 - [Ganglioni](./?desk=nodes) folosește măștile estimate și reperele din s1380. Proiecția 3D traversează structurile. Selecțiile după sediu sunt parțiale, fără deducerea drenajului ori a stadiului.
 - [Criterii](./?desk=ref) oferă exerciții limitate la nucleul N pulmonar, nodulul solid unic incidental ori de screening inițial, morfologia unei mase renale chistice, criterii majore LR-5 și profunzimea unei lacerații splenice izolate. Verificați aplicabilitatea, ediția și sursele indicate în fiecare fișă. Nu există validare clinică.
-- [Learn](./?hub=learn) solicită imaginile externe numai după acțiunea utilizatorului. Autorii, licențele și fișierele originale sunt indicate la fiecare imagine. Cazurile nu sunt înregistrate anatomic.
+- [Variante și comparații](./?hub=compare) solicită imaginile externe numai după acțiunea utilizatorului. Autorii, licențele și fișierele originale sunt indicate la fiecare imagine. Cazurile nu sunt înregistrate anatomic.
 - [CT de înaltă rezoluție](./native.html) încarcă la cerere exemplele NiiVue CT_Electrodes și CT_Philips de pe GitHub sau citește local un NIfTI-1 tridimensional pe 16 biți, în mm, fără oblicitate. Folosiți exclusiv date educaționale dezidentificate. Nu există import DICOM sau legătură cu dosare clinice. Verificați orientarea și scalarea. Pasul voxelizării nu confirmă grosimea de achiziție. MIP folosește maximul din secțiunile aflate în banda selectată, limitată la capetele volumului. Rigla funcționează numai pe MPR.
 - Reținerea progresului este opțională. Stocarea locală conține identificatori de trasee, poziții și bife pentru cele două cazuri de studiu. Dezactivarea opțiunii șterge progresul stocat. Niciun text de raport sau fișier local nu este inclus.
 
@@ -42,7 +42,7 @@ Selectați cazul din antet, apoi regiunea din bara de deasupra imaginii CT.
 
 ### Încărcarea CT-ului
 
-La deschidere se descarcă numai secțiunile din jurul poziției curente; restul se descarcă pe măsură ce derulați. Planurile coronal și sagital cer tot volumul. Pentru folosire fără internet, alegeți **Descarcă CT-ul pentru offline** în pagina **Citire**. Silueta din stânga (`scout-*.webp`) este calculată dinainte din același CT.
+La deschidere se descarcă numai secțiunile din jurul poziției curente; restul se descarcă pe măsură ce derulați. Planurile coronal și sagital cer tot volumul. Pentru folosire fără internet, alegeți **Descarcă CT-ul pentru offline** în pagina de start. Silueta din stânga (`scout-*.webp`) este calculată dinainte din același CT.
 
 ### Temă, fereastră automată și colecții
 
@@ -52,7 +52,7 @@ La deschidere se descarcă numai secțiunile din jurul poziției curente; restul
 
 ### Test de anatomie pe regiuni
 
-În **Învață**, fiecare regiune are un test de 6 întrebări: structuri conturate pe CT și întrebări de raționament oncologic, cu explicație la fiecare răspuns. Greșelile revin la repetare după 1, 3, 7 și 21 de zile, ca la cazuri, doar pe dispozitivul respectiv. Conținutul este în `quiz.js`; cheile întrebărilor nu se refolosesc, pentru că lista de repetare le păstrează.
+În **Acasă → Anatomie**, fiecare regiune are un test de 6 întrebări: structuri conturate pe CT și întrebări de raționament oncologic, cu explicație la fiecare răspuns. Greșelile revin la repetare după 1, 3, 7 și 21 de zile, ca la cazuri, doar pe dispozitivul respectiv. Conținutul este în `quiz.js`; cheile întrebărilor nu se refolosesc, pentru că lista de repetare le păstrează.
 
 ### Atlasul lângă cazul cu patologie
 
