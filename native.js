@@ -7,6 +7,8 @@ $('back').href='./?hub=home&lang='+t('ro','en')
 for(const [page,ro,enx] of [['anatomy','Anatomie','Anatomy'],['eco','Ecografie','Ultrasound'],['cases','Cazuri','Cases'],['report','Raport','Report']]){
  const a=document.createElement('a');a.textContent=t(ro,enx);a.href=page==='cases'?'?lang='+t('ro','en'):page==='eco'?'eco.html?lang='+t('ro','en'):'./?lang='+t('ro','en')+'&hub='+page;if(page==='cases')a.setAttribute('aria-current','page');$('site').append(a)
 }
+const other=$('other');other.textContent=t('EN','RO');other.title=t('English','Română');other.lang=t('en','ro');other.href='?lang='+t('en','ro')
+other.addEventListener('click',()=>{const u=new URL(location);u.searchParams.set('lang',t('en','ro'));other.href=u})
 $('about').textContent=t('Despre Voxira: surse, licențe și limite','About Voxira: sources, licences and limits');$('about').href='about.html?lang='+t('ro','en')
 $('site').setAttribute('aria-label',t('Secțiuni Voxira','Voxira sections'))
 const themed=()=>{
@@ -16,6 +18,9 @@ const themed=()=>{
 }
 $('theme').onclick=()=>{vxTheme.toggle();themed()};themed()
 const status=$('state'),start=$('launch'),main=one('main'),planes=$('planes')
+const num=x=>en?String(x):String(x).replace('.',',')
+// Shown once the case list is there, so that nothing jumps while the page fills. The timer is only a safety net.
+setTimeout(()=>document.body.classList.remove('wait'),6000)
 const langPlanes=t(['Axial','Coronal','Sagital'],['Axial','Coronal','Sagittal'])
 const sources=[
  ['CT_Electrodes','0566942708ff451458d0fdb1f61c4611187bb5cc0efa516c8500f1ff3c142e57','1 × 0.898 × 0.898 mm','Seg3DData · SCI Institute, University of Utah · MIT'],
@@ -130,7 +135,7 @@ async function open(files){
   list.forEach((g,i)=>{
    const h=g[0].header,b=document.createElement('button')
    const name=document.createElement('strong');name.textContent=t('Seria ','Series ')+(i+1)+' · '+g.length+t(' imagini',' images')
-   const info=document.createElement('small');info.textContent=h.cols+' × '+h.rows+' · '+h.spacing.map(x=>+x.toFixed(3)).join(' × ')+' mm'
+   const info=document.createElement('small');info.textContent=h.cols+' × '+h.rows+' · '+h.spacing.map(x=>num(+x.toFixed(3))).join(' × ')+' mm'
    b.append(name,info);b.onclick=()=>{$('series').replaceChildren();build(g,note)}
    $('series').append(b)
   })
@@ -140,7 +145,7 @@ async function open(files){
 function build(group,note){
  try{
   vol=vxDicom.build(group);source=vol
-  say(t('CT local','Local CT')+' · '+vol.shape.join(' × ')+' · '+vol.spacing.map(x=>+x.toFixed(3)).join(' × ')+' mm'+(vol.clipped?t(' · valori tăiate: ',' · clipped values: ')+vol.clipped:''))
+  say(t('CT local','Local CT')+' · '+vol.shape.join(' × ')+' · '+vol.spacing.map(x=>num(+x.toFixed(3))).join(' × ')+' mm'+(vol.clipped?t(' · valori tăiate: ',' · clipped values: ')+vol.clipped:''))
   show(t('Doar educațional · datele de identificare din DICOM nu au fost citite · clic pentru sincronizare · rotiță pentru secțiuni.','Teaching only · DICOM identifiers were not read · click to link planes · scroll to browse.')+(note?' · '+t('Ignorate: ','Skipped: ')+note:''))
   $('export').hidden=false
  }catch(e){vol=null;say(t('Nu s-a deschis · ','Could not open · ')+why(e.code||e.message),true)}
@@ -277,7 +282,7 @@ async function load(file,sample){
    file=new Blob([buf])
   }
   vol=parse(await unpack(file))
-  status.textContent=(sample?sample[0]:'NIfTI')+' · '+vol.shape.join(' × ')+' · '+vol.spacing.map(x=>+x.toFixed(4)).join(' × ')+' mm'
+  status.textContent=(sample?sample[0]:'NIfTI')+' · '+vol.shape.join(' × ')+' · '+vol.spacing.map(x=>num(+x.toFixed(4))).join(' × ')+' mm'
   source=null;$('export').hidden=true
   show(t('Doar educațional · clic pentru sincronizare · rotiță pentru secțiuni · verifică orientarea și calibrarea.','Teaching only · click to link planes · scroll to browse · verify orientation and calibration.')+(sample?' · '+sample[3]:''))
  }catch(e){status.textContent=t('Nu s-a deschis · ','Could not open · ')+e.message;vol=null}
@@ -442,7 +447,8 @@ function redraw(){
   for(const p of planes.children){p.firstChild.hidden=false;p.paint(ww,wc)}
   onView?.(pos.slice(),ww,wc)
   const mm=measure&&length(measure)
-  $('readout').textContent=(+$('slab').value?t('Voxel central · ','Center voxel · '):'')+pos.map(x=>x+1).join(' · ')+t(' · Valoare ',' · Value ')+Number(vol.value(vol.index(pos)).toFixed(2))+(pet?' · SUV '+pet.point(pos).toFixed(1):'')+(measure?' · '+(measure.suv?(s=>s?'SUVmax '+s.max.toFixed(1)+' · SUVpeak '+s.peak.toFixed(1):'')(uptake(measure)):measure.roi?(d=>d.avg.toFixed(1)+' ± '+d.sd.toFixed(1)+unit())(density(measure)):mm.toFixed(2)+' mm'):'')
+  $('readout').title=t('Poziția în volum: ','Position in the volume: ')+pos.map(x=>x+1).join(' · ')
+  $('readout').textContent=(+$('slab').value?t('Voxel central · ','Center voxel · '):'')+t('Valoare ','Value ')+num(Number(vol.value(vol.index(pos)).toFixed(2)))+unit()+(pet?' · SUV '+pet.point(pos).toFixed(1):'')+(measure?' · '+(measure.suv?(s=>s?'SUVmax '+s.max.toFixed(1)+' · SUVpeak '+s.peak.toFixed(1):'')(uptake(measure)):measure.roi?(d=>d.avg.toFixed(1)+' ± '+d.sd.toFixed(1)+unit())(density(measure)):mm.toFixed(2)+' mm'):'')
  })
 }
 new ResizeObserver(redraw).observe(planes)

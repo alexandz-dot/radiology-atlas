@@ -4,7 +4,8 @@
 #modal:has(.vxHub){width:min(910px,96vw);max-width:96vw;max-height:95dvh;padding:0;overscroll-behavior:contain;background:#15141c}
 #modal:has(.vxHub) .sheetTitle{padding:14px 22px 10px;margin:0;gap:12px}
 #modal:has(.vxHub) .sheetTitle strong{font-size:23px;letter-spacing:-.9px}
-#modal:has(.vxHub) .sheetTitle strong:before{content:'V';display:inline-grid;place-items:center;margin-right:10px;width:32px;height:32px;border-radius:11px;background:linear-gradient(140deg,#e1d3ff,#9264f6);font:800 21px system-ui;color:#261c3a}
+#modal:has(.vxHub) .sheetTitle strong:before{content:'';display:inline-block;margin-right:9px;width:30px;height:30px;vertical-align:-7px;background:url(voxira.svg) center/contain no-repeat}
+#modal:focus{outline:none}
 .vxVersion{margin-right:auto;color:#b1aabb;font:12px var(--mono)}
 .vxTabs,.vxActions,.vxCases,.vxRow,.vxLesson,.vxRail,.vxOption{display:flex;align-items:center;gap:8px}
 .vxTabs{padding:0 23px;gap:16px;border-bottom:1px solid #34313e}
@@ -25,11 +26,11 @@
 .vxCard b,.vxCard span,.vxCard small{display:block}
 .vxCard b{font-size:15px;font-weight:620;letter-spacing:-.25px}
 .vxCard span{font-size:12px;line-height:1.35;color:#b3b0c1;margin:4px 0 6px;font-weight:400}
-.vxCard small{font-size:11.5px;color:#bfa5fa}
+.vxCard small{font-size:12px;color:#bfa5fa}
 .vxCard svg{flex:none;margin-left:auto;color:#9286ab}
 .vxActions{flex-wrap:wrap;margin:15px 0 10px}
 #modal .vxActions>.primary{background:#ceb7ff;color:#251939}
-#modal .vxNote{display:block;color:#a6a0b6;font-size:11.5px;line-height:1.5}
+#modal .vxNote{display:block;color:#a6a0b6;font-size:12px;line-height:1.5}
 .vxRefs details{border-radius:11px;margin:7px 0;background:#201f2a;border:1px solid #353241;padding:0 14px}
 .vxRefs summary{cursor:pointer;padding:12px 0;color:#dbcbff;font-size:14px}
 .vxRefs details[open],.vxRefs details.vxRelated{border-color:#5a4876}
@@ -42,12 +43,12 @@
 .vxLesson button{position:relative;display:grid;gap:2px;padding:5px;background:#0d0c12;min-width:0;font-size:13px}
 .vxLesson button:hover{background:#382c4e}
 .vxLesson img{display:block;width:139px;max-width:100%;border-radius:7px}
-.vxLesson small{font-size:11px}
+.vxLesson small{font-size:12px}
 .vxRail{flex:none;min-width:0;gap:7px;background:#201b2b;border-block:1px solid #393049;padding:7px 18px;min-height:65px}
 .vxRail button{min-height:36px;color:#cbc0e3;padding:6px 9px;flex:none}
 .vxRail button:hover{background:#3a304f}
 .vxRail .vxName{background:#322844;color:#dfccff}
-.vxRail .vxName small{color:#cdbee8;font:11px var(--mono)}
+.vxRail .vxName small{color:#cdbee8;font:12px var(--mono)}
 .vxRail .vxFlag{border:1px solid #4f4463}
 .vxRail .vxFlag.active{color:#83e5c7;background:#1f3a37;border-color:#35675a}
 .vxRail .vxPhrase{background:#d2beff;color:#2b2041}
@@ -77,14 +78,14 @@
  .vxRail .vxRef,.vxRail .vxExit,.vxRail .vxName span,.vxRail .vxPhrase span,.vxRail .vxFlag span{display:none}
  .vxRail button{padding:4px 7px;min-width:33px}
  .vxStep select{font-size:13px}
- .vxRail .vxPrompt{font-size:11px}
+ .vxRail .vxPrompt{font-size:12px}
  .vxPhoto{width:74px;height:68px}
  .vxCards .vxCard{gap:10px}
  .vxPage{padding:14px}
 }
 @media(max-width:680px){
  .vxTabs{gap:3px;justify-content:space-between;padding:0 10px}
- .vxTabs button{flex-direction:column;gap:4px;padding:7px 3px;font-size:11.5px}
+ .vxTabs button{flex-direction:column;gap:4px;padding:7px 3px;font-size:12px}
  .vxPage h2{font-size:19px}
  #modal .vxPage>p{font-size:12px;line-height:1.4;margin-bottom:10px}
  .vxCards{gap:7px}
@@ -92,11 +93,11 @@
  .vxPhoto{width:100%;height:68px;background:#030305}
  .vxCard svg{display:none}
  .vxCard b{font-size:13px}
- .vxCard span,.vxCard small{font-size:11px}
+ .vxCard span,.vxCard small{font-size:12px}
  .vxCases{gap:4px;margin-bottom:10px}
- .vxCases button{font-size:11px;padding:5px 7px}
+ .vxCases button{font-size:12px;padding:5px 7px}
  #modal:has(.vxHub) .sheetTitle{padding:8px 13px 5px}
- .vxVersion{font-size:10px}
+ .vxVersion{font-size:11px}
  .vxRefs summary span{display:block;margin:4px 0 0}
  .vxLesson{display:grid;grid-template-columns:1fr 1fr}
  .vxLesson>div{grid-column:span 2}
@@ -112,7 +113,7 @@
  .vxForm{gap:10px}
  .vxForm>label{grid-column:span 2}
  .vxForm .vxActions{justify-content:start}
- .vxForm .vxActions button{font-size:11px}
+ .vxForm .vxActions button{font-size:12px}
  .vxOption{padding-inline:8px;font-size:12px;gap:5px}
  .vxPage{padding:12px}
 }
@@ -127,7 +128,7 @@
 @media(max-width:410px){
  #modal:has(.vxHub) .sheetTitle{gap:5px;padding-inline:10px}
  #modal:has(.vxHub) .sheetTitle strong{font-size:18px;white-space:nowrap}
- #modal:has(.vxHub) .sheetTitle strong:before{display:none}
+ #modal:has(.vxHub) .sheetTitle strong:before{width:24px;height:24px;margin-right:6px;vertical-align:-5px}
 }
 /* Study selector and contextual reference */
 .vxStart{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
@@ -137,7 +138,7 @@
 .vxStart .vxCases button{font-size:13px;font-weight:550;background:transparent;border:1px solid transparent;padding:8px 12px;min-height:38px;gap:9px;color:#b9b6c8;border-radius:8px}
 .vxStart .vxCases button.active{background:#392e51;color:#eee7ff;border-color:#63517f}
 .vxStart .vxCases button:hover{background:#302940}
-.vxStart .vxCases small{font:11px var(--mono);color:inherit;margin:0;opacity:.85}
+.vxStart .vxCases small{font:12px var(--mono);color:inherit;margin:0;opacity:.85}
 .vxStart .vxCases button.active:before{content:'';background:#c9afff;width:6px;height:6px;border-radius:50%}
 .vxStart .vxCases button:not(.active):before{content:'';width:6px}
 .vxPage .vxCards .vxCard{background:#1d1c26;border-color:#302e3c;min-height:84px;padding:8px;gap:13px}
@@ -154,7 +155,7 @@
  .vxStart{align-items:stretch;flex-direction:column;gap:10px;margin-bottom:12px}
  .vxStart h2{font-size:19px}
  .vxStart .vxCases button{font-size:12px;gap:6px;padding:7px 3px}
- .vxStart small{font-size:11.5px}
+ .vxStart small{font-size:12px}
  .vxPage .vxCards .vxCard{gap:7px}
  .vxPage .vxPhoto{width:100%;height:74px}
 }
@@ -188,7 +189,7 @@ body.working .vxRail .vxFlag{display:none}
  #transport{min-height:36px;padding:2px 9px}
  #dock{padding:2px 4px}#dock #options button,#dock #instruments button{min-height:40px;padding:2px 1px;gap:2px}
  #modes{padding:2px 5px}#modes button,#modes #nodes{min-height:42px;padding:2px 0;gap:2px}
- footer{height:16px;font-size:9.5px}
+ footer{height:16px;font-size:11px}
 }
 .vxPaths{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .vxPaths button{background:#252330;border:1px solid #3b3749;color:#e3dcf2;padding:9px 14px;font-size:13px;border-radius:11px}
@@ -202,9 +203,9 @@ body.working .vxRail .vxFlag{display:none}
 .vxHome .vxPage{padding-top:4px}
 #modal .vxLead{margin:0 0 18px;font-size:15px;color:#c6c1d6}
 .vxDoors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-#modal .vxDoor{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;min-height:150px;padding:20px;text-align:left;white-space:normal;background:#201f2a;border:1px solid #3b3749;border-radius:18px;color:#ece8f8}
+#modal .vxDoor{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;min-height:150px;padding:0 0 16px;overflow:hidden;text-align:left;white-space:normal;background:#201f2a;border:1px solid #3b3749;border-radius:18px;color:#ece8f8}
 #modal .vxDoor:hover{background:#2f2841;border-color:#8066ae}
-.vxDoor svg{width:30px;height:30px;margin-bottom:8px;color:#c5a9ff}
+.vxDoor img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;background:#050508;margin-bottom:10px}.vxDoor[data-view=anatomy] img{object-position:50% 22%}.vxDoor>:not(img){margin-inline:18px}
 .vxDoor strong{font-size:20px;font-weight:620;letter-spacing:-.4px}
 .vxDoor span{font-size:13.5px;line-height:1.45;font-weight:400;color:#b9b5c8}
 .vxDoor small{margin-top:auto;padding:4px 10px;border-radius:999px;background:#163a32;color:#b7f0d9;font-size:12px}
@@ -217,8 +218,8 @@ body.working .vxRail .vxFlag{display:none}
 @media(min-width:681px){.vxThree{grid-template-columns:repeat(3,minmax(0,1fr))}.vxThree .vxCard{gap:12px}}
 @media(max-width:680px){
  .vxDoors{grid-template-columns:1fr;gap:8px}
- #modal .vxDoor{display:grid;grid-template-columns:auto 1fr;column-gap:15px;row-gap:3px;align-items:center;min-height:0;padding:15px}
- .vxDoor svg{grid-row:span 2;margin:0}.vxDoor strong{font-size:17px}.vxDoor span{font-size:12.5px;grid-column:2}.vxDoor small{grid-column:2;justify-self:start;margin-top:5px}
+ #modal .vxDoor{display:grid;column-gap:15px;row-gap:3px;align-items:center;min-height:0;padding:0 14px 0 0;grid-template:1fr auto auto auto 1fr/104px 1fr;min-height:92px}
+ .vxDoor img{grid-row:1/6;height:100%;min-height:92px;aspect-ratio:auto;margin:0}.vxDoor>:not(img){margin-inline:0}.vxDoor strong{grid-area:2/2;font-size:17px}.vxDoor span{grid-area:3/2;font-size:12.5px;line-height:1.4}.vxDoor small{grid-area:4/2;justify-self:start;margin-top:5px}
  #modal .vxLead{font-size:13.5px;margin-bottom:12px}
 }
 .vxBody3{position:relative;display:block;width:100%;padding:0;overflow:hidden;border:1px solid #403a52;border-radius:16px;background:#15141b;text-align:left;margin:4px 0 22px}.vxBody3:hover{border-color:#8066ae}

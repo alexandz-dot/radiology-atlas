@@ -27,10 +27,10 @@
 .rpTrack div{height:100%;background:#76dbbf}
 .rpSections{display:grid;gap:4px}
 .rpSections button{gap:10px;justify-content:start;padding:9px 10px;min-height:45px;color:#c2bfcf;text-align:left;white-space:normal}
-.rpSections button b{font:11px var(--mono);color:#918d9f}
+.rpSections button b{font:12px var(--mono);color:#918d9f}
 .rpSections button.active{color:#e1d3ff;background:#352a4b}
 .rpSections button.active b{color:#d5b9ff}
-.rpSections button small{margin-left:auto;color:#bf9cf9;font-size:11px}
+.rpSections button small{margin-left:auto;color:#bf9cf9;font-size:12px}
 .rpSections button small.done{font-size:15px;color:#76dbbf}
 .rpRail .rpChoose{display:none}
 .rpEditor{padding:23px 26px;min-width:0;min-height:min(480px,59dvh);max-height:clamp(335px,64dvh,780px);overflow:auto}
@@ -69,7 +69,7 @@
 .rpFooter{padding:15px 21px;border-top:1px solid #34313c;justify-content:flex-end;flex-wrap:wrap}
 .rpFooter button{min-height:38px;white-space:normal}
 .rpFooter button.primary{font-weight:650;padding:7px 16px}
-.rpNotice{flex:1;display:grid;gap:3px;min-width:150px;font-size:11.5px;color:#aaa5ba;line-height:1.4}
+.rpNotice{flex:1;display:grid;gap:3px;min-width:150px;font-size:12px;color:#aaa5ba;line-height:1.4}
 .rpNotice strong{font-weight:600;color:#c8c2d7}
 @media(max-width:730px){
  .rpPanel{grid-template-columns:100%}
@@ -116,9 +116,9 @@
  .rpDockNotes:empty{display:none}
  .rpDock>.rpLine:last-of-type{margin-top:auto;border-top:1px solid #353240;padding-top:12px}
  .rpDock>.rpLine:last-of-type button{color:#d2bef7;padding-inline:5px}
- .rpDock>small{font-size:11.5px;line-height:1.55;color:#b1aabe}
+ .rpDock>small{font-size:12px;line-height:1.55;color:#b1aabe}
  .rpDock .rpCheck input{accent-color:#85d4be;width:16px;height:16px}
 }
-#report[data-count]:not([data-count=""]):after{content:attr(data-count);min-width:19px;padding:1px 5px;border-radius:9px;background:#271a3c;color:#e3d6fc;font:600 11px var(--mono);text-align:center}
+#report[data-count]:not([data-count=""]):after{content:attr(data-count);min-width:19px;padding:1px 5px;border-radius:9px;background:#271a3c;color:#e3d6fc;font:600 12px var(--mono);text-align:center}
 @media(max-width:600px){#modal .rpToggle button{padding:5px 8px}#modal:has(.rpNotesTabs) .sheetTitle{flex-wrap:wrap}.rpNotesTabs{order:9;margin:6px 0 0;width:100%}.rpNotesTabs button{flex:1}}
 #modal:has(.rpNotesTabs){width:min(720px,96vw)}#modal:has(.rpNotesTabs) .sheetTitle strong{white-space:nowrap}

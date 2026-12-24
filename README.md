@@ -1,10 +1,10 @@
-# Voxira 4.2 Preview · CT și anatomie 3D
+# Voxira · Atlas 3D, CT, ecografie și cazuri oncologice
 
 [Deschide aplicația](https://alexandz-dot.github.io/radiology-atlas/) · [English](https://alexandz-dot.github.io/radiology-atlas/?lang=en) · [Ghid de raport](https://alexandz-dot.github.io/radiology-atlas/guide.html#report) · [Despre: surse, licențe, limite](https://alexandz-dot.github.io/radiology-atlas/about.html)
 
 [PET/CT și comparații](https://alexandz-dot.github.io/radiology-atlas/?pet=1) · [Criterii](https://alexandz-dot.github.io/radiology-atlas/?pet=criteria) · [Raport fictiv](https://alexandz-dot.github.io/radiology-atlas/?pet=report) · [CT normal și patologic](https://alexandz-dot.github.io/radiology-atlas/?compare=brain)
 
-Exemple statice din Wikimedia Commons, încărcate la cerere. Sursele și licențele sunt afișate pentru fiecare imagine. Comparațiile sunt între cazuri diferite. Exercițiile sunt separate de rapoartele CT. Nu se importă PET DICOM și nu se calculează SUV din imagini.
+Exemple statice din Wikimedia Commons, încărcate la cerere. Sursele și licențele sunt afișate pentru fiecare imagine. Comparațiile sunt între cazuri diferite. Exercițiile sunt separate de rapoartele CT. Pagina aceasta de comparații nu calculează SUV; SUV-ul real se citește la cazurile PET/CT din [Cazuri](./native.html).
 
 Instrument de studiu pe cazuri de referință. Fără validare clinică. Nu se folosește pentru diagnostic, stadializare, planificare, măsurători clinice sau decizii terapeutice. Nu introduceți date identificabile. Imaginile de referință pot include patologie.
 
@@ -15,12 +15,14 @@ Instrument de studiu pe cazuri de referință. Fără validare clinică. Nu se f
 - [Ganglioni](./?desk=nodes) folosește măștile estimate și reperele din s1380. Proiecția 3D traversează structurile. Selecțiile după sediu sunt parțiale, fără deducerea drenajului ori a stadiului.
 - [Criterii](./?desk=ref) oferă exerciții limitate la nucleul N pulmonar, nodulul solid unic incidental ori de screening inițial, morfologia unei mase renale chistice, criterii majore LR-5 și profunzimea unei lacerații splenice izolate. Verificați aplicabilitatea, ediția și sursele indicate în fiecare fișă. Nu există validare clinică.
 - [Variante și comparații](./?hub=compare) solicită imaginile externe numai după acțiunea utilizatorului. Autorii, licențele și fișierele originale sunt indicate la fiecare imagine. Cazurile nu sunt înregistrate anatomic.
-- [CT de înaltă rezoluție](./native.html) încarcă la cerere exemplele NiiVue CT_Electrodes și CT_Philips de pe GitHub sau citește local un NIfTI-1 tridimensional pe 16 biți, în mm, fără oblicitate. Folosiți exclusiv date educaționale dezidentificate. Nu există import DICOM sau legătură cu dosare clinice. Verificați orientarea și scalarea. Pasul voxelizării nu confirmă grosimea de achiziție. MIP folosește maximul din secțiunile aflate în banda selectată, limitată la capetele volumului. Rigla funcționează numai pe MPR.
+- [CT de înaltă rezoluție](./native.html) încarcă la cerere exemplele NiiVue CT_Electrodes și CT_Philips de pe GitHub sau citește local o serie DICOM (folder sau fișiere) ori un NIfTI-1 tridimensional pe 16 biți, în mm, fără oblicitate. Folosiți exclusiv date educaționale dezidentificate. Nu există legătură cu dosare clinice. Verificați orientarea și scalarea. Pasul voxelizării nu confirmă grosimea de achiziție. MIP folosește maximul din secțiunile aflate în banda selectată, limitată la capetele volumului. Rigla funcționează numai pe MPR.
 - Reținerea progresului este opțională. Stocarea locală conține identificatori de trasee, poziții și bife pentru cele două cazuri de studiu. Dezactivarea opțiunii șterge progresul stocat. Niciun text de raport sau fișier local nu este inclus.
 
 [Ecografie](./eco.html) (`eco.js`, `eco-regions.js`, `sono.js`) mută o sondă virtuală pe corpul unui pacient real, la abdomen și la pelvis, bărbat sau femeie (sondă convexă), ori la gât (sondă liniară). Corpul 3D, secțiunea CT și ecografia simulată vin din același CT etichetat, construit cu `tools/eco`.
 
 [Atlas 3D](./atlas3d.html) (`atlas3d.js`, `cut3d.js`) arată corpul întreg din BodyParts3D: peste 1.700 de structuri cu nume în română și engleză, căutare, straturi, secțiuni axiale, coronale și sagitale la orice nivel și un test. Tiroida, partea superioară a carotidelor comune și a jugularelor interne și 66 de teritorii ganglionare lipsesc din sursă și sunt adăugate de Voxira; stațiile se văd cu **Ganglioni** și au descrierea din `nodes.js`. Datele sunt construite cu `tools/atlas3d`. `?s=Right%20kidney` deschide o structură după numele englezesc, iar `?mode=cut` și `?mode=quiz` deschid un mod.
+
+**Identitate.** Numele, iconițele la instalare, imaginea de partajare și fotografiile de pe prima pagină se refac din aplicație cu `node tools/brand/build.cjs http://localhost:8123/ W`, apoi `python tools/brand/webp.py W`. O fereastră ecografică are link direct: `eco.html?region=neck&view=<cheia ferestrei>`.
 
 Pagina [Despre](./about.html) (`about.js`) adună sursele, licențele, originea contururilor, edițiile criteriilor și limitele. Un caz sau un prag nou trebuie adăugat și acolo; `tests/about.test.cjs` verifică.
 

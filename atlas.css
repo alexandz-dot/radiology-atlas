@@ -17,7 +17,7 @@ header{background:#0d161f;border-color:var(--line)}
 #pair button,#studyBar #exam{color:#a1b5c5;min-height:32px}
 #pair button:hover,#studyBar #exam:hover,#modes button:hover,#modes #nodes:hover{background:#1b303a}
 #pair button.active,#studyBar #exam.active{background:#153a3a;color:#70efda;box-shadow:inset 0 0 0 1px #235653}
-#studyBar #exam{font:11px var(--mono);padding-left:6px;padding-right:4px}
+#studyBar #exam{font:12px var(--mono);padding-left:6px;padding-right:4px}
 #pair svg{width:16px;height:16px}
 #find kbd,#searchBox kbd{background:#13202a;border-color:#2b3c49;color:#98adbe}
 #language,#info{color:#9db1c1}
@@ -45,7 +45,7 @@ aside,article,#model,#reformats,#landmarks{background:var(--panel);border:1px so
 #layerTitle,#chapter{flex:none;padding:0 14px 0 17px;gap:8px;min-height:53px}
 #layerTitle strong,#chapter strong,#modelbar strong{display:flex;align-items:center;font-size:15px;letter-spacing:-.2px;gap:9px;font-weight:600;white-space:nowrap;color:#ecf6fb}
 #layerTitle strong svg,#chapter strong svg{color:var(--a)}
-#layerTitle>span{font:11px var(--mono);border-radius:6px;color:var(--a);background:#173737;padding:3px 6px}
+#layerTitle>span{font:12px var(--mono);border-radius:6px;color:var(--a);background:#173737;padding:3px 6px}
 #layerTitle>span:empty{display:none}
 #foldAll{padding:4px;min-width:26px;min-height:28px}
 #searchBox{margin:0 14px 6px;background:#09121a;border-color:#273946;padding:0 10px;gap:9px;min-height:39px}
@@ -62,7 +62,7 @@ body:not(.nodal) #batch button.active:first-of-type,.segSwitch button.active{bac
 .groupHead button:first-child svg{color:#879dab}
 .groupHead.open button:first-child{color:#f3f9ff}
 .groupHead.open button:first-child svg{color:var(--a)}
-.groupHead small{font-size:11px;color:#8da7b7;background:#1a2934;border-radius:5px;padding:2px 6px}
+.groupHead small{font-size:12px;color:#8da7b7;background:#1a2934;border-radius:5px;padding:2px 6px}
 .line{padding-left:14px;margin:0 0 1px}
 .line button:first-child{font-size:13px;font-weight:480;min-height:35px;gap:12px;color:#ccdae5;padding-left:10px}
 .line button:last-child,.groupHead button:last-child{color:#83d9cd}
@@ -97,7 +97,7 @@ body:not(.nodal) #batch button.active:first-of-type,.segSwitch button.active{bac
 #count{font:12px var(--mono);color:#e1edf6}
 #dock{padding:7px;background:#111c26}
 #dock #instruments,#dock #options{gap:4px;border-color:#263745}
-#dock button{font-size:11px;gap:6px;min-height:49px;color:#adc0d0}
+#dock button{font-size:12px;gap:6px;min-height:49px;color:#adc0d0}
 #dock button svg{width:19px;height:19px}
 #dock button.active,#dock #list{background:#163734;color:var(--a)}
 #dock button.active svg{color:var(--a)}
@@ -107,7 +107,7 @@ body:not(.nodal) #batch button.active:first-of-type,.segSwitch button.active{bac
 #modelbar button{background:#101e27a8;color:#b9cddc}
 #modelbar button.active{background:#173e40;color:var(--a)}
 #views3{bottom:13px;left:50%;transform:translateX(-50%);background:#0a141ddb;border:1px solid #2b3c48;border-radius:9px;padding:3px;gap:2px}
-#views3 button{padding:5px 11px;color:#c5d6e1;white-space:nowrap;font-size:11.5px}
+#views3 button{padding:5px 11px;color:#c5d6e1;white-space:nowrap;font-size:12px}
 #views3 button:hover{background:#21444a}
 body:not(.big3) #orient{display:none}
 #surface{filter:drop-shadow(0 14px 12px #01081154)}
@@ -124,13 +124,13 @@ body.modelOnly:not(.big3) #landmarks{display:flex;flex-direction:column;flex:0 0
 .miniText{flex:1;min-width:0}
 .miniText b,.miniText small{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;line-height:1.5}
 .miniText b{font-weight:550;font-size:13px;color:#dfebf2}
-.miniText small{font-size:11.5px;color:#92a9ba;margin-top:2px;white-space:pre}
+.miniText small{font-size:12px;color:#92a9ba;margin-top:2px;white-space:pre}
 .mini>svg{color:#7992a4}
 .mini.active{background:#123331;border-color:#215550}
 .mini.active b,.mini.active>svg{color:#6fedda}
 .mini.active small{color:#9dbfbe}
 .mini:hover{background:#1a3039}
-footer{height:31px;color:#8ea5b6;padding:0 18px;gap:12px;font-size:11.5px}
+footer{height:31px;color:#8ea5b6;padding:0 18px;gap:12px;font-size:12px}
 #status:before{background:var(--a);box-shadow:0 0 8px #42e7c652}
 #notice,#geometry,#source{color:#8ea5b6}
 dialog{background:#101c26;border-color:#314652;color:var(--text)}
@@ -153,7 +153,7 @@ canvas.question{position:static;width:100%;height:min(38vh,330px);object-fit:con
 .answers button:not(:disabled):hover{border-color:var(--a)}
 .answers button.correct,button.choice.correct svg{background:#113931;color:#76f4c9;border-color:#268969}
 .answers button.wrong,button.choice.wrong svg{background:#482a30;color:#ffafae;border-color:#865254}
-.quizNote{display:block;font-size:11px;margin:10px 0 0}
+.quizNote{display:block;font-size:12px;margin:10px 0 0}
 .feedback{color:#def5f4}
 .continue{width:100%;margin-top:10px;min-height:41px;flex-direction:row-reverse}
 @media(min-width:1180px){
@@ -162,7 +162,7 @@ canvas.question{position:static;width:100%;height:min(38vh,330px);object-fit:con
  #miniList .mini{min-height:clamp(55px,7.8dvh,82px)}
 }
 @media(max-width:1300px){
- #dock button{font-size:10px;gap:4px}
+ #dock button{font-size:11px;gap:4px}
  #dock #instruments,#dock #options{gap:1px}
  #dock{padding:5px}
  #modes button,#modes #nodes{font-size:13px;padding:0 10px}
@@ -185,23 +185,23 @@ canvas.question{position:static;width:100%;height:min(38vh,330px);object-fit:con
  #zones button svg{width:17px;height:17px}
  #dock button{min-height:43px}
  #done{margin-top:2px}
- footer{height:25px;padding:0 9px;gap:6px;font-size:10px}
+ footer{height:25px;padding:0 9px;gap:6px;font-size:11px}
  #modes button.active,#modes #nodes.active{background:#153936}
 }
 @media(max-width:760px) and (min-height:521px),(max-width:599px){
  header{gap:3px}
  #modes button,#modes #nodes{padding:6px 7px}
- #zones button{flex-direction:column;font-size:11px;gap:3px;min-height:48px;position:relative}
+ #zones button{flex-direction:column;font-size:12px;gap:3px;min-height:48px;position:relative}
  #zones button svg{width:20px;height:20px}
  #zones button small{position:absolute;top:3px;right:4px}
  #headbar{min-height:44px;padding:5px;gap:1px}
  #headbar>button:not(#preset){min-width:29px;padding:5px}
- #planes button{font-size:11.5px;padding:4px 7px;gap:4px}
+ #planes button{font-size:12px;padding:4px 7px;gap:4px}
  #planes button svg{display:none}
  #transport{padding:4px;gap:1px}
  #dock{padding:3px}
- #dock button{min-height:43px;font-size:10px}
- #count{font-size:11px}
+ #dock button{min-height:43px;font-size:11px}
+ #count{font-size:12px}
  #meta{top:9px;left:9px}
  #layerTitle{min-height:42px}
  #batch{padding:3px 13px 6px}
@@ -218,7 +218,7 @@ canvas.question{position:static;width:100%;height:min(38vh,330px);object-fit:con
 @media(min-width:600px) and (max-width:930px) and (max-height:520px){
  header{height:42px}
  #zones{padding:2px;height:33px}
- #zones button{padding:2px;font-size:11px;min-height:27px}
+ #zones button{padding:2px;font-size:12px;min-height:27px}
  #zones button svg{width:15px;height:15px}
  #layerTitle{min-height:34px}
  #done{margin-bottom:5px;min-height:32px}
@@ -250,7 +250,7 @@ canvas.question{position:static;width:100%;height:min(38vh,330px);object-fit:con
 @media(min-width:1200px) and (max-width:1379px){
 }
 @media(min-width:600px) and (max-height:520px) and (max-width:930px){
- #planes button{font-size:10px;padding:2px;gap:0;min-height:26px}
+ #planes button{font-size:11px;padding:2px;gap:0;min-height:26px}
  #planes button svg{display:none}
  #headbar{justify-content:space-evenly}
  #headbar>button:not(#preset){min-width:50px;min-height:26px;padding:4px}
@@ -258,13 +258,13 @@ canvas.question{position:static;width:100%;height:min(38vh,330px);object-fit:con
  #transport{padding:1px 5px}
 }
 .lesson{padding:8px 8px 0}
-.lesson small{color:var(--a);font:11.5px var(--mono)}
+.lesson small{color:var(--a);font:12px var(--mono)}
 .lesson b{display:block;color:#f0f7fc;font-size:15px;margin-top:8px;font-weight:600}
 .lesson p{color:#b6c8d6;font-size:13px;line-height:1.55;margin:6px 0 12px}
 .lessonNav{padding:5px 5px 8px;justify-content:space-between}
 .lessonNav button{font-size:12px;padding:5px 7px;gap:4px;background:#1a2934}
 .lessonNav button:last-child{flex-direction:row-reverse}
-.lessonNav span{color:#91a9bc;font:11px var(--mono)}
+.lessonNav span{color:#91a9bc;font:12px var(--mono)}
 #showMarks:has(svg){white-space:nowrap}
 #chapter{gap:3px}
 #showMarks{padding:4px}

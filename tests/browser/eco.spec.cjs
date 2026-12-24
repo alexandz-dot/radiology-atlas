@@ -51,3 +51,8 @@ for(const [name,o,q,h] of [['on a phone',phone,'?region=pelvisf','Ecografie de p
  if(name[0]==='l')await page.addInitScript(()=>localStorage.setItem('voxira.view.v1','{"light":true}'))
  await open(page,q);await expect(page.locator('h1')).toHaveText(h);await expect(page.locator('#ecPick a')).toHaveCount(2);await fits(page);await accessible(page,'pelvis '+name)
 })})
+test('a window has its own address, kept when the language changes',async({page})=>{
+ await open(page,'?region=neck');const last=page.locator('#ecList button').last(),name=await last.textContent();await last.click();await expect(page).toHaveURL(/view=/)
+ await page.reload();await expect(page.locator('body')).toHaveAttribute('data-ready','ct',{timeout:45000});await expect(page.locator('#ecSay h2')).toHaveText(name)
+ const key=new URL(page.url()).searchParams.get('view');await page.locator('#other').click();await expect(page).toHaveURL(new RegExp('lang=en.*view='+key));await expect(page.locator('#ecList button').last()).toHaveAttribute('aria-pressed','true')
+})

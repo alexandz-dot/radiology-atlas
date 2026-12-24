@@ -25,7 +25,7 @@
 .clName b{font-size:15px;color:var(--ink);white-space:nowrap}
 .clFrame{position:relative;background:black}
 canvas.clCT{position:static;inset:auto;display:block;width:100%;height:auto;aspect-ratio:8/5;touch-action:pan-y}
-.clFrame>span,.clStatus{position:absolute;background:#090913d6;border-radius:5px;font:550 11px/1.2 system-ui,sans-serif;padding:4px 7px;pointer-events:none;color:#eee}
+.clFrame>span,.clStatus{position:absolute;background:#090913d6;border-radius:5px;font:550 12px/1.2 system-ui,sans-serif;padding:4px 7px;pointer-events:none;color:#eee}
 .clR,.clL{top:46%}
 .clR{left:4px}.clL{right:4px}
 .clStatus{left:9px;bottom:8px;color:var(--ink)}
@@ -35,31 +35,31 @@ canvas.clCT{position:static;inset:auto;display:block;width:100%;height:auto;aspe
 .clNav button:nth-child(2){font-size:12px;font-variant-numeric:tabular-nums;flex:1}
 #modal .clPane p{flex:1;margin:11px 14px;color:#d1ccde;line-height:1.5}
 .clPane>button{margin:0 12px 12px;border-radius:9px;background:#282434;color:#dfcfff;white-space:normal}
-.clFoot,.clSources{font-size:11.5px;line-height:1.5;margin:12px 1px 0;color:#b8b2ca}
+.clFoot,.clSources{font-size:12px;line-height:1.5;margin:12px 1px 0;color:#b8b2ca}
 .clSources{margin-top:5px;gap:5px 16px}
 .clSources a{color:#cdb6f9;text-decoration:none}
 .clSources a:hover{text-decoration:underline}
 .clSources a:last-child{margin-left:auto}
 @media(max-width:620px){
  #modal:has(.clCompare){padding:11px;max-height:96dvh}
- .clExamples button{font-size:11px;padding:5px 8px}
+ .clExamples button{font-size:12px;padding:5px 8px}
  .clPairs{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 9px}
  .clBar{margin:9px 0;gap:4px}
- .clBar>span{font-size:11px}
- .clBar button{padding:5px 7px;font-size:11px}
+ .clBar>span{font-size:12px}
+ .clBar button{padding:5px 7px;font-size:12px}
  .clGrid{gap:7px}
  #modal .clGrid select{padding:7px 3px}
  .clCue{font-size:12px;padding:9px 11px;line-height:1.45;margin-top:8px}
  .clCue strong{font-size:13px}
- .clName{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:5px 7px;font-size:11.5px;line-height:1.25;min-height:74px;overflow-wrap:anywhere}
- .clStatus{bottom:2px;left:2px;font-size:10px;padding:2px 4px}
+ .clName{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:5px 7px;font-size:12px;line-height:1.25;min-height:74px;overflow-wrap:anywhere}
+ .clStatus{bottom:2px;left:2px;font-size:11px;padding:2px 4px}
  .clFrame>span{padding:2px 3px;font-size:9px}
  .clNav{padding:1px}
  .clNav button{padding:2px 4px;min-width:32px;min-height:38px}
- .clNav button:nth-child(2){font-size:11px;padding:0;gap:2px}
+ .clNav button:nth-child(2){font-size:12px;padding:0;gap:2px}
  .clNav svg,.clPane>button svg{display:none}
  #modal .clPane p{margin:8px;font-size:12px;overflow-wrap:anywhere}
- .clPane>button{font-size:11.5px;margin:0 5px 6px;padding:5px}
+ .clPane>button{font-size:12px;margin:0 5px 6px;padding:5px}
  .clSources a:last-child{margin:0}
  #modal:has(.clCompare) .sheetTitle strong{font-size:16px}
 }

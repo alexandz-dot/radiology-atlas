@@ -219,7 +219,7 @@ async function scene(){
    tex.needsUpdate=true;me.value=sel+1;V3.cut()},
   cut(){cutU.value=mode==='cut'&&solid;const v=level/10+B.origin[axis]/10;axis===2?plane.set(0,0,-1,-v):axis===1?plane.set(0,-1,0,-v):plane.set(1,0,0,v);if(cutU.value&&cutWas!==null&&!fly){const d=v-cutWas;for(const o of [con.target,cam.position])axis===2?o.y+=d:axis===1?o.z-=d:o.x+=d}cutWas=v;need=true},
   touch(){need=true},
-  size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();need=true},
+  size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();need=true},
   zone(k,now){const [,,x,z,h]=ZONES.find(q=>q[0]===k);const v=now?look(22):dir(),target=new T.Vector3(x,z,k==='head'?30:20);if(now){con.target.copy(target);cam.position.copy(target).addScaledVector(v,reach(h*1.04));con.update();need=true}else to(target,reach(h*1.04),v)},
   turn(a){to(con.target.clone(),cam.position.distanceTo(con.target),look(a,.02))},
   side(a){const m=spot()||[3341,1400,a===2?level:11600],c=new T.Vector3(m[0]/10+org.x,m[2]/10+org.z,-(m[1]/10+org.y));cutWas=null;to(c,reach(a===2?210:330),a===2?new T.Vector3(.12,-1,.5).normalize():a===1?look(14,.15):look(72,.15))},
@@ -244,7 +244,7 @@ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.close
 const file=async s=>{const r=await fetch('atlas3d/'+s+'.bin?h='+B.files[s][2]);if(!r.ok)throw Error('HTTP '+r.status);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}
 function loop(now){if(cutDirty&&mode==='cut'&&geo.length){cutDirty=false;drawCut()}V3?.render(now);requestAnimationFrame(loop)}
 async function boot(){
- B=await (await fetch('atlas3d/body.json?h=91759028b238')).json()
+ B=await (await fetch('atlas3d/body.json?h=0f0277c6f819')).json()
  parts=B.parts.map(([ro,enx,sys,colour,nv,nf,cm3,by,code])=>({ro,code,en:enx,name:en?enx:ro,sys,colour,nv,nf,cm3,by,rgb:[1,3,5].map(k=>parseInt(colour.slice(k,k+2),16)),key:' '+plain((en?enx+' '+ro:ro+' '+enx).replace(/[(),·/–-]/g,' ')).replace(/\s+/g,' ')}))
  const dens=Object.fromEntries(SYS.map(s=>[s[0],s[3]]));look=parts.map(p=>{const g=/^(Lob .*plăm|Trahee|Bronh)/.test(p.ro)?18:/cavitate/.test(p.ro)?205:/^Grăsime/.test(p.ro)?52:/^Piele/.test(p.ro)?96:/[Ll]igament|[Tt]endon|[Dd]isc/.test(p.ro)?120:dens[p.sys];return [rgb(p.colour),0xff000000|g*65793]})
  wholes=WHOLE.map(([ro,enx,sys,yes,no])=>{const ids=parts.map((p,i)=>i).filter(i=>parts[i].sys===sys&&yes.test(parts[i].en)&&!no?.test(parts[i].en));return {name:t(ro,enx),other:t(enx,ro),sys,ids,set:new Set(ids),key:' '+plain(ro+' '+enx)}})
