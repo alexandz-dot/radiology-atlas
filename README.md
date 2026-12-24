@@ -24,6 +24,8 @@ Instrument de studiu pe cazuri de referință. Fără validare clinică. Nu se f
 
 **Identitate.** Numele, iconițele la instalare, imaginea de partajare și fotografiile de pe prima pagină se refac din aplicație cu `node tools/brand/build.cjs http://localhost:8123/ W`, apoi `python tools/brand/webp.py W`. O fereastră ecografică are link direct: `eco.html?region=neck&view=<cheia ferestrei>`.
 
+**Reîncărcarea pe telefon** (`refresh.js`). Atlasul și pagina de start ocupă tot ecranul, iar aplicația instalată pe iPhone nu are buton de refresh, așa că tragerea în jos este făcută de aplicație. După reîncărcare, atlasul revine la aceeași imagine, în aceeași filă.
+
 Pagina [Despre](./about.html) (`about.js`) adună sursele, licențele, originea contururilor, edițiile criteriilor și limitele. Un caz sau un prag nou trebuie adăugat și acolo; `tests/about.test.cjs` verifică.
 
 Testele de calcul se rulează cu `node --test tests/*.cjs`.

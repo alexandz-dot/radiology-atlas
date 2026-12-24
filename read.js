@@ -332,7 +332,7 @@
   sheet('Voxira')
   modal.addEventListener('close',()=>{document.title='Voxira · '+tr('Atlas CT','CT atlas')},{once:true})
   document.title='Voxira · '+(home?tr('Atlas 3D, CT, ecografie și cazuri oncologice','3D atlas, CT, ultrasound and oncology cases'):pageName(view))
-  const root=el('div',modal,'','vxHub')
+  const root=el('div',modal,'','vxHub');root.dataset.view=view
   if(home)root.classList.add('vxHome')
   const bar=modal.querySelector('.sheetTitle')
   el('span',bar,'','vxVersion')
@@ -387,6 +387,7 @@
    button(page,'search',tr('Caută o structură, o stație sau un criteriu…','Search a structure, a station or a criterion…'),finder).className='vxFind'
    const whole=vol.loaded===vol.hash.length,foot=el('div',page,'','vxActions')
    if('serviceWorker' in navigator)button(foot,whole?'check':'save',whole?tr('CT disponibil offline','CT available offline'):tr('Descarcă CT-ul pentru offline','Download the CT for offline use'),()=>{if(!whole){loadAll();message(tr('Se descarcă tot CT-ul…','Downloading the whole CT…'))}}).disabled=whole
+   if(vxRefresh.touch||vxRefresh.installed)button(foot,'reset',tr('Reîncarcă pagina','Reload the page'),()=>location.reload())
    button(foot,'info',tr('Scurtături','Shortcuts'),keysSheet)
    button(foot,'book',tr('Despre Voxira','About Voxira'),()=>{location.href='about.html?lang='+tr('ro','en')})
    vxLocal.panel(page,()=>hub(view))
@@ -566,6 +567,10 @@
      if(param.get('read')==='tap')begin(plans.find(x=>x.key==='tap'))
      voxiraOncology.open(param.get('oncology')==='demo');return
     }
+    const again=place&&plans.find(x=>x.key===place.get('read'))
+    if(again)begin(again)
+    if(!modal.open&&place?.has('hub')){hub(place.get('hub'));return}
+    if(again)return
     if(modal.open||['pair','nod','report','at','module','region','case'].some(k=>param.has(k)))return
     if(param.has('pet')||param.has('compare')){
      vxPet.open(param.get('compare')||param.get('pet'));return
@@ -581,6 +586,16 @@
    })
   }
  }
+ addEventListener('pagehide',()=>{try{
+  if(!vol)return
+  const p=new URLSearchParams(lang?{lang:'en'}:{}),open=modal.open&&modal.querySelector('.vxHub')
+  if(nodal)p.set('nod',nodal.code)
+  else if(!male&&['liver','lung'].includes(focusMode))p.set('module',focusMode)
+  else for(const [k,v] of Object.entries({case:male?'male':'female',at:pos.join(),axis,win:windowId,layers:[...shown].join(),focus:picked}))p.set(k,v)
+  if(current())p.set('read',current().key)
+  if(open)p.set('hub',open.dataset.view)
+  sessionStorage.setItem('voxira.place',p)
+ }catch{}})
  setupVoxira=function(){setup();install()}
  if(vol)install()
 })()

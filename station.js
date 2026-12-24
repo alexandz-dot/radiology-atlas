@@ -1,5 +1,11 @@
 'use strict'
-const param=new URLSearchParams(location.search)
+// After a reload the same view comes back: read.js notes it when the page closes, for this tab only.
+const place=(()=>{try{
+ const kept=sessionStorage.getItem('voxira.place');sessionStorage.removeItem('voxira.place')
+ if(!kept||performance.getEntriesByType('navigation')[0]?.type!=='reload'||/[?&](pair|report|pet|compare|desk|oncology)=/.test(location.search))return null
+ return new URLSearchParams(kept)
+}catch{return null}})()
+const param=place||new URLSearchParams(location.search)
 let lang=param.get('lang')==='en'?1:0
 const tr=(a,b)=>lang?b:a,txt=a=>a[lang],normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 const string=(v,d=2)=>v.toFixed(d).replace('.',tr(',','.'))
@@ -808,7 +814,7 @@ function init(){
   if(param.has('at')){
    const p=param.get('at').split(',').map(Number)
    if(p.length===3&&p.every((v,i)=>Number.isInteger(v)&&v>=0&&v<vol.size[i])){
-    pos=p;lines=true
+    pos=p;lines=!place
     const a=Number(param.get('axis')),wi=Number(param.get('win')),id=Number(param.get('focus'))
     if([0,1,2].includes(a))axis=a
     if(param.has('win')&&presets[wi])windowTo(wi);else regionWindow()
