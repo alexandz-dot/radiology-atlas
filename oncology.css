@@ -18,7 +18,7 @@
 .ocMetrics>div:nth-child(2){background:#282335;border-color:#554369}
 .ocMetrics strong{font-size:23px;line-height:1.15;font-weight:580;letter-spacing:-.6px}
 .ocMetrics span,.ocMetrics small{font-size:12px;color:#c1bcd1}
-.ocMetrics span{font-size:11.5px;color:#d3bcff}
+.ocMetrics span{font-size:12px;color:#d3bcff}
 .ocMetrics>.ocTrend{gap:0;padding:10px 12px 6px}
 .ocTrend svg{width:100%;height:68px;display:block}
 .ocTrend text{font:12px system-ui;fill:#d7cfea;text-anchor:middle}
@@ -39,7 +39,7 @@
 .ocTable td:not(.ocEmpty):first-child{background:#1e1d27}
 .ocTable tfoot td:not(:first-child){background:#24212f;color:#decbff;font-weight:550}
 .ocTable tfoot tr:last-child>*{border-bottom:0}
-.ocTable td small,.ocTable th small{display:block;color:#a8a4b9;font-size:11px;line-height:1.45;font-weight:450}
+.ocTable td small,.ocTable th small{display:block;color:#a8a4b9;font-size:12px;line-height:1.45;font-weight:450}
 .ocTable th small{margin-top:6px}
 .ocTable .ocSite{display:block;overflow-wrap:anywhere;font-size:13px;margin:2px 0 3px}
 #modal .ocTable .ocEdit,#modal .ocTable .ocAnchor{color:#d2bbff;font-size:12px;padding:0 3px 0 0;gap:6px;min-height:23px;text-align:left}
@@ -48,7 +48,7 @@
 #modal .ocTable input:not([type=checkbox]),#modal .ocTable select,#modal .ocForm input:not([type=checkbox]),#modal .ocForm select,#modal .ocPreview textarea{width:100%;min-width:0;display:block;padding:9px;background:#121119;color:#eeebfc;border:1px solid #413d50;font-size:14px;border-radius:8px;margin:0;line-height:1.35;font-variant-numeric:tabular-nums;text-overflow:ellipsis}
 #modal .ocTable input[aria-invalid=true]{border-color:#e3a571;color:#f7d5b9}
 #modal .ocTable select{font-size:12px;min-width:115px;max-width:240px;padding:9px 4px}
-#modal .ocTable th input:not([type=checkbox]){background:transparent;font-size:11.5px;font-weight:400;padding:4px 6px;margin-top:4px;max-width:145px}
+#modal .ocTable th input:not([type=checkbox]){background:transparent;font-size:12px;font-weight:400;padding:4px 6px;margin-top:4px;max-width:145px}
 .ocTable th label,.ocUse{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:12px}
 .ocTable input[type=checkbox],.ocUse input{cursor:pointer;accent-color:#b99afc;width:16px;height:16px;flex:none;margin:0}
 .ocEmpty{text-align:center;padding:25px!important;color:#dbd6e5}
@@ -58,7 +58,7 @@
 .ocPanel summary{cursor:pointer}
 .ocPanel a{color:#cdb6ff;margin-right:15px}
 .ocEnd{border-top:1px solid #373442;padding-top:12px}
-.ocEnd small{font-size:11.5px;margin-left:auto}
+.ocEnd small{font-size:12px;margin-left:auto}
 .ocForm{display:flex;flex-direction:column;gap:12px}
 .ocForm label{font-size:13px;color:#c6bfd6}
 #modal .ocForm input:not([type=checkbox]),#modal .ocForm select{margin-top:5px}
@@ -78,15 +78,15 @@
  #modal:has(.ocPanel){width:97vw;padding:10px}
  #modal:has(.ocPanel) .sheetTitle{flex-wrap:wrap;gap:5px}
  #modal:has(.ocPanel) .sheetTitle strong{font-size:16px}
- .ocBadge{font-size:10px;padding:4px 6px}
+ .ocBadge{font-size:11px;padding:4px 6px}
  .ocBar{gap:5px}
- .ocBar button,.ocBar button.primary{font-size:11.5px;padding:6px 8px;gap:4px}
+ .ocBar button,.ocBar button.primary{font-size:12px;padding:6px 8px;gap:4px}
  .ocPanel .ocBar:first-child .ocTabs{flex-basis:100%}
  .ocTabs button{flex:1}
  .ocMetrics{gap:5px}
  .ocMetrics>div{padding:9px;min-height:80px}
  .ocMetrics strong{font-size:19px}
- .ocMetrics small,.ocMetrics span{font-size:11px}
+ .ocMetrics small,.ocMetrics span{font-size:12px}
  .ocTrend svg{height:55px}
  .ocTrend text{font-size:17px}
  .ocSignal,.ocWarn{font-size:12px;padding:9px}
@@ -94,12 +94,12 @@
  .ocTools button:last-child{padding:4px}
  .ocTable td,.ocTable th{padding:7px;min-width:123px}
  .ocTable th:first-child,.ocTable td:not(.ocEmpty):first-child{min-width:108px;max-width:124px;width:111px}
- .ocTable .ocSite,.ocTable th,.ocTable td{font-size:11.5px}
+ .ocTable .ocSite,.ocTable th,.ocTable td{font-size:12px}
  .ocEnd small{order:3;flex-basis:100%;margin:1px}
  .ocEnd .primary{margin-left:auto}
 }
 @media(max-width:365px){.vxRail .ocLink{display:none}.ocTools strong{flex-basis:100%}}
-.ocNav{display:flex;align-items:center;justify-content:space-between;color:#c5bfd8;font-size:11.5px;margin-bottom:5px}
+.ocNav{display:flex;align-items:center;justify-content:space-between;color:#c5bfd8;font-size:12px;margin-bottom:5px}
 #modal .ocNav button{font-size:12px;background:#282335;color:#dfcfff;min-width:52px;min-height:32px}
 .ocTrend text[text-anchor=start]{text-anchor:start}
 .ocTrend text[text-anchor=end]{text-anchor:end}

@@ -29,3 +29,8 @@ body.a3[data-mode=cut] main#a3{grid-template-columns:minmax(270px,320px) minmax(
  #a3Hits{position:absolute;z-index:6;left:0;right:0;top:44px;background:#14151d;border-radius:12px}#a3Hits:not(:empty){padding:6px;border:1px solid #423f53;max-height:52dvh;overflow:auto}
  #a3Zones{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;pointer-events:auto}#a3Zones button{flex:none}#a3Hint{top:52px}
  #a3Views button,#a3Zones button,#a3Axes button,.a3Row button,.a3Grid button,.a3 .btn{min-height:42px}#a3Level input{height:44px}#a3Query{height:46px;font-size:16px}}
+
+/* the view and region buttons keep their own rows, clear of the head and the feet */
+#a3Body canvas{height:calc(100% - 50px)}
+@media(max-width:740px){#a3Body{height:66dvh}#a3Body canvas{top:52px;height:calc(100% - 110px)}body[data-mode=cut] #a3Body canvas{top:0;height:calc(100% - 58px)}
+ #a3Axes{flex-wrap:nowrap;gap:4px}#a3Axes button{flex:1 0 auto;padding:4px 6px;font-size:12px}}

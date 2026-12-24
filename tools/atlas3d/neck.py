@@ -48,7 +48,7 @@ for side, s in (('right', -1), ('left', 1)):
     S = side.title(); C, I, J = part(f'{S} common carotid artery'), part(f'{S} internal carotid artery'), part(f'{S} internal jugular vein')
     top = lambda m: np.where(m.any((1, 2)))[0].min()
     for name, srcr, srcl, k0, p0, k1, p1, rr in (
-            (f'{side} common carotid artery', np.isin(ids, (57, 125)), np.isin(ids, (58, 126)), top(C)+2, centre(C, top(C)+2), low(I)-2, centre(I, low(I)-2), lambda t: 3.3+1.1*np.exp(-((t-.72)/.13)**2)-1*np.clip((t-.8)/.2, 0, 1)),
+            (f'{side} common carotid artery', np.isin(ids, (57, 125)), np.isin(ids, (58, 126)), top(C)+2, centre(C, top(C)+2), low(I)-5, centre(I, low(I)-5), lambda t: 3.3+1.1*np.exp(-((t-.72)/.13)**2)-1*np.clip((t-.8)/.2, 0, 1)),
             (f'{side} internal jugular vein', ids == 127, ids == 128, top(J)+2, centre(J, top(J)+2), 2, None, lambda t: 4.3-.9*t)):
         ks = np.arange(k0, k1-1, -1); c = 0
         for src in (srcr, srcl): # the mean of both sides of the patient, as the model is nearly symmetric
@@ -67,6 +67,10 @@ for side, s in (('right', -1), ('left', 1)):
             pad = np.r_[2*c[:1]-c[1:25][::-1], c, 2*c[-1:]-c[-25:-1][::-1]]; c = ndi.gaussian_filter1d(pad, 8, axis=0)[24:-24]
         hit = 0
         for i, k in enumerate(ks): m = (yy-c[i, 0])**2+(xx-c[i, 1])**2 <= (r[i]/MM)**2; vessel[k] |= m; tag[k][m & (tag[k] == 0)] = (57 if 'carotid' in name else 127)+(s > 0); hit += (m & hard[k]).sum()/m.sum()
+        # no step at the joint: leave the end of the model straight and with its own radius, and change over the next 14 mm
+        u = np.clip((ks[0]-ks)*MM/14, 0, 1); u = u*u*(3-2*u); c = c[0]+u[:, None]*(c-c[0]); r = radius(C if 'carotid' in name else J, k0+3)*1.02*(1-u)+r*u
+        if 'carotid' in name: # the same at the internal carotid
+            u = np.clip((ks-ks[-1])*MM/16, 0, 1); u = u*u*(3-2*u); c = c[-1]+u[:, None]*(c-c[-1]); r = radius(I, k1-3)*1.02*(1-u)+r*u
         v, f = tube(ks[::2].astype(float), c[::2], r[::2]); res[name+'/v'], res[name+'/f'] = v, f
         print(name, 'z', round(1480-k0*MM), 'to', round(1480-k1*MM), 'mm; inside muscle or bone', f'{100*hit/len(ks):.0f}%', 'ends', np.round((c[0]-p0)*MM, 1), np.round((c[-1]-p1)*MM, 1))
 

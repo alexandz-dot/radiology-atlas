@@ -9,7 +9,7 @@
  const ctl=(parent,label,fn,k='')=>button(parent,k,t(label),fn)
  const info=(p,text)=>el('p',p,t(text))
  const row=p=>el('div',p,'','wxRow')
- const head=(p,x)=>el('h3',p,x)
+ const head=(p,x)=>{const h=el('h3',p,x);h.setAttribute('aria-level','2');return h}
  const label=p=>el('label',pane,p)
  function select(parent,data,change,index=''){
   const f=el('select',parent)

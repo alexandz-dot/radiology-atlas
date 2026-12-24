@@ -154,7 +154,7 @@ function renderUI(){
  document.documentElement.lang=tr('ro','en')
  const h=$('exam');h.replaceChildren();el('span',h,examName());el('small',h,string(1.5,1)+' mm');h.insertAdjacentHTML('beforeend',icon('down',15))
  setupStudio()
- noteButton();themeButton();$('language').textContent=tr('RO','EN');$('language').title=tr('English','Română')
+ noteButton();themeButton();$('language').textContent=tr('EN','RO');$('language').title=tr('English','Română')
  tool($('info'),'info',tr('Ajutor','Help'),true)
  $('browser').replaceChildren()
  ;[tr('Anatomie','Anatomy'),tr('Repere','Landmarks'),tr('Salvate','Saved')].forEach((s,i)=>button($('browser'),['layers','pin','bookmark'][i],s,()=>{showTab(i===2?3:i)}))
@@ -414,7 +414,7 @@ function draw(c,a,main){
   ctx.strokeStyle='#66f2d6c9';ctx.stroke()
  }
  if(main){
-  const len=scale*50<Math.min(125,w*.3)?50:scale*20<w*.28?20:10
+  const len=scale*50<48?100:scale*50<Math.min(125,w*.3)?50:scale*20<w*.28?20:10 // the bar is always wider than its label
   $('scale').textContent=len+' mm';$('scale').style.width=len*scale+'px'
   if(boundary){
    if(nodal){
@@ -636,7 +636,9 @@ function sheet(title){
  stop();modal.replaceChildren()
  const bar=el('div',modal,'','sheetTitle')
  el('strong',bar,title);button(bar,'close',tr('Închide','Close'),()=>modal.close(),true)
+ // The window itself takes the focus: a ring around the close button at every opening looks like a choice already made.
  if(!modal.open)modal.showModal()
+ modal.tabIndex=-1;modal.focus({preventScroll:true});modal.setAttribute('aria-label',title)
  modal.scrollTop=0
 }
 function choice(iconName,s,caption,fn,on=false){

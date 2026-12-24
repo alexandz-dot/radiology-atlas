@@ -45,3 +45,9 @@ test('works offline after the first visit',async({page,context,problems})=>{
  // Files outside the first view are allowed to be missing while offline.
  for(let i=problems.length;i--;)if(/ERR_INTERNET_DISCONNECTED|ERR_FAILED|Failed to load/.test(problems[i]))problems.splice(i,1)
 })
+test('the case list keeps its place, a case shows its title only, the language link keeps the case',async({page})=>{
+ await page.addInitScript(()=>{window.cls=0;new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.cls+=e.value}).observe({type:'layout-shift',buffered:true})})
+ await page.goto('native.html');await expect(page.locator('.caseCard').first()).toBeVisible();await page.waitForTimeout(500);expect(await page.evaluate(()=>window.cls)).toBeLessThan(.1)
+ await expect(page.locator('#other')).toHaveText('EN');await page.goto('native.html?case=liver');await expect(page.locator('body')).toHaveClass(/case/,{timeout:45000});await expect(page.locator('#opening')).toBeHidden()
+ await expect(page.locator('#state')).not.toContainText('mm');await expect(page.locator('#state')).toHaveAttribute('title',/mm$/);await expect(page).toHaveTitle(/^Voxira · .{6,}/)
+})

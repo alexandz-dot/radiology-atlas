@@ -76,7 +76,7 @@
  const current=()=>activePlans[studyIndex()]
  const part=p=>steps[p.steps[stateFor(p).index]]
  const rail=el('div',document.body,'','vxRail')
- rail.hidden=true
+ rail.hidden=true;rail.setAttribute('role','region');rail.setAttribute('aria-label','Voxira')
  document.querySelector('header').after(rail)
  const modeName=p=>label(p.title)
  const count=p=>stateFor(p)?.done.size||0
@@ -330,6 +330,8 @@
   if(!pages[view]&&!parent[view])view='home'
   const home=view==='home'
   sheet('Voxira')
+  modal.addEventListener('close',()=>{document.title='Voxira · '+tr('Atlas CT','CT atlas')},{once:true})
+  document.title='Voxira · '+(home?tr('Atlas 3D, CT, ecografie și cazuri oncologice','3D atlas, CT, ultrasound and oncology cases'):pageName(view))
   const root=el('div',modal,'','vxHub')
   if(home)root.classList.add('vxHome')
   const bar=modal.querySelector('.sheetTitle')
@@ -370,14 +372,14 @@
    el('p',page,tr('Anatomie CT, ecografie și citire oncologică. Alege ce vrei să faci.','CT anatomy, ultrasound and oncology reading. Choose what you want to do.'),'vxLead')
    if(p)button(page,'read',tr('Continuă · ','Continue · ')+modeName(p)+' · '+position(p),()=>begin(p)).className='vxContinue'
    const doors=el('div',page,'','vxDoors')
-   for(const [key,ro,en,n] of [
-    ['anatomy','Atlas 3D al corpului, CT de referință pe regiuni, segmente și stații ganglionare','3D body atlas, reference CT by region, segments and nodal stations',due(true)],
-    ['eco','Sondă virtuală pe un corp 3D: ferestre standard și exerciții','Virtual probe on a 3D body: standard windows and practice',0],
-    ['cases','Cazuri reale cu leziuni conturate, citire fără indicii, examen și CT propriu','Real cases with outlined lesions, blind reading, exam and your own CT',due(false)],
-    ['report','Citire ghidată pas cu pas, raport, RECIST și fișe de referință','Step-by-step guided reading, report, RECIST and reference cards',0]
+   for(const [key,cover,ro,en,n] of [
+    ['anatomy','atlas3d/cover.webp','Atlas 3D al corpului, CT de referință pe regiuni, segmente și stații ganglionare','3D body atlas, reference CT by region, segments and nodal stations',due(true)],
+    ['eco','home/eco.webp','Sondă virtuală pe un corp 3D: ferestre standard și exerciții','Virtual probe on a 3D body: standard windows and practice',0],
+    ['cases','home/cases.webp','Cazuri reale cu leziuni conturate, citire fără indicii, examen și CT propriu','Real cases with outlined lesions, blind reading, exam and your own CT',due(false)],
+    ['report','home/report.webp','Citire ghidată pas cu pas, raport, RECIST și fișe de referință','Step-by-step guided reading, report, RECIST and reference cards',0]
    ]){
     const b=el('button',doors,'','vxDoor');b.dataset.view=key
-    b.insertAdjacentHTML('beforeend',icon(pages[key][0],30))
+    const i=el('img',b);i.src=cover;i.alt='';i.width=640;i.height=360
     el('strong',b,pageName(key));el('span',b,tr(ro,en))
     if(n)el('small',b,n+tr(' de repetat azi',' due for review today'))
     b.onclick=()=>hub(key)

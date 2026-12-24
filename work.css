@@ -6,10 +6,9 @@
 #modal .wxSave,.wxCheck{display:flex;align-items:flex-start;gap:8px;color:#c3c0d2;font-size:12px;line-height:1.55;margin:10px 0}
 #modal .wxSave input,.wx input[type=checkbox]{width:16px;height:16px;margin:1px 0;flex:none;accent-color:#baa8ff}
 #modal .vxRefs .wxTry{background:#41345d;color:#e3d8ff}
-.wxFloat{display:flex;gap:2px;position:absolute;z-index:5;left:50%;bottom:10px;transform:translateX(-50%);border:1px solid #ffffff24;border-radius:12px;padding:3px;background:#171820eb;box-shadow:0 6px 24px #0006;backdrop-filter:blur(8px)}
+.wxFloat{display:flex;gap:2px;position:absolute;z-index:5;right:150px;top:15px;border:1px solid #ffffff24;border-radius:12px;padding:3px;background:#171820eb;box-shadow:0 6px 24px #0006;backdrop-filter:blur(8px)}
 .wxFloat button{width:34px;height:31px;min-height:0;padding:4px;color:#c9c7d8}
 .wxFloat .active,.wxFloat button:hover{background:#403756;color:#e5ddff}
-#primary:has(#result:not([hidden])) .wxFloat{bottom:auto;top:36px}
 .wx{display:none;min-height:0;min-width:0;background:#16171f;flex-direction:column;flex:1.7;border-top:1px solid #343443}
 body.working:not(.big3):not(.listed) #inspector:not(.rpWriting)>.wx{display:flex}
 body.working:not(.listed) #inspector>#library{display:none!important}
@@ -21,7 +20,7 @@ body.working:not(.listed) #inspector>#library{display:none!important}
  body.working #locator{width:150px;padding-inline:9px} body.working #zones button{gap:6px;padding-inline:8px;font-size:12px}
 }
 .wxTabs{display:flex;align-items:stretch;padding:0 6px;border-bottom:1px solid #34333e;gap:1px}
-.wxTabs button{flex:1;font-size:11.5px;line-height:1.25;color:#b9b8cb;padding:10px 3px;border-radius:0;border-bottom:2px solid transparent;letter-spacing:-.2px;min-width:0}
+.wxTabs button{flex:1;font-size:12px;line-height:1.25;color:#b9b8cb;padding:10px 3px;border-radius:0;border-bottom:2px solid transparent;letter-spacing:-.2px;min-width:0}
 .wxTabs button:last-child{flex:0 0 25px}
 .wxTabs button.active{border-bottom-color:#bca2fa;color:#e0d1ff;background:#262237}
 .wxBody{overflow:auto;overscroll-behavior:contain;min-height:0;padding:12px 14px 22px;scrollbar-width:thin;flex:1;color:#d4d4e4;font-size:13px}
@@ -57,15 +56,15 @@ body.wxFocus #stage{display:flex;flex-direction:column;min-height:0;flex:1}
 body.wxFocus #film{flex:1;display:flex;min-height:0}
 body.wxFocus #primary{flex:1;display:block}
 @media(max-width:930px){
- .wxFloat{bottom:5px}
+ .wxFloat{top:10px;right:117px}
  .wxFloat button{width:30px;height:28px}
  body.working:not(.big3):not(.listed):not(.wxFocus):not(.immersive) #inspector:not(.rpWriting){position:fixed;display:flex!important;z-index:14;left:auto;top:auto;right:5px;bottom:5px;width:min(385px,calc(100vw - 10px));height:min(45dvh,460px);border:1px solid #454557;border-radius:15px;overflow:hidden;box-shadow:0 -4px 30px #0008;transform:none;visibility:visible;pointer-events:auto}
  body.working:not(.big3):not(.listed) #inspector>.wx{height:100%}
- .wxTabs button{font-size:11px}
+ .wxTabs button{font-size:12px}
  .wxBody{padding:10px 11px 20px}
  .vxRail .vxWorkBtn{display:none}
 }
-@media(max-width:365px){.wxTabs button{font-size:10px}}
+@media(max-width:365px){.wxTabs button{font-size:11px}}
 @media(max-height:500px) and (max-width:930px){body.working:not(.big3):not(.listed):not(.wxFocus) #inspector:not(.rpWriting){height:94dvh;width:42vw}}
 .wxCases{border-bottom:1px solid #393845;padding-bottom:15px;margin-bottom:19px}
 .wxCases p,.wxCases small{color:#c3bfd1;font-size:12px;line-height:1.55}
@@ -95,6 +94,6 @@ body.wxFocus #primary{flex:1;display:block}
 #modal:has(.clCompare.wxWide){max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;border-radius:0;padding:12px 20px}
 #modal:has(.clCompare.wxWide) .clGrid{max-width:calc(235dvh - 175px);margin-inline:auto}
 #modal .vxRefs .wxTry{padding:7px 10px;margin-bottom:8px;font-size:12px}
-.wxBody a+button{font-size:11px}
+.wxBody a+button{font-size:12px}
 .wxBody input[type=checkbox]{cursor:pointer}
 .wxCodes button.active{border-color:#ffcf81}

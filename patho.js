@@ -26,10 +26,12 @@ const visitName=v=>L(current.followup.names[v])
 const panel=$('casePanel')
 
 async function json(url){const r=await fetch(url,{credentials:'omit'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
-async function volume(url){
+async function volume(url,tick){
  const r=await fetch(url,{credentials:'omit'})
  if(!r.ok)throw Error('HTTP '+r.status)
- return vxMPR.parse(await vxMPR.unpack(await r.blob()))
+ let blob
+ if(tick&&r.body){const parts=[],from=r.body.getReader();for(let x;!(x=await from.read()).done;){parts.push(x.value);tick(x.value.length)}blob=new Blob(parts)}else blob=await r.blob()
+ return vxMPR.parse(await vxMPR.unpack(blob))
 }
 const {schedule,due}=vxExam
 const rgb=hex=>{const n=parseInt(hex.slice(1),16);return (n>>16&255)|(n&0xff00)|(n&255)<<16}
@@ -132,18 +134,22 @@ function reviewBox(box){
 async function open(id,blind=false){
  const c=[...index,...extras||[]].find(x=>x?.id===id)||{...await json('patho/'+id+'/case.json'),id}
  blind||=!!c.reading
- const status=$('state');status.textContent=t('Se încarcă cazul…','Loading case…')
+ const status=$('state'),wait=$('opening');let got=0
+ const tick=n=>{got+=n;wait.lastChild.textContent=t('Se încarcă cazul · ','Loading case · ')+fmt((got/1e6).toFixed(1))+' MB'}
+ wait.replaceChildren();el('strong',wait,blind?t('Citire fără indicii','Blind reading'):L(c.title));el('span',wait,t('Se încarcă cazul…','Loading case…'));wait.hidden=false
+ $('launch').hidden=true;document.body.classList.remove('wait')
  try{
-  const [ct,lab]=await Promise.all([volume('patho/'+id+'/'+c.ct),volume('patho/'+id+'/'+c.labels)])
+  const [ct,lab]=await Promise.all([volume('patho/'+id+'/'+c.ct,tick),volume('patho/'+id+'/'+c.labels,tick)])
   if(ct.shape.join()!==lab.shape.join())throw Error('grid')
-  const more=c.followup&&!blind?await Promise.all([volume('patho/'+id+'/'+c.followup.ct),volume('patho/'+id+'/'+c.followup.labels)]):null
+  const more=c.followup&&!blind?await Promise.all([volume('patho/'+id+'/'+c.followup.ct,tick),volume('patho/'+id+'/'+c.followup.labels,tick)]):null
   if(more&&more[0].shape.join()!==more[1].shape.join())throw Error('grid')
   current=c;labels=lab;visits=more?[{ct,labels:lab},{ct:more[0],labels:more[1]}]:[]
   vxReader.stop();state={blind,show:true,only:0,answers:{},version:0,visit:0,tab:'lesions',...restoreWork(id)}
   document.body.classList.add('case')
   // Blind reading: the footer, the source and the address would give the case away.
   vxMPR.open(ct,blind?t('Doar educațional · sursa și licența imaginilor apar la rezultat.','Teaching only · the image source and licence are shown with the result.'):L(c.footer)+' · '+c.source.collection+' ('+c.source.license+')')
-  status.textContent=(blind?t('Citire fără indicii','Blind reading'):L(c.title))+' · '+ct.shape.join(' × ')+' · '+ct.spacing.map(x=>+x.toFixed(2)).join(' × ')+' mm'
+  status.textContent=blind?t('Citire fără indicii','Blind reading'):L(c.title)
+  status.title=ct.shape.join(' × ')+' · '+ct.spacing.map(x=>fmt(+x.toFixed(2))).join(' × ')+' mm';document.title='Voxira · '+status.textContent
   vxMPR.window(...c.window)
   if(!blind)showMarks();if(c.pet)vxPetCt.open(id,ct,lab,()=>render(state.tab));else vxPetCt.close()
   if(blind){
@@ -157,7 +163,8 @@ async function open(id,blind=false){
   const first=c.structures.find(s=>s.kind==='lesion')
   if(first)vxMPR.go(first.center)
   history.replaceState(null,'',address('case='+id))
- }catch(e){status.textContent=t('Cazul nu s-a deschis · ','Could not open case · ')+e.message}
+ }catch(e){if(!document.body.classList.contains('case'))$('launch').hidden=false;status.textContent=t('Cazul nu s-a deschis · ','Could not open case · ')+e.message}
+ finally{wait.hidden=true}
 }
 const showMarks=()=>vxMPR.marks(state.marks.filter(m=>(m.v||0)===state.visit))
 // Slices are paired by the selected lesion, else by the mean shift of all lesions.
@@ -408,12 +415,14 @@ function render(tab){
 }
 const fmt=x=>en?String(x):String(x).replace('.',',')
 let closing=null
-document.addEventListener('click',e=>{if(e.target.id==='reset'){document.body.classList.remove('case');vxDictate.stop();vxMPR.onMeasure(null);vxMPR.onView(null);vxPetCt.close();vxReader.stop();visits=[];panel.hidden=true;current=null;closing=refresh();history.replaceState(null,'',address())}},true)
+document.addEventListener('click',e=>{if(e.target.id==='reset'){document.body.classList.remove('case');document.title=pageTitle;$('state').title='';vxDictate.stop();vxMPR.onMeasure(null);vxMPR.onView(null);vxPetCt.close();vxReader.stop();visits=[];panel.hidden=true;current=null;closing=refresh();history.replaceState(null,'',address())}},true)
+const pageTitle=document.title=t('Voxira · Cazuri CT și PET/CT','Voxira · CT and PET/CT cases')
 cards().then(()=>{
  const q=new URLSearchParams(location.search),id=q.get('case'),blind=BLIND[q.get('read')-1]
  if((collection?.ids||LIST).includes(id))open(id)
  else if((collection?.ids||BLIND).includes(blind))open(blind,true)
- else if(q.has('reading')){history.replaceState(null,'',address());pick()}
+ else document.body.classList.remove('wait')
+ if(q.has('reading')){history.replaceState(null,'',address());pick()}
  else if(q.has('exam')){history.replaceState(null,'',en?'?lang=en':'?');document.querySelector('.learnRow .primary')?.click()}
 })
 })()

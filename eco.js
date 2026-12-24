@@ -52,7 +52,7 @@ const src=el('a',note,t('Surse și limite','Sources and limits'));src.href='abou
 
 function list(){
  const box=$('ecList');box.textContent='';press(learnB,mode==='learn');press(quizB,mode==='quiz')
- if(mode==='learn')for(const w of WINDOWS)press(button(box,w[1],()=>open(w[0])),w[0]===cur)
+ if(mode==='learn')for(const w of WINDOWS)press(button(box,w[1],()=>{open(w[0]);const u=new URL(location);u.searchParams.set('view',w[0]);history.replaceState(null,'',u);other.href='?region='+region+'&view='+w[0]+'&lang='+t('en','ro')}),w[0]===cur)
  else TASKS.forEach((q,i)=>{const b=button(box,'',()=>ask(i),found.has(key(q[0]))?'ok':'');el('i',b);b.append(q[2][0].toUpperCase()+q[2].slice(1));if(found.has(key(q[0])))b.setAttribute('aria-label',q[2]+t(', găsit',', found'));press(b,goal===q)})
 }
 function say(title,rows=[],buttons=[],ok=''){
@@ -238,7 +238,7 @@ let rest=false,cost=0
 async function boot(){
  info=await (await fetch('eco/'+region+'.json?v=1')).json();for(const s of info.names){names[s[0]]=t(s[1],s[2]);colors[s[0]]=s[3]}
  const [tissue,ids]=(await Promise.all([file('tissue'),file('ids')])).map(b=>new Uint8Array(b)),vol={tissue,ids,size:info.size,mm:info.mm,probe:info.probe,settle:info.settle};full=new Scanner(vol);fast=new Scanner(vol,112,260)
- $('ecLoad').textContent=t('Se încarcă modelul 3D…','Loading the 3D model…');shown=info.windows[WINDOWS[0][0]];Object.assign(st,structuredClone(shown));open(WINDOWS[0][0]);requestAnimationFrame(loop)
+ $('ecLoad').textContent=t('Se încarcă modelul 3D…','Loading the 3D model…');const asked=new URLSearchParams(location.search).get('view'),first=WINDOWS.some(w=>w[0]===asked)?asked:WINDOWS[0][0];if(first===asked)other.href+='&view='+asked;shown=info.windows[first];Object.assign(st,structuredClone(shown));open(first);requestAnimationFrame(loop)
  body().catch(e=>{console.warn(e);$('ecLoad').textContent=t('Modelul 3D nu poate porni aici. Mută sonda cu butoanele de mai jos.','The 3D model cannot start here. Move the probe with the buttons below.')})
  file('ct').then(b=>{ct=new Uint8Array(b);$('ecCtCap').textContent=t('CT în același plan','CT in the same plane');document.body.dataset.ready='ct';dirty=true},()=>$('ecCtCap').textContent=t('CT-ul nu s-a încărcat','The CT did not load'))
 }

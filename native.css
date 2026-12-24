@@ -16,7 +16,7 @@ article:first-child{grid-row:span 2}canvas{display:block;width:100%;height:0;min
 article div{display:flex;align-items:center;padding:5px 10px;gap:6px;font-size:12px;background:#15161e}
 article input{min-width:0;flex:1}article button{padding:5px 9px}
 footer{padding:7px 15px;font-size:12px}
-@media(max-width:740px){#examples{grid-template-columns:1fr}#launch{margin:1vh auto;padding:15px}header{gap:7px;padding:7px}#state{order:3;flex:1 0 100%}#planes{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1.65fr 1fr}article:first-child{grid-row:1;grid-column:span 2}article div{font-size:10px;gap:3px;padding:3px}article:not(:first-child) span{display:none}#tools{font-size:12px;padding:6px;gap:5px}#tools input{width:58px}#tools button,#tools select{padding:5px}footer{font-size:10px}main:not([hidden]){height:calc(100dvh - 92px)}}
+@media(max-width:740px){#examples{grid-template-columns:1fr}#launch{margin:1vh auto;padding:15px}header{gap:7px;padding:7px}#state{order:3;flex:1 0 100%}#planes{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1.65fr 1fr}article:first-child{grid-row:1;grid-column:span 2}article div{font-size:11px;gap:3px;padding:3px}article:not(:first-child) span{display:none}#tools{font-size:12px;padding:6px;gap:5px}#tools input{width:58px}#tools button,#tools select{padding:5px}footer{font-size:11px}main:not([hidden]){height:calc(100dvh - 92px)}}
 canvas[hidden]{display:none}button:disabled{opacity:.55;cursor:default}
 /* 5.0 · DICOM import */
 #folder,#file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
@@ -34,8 +34,8 @@ canvas[hidden]{display:none}button:disabled{opacity:.55;cursor:default}
 .caseGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 6px}
 .caseCard{text-align:left;padding:12px 16px 12px 12px;border-radius:14px;background:#1d1a2b;border:1px solid #433a62;display:grid;grid-template-columns:84px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:14px;row-gap:4px;align-items:start}
 .caseCard img{grid-row:1/4;width:84px;height:84px;border-radius:9px;object-fit:cover;background:#050508}
-.caseCard em{font-style:normal;color:#b7f0d9;font-size:11.5px}
-.caseCard strong{font-size:16px;color:#e0d4ff}.caseCard span{color:#c9c6da;font-size:13px}.caseCard small{color:#93d9c8;font-size:11.5px}
+.caseCard em{font-style:normal;color:#b7f0d9;font-size:12px}
+.caseCard strong{font-size:16px;color:#e0d4ff}.caseCard span{color:#c9c6da;font-size:13px}.caseCard small{color:#93d9c8;font-size:12px}
 body:is(.case,.organs,.own) main:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 370px;grid-template-rows:auto minmax(0,1fr) auto}
 body:is(.case,.organs,.own) #tools,body:is(.case,.organs,.own) footer{grid-column:1/-1}body:is(.case,.organs,.own) #planes{grid-column:1;grid-row:2}
 #casePanel{grid-column:2;grid-row:2;overflow:auto;background:#14151d;border-left:1px solid #2f3040;padding:14px 16px;font-size:13.5px}
@@ -44,7 +44,7 @@ body:is(.case,.organs,.own) #tools,body:is(.case,.organs,.own) footer{grid-colum
 .cpToggles{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:6px}.cpToggles label{display:flex;gap:6px;align-items:center}
 #casePanel .cpBody h2{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:#9c98b5;margin:14px 0 6px}
 .cpItem{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;margin-bottom:6px;border-left:4px solid var(--c);background:#1b1c27;padding:8px 10px}
-.cpItem.on{background:#2c2542;border-color:var(--c)}.cpItem span{color:#c9c6da}.cpItem small{color:#a8e1d3;font-family:ui-monospace,monospace;font-size:11.5px}
+.cpItem.on{background:#2c2542;border-color:var(--c)}.cpItem span{color:#c9c6da}.cpItem small{color:#a8e1d3;font-size:12.5px;font-variant-numeric:tabular-nums}
 .cpNote{font-size:12px;color:#9d9bb0}.cpQ{margin-bottom:16px}.cpQ>strong{display:block;margin-bottom:7px;line-height:1.45}
 .cpQ button{display:block;width:100%;text-align:left;margin-bottom:5px;padding:7px 10px}.cpQ button.right{background:#17402f;border-color:#3fae7c}.cpQ button.wrong{background:#4a1f27;border-color:#c25563}
 .cpQ button:disabled{opacity:1;cursor:default}.cpExplain{background:#1c1d29;border-radius:9px;padding:8px 10px;line-height:1.5}.cpScore{font-weight:600;color:#d9ccff}
@@ -139,3 +139,12 @@ body.about{line-height:1.6}.about .grow{flex:1}.about #other{font-size:13px;font
 .abCriteria{margin:14px 0}.abCriteria>div{display:grid;grid-template-columns:190px 1fr;gap:4px 16px;padding:11px 4px;border-top:1px solid #30313f}.abCriteria dt{color:#e9e4ff;font-weight:600}.abCriteria dd{margin:0;display:flex;flex-wrap:wrap;gap:6px 18px}
 @media(max-width:740px){.abCriteria>div{grid-template-columns:1fr}.abLimits{padding:14px 15px}.about #other{padding:9px 5px}.about .grow{display:none}.about header{gap:6px}.about #site{flex:1;gap:0}.about #site a{padding:7px 4px}}
 @media(max-width:480px){#site a{padding:7px 4px}body:not(.case) #back span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+
+/* the case list appears at once, a case shows how much has loaded, one language button on every page */
+body.wait #launch{visibility:hidden}
+#opening:not([hidden]){display:grid;place-content:center;gap:6px;min-height:60vh;margin:0;padding:24px;text-align:center;color:#c4c2d4;font-variant-numeric:tabular-nums}#opening strong{font-size:20px;color:#ece6ff}
+#other{font-size:14px;font-weight:600;padding:9px;color:#b4b1c2}#other:hover{color:#fff}body.case #other,body:has(main:not([hidden]) #planes canvas) #other{display:none}
+@media(max-width:740px){body:not(.case) #site{flex:1;gap:0}body:not(.case) header{gap:6px}#other{padding:9px 5px}
+ #planes article div{font-size:12px}#planes article div button{min-height:32px;padding:5px 9px;font-size:12px}#tools select,#tools button{min-height:38px}#theme{width:40px;height:40px}#reset{min-height:40px}#site a{padding:10px 5px}}
+@media(max-width:740px){#site a{padding:10px 4px}}
+@media(max-width:400px){body:not(.case) header{gap:2px;padding:4px 6px}body:not(.case) #back img{width:26px;height:26px}#site a{padding:10px 3px;font-size:12px;letter-spacing:-.2px}body:not(.case) #other{padding:9px 2px;font-size:12.5px}body:not(.case) #theme{width:36px;flex:none}}

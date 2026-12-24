@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url'
 const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..')
 const sets={
  'light.css':{files:['station','atlas','voxira','reference-search','report','read','oncology','work','pet'],
-  dark:'.viewport,#projection,#preview,canvas,.rpPrint',text:'#f4f3fc'},
+  dark:'.viewport,#projection,#preview,canvas,.rpPrint,.vxBody3',text:'#f4f3fc'},
  'native-light.css':{files:['native','eco','atlas3d'],dark:'#planes article>canvas,.cpOther canvas,#printDoc,.ecView',text:'#e3e1ee',back:'#030406'}
 }
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
@@ -69,6 +69,8 @@ export function build(name){
     const k=d.indexOf(':'),p=d.slice(0,k).trim(),v=d.slice(k+1).trim()
     if(sel===':root'&&p.startsWith('--')&&COLOR.test(v))vars.set(p,v)
     COLOR.lastIndex=0
+    // “none” has no colour, but it must still cancel an earlier coloured rule here as well.
+    if(/^(none|transparent|0)( ?!important)?$/.test(v)&&/^(background|border|box-shadow)/.test(p)&&!/radius|size|position|repeat|spacing/.test(p)){keep.push(p+':'+v);continue}
     if(!COLOR.test(v)||/url\(/.test(v)){COLOR.lastIndex=0;continue}
     COLOR.lastIndex=0
     const role=/shadow/.test(p)?'shadow':isText(p)||textVars.test(p)?'text':'surface'
