@@ -1,10 +1,10 @@
-"""Shared by build.py and build_neck.py: the body mask, the 3D meshes and the files that eco.js reads."""
+"""Shared by build.py, build_neck.py and build_pelvis.py: the body mask, resampling, the 3D meshes and the files that eco.js reads."""
 import gzip, hashlib, json
 import numpy as np
 from scipy import ndimage as ndi
 from skimage import measure
 # as in sono.js
-CLASSES = ['out','fat','muscle','liver','spleen','kidney','fluid','blood','gut','gas','bone','pancreas','prostate','heart','lung','sinus','hepaticVessel','thyroid','gland','cartilage','skin','subfat','wall']
+CLASSES = ['out','fat','muscle','liver','spleen','kidney','fluid','blood','gut','gas','bone','pancreas','prostate','heart','lung','sinus','hepaticVessel','thyroid','gland','cartilage','skin','subfat','wall','uterus','endometrium','ovary','soft']
 C = {n: i for i, n in enumerate(CLASSES)}
 def biggest(m):
     l, _ = ndi.label(m); return l == np.bincount(l.ravel())[1:].argmax() + 1
@@ -14,6 +14,19 @@ def body(hu, k=1):
     m = biggest(ndi.binary_opening(hu > -300, iterations=n(2)))
     for z in range(len(m)): m[z] = ndi.binary_fill_holes(ndi.binary_closing(np.pad(m[z], p), iterations=n(6))[p:-p, p:-p])
     return biggest(ndi.binary_opening(m, iterations=n(3)))
+def resample(hu0, lb, axes, zoom, soft):
+    """CT and labels on a new grid. axes: sample positions (z, y, x) in source voxels; zoom: new voxel size in source voxels.
+    A voxel gets the label with the largest share after light smoothing (soft), so that thick slices leave no steps."""
+    def take(a, at, lo=(0, 0, 0)):
+        return ndi.affine_transform(a, zoom, [p[0] - o for p, o in zip(at, lo)], [len(p) for p in at], order=1, mode='nearest', output='f4')
+    hu = take(hu0, axes); best = take(ndi.gaussian_filter((lb == 0).astype('f4'), soft), axes); ids = np.zeros(hu.shape, 'u1')
+    for i, b in enumerate(ndi.find_objects(lb), 1):
+        if b is None: continue
+        lo = [max(0, q.start - 3) for q in b]; hi = [min(n, q.stop + 3) for q, n in zip(b, lb.shape)]; box = tuple(slice(p, q) for p, q in zip(lo, hi))
+        to = tuple(slice(*np.searchsorted(p, [l, h - 1])) for p, l, h in zip(axes, lo, hi)); at = [p[k] for p, k in zip(axes, to)]
+        if any(len(p) == 0 for p in at): continue
+        a = take(ndi.gaussian_filter((lb[box] == i).astype('f4'), soft), at, lo); w = a > np.maximum(best[to], .2); ids[to][w] = i; best[to][w] = a[w]
+    return hu, ids
 class Meshes:
     """uint16 positions (1/64 voxel), 16- or 32-bit indices"""
     def __init__(self): self.blob = bytearray(); self.list = []

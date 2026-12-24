@@ -24,9 +24,28 @@ node tools/eco/windows.mjs neck
 
 Toate cele patru sarcini au licență deschisă. `WORK` este descris în `build_neck.py`.
 
+## Pelvis
+
+`eco/pelvism-*` (bărbat) și `eco/pelvisf-*` (femeie) vin din ABD_LYMPH_077 și ABD_LYMPH_076, aceeași colecție ca la abdomen (CT Lymph Nodes, TCIA, CC BY 3.0), reeșantionate la 1,2 mm.
+
+```bash
+TotalSegmentator -i raw.nii.gz -o s_total.nii.gz --ml --task total
+python -I tools/eco/build_pelvis.py pelvism WORK_077 eco
+python -I tools/eco/build_pelvis.py pelvisf WORK_076 eco
+node tools/eco/windows.mjs pelvism
+node tools/eco/windows.mjs pelvisf
+```
+
+- `WORK` conține `raw.nii.gz`, `s_total.nii.gz` și `names.json`. Un al patrulea argument, `labels.npy`, salvează etichetele pe secțiunile originale, pentru verificare.
+- `pelvis-contours.json` conține contururile făcute de mână: uter, endometru, vagin, ovar drept, vezicule seminale, vene femurale. Foliculul este separat de ovar după densitate.
+- Nivelurile la care se împart vasele iliace și la care încep vasele femurale sunt citite pe CT și scrise în `CUT`.
+- Ovarul stâng nu se distinge sigur și nu este marcat. Venele nu au contrast.
+- La bărbat, organele genitale externe sunt scoase din corp. Sonda nu ajunge acolo.
+- `settle` din `.json` reduce întărirea din spatele vezicii pline, cum face examinatorul din amplificarea pe adâncime.
+
 ## Comun
 
-- `ids`: eticheta fiecărui voxel. La abdomen, 118 = vase fără etichetă proprie și 119 = vase hepatice. La gât, 120–150 sunt structurile adăugate (lista din `build_neck.py`), iar 151 = alte vase. Vasele fără etichetă sunt separate după densitate.
+- `ids`: eticheta fiecărui voxel. La abdomen, 118 = vase fără etichetă proprie și 119 = vase hepatice. La gât, 120–150 sunt structurile adăugate (lista din `build_neck.py`), iar 151 = alte vase. La pelvis, 160–181 sunt structurile adăugate (lista din `build_pelvis.py`). Vasele fără etichetă sunt separate după densitate.
 - `tissue`: tipul de țesut, în ordinea din `sono.js`. De el depind ecogenitatea, atenuarea și reflexiile.
 - `common.py`: masca de corp, modelele 3D și scrierea fișierelor. Un `probe: linear` în `.json` alege sonda liniară din `sono.js`.
 - Pozițiile sondei sunt căutate automat și trebuie aprobate de un radiolog.

@@ -11,8 +11,8 @@ body.eco main#eco{display:grid;height:calc(100dvh - 58px);min-height:640px;gap:8
 #ecRead{position:absolute;right:52px;bottom:8px;margin:0;font:600 14px ui-monospace,monospace;color:#ffe08a}
 #ecTitle{font-size:20px;letter-spacing:-.5px;margin:0 0 10px}
 #ecRegions,#ecModes{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:12px}
-#ecRegions{gap:0;border-bottom:1px solid #30313f}#ecRegions a{padding:8px;text-align:center;font-size:14px;font-weight:600;color:#b4b1c2;border-bottom:2px solid transparent}#ecRegions a:hover{color:#fff}#ecRegions a[aria-current]{color:#e2d4ff;border-color:#a78bfa}
-#ecModes{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:12px}
+#ecPick:not([hidden]){display:flex;gap:2px;margin:0 0 12px;padding:3px;border:1px solid #30313f;border-radius:22px}#ecPick a{flex:1;padding:6px 10px;border-radius:18px;text-align:center;font-size:13.5px;color:#b4b1c2}#ecPick a:hover{color:#fff}#ecPick a[aria-current]{color:#fff;background:#46385f}
+#ecRegions{grid-template-columns:repeat(3,1fr);gap:0;border-bottom:1px solid #30313f}#ecRegions a{padding:8px;text-align:center;font-size:14px;font-weight:600;color:#b4b1c2;border-bottom:2px solid transparent}#ecRegions a:hover{color:#fff}#ecRegions a[aria-current]{color:#e2d4ff;border-color:#a78bfa}
 .eco button{min-height:38px;padding:7px 12px;font-size:13.5px}
 #ecList{display:grid;gap:4px}#ecList button{display:flex;gap:9px;align-items:center;text-align:left;background:#1b1c27;border-color:#2c2c3b}#ecList button:hover{background:#292833}#ecList button[aria-pressed=true]{background:#46385f;border-color:#8066ae}
 #ecList i{flex:none;width:9px;height:9px;border-radius:50%;background:#4a4760}#ecList .ok i{background:#7fe0b5}
@@ -25,8 +25,8 @@ body.eco main#eco{display:grid;height:calc(100dvh - 58px);min-height:640px;gap:8
 @media(max-width:1080px){body.eco main#eco{height:auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 46vh auto 40vh auto;grid-template-areas:"side side" "body us" "ctl scan" "ct ct" "note note"}#ecList{display:flex;flex-wrap:wrap}#ecSide{overflow:visible}}
 @media(max-width:740px){.eco header{gap:6px}.eco #site{flex:1;gap:0}.eco #other{padding:9px 3px;font-size:13px}.eco .grow{display:none}
  body.eco main#eco{display:flex;flex-direction:column;gap:8px;min-height:0;padding:0 8px 16px}
- #ecUs{order:1;position:sticky;top:0;z-index:3;height:38dvh;flex:none;margin:0 -8px;border-radius:0!important;border-bottom:1px solid #2f3040}#ecSide{display:contents}#ecRegions,#ecModes,#ecList{order:0}#ecSay{order:3;margin:4px 6px 6px}body[data-mode=quiz] #ecSay{order:0}#ecBody{order:2;height:48dvh;flex:none}#ecCtl{order:3}#ecScan{order:4}#ecCt{order:5;height:40dvh;flex:none}#ecNote{order:6}
- #ecTitle{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}#ecRegions,#ecModes{margin:0}#ecRegions{margin-top:4px}body[data-region=neck] #ecUsCap{display:none}#ecList{flex-wrap:nowrap;overflow-x:auto;padding:2px;flex:none}#ecList button{flex:none}
- .eco button,#ecLayers button,#ecPad button,#ecTools button{min-height:42px}.ecRow{min-height:42px}.ecRow input{height:42px}}
+ #ecUs{order:1;position:sticky;top:0;z-index:3;height:38dvh;flex:none;margin:0 -8px;border-radius:0!important;border-bottom:1px solid #2f3040}#ecSide{display:contents}#ecRegions,#ecPick,#ecModes,#ecList{order:0}#ecSay{order:3;margin:4px 6px 6px}body[data-mode=quiz] #ecSay{order:0}#ecBody{order:2;height:48dvh;flex:none}#ecCtl{order:3}#ecScan{order:4}#ecCt{order:5;height:40dvh;flex:none}#ecNote{order:6}
+ #ecTitle{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}#ecRegions,#ecModes,#ecPick:not([hidden]){margin:0}#ecRegions{margin-top:4px}body[data-region=neck] #ecUsCap{display:none}#ecList{flex-wrap:nowrap;overflow-x:auto;padding:2px;flex:none}#ecList button{flex:none}#ecPick a{padding:10px}
+ .eco button,#ecLayers button,#ecPad button,#ecTools button{min-height:42px}.ecRow{min-height:42px}.ecRow input{height:42px}#ecLayers{gap:4px}#ecLayers button{padding:4px 7px;font-size:12px}}
 /* small phones and wide fonts: the whole menu stays in view */
 @media(max-width:400px){.eco header{gap:2px;padding:4px 6px}.eco #back img{width:26px;height:26px}.eco #site a{padding:7px 3px;font-size:12px;letter-spacing:-.2px}.eco #other{padding:9px 2px;font-size:12.5px}.eco #theme{width:36px;flex:none}}

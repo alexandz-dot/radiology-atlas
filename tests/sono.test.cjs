@@ -22,6 +22,15 @@ test('gas hides what is behind it and no contact gives no image',()=>{
  const s=new Scanner(phantom((x,y,z)=>y>60&&y<90?K.gas:y>120&&y<140?7:0));s.scan(pose,150);assert.equal(s.seen().has(7),false)
  const {contact}=s.scan({...pose,point:[100,-30,100]},150);assert.equal(contact,0);assert.ok(mean(s,150,0,1,40,150)<3)
 })
+test('lines that miss the skin stay empty and do not move the others',()=>{
+ // a deep layer must stay at its depth, however many lines at the side have no skin in front of them
+ const s=new Scanner(phantom((x,y)=>y>80&&y<90?7:0)),mid=s.lines/2|0,layer=x=>{const {contact}=s.scan({...pose,point:[x,20,100],turn:90},120);return [contact,s.lab.slice(mid*s.samples,(mid+1)*s.samples).indexOf(7)]}
+ const [all,deep]=layer(100),[some,same]=layer(14);assert.equal(all,1);assert.ok(some>.3&&some<.9,'contact '+some);assert.ok(deep>100&&Math.abs(same-deep)<4,same+' '+deep)
+ let last=0;for(let l=0;l<s.lines;l++)last=Math.max(last,s.out[(l+1)*s.samples-1]);assert.ok(last<200,'no bright edge at the bottom: '+last)
+})
+test('settle takes back most of the brightening behind fluid',()=>{
+ const v=phantom((x,y)=>y>40&&y<90?K.fluid:0),deep=k=>{const s=new Scanner({...v,settle:k});s.scan(pose,140);return mean(s,140,.35,.65,90,115)},off=deep(0),on=deep(.9);assert.ok(on<off*.85,on+' '+off);assert.ok(on>40)
+})
 test('high frequency fades with depth',()=>{
  const s=new Scanner(phantom()),deep=f=>{s.scan(pose,150,0,f);return mean(s,150,.3,.7,120,140)};assert.ok(deep(6)<deep(2.5)*.6)
 })
@@ -41,7 +50,9 @@ test('the linear probe keeps its width, resolves small vessels and is darker in 
 const regions=require('../eco-regions.js')((ro,en)=>ro),english=require('../eco-regions.js')((ro,en)=>en)
 // want: structures that each window shows; the first one is centred
 const WANT={abdomen:{rightkidney:[2,5],gallbladder:[4,5],portal:[64,5],epigastric:[7,64],aorta:[52],spleen:[1],leftkidney:[3],bladder:[21],bladderlong:[21]},
- neck:{trachea:[16,17,120],rightthyroid:[17,57,127],leftthyroid:[120,58,128],thyroidlong:[17],carotid:[57,127],carotidlong:[57],submandibular:[129]}}
+ neck:{trachea:[16,17,120],rightthyroid:[17,57,127],leftthyroid:[120,58,128],thyroidlong:[17],carotid:[57,127],carotidlong:[57],submandibular:[129]},
+ pelvism:{bladder:[21],bladderlong:[21,22],prostate:[22,21,161],prostatelong:[22,21],vesicles:[160,166,21,161],iliac:[170,172],groin:[176,174]},
+ pelvisf:{uteruslong:[162,167,21,163],uterus:[162,167,21,164],vagina:[163,21,161],ovary:[164,165,162,21,172],bladder:[21,162],iliac:[170,172],groin:[176,174]}}
 for(const [region,want] of Object.entries(WANT)){
  const info=JSON.parse(fs.readFileSync(path.join(dir,region+'.json'),'utf8')),raw=n=>zlib.gunzipSync(fs.readFileSync(path.join(dir,region+'-'+n+'.bin')))
  test(region+': data files match their hashes and the volume size',()=>{
@@ -49,7 +60,7 @@ for(const [region,want] of Object.entries(WANT)){
   for(const k of ['tissue','ids','ct','mesh']){const b=raw(k);assert.equal(createHash('sha256').update(b).digest('hex'),info.hash[k],k);if(k!=='mesh')assert.equal(b.length,n,k)}
  })
  test(region+': every window shows its structures, near the middle and free of shadow',()=>{
-  const s=new Scanner({tissue:new Uint8Array(raw('tissue')),ids:new Uint8Array(raw('ids')),size:info.size,mm:info.mm,probe:info.probe}),{base}=regions[region]
+  const s=new Scanner({tissue:new Uint8Array(raw('tissue')),ids:new Uint8Array(raw('ids')),size:info.size,mm:info.mm,probe:info.probe,settle:info.settle}),{base}=regions[region]
   assert.deepEqual(Object.keys(info.windows).sort(),Object.keys(want).sort())
   for(const [k,ids] of Object.entries(want)){
    const w=info.windows[k],{contact}=s.scan(w,w.depth,0,base.mhz),seen=s.seen();assert.ok(contact>.9,k+' contact '+contact)

@@ -33,3 +33,21 @@ test('neck: linear probe, its own settings, practice and the way back to the abd
  await page.getByRole('button',{name:'Arată-mi'}).click();await expect(page.locator('#ecSay .ok')).toHaveText('Găsit.',{timeout:15000})
  await expect(page.locator('#other')).toHaveAttribute('href',/region=neck/);await page.locator('#ecRegions a').first().click();await expect(page.locator('h1')).toHaveText('Ecografie abdominală')
 })
+test('pelvis: one tab, a man or a woman, each with its own windows and practice',async({page})=>{
+ await open(page);await page.locator('#ecRegions a',{hasText:'Pelvis'}).click();await expect(page.locator('h1')).toHaveText('Ecografie de pelvis, bărbat');await expect(page.locator('body')).toHaveAttribute('data-ready','ct',{timeout:45000})
+ await expect(page.locator('#ecRegions a')).toHaveCount(3);await expect(page.locator('#ecList button')).toHaveCount(7);expect(await sum(page,'us')).toBeGreaterThan(1e6);await accessible(page,'male pelvis')
+ // the bowel covers the pelvic organs, so its layer starts hidden
+ await expect(page.locator('#ecLayers button',{hasText:'Intestin'})).toHaveAttribute('aria-pressed','false')
+ await page.getByRole('button',{name:'Exercițiu'}).click();await page.locator('#ecList button').nth(1).click();await expect(page.locator('#ecSay h2')).toHaveText('Găsește: prostata')
+ await page.getByRole('button',{name:'Arată-mi'}).click();await expect(page.locator('#ecSay .ok')).toHaveText('Găsit.',{timeout:15000})
+ // the bladder found in the man does not count for the woman
+ await page.evaluate(()=>localStorage.setItem('voxira.work.eco.v1','["pelvism:21"]'))
+ await page.locator('#ecPick a',{hasText:'Femeie'}).click();await expect(page.locator('h1')).toHaveText('Ecografie de pelvis, femeie');await expect(page.locator('body')).toHaveAttribute('data-ready','ct',{timeout:45000})
+ await page.getByRole('button',{name:'Ovar drept'}).click();await expect(page.locator('#ecSay')).toContainText('Ovarul stâng nu se distinge')
+ await page.getByRole('button',{name:'Exercițiu'}).click();await expect(page.locator('#ecSay')).toContainText('0 din 5');await expect(page.locator('#ecSay h2')).toHaveText('Găsește: uterul')
+ await page.getByRole('button',{name:'Arată-mi'}).click();await expect(page.locator('#ecSay .ok')).toHaveText('Găsit.',{timeout:15000})
+})
+for(const [name,o,q,h] of [['on a phone',phone,'?region=pelvisf','Ecografie de pelvis, femeie'],['light and in English',{},'?region=pelvisf&lang=en','Pelvic ultrasound, female']])test.describe(name,()=>{test.use(o);test('pelvis '+name,async({page})=>{
+ if(name[0]==='l')await page.addInitScript(()=>localStorage.setItem('voxira.view.v1','{"light":true}'))
+ await open(page,q);await expect(page.locator('h1')).toHaveText(h);await expect(page.locator('#ecPick a')).toHaveCount(2);await fits(page);await accessible(page,'pelvis '+name)
+})})
