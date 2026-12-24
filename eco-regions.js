@@ -3,6 +3,8 @@
 // windows: key, title, where to put the probe, what to look for, common mistake.
 // tasks: label id, window that shows it, name in the task.
 // base: scanner settings at rest; start: probe position before a task, from the centre of the body (mm);
+// group, pick: regions that share a tab, and the name of each inside it;
+// turn: marker at the start of a task (0 = head);
 // step: slide per press (mm); tick: depth scale (cm); inside: how far under the skin the probe swings (mm); zoom: CT view around the image;
 // view: how far the camera stands.
 const vxEcoRegions=t=>({
@@ -48,7 +50,7 @@ windows:[
 ],
 tasks:[[4,'gallbladder',t('vezica biliară','the gallbladder')],[2,'rightkidney',t('rinichiul drept','the right kidney')],[21,'bladder',t('vezica urinară','the bladder')],[1,'spleen',t('splina','the spleen')],[52,'aorta',t('aorta','the aorta')],[64,'portal',t('vena portă','the portal vein')],[3,'leftkidney',t('rinichiul stâng','the left kidney')],[7,'epigastric',t('pancreasul','the pancreas')]]},
 neck:{tab:t('Gât','Neck'),title:t('Ecografie de gât','Neck ultrasound'),
-base:{depth:40,mhz:10},depth:[20,70],mhz:[5,15],step:3,tick:1,inside:30,zoom:1.7,view:1.25,start:(i,c)=>[[c[0],c[1],c[2]+(i%2?-20:10)],[(i%3-1)*.4,-1,0]],
+base:{depth:40,mhz:10},turn:90,depth:[20,70],mhz:[5,15],step:3,tick:1,inside:30,zoom:1.7,view:1.25,start:(i,c)=>[[c[0],c[1],c[2]+(i%2?-20:10)],[(i%3-1)*.4,-1,0]],
 windows:[
  ['trachea',t('Trahee, linia mediană','Trachea, midline'),
   t('Baza gâtului, pe linia mediană, sub cartilajul cricoid. Transversal, cu markerul spre dreapta pacientului.','Base of the neck, midline, below the cricoid cartilage. Transverse, marker to the patient’s right.'),
@@ -79,6 +81,72 @@ windows:[
   t('Glanda este omogenă și mai luminoasă decât mușchii din jur.','The gland is homogeneous and brighter than the surrounding muscles.'),
   t('Mandibula face umbră. Ganglionii de nivel I stau lângă glandă, nu în ea.','The mandible casts a shadow. Level I nodes lie next to the gland, not inside it.')]
 ],
-tasks:[[17,'rightthyroid',t('lobul tiroidian drept','the right thyroid lobe')],[16,'trachea',t('traheea','the trachea')],[57,'carotid',t('carotida comună dreaptă','the right common carotid')],[120,'leftthyroid',t('lobul tiroidian stâng','the left thyroid lobe')],[129,'submandibular',t('glanda submandibulară dreaptă','the right submandibular gland')]]}
+tasks:[[17,'rightthyroid',t('lobul tiroidian drept','the right thyroid lobe')],[16,'trachea',t('traheea','the trachea')],[57,'carotid',t('carotida comună dreaptă','the right common carotid')],[120,'leftthyroid',t('lobul tiroidian stâng','the left thyroid lobe')],[129,'submandibular',t('glanda submandibulară dreaptă','the right submandibular gland')]]},
+pelvism:{tab:t('Pelvis','Pelvis'),group:'pelvis',pick:t('Bărbat','Male'),title:t('Ecografie de pelvis, bărbat','Pelvic ultrasound, male'),
+base:{depth:140,mhz:3.5},turn:90,depth:[60,200],mhz:[2,6],step:5,tick:2,inside:50,zoom:1.1,view:1.1,start:(i,c)=>[[c[0],c[1],c[2]-35],[(i%3-1)*.35,-1,0]],
+windows:[
+ ['bladder',t('Vezică transversal','Bladder, transverse'),
+  t('Suprapubian, pe linia mediană, chiar deasupra simfizei. Transversal, cu markerul spre dreapta pacientului.','Suprapubic, midline, just above the symphysis. Transverse, marker to the patient’s right.'),
+  t('Vezica plină este neagră, cu perete subțire și neted. Țesutul din spatele ei apare mai luminos, pentru că urina atenuează puțin. Vezica este fereastra pentru tot ce urmează.','The full bladder is black with a thin, smooth wall. Tissue behind it looks brighter, because urine attenuates little. The bladder is the window for everything that follows.'),
+  t('Ecourile din partea anterioară a vezicii sunt de obicei reverberații de la perete, nu sediment. Schimbă unghiul sau scade amplificarea.','Echoes in the front part of the bladder are usually reverberation from the wall, not debris. Change the angle or lower the gain.')],
+ ['bladderlong',t('Vezică longitudinal','Bladder, long axis'),
+  t('Din poziția transversală, rotește sonda până când markerul ajunge spre cap. Rămâi pe linia mediană.','From the transverse position, rotate until the marker points to the head. Stay in the midline.'),
+  t('Domul vezicii este în stânga imaginii, colul în dreapta, spre prostată. Simfiza dă umbră în dreapta.','The dome of the bladder is on the left of the image and the neck on the right, towards the prostate. The symphysis casts a shadow on the right.'),
+  t('Volumul se estimează din trei diametre, în două planuri: lungime × lățime × înălțime × 0,52. Măsoară înainte și după micțiune.','Volume is estimated from three diameters in two planes: length × width × height × 0.52. Measure before and after voiding.')],
+ ['prostate',t('Prostată transversal','Prostate, transverse'),
+  t('Suprapubian, transversal, apoi îndreaptă fasciculul spre picioare, ca să treacă prin spatele simfizei.','Suprapubic, transverse, then aim the beam towards the feet so that it passes behind the symphysis.'),
+  t('Prostata stă sub baza vezicii, în fața rectului. Este simetrică, cu ecogenitate medie.','The prostate lies below the bladder base, in front of the rectum. It is symmetrical, of medium echogenicity.'),
+  t('Pe cale suprapubiană se apreciază mărimea și proeminența în vezică, nu leziunile mici. Pentru acelea sunt ecografia transrectală și RM.','The suprapubic route shows size and protrusion into the bladder, not small lesions. Those need transrectal ultrasound and MRI.')],
+ ['prostatelong',t('Prostată longitudinal','Prostate, long axis'),
+  t('Pe linia mediană, cu markerul spre cap, cu fasciculul îndreptat spre picioare.','Midline, marker to the head, beam aimed towards the feet.'),
+  t('Baza prostatei atinge vezica. În spate și spre cap se continuă cu veziculele seminale. Aici se măsoară lungimea.','The base of the prostate touches the bladder. Behind it and towards the head it continues with the seminal vesicles. The length is measured here.'),
+  t('Umbra simfizei ascunde apexul. Dacă nu vezi marginea de jos, volumul iese mai mic decât este.','The shadow of the symphysis hides the apex. If you cannot see the lower edge, the volume comes out smaller than it is.')],
+ ['vesicles',t('Vezicule seminale','Seminal vesicles'),
+  t('Transversal, prin vezica plină, cu fasciculul îndreptat mai puțin spre picioare decât pentru prostată.','Transverse, through the full bladder, with the beam aimed less towards the feet than for the prostate.'),
+  t('Cele două vezicule stau între vezică și rect, întinse în lateral ca un papion. Sunt mai întunecate decât prostata.','The two vesicles lie between the bladder and the rectum, spread sideways like a bow tie. They are darker than the prostate.'),
+  t('Fără vezică plină nu se văd. O asimetrie ușoară este frecventă.','Without a full bladder they are not visible. Slight asymmetry is common.')],
+ ['iliac',t('Vase iliace externe','External iliac vessels'),
+  t('Fosa iliacă dreaptă, transversal, medial de mușchiul psoas. Coboară pe lângă marginea pelvisului.','Right iliac fossa, transverse, medial to the psoas muscle. Move down along the pelvic brim.'),
+  t('Artera și vena iliacă externă trec pe marginea medială a psoasului. Vena stă medial și în spatele arterei. De-a lungul lor se caută ganglionii iliaci externi.','The external iliac artery and vein run along the medial edge of the psoas. The vein lies medial to and behind the artery. External iliac nodes are looked for along them.'),
+  t('Ansele intestinale cu gaz acoperă vasele. La pacient, apasă treptat ca să le dai la o parte. Vena se turtește, artera nu; aici vasele nu se deformează.','Gas-filled bowel loops cover the vessels. In a patient, press gradually to move them aside. The vein collapses and the artery does not; here vessels do not deform.')],
+ ['groin',t('Vase femurale','Femoral vessels'),
+  t('Plica inghinală dreaptă, transversal, sub ligamentul inghinal.','Right groin crease, transverse, below the inguinal ligament.'),
+  t('Vena femurală este medial, artera lateral. Osul din profunzime dă umbră.','The femoral vein is medial and the artery lateral. The bone deep to them casts a shadow.'),
+  t('Pentru vasele inghinale se folosește de obicei sonda liniară, cu Doppler și compresie. Aici sonda este convexă și fără Doppler.','Groin vessels are usually examined with a linear probe, Doppler and compression. Here the probe is convex and there is no Doppler.')]
+],
+tasks:[[21,'bladder',t('vezica urinară','the bladder')],[22,'prostate',t('prostata','the prostate')],[160,'vesicles',t('vezicula seminală dreaptă','the right seminal vesicle')],[170,'iliac',t('artera iliacă externă dreaptă','the right external iliac artery')],[176,'groin',t('vena femurală dreaptă','the right femoral vein')]]},
+pelvisf:{tab:t('Pelvis','Pelvis'),group:'pelvis',pick:t('Femeie','Female'),title:t('Ecografie de pelvis, femeie','Pelvic ultrasound, female'),
+base:{depth:140,mhz:3.5},turn:90,depth:[60,200],mhz:[2,6],step:5,tick:2,inside:50,zoom:1.1,view:1.1,start:(i,c)=>[[c[0],c[1],c[2]-35],[(i%3-1)*.35,-1,0]],
+windows:[
+ ['uteruslong',t('Uter longitudinal','Uterus, long axis'),
+  t('Suprapubian, pe linia mediană, cu markerul spre cap. Vezica trebuie să fie plină.','Suprapubic, midline, marker to the head. The bladder must be full.'),
+  t('Uterul stă în spatele vezicii, cu fundul spre stânga imaginii și colul spre dreapta. Aici este anteversat: înclinat peste vezică. Dunga centrală luminoasă este endometrul.','The uterus lies behind the bladder, with the fundus to the left of the image and the cervix to the right. Here it is anteverted: tilted over the bladder. The bright central stripe is the endometrium.'),
+  t('Endometrul se măsoară în acest plan, perpendicular pe dungă, ambele straturi împreună. Grosimea normală depinde de ziua ciclului și de menopauză.','The endometrium is measured in this plane, perpendicular to the stripe, both layers together. Normal thickness depends on the day of the cycle and on menopause.')],
+ ['uterus',t('Uter transversal','Uterus, transverse'),
+  t('Suprapubian, transversal, cu markerul spre dreapta pacientei. Îndreaptă fasciculul spre cap, prin vezică, ca să ajungi la corpul uterin.','Suprapubic, transverse, marker to the patient’s right. Aim the beam towards the head, through the bladder, to reach the uterine body.'),
+  t('Corpul uterin este oval, cu miometru omogen și endometrul în centru. De aici pornești în lateral ca să cauți ovarele.','The uterine body is oval, with homogeneous myometrium and the endometrium in the centre. From here, move sideways to look for the ovaries.'),
+  t('Un uter tăiat oblic pare mai lat. Lățimea se măsoară perpendicular pe axul lung.','An obliquely cut uterus looks wider. Measure the width perpendicular to the long axis.')],
+ ['vagina',t('Vagin și rect','Vagina and rectum'),
+  t('Suprapubian, transversal, cu fasciculul îndreptat spre picioare.','Suprapubic, transverse, with the beam aimed towards the feet.'),
+  t('Imediat în spatele vezicii stă vaginul, iar în spatele lui rectul. Aerul din vagin dă o linie luminoasă cu umbră dedesubt.','The vagina lies just behind the bladder, with the rectum behind it. Air in the vagina gives a bright line with shadow below it.'),
+  t('Umbra aerului acoperă rectul. Nu este o leziune: se schimbă când înclini sonda.','The shadow of the air covers the rectum. It is not a lesion: it changes when you tilt the probe.')],
+ ['ovary',t('Ovar drept','Right ovary'),
+  t('Transversal, lateral de uter, cu fasciculul îndreptat spre peretele pelvin drept, prin vezică.','Transverse, lateral to the uterus, with the beam aimed at the right pelvic wall, through the bladder.'),
+  t('Ovarul stă între uter și vasele iliace. Foliculii apar ca zone negre rotunde; aici este unul mai mare, posterior.','The ovary lies between the uterus and the iliac vessels. Follicles appear as round black areas; here there is a larger one at the back.'),
+  t('O ansă intestinală poate semăna cu un ovar. La pacientă, ansa se mișcă și își schimbă forma. Ovarul stâng nu se distinge sigur pe acest CT și nu este marcat.','A bowel loop can look like an ovary. In a patient, the loop moves and changes shape. The left ovary cannot be identified with certainty on this CT and is not marked.')],
+ ['bladder',t('Vezică și col uterin','Bladder and cervix'),
+  t('Suprapubian, pe linia mediană, chiar deasupra simfizei. Transversal, cu markerul spre dreapta pacientei.','Suprapubic, midline, just above the symphysis. Transverse, marker to the patient’s right.'),
+  t('Vezica plină este neagră, cu perete subțire. În spatele ei se vede colul uterin, rotund și omogen.','The full bladder is black with a thin wall. Behind it lies the cervix, round and homogeneous.'),
+  t('Pentru detalii la nivelul colului și al endometrului este nevoie de ecografie transvaginală.','Details of the cervix and the endometrium need transvaginal ultrasound.')],
+ ['iliac',t('Vase iliace externe','External iliac vessels'),
+  t('Fosa iliacă dreaptă, transversal, medial de mușchiul psoas.','Right iliac fossa, transverse, medial to the psoas muscle.'),
+  t('Artera și vena iliacă externă trec pe marginea medială a psoasului. Ele sunt reperul lateral al ovarului.','The external iliac artery and vein run along the medial edge of the psoas. They are the lateral landmark of the ovary.'),
+  t('Fără Doppler, un vas tăiat transversal poate fi luat drept folicul. Rotește sonda: vasul se alungește, foliculul rămâne rotund.','Without Doppler, a vessel in cross-section can be taken for a follicle. Rotate the probe: the vessel becomes long, the follicle stays round.')],
+ ['groin',t('Vase femurale','Femoral vessels'),
+  t('Plica inghinală dreaptă, transversal, sub ligamentul inghinal.','Right groin crease, transverse, below the inguinal ligament.'),
+  t('Vena femurală este medial, artera lateral. Osul din profunzime dă umbră.','The femoral vein is medial and the artery lateral. The bone deep to them casts a shadow.'),
+  t('Pentru vasele inghinale se folosește de obicei sonda liniară, cu Doppler și compresie. Aici sonda este convexă și fără Doppler.','Groin vessels are usually examined with a linear probe, Doppler and compression. Here the probe is convex and there is no Doppler.')]
+],
+tasks:[[162,'uteruslong',t('uterul','the uterus')],[21,'bladder',t('vezica urinară','the bladder')],[164,'ovary',t('ovarul drept','the right ovary')],[170,'iliac',t('artera iliacă externă dreaptă','the right external iliac artery')],[176,'groin',t('vena femurală dreaptă','the right femoral vein')]]}
 })
 if(typeof module!=='undefined')module.exports=vxEcoRegions

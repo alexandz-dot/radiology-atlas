@@ -13,9 +13,10 @@ const PROBES={convex:{radius:50,half:31*Math.PI/180,push:6,grain:2.3,texture:.45
 const T=[
  ['out',-90,0,1.5,0],['fat',-11.5,.5,1.40,5],['muscle',-19,.62,1.66,6],['liver',-14.5,.5,1.65,1.4],['spleen',-12.5,.5,1.655,1],
  ['kidney',-21,.45,1.62,1.6],['fluid',-75,.1,1.52,0],['blood',-52,.12,1.60,1],['gut',-14,.6,1.62,7],['gas',-60,30,.0004,0],
- ['bone',-16,14,5.2,2],['pancreas',-10.5,.55,1.63,3],['prostate',-15,.6,1.63,2.5],['heart',-20,.4,1.64,3],['lung',-60,30,.0004,0],
+ ['bone',-16,14,5.2,2],['pancreas',-10.5,.55,1.63,3],['prostate',-20,.6,1.63,1.8],['heart',-20,.4,1.64,3],['lung',-60,30,.0004,0],
  ['sinus',-7.5,.55,1.45,4],['hepaticVessel',-46,.12,1.60,1],
- ['thyroid',-8.5,.5,1.58,.9],['gland',-10.5,.55,1.59,1.8],['cartilage',-30,1.6,1.9,1.5],['skin',-9,.9,1.7,2],['subfat',-23,.5,1.45,4],['wall',-9,.7,1.72,2]]
+ ['thyroid',-8.5,.5,1.58,.9],['gland',-10.5,.55,1.59,1.8],['cartilage',-30,1.6,1.9,1.5],['skin',-9,.9,1.7,2],['subfat',-23,.5,1.45,4],['wall',-9,.7,1.72,2],
+ ['uterus',-17,.55,1.64,1.6],['endometrium',-8.5,.5,1.60,1.4],['ovary',-20,.5,1.62,2.4],['soft',-29,.55,1.64,2.2]] // soft: seminal vesicles, vagina
 const B=T.map(t=>t[1]),A=T.map(t=>t[2]),Z=T.map(t=>t[3]),X=T.map(t=>t[4])
 const N=64,N2=N*N,N3=N2*N,re=new Float32Array(N3),im=new Float32Array(N3),soft=new Float32Array(N3)
 { // seeded noise: the same place in the body always shows the same speckle
@@ -40,7 +41,8 @@ function frame(p){
  return {u:u2,d:d2,e:cross(u2,d2)}
 }
 class Scanner{
- // vol: {tissue, ids, size, mm}. Fewer lines and samples give a faster image with the same content.
+ // vol: {tissue, ids, size, mm}; settle (0–1): how much of the brightening behind fluid the depth gain takes back, as an examiner
+ // does with a full bladder. Fewer lines and samples give a faster image with the same content.
  constructor(vol,lines=192,samples=440){
   Object.assign(this,vol);this.p=PROBES[vol.probe||'convex'];this.B=B.map((b,i)=>this.p.echo[T[i][0]]??b);this.lines=lines;this.samples=samples
   const n=lines*samples
@@ -77,7 +79,7 @@ class Scanner{
     let t=q<0?0:ti[q],id=q<0?0:ids[q]
     if(touch<0){ // coupling gel until the skin, at most 9 mm of it
      if(t){touch=i;contact++;k=t}
-     else{a[o]=re[n]*(i*ds<9?.002:.0006);b[o]=im[n]*.001;lab[o]=0;see[o]=0;gain[o]=0;if(i*ds>9){for(let e=i+1;e<SAMPLES;e++){o++;a[o]=b[o]=0;lab[o]=0;see[o]=0;gain[o]=0}break}continue}
+     else{a[o]=re[n]*(i*ds<9?.002:.0006);b[o]=im[n]*.001;lab[o]=0;see[o]=0;gain[o]=0;if(i*ds>9){for(let e=i+1;e<SAMPLES;e++){o++;a[o]=b[o]=0;lab[o]=0;see[o]=0;gain[o]=0}o++;break}continue}
     }
     if(!t){ // left the body on the far side: a gas-like surface
      t=9;id=0}
@@ -107,6 +109,12 @@ class Scanner{
     a[o]=re[n]*amp*.72+spec*2.4;b[o]=im[n]*amp*.72
     lab[o]=id;see[o]=fine&&t===9&&(i-gasAt)*ds<5?gasAmp:T;gain[o]=tgc // time-gain compensation for average soft tissue
    }
+  }
+  if(this.settle){ // compare what the lines in tissue or fluid really lost with what the depth gain assumed, and correct each depth
+   for(let i=0,gap=0;i<SAMPLES;i++){let n=0,v=0
+    for(let l=0,o=i;l<LINES;l++,o+=SAMPLES)if(see[o]>.0005&&gain[o]){v+=gain[o]+20*Math.log10(see[o]);n++}
+    if(n>LINES*.15)gap+=(Math.max(0,v/n)*this.settle-gap)*.06
+    for(let l=0,o=i;l<LINES;l++,o+=SAMPLES)gain[o]-=gap}
   }
   // beam blur: short along the line, wider across, widest far from the focus
   const {c:c1,d:d1}=this,ax=1.47/mhz/ds,ka=[];for(let i=-3;i<=3;i++)ka.push(Math.exp(-i*i/(2*ax*ax)))

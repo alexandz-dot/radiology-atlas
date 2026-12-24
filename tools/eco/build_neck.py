@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import nibabel as nib, numpy as np
 from scipy import ndimage as ndi
-from common import C, Meshes, body, write
+from common import C, Meshes, body, resample, write
 work, out = Path(sys.argv[1]), Path(sys.argv[2])
 MM = .8; TOP, SIDE = 20, 112                                  # start 20 mm below the first slice; keep 112 mm on each side of the trachea
 raw = nib.load(work/'raw.nii.gz'); px, py, pz = raw.header.get_zooms()
@@ -51,21 +51,12 @@ for n in names:
     if 10 <= n[0] <= 14: n[3] = '#8b93a8'
     if n[0] in (53, 59, 60, 62): n[3] = '#83a3ff'
 names += [[i, ro, en, c] for i, _, _, ro, en, c in NEW] + [[151, 'Alte vase', 'Other vessels', '#a9b2e8']]
-# Resample to 0.8 mm. Labels: the one with the largest share after light smoothing, so that 2 mm slices leave no steps.
+# Resample to 0.8 mm
 tx = np.where((total == 16).any((0, 1)))[0].mean()*px
 xs = np.arange(max(0, tx - SIDE), min(hu0.shape[2]*px, tx + SIDE), MM); zs = np.arange(TOP, (len(hu0) - 1)*pz, MM)
 ys0 = np.where((hu0[int(TOP/pz):, :, int(tx/px)-20:int(tx/px)+20] > -300).any((0, 2)))[0]; ys = np.arange(max(0, ys0[0]*py - 5), hu0.shape[1]*py - 1, MM)
 axes = (zs/pz, ys/py, xs/px)                                  # sample positions in source voxels
-def take(a, at, lo=(0, 0, 0)):
-    return ndi.affine_transform(a, [MM/pz, MM/py, MM/px], [p[0] - o for p, o in zip(at, lo)], [len(p) for p in at], order=1, mode='nearest', output='f4')
-SOFT = [.45, .6, .6]
-hu = take(hu0, axes); best = take(ndi.gaussian_filter((lb == 0).astype('f4'), SOFT), axes); ids = np.zeros(hu.shape, 'u1')
-for i, b in enumerate(ndi.find_objects(lb), 1):
-    if b is None: continue
-    lo = [max(0, q.start - 3) for q in b]; hi = [min(n, q.stop + 3) for q, n in zip(b, lb.shape)]; box = tuple(slice(p, q) for p, q in zip(lo, hi))
-    to = tuple(slice(*np.searchsorted(p, [l, h - 1])) for p, l, h in zip(axes, lo, hi)); at = [p[k] for p, k in zip(axes, to)]
-    if any(len(p) == 0 for p in at): continue
-    a = take(ndi.gaussian_filter((lb[box] == i).astype('f4'), SOFT), at, lo); w = a > np.maximum(best[to], .2); ids[to][w] = i; best[to][w] = a[w]
+hu, ids = resample(hu0, lb, axes, [MM/pz, MM/py, MM/px], [.45, .6, .6])
 m = body(hu, 1.5/MM*.7); ys_keep = np.where(m.any((0, 2)))[0]; cut = slice(max(0, ys_keep[0] - 4), ys_keep[-1] + 5); hu, ids, m = hu[:, cut], ids[:, cut], m[:, cut]; ids = ids*m
 ml = MM**3/1000; isin = lambda k: np.isin(ids, list(k)); s = ndi.gaussian_filter(hu, .8); print('resampled', hu.shape, flush=True)
 ARTERY = [52, 54, 55, 56, 57, 58, 125, 126]; VEIN = [53, 59, 60, 62, 127, 128]; BONE = [*range(25, 51), *range(69, 79), 91, *range(92, 118), 123]; CARTILAGE = [122, 124]

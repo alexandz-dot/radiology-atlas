@@ -16,18 +16,21 @@ const themed=()=>{const light=vxTheme.light(),name=light?t('Temă întunecată',
  $('theme').innerHTML='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(light?'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z':'M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 1 0 0-9M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5')+'"/></svg>';$('theme').title=name;$('theme').setAttribute('aria-label',name)}
 $('theme').onclick=()=>{vxTheme.toggle();themed()};themed()
 
-const REGIONS=vxEcoRegions(t),asked=new URLSearchParams(location.search).get('region'),region=Object.hasOwn(REGIONS,asked)?asked:'abdomen'
-const {title:TITLE,windows:WINDOWS,tasks:TASKS,base:BASE,start:START,step:STEP,depth:DEPTH,mhz:MHZ,tick:TICK,inside:INSIDE,zoom:ZOOM,view:VIEW}=REGIONS[region]
+const REGIONS=vxEcoRegions(t),asked=new URLSearchParams(location.search).get('region'),region=Object.hasOwn(REGIONS,asked)?asked:'abdomen',GROUP=REGIONS[region].group
+const {title:TITLE,windows:WINDOWS,tasks:TASKS,base:BASE,start:START,step:STEP,depth:DEPTH,mhz:MHZ,tick:TICK,inside:INSIDE,zoom:ZOOM,view:VIEW,turn:TURN=0}=REGIONS[region]
 const SLIDERS=[['turn',t('Rotire','Rotate'),-180,180,'°'],['tilt',t('Înclinare','Tilt'),-60,60,'°'],['rock',t('Basculare','Rock'),-40,40,'°']]
 const SCAN=[['depth',t('Adâncime','Depth'),...DEPTH,' mm'],['gain',t('Amplificare','Gain'),-15,15,' dB'],['mhz',t('Frecvență','Frequency'),...MHZ,' MHz']]
 let info,full,fast,S,ct,view3,names={},colors={},cur='',mode='learn',goal=null,won=false,tags=true,cal=null,dirty=false,moveAt=0,anim=0,step=0,shown=null
 let st={turn:0,tilt:0,rock:0,...BASE,gain:0,point:null,normal:null}
 const store={on:()=>{try{return localStorage.getItem('voxira.local.off')!=='1'}catch{return false}},get(){try{return new Set(JSON.parse(localStorage.getItem('voxira.work.eco.v1'))||[])}catch{return new Set()}},set(v){try{if(this.on())localStorage.setItem('voxira.work.eco.v1',JSON.stringify([...v]))}catch{}}}
-const found=store.on()?store.get():new Set()
+const found=store.on()?store.get():new Set(),key=id=>GROUP?region+':'+id:id // the two pelves have the same label ids
 
 // ---------- panel
 $('ecTitle').textContent=TITLE;document.body.dataset.region=region;other.href='?region='+region+'&lang='+t('en','ro');$('ecRegions').setAttribute('aria-label',t('Regiune','Region'))
-for(const [k,r] of Object.entries(REGIONS)){const a=el('a',$('ecRegions'),r.tab);a.href='?region='+k+'&lang='+lang;if(k===region)a.setAttribute('aria-current','page')}
+{const link=(box,k,name,on)=>{const a=el('a',box,name);a.href='?region='+k+'&lang='+lang;if(on)a.setAttribute('aria-current','page')},all=Object.entries(REGIONS)
+ // Regions of one group (the pelvis of a man and of a woman) share a tab; a second row chooses between them.
+ for(const [k,r] of all){const first=r.group?all.find(q=>q[1].group===r.group)[0]:k;if(k===first)link($('ecRegions'),k,r.tab,r.group?r.group===GROUP:k===region)}
+ if(GROUP){const box=$('ecPick');box.hidden=false;box.setAttribute('aria-label',t('Pacient','Patient'));for(const [k,r] of all)if(r.group===GROUP)link(box,k,r.pick,k===region)}}
 $('ecModes').setAttribute('aria-label',t('Mod','Mode'))
 const learnB=button($('ecModes'),t('Ferestre','Windows'),()=>setMode('learn')),quizB=button($('ecModes'),t('Exercițiu','Practice'),()=>setMode('quiz'))
 const slider=(box,[k,name,a,b,u])=>{const r=el('div',box);r.className='ecRow';const l=el('label',r,name),i=el('input',r),o=el('output',r);l.htmlFor=i.id='ec-'+k;i.type='range';i.min=a;i.max=b;i.step=k==='mhz'?.5:1;o.htmlFor=i.id;o.dataset.u=u
@@ -38,19 +41,19 @@ el('span',$('ecPad'),t('Mută spre:','Move to:'))
 for(const [n,long,a,b] of [[t('Cap','Head'),t('Mută sonda spre cap','Move the probe to the head'),1,0],[t('Picioare','Feet'),t('Mută sonda spre picioare','Move the probe to the feet'),-1,0],[t('Dreapta','Right'),t('Mută sonda spre dreapta pacientului','Move the probe to the patient’s right'),0,1],[t('Stânga','Left'),t('Mută sonda spre stânga pacientului','Move the probe to the patient’s left'),0,-1]]){const x=button($('ecPad'),n,()=>slide(a,b));x.title=long;x.setAttribute('aria-label',long)}
 const tagB=button($('ecTools'),t('Etichete','Labels'),()=>{tags=!tags;changed()}),calB=button($('ecTools'),t('Măsoară','Measure'),()=>{cal=cal?null:[];changed()})
 button($('ecTools'),t('Resetează','Reset'),()=>{Object.assign(st,BASE,{gain:0,depth:shown?.depth||BASE.depth});changed()})
-const LAYERS=[['skin',t('Piele','Skin'),1],['bone',t('Oase','Bones'),1],['organ',t('Organe','Organs'),1],['vessel',t('Vase','Vessels'),1],['muscle',t('Mușchi','Muscles'),0]]
+const LAYERS=[['skin',t('Piele','Skin'),1],['bone',t('Oase','Bones'),1],['organ',t('Organe','Organs'),1],...(GROUP?[['bowel',t('Intestin','Bowel'),0]]:[]),['vessel',t('Vase','Vessels'),1],['muscle',t('Mușchi','Muscles'),0]]
 for(const [k,n,on] of LAYERS)press(button($('ecLayers'),n,e=>{const g=view3?.layers[k];if(!g)return;g.visible=!g.visible;press(e.currentTarget,g.visible);view3.touch()}),on)
 $('ecDrag').textContent=t('Trage pe corp ca să muți sonda, pe fundal ca să rotești','Drag on the body to move the probe, on the background to rotate')
 $('ecUsCap').textContent=t('Ecografie simulată','Simulated ultrasound');$('ecCtCap').textContent=t('CT în același plan · se încarcă','CT in the same plane · loading')
 $('us').setAttribute('aria-label',t('Ecografie simulată','Simulated ultrasound'));$('ct').setAttribute('aria-label',t('CT în planul sondei','CT in the plane of the probe'))
 $('ecLoad').textContent=t('Se încarcă corpul…','Loading the body…')
-const note=$('ecNote');note.append(t('Imagine calculată dintr-un CT real, cu structuri marcate automat; nu este o ecografie înregistrată. Fără Doppler, respirație sau bătăi cardiace. Doar pentru învățare. ','Image computed from a real CT with automatically marked structures; not a recorded ultrasound. No Doppler, breathing or heartbeat. For learning only. '))
+const note=$('ecNote');note.append(t('Imagine calculată dintr-un CT real, cu structuri marcate automat'+(GROUP?' și de mână':'')+'; nu este o ecografie înregistrată. Fără Doppler, respirație sau bătăi cardiace. Doar pentru învățare. ','Image computed from a real CT with structures marked automatically'+(GROUP?' and by hand':'')+'; not a recorded ultrasound. No Doppler, breathing or heartbeat. For learning only. '))
 const src=el('a',note,t('Surse și limite','Sources and limits'));src.href='about.html?lang='+lang+'#sources'
 
 function list(){
  const box=$('ecList');box.textContent='';press(learnB,mode==='learn');press(quizB,mode==='quiz')
  if(mode==='learn')for(const w of WINDOWS)press(button(box,w[1],()=>open(w[0])),w[0]===cur)
- else TASKS.forEach((q,i)=>{const b=button(box,'',()=>ask(i),found.has(q[0])?'ok':'');el('i',b);b.append(q[2][0].toUpperCase()+q[2].slice(1));if(found.has(q[0]))b.setAttribute('aria-label',q[2]+t(', găsit',', found'));press(b,goal===q)})
+ else TASKS.forEach((q,i)=>{const b=button(box,'',()=>ask(i),found.has(key(q[0]))?'ok':'');el('i',b);b.append(q[2][0].toUpperCase()+q[2].slice(1));if(found.has(key(q[0])))b.setAttribute('aria-label',q[2]+t(', găsit',', found'));press(b,goal===q)})
 }
 function say(title,rows=[],buttons=[],ok=''){
  const box=$('ecSay');box.textContent='';if(title)el('h2',box,title);if(ok)el('p',box,ok).className='ok'
@@ -62,17 +65,17 @@ function open(k){const w=WINDOWS.find(w=>w[0]===k);cur=k;shown=info.windows[k];l
 function setMode(m){
  mode=m;document.body.dataset.mode=m;goal=null;won=false;tags=true;shown=null
  if(m==='learn'){open(WINDOWS[0][0]);return}
- cur='';const i=TASKS.findIndex(q=>!found.has(q[0]));ask(i<0?0:i)
+ cur='';const i=TASKS.findIndex(q=>!found.has(key(q[0])));ask(i<0?0:i)
 }
 function ask(i){
  const q=TASKS[i];goal=q;won=false;cur='';step=0;shown=null;cal=null
  // Reference: how large the structure is in its own window, measured by the same scanner.
  const w=info.windows[q[1]];full.scan(w,w.depth,0,BASE.mhz);goal.share=full.seen().get(q[0])?.share||.02
- cancelAnimationFrame(anim);Object.assign(st,start(i),{turn:region==='neck'?90:0,tilt:0,rock:0,...BASE,gain:0});view3?.look(st.normal);list();prompt();changed()
+ cancelAnimationFrame(anim);Object.assign(st,start(i),{turn:TURN,tilt:0,rock:0,...BASE,gain:0});view3?.look(st.normal);list();prompt();changed()
 }
 const start=i=>skin(full,...START(i,info.size.map(x=>x*info.mm/2)))
 function prompt(){
- const q=goal,w=WINDOWS.find(w=>w[0]===q[1]),n=TASKS.filter(q=>found.has(q[0])).length,i=TASKS.indexOf(q)
+ const q=goal,w=WINDOWS.find(w=>w[0]===q[1]),n=TASKS.filter(q=>found.has(key(q[0]))).length,i=TASKS.indexOf(q)
  const next=[t('Următorul','Next'),()=>ask((i+1)%TASKS.length),'primary'],count=n+t(' din ',' of ')+TASKS.length+t(' găsite',' found')
  if(won){say(q[2][0].toUpperCase()+q[2].slice(1),[...tell(w).slice(1),['',count]],[next],t('Găsit.','Found.'));return}
  say(t('Găsește: ','Find: ')+q[2],[['',t('Adu structura în mijlocul imaginii. Etichetele apar după ce o găsești.','Bring the structure to the middle of the image. Labels appear once you find it.')],...(step?[[t('Indiciu','Hint'),w[2]]]:[]),['',count]],
@@ -120,20 +123,20 @@ function draw(s){
  for(let c=TICK;c*10<=depth;c+=TICK){const y=(g.R+c*10-top)/mm;xu.fillRect(W-10,y-1,8,2);xu.fillText(c,W-14,y+4*px)}
  const seen=s.seen()
  xu.textAlign='center';xu.lineWidth=3*px;xu.lineJoin='round';xu.strokeStyle='#050508'
- if(!off)label([...seen].filter(([id,q])=>q.share>.006&&id!==119&&colors[id]&&!info.quiet.includes(id)).sort((a,b)=>b[1].share-a[1].share).slice(0,cu.clientWidth<500?(region==='neck'?5:6):8).map(q=>q[0]),px,(x,y)=>{
+ if(!off)label([...seen].filter(([id,q])=>q.share>(GROUP?.0035:.006)&&id!==119&&colors[id]&&!info.quiet.includes(id)).sort((a,b)=>b[1].share-a[1].share).slice(0,cu.clientWidth<500?(region==='neck'?5:6):8).map(q=>q[0]),px,(x,y)=>{
   const X=(x-W/2)*mm,Y=y*mm+top,r=Math.sqrt(X*X+Y*Y),l=Math.round((Math.atan2(X,Y)/g.half+1)/2*(L-1)),i=Math.round((r-g.R)/depth*N);return l<0||l>=L||i<0||i>=N||see[l*N+i]<.006?0:lab[l*N+i]},
   y=>Math.tan(g.half)*(y*mm+top)/mm)
  if(contact<.35){xu.font=`600 ${13*px}px `+font;xu.fillStyle='#ffb48c';xu.fillText(t('Sonda nu mai atinge pielea','The probe has lost contact'),W/2,H-18)}
  if(cal){xu.strokeStyle='#ffe08a';xu.lineWidth=2;for(const [x,y] of cal){xu.beginPath();xu.moveTo(x-8,y);xu.lineTo(x+8,y);xu.moveTo(x,y-8);xu.lineTo(x,y+8);xu.stroke()}
   if(cal.length===2){xu.setLineDash([5,5]);xu.beginPath();xu.moveTo(...cal[0]);xu.lineTo(...cal[1]);xu.stroke();xu.setLineDash([])}}
  $('ecRead').textContent=!cal?'':cal.length<2?t('Alege două puncte','Pick two points'):(Math.hypot(cal[0][0]-cal[1][0],cal[0][1]-cal[1][1])*mm).toFixed(1).replace('.',t(',','.'))+' mm'
- if(goal&&!won){const q=seen.get(goal[0]);if(q&&q.share>.4*goal.share&&Math.abs(q.l/L-.5)<.2){won=true;if(step<2){found.add(goal[0]);store.set(found)}list();prompt();dirty=true}}
+ if(goal&&!won){const q=seen.get(goal[0]);if(q&&q.share>.4*goal.share&&Math.abs(q.l/L-.5)<.2){won=true;if(step<2){found.add(key(goal[0]));store.set(found)}list();prompt();dirty=true}}
  view3?.update(g,depth,s)
  if(ct)slice(g,depth,off)
 }
 // A name is written only on its own structure. If it does not fit there, a line leads from the structure to the name at the side.
 function label(ids,px,at,half){
- const W=cu.width,H=cu.height,q=4,w=W/q|0,h=H/q|0,m=new Uint8Array(w*h),d=new Uint16Array(w*h),best=new Map(),side=[[],[]],line=15*px
+ const W=cu.width,H=cu.height,q=4,w=W/q|0,h=H/q|0,m=new Uint8Array(w*h),d=new Uint16Array(w*h),best=new Map(),side=[[],[]],own=[],line=15*px
  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++)m[y*w+x]=at(x*q,y*q)
  for(let o=w;o<w*h;o++)if(m[o])d[o]=1+Math.min(m[o-1]===m[o]?d[o-1]:0,m[o-w]===m[o]?d[o-w]:0,m[o-w-1]===m[o]?d[o-w-1]:0,m[o-w+1]===m[o]?d[o-w+1]:0)
  for(let o=w*h-w-1;o>0;o--)if(m[o]){d[o]=Math.min(d[o],1+Math.min(m[o+1]===m[o]?d[o+1]:0,m[o+w]===m[o]?d[o+w]:0,m[o+w+1]===m[o]?d[o+w+1]:0,m[o+w-1]===m[o]?d[o+w-1]:0));if(!(d[best.get(m[o])]>=d[o]))best.set(m[o],o)}
@@ -144,7 +147,7 @@ function label(ids,px,at,half){
   const cx=o%w,cy=o/w|0,words=names[id].split(' '),cut=names[id].length>12&&words.length>1?Math.ceil(words.length/2):words.length,rows=[words.slice(0,cut).join(' '),words.slice(cut).join(' ')].filter(Boolean)
   const room=lines=>{const n=Math.ceil((Math.max(...lines.map(s=>xu.measureText(s).width))/2+4*px)/q),v=Math.ceil(lines.length*8*px/q);for(let y=cy-v;y<=cy+v;y+=2)for(let x=cx-n;x<=cx+n;x+=2)if(m[y*w+x]!==id)return false;return true}
   const inside=[[names[id]],rows].find(room)
-  if(inside){xu.textAlign='center';inside.forEach((s,i)=>write(s,cx*q,cy*q+4.5*px+(i-(inside.length-1)/2)*line,id));continue}
+  if(inside){inside.forEach((s,i)=>own.push([s,cx*q,cy*q+4.5*px+(i-(inside.length-1)/2)*line,id]));continue}
   side[cx*q<W/2?0:1].push({id,x:cx*q,y:cy*q,rows,w:Math.max(...rows.map(r=>xu.measureText(r).width))})
  }
  side.forEach((list,r)=>{
@@ -157,7 +160,7 @@ function label(ids,px,at,half){
    for(const [c,k] of [['#050508',3.5],[colors[e.id],1.3]]){xu.strokeStyle=c;xu.lineWidth=k*px;xu.beginPath();xu.moveTo(x,y);xu.lineTo(e.x,e.y);xu.stroke();xu.fillStyle=c;xu.beginPath();xu.arc(e.x,e.y,(k>2?4:2.8)*px,0,7);xu.fill()}}
   xu.textAlign=r?'right':'left';for(const e of list)e.rows.forEach((s,i)=>write(s,wall,e.to-(e.rows.length-1-i)*line-3.5*px,e.id))
  })
- xu.textAlign='center'
+ xu.textAlign='center';for(const a of own)write(...a) // last, so that no line runs over a name
 }
 function slice(g,depth,off){
  const W=cc.width,H=cc.height,{mm:m0,top}=fit(g,depth,W,H),mm=m0*ZOOM,[w,h,d]=info.size,m=info.mm,s=w*h,row=new Uint8Array(W),ids=full.ids,k0=g.apex.map((a,k)=>a/m-.5),tan=Math.tan(g.half)
@@ -234,7 +237,7 @@ function loop(now){
 let rest=false,cost=0
 async function boot(){
  info=await (await fetch('eco/'+region+'.json?v=1')).json();for(const s of info.names){names[s[0]]=t(s[1],s[2]);colors[s[0]]=s[3]}
- const [tissue,ids]=(await Promise.all([file('tissue'),file('ids')])).map(b=>new Uint8Array(b)),vol={tissue,ids,size:info.size,mm:info.mm,probe:info.probe};full=new Scanner(vol);fast=new Scanner(vol,112,260)
+ const [tissue,ids]=(await Promise.all([file('tissue'),file('ids')])).map(b=>new Uint8Array(b)),vol={tissue,ids,size:info.size,mm:info.mm,probe:info.probe,settle:info.settle};full=new Scanner(vol);fast=new Scanner(vol,112,260)
  $('ecLoad').textContent=t('Se încarcă modelul 3D…','Loading the 3D model…');shown=info.windows[WINDOWS[0][0]];Object.assign(st,structuredClone(shown));open(WINDOWS[0][0]);requestAnimationFrame(loop)
  body().catch(e=>{console.warn(e);$('ecLoad').textContent=t('Modelul 3D nu poate porni aici. Mută sonda cu butoanele de mai jos.','The 3D model cannot start here. Move the probe with the buttons below.')})
  file('ct').then(b=>{ct=new Uint8Array(b);$('ecCtCap').textContent=t('CT în același plan','CT in the same plane');document.body.dataset.ready='ct';dirty=true},()=>$('ecCtCap').textContent=t('CT-ul nu s-a încărcat','The CT did not load'))
