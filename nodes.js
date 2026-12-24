@@ -293,3 +293,20 @@ function noteFields(data){
   data.short=n;data.side=+side.value;return true
  }
 }
+// Lymph pathways: an outline of the usual course, with the stations along it. Ducts are not drawn on the CT.
+const drains=`
+Cap și gât|Head and neck|Ia,Ib,IIa,III,IVa|De la planșeul bucal spre grupele submentoniere sau submandibulare, apoi pe lanțul jugular profund. Există variante și drenaj bilateral.|From the floor of the mouth to the submental or submandibular groups, then along the deep jugular chain. Routes vary and may cross sides.
+Plămân|Lung|12–14,11R,10R,7,4R|De la grupele intrapulmonare spre hil și mediastin. Traseul este orientativ: ganglionii mediastinali pot fi afectați și fără cei hilari.|From the intrapulmonary groups to the hilum and mediastinum. This is a guide only: mediastinal nodes may be involved without hilar ones.
+Trunchiuri lombare și intestinale|Lumbar and intestinal trunks|PA,AC,ME,CE,RC|Se unesc prevertebral, în abdomenul superior, și continuă cu canalul toracic. La confluență poate exista o dilatație, cisterna chyli, cu anatomie variabilă.|They join in front of the spine in the upper abdomen and continue as the thoracic duct. The confluence may be dilated as the cisterna chyli, with variable anatomy.
+Canalul toracic|Thoracic duct|RC,8,1L|Urcă de la hiatusul aortic prin mediastinul posterior până la unghiul venos stâng.|Ascends from the aortic hiatus through the posterior mediastinum to the left venous angle.
+Unghiurile venoase|Venous angles|1R,1L|Limfa din jumătatea dreaptă a capului, gâtului și toracelui și din membrul superior drept ajunge de regulă la dreapta. Restul corpului drenează de obicei la stânga.|The right half of the head, neck and chest and the right upper limb usually drain to the right. The rest of the body usually drains to the left.
+`.trim().split('\n').map(line=>{const [ro,en,codes,tip,hint]=line.split('|');return {name:[ro,en],codes:codes.split(','),text:[tip,hint]}})
+function drainage(){
+ sheet(tr('Drenaj limfatic','Lymphatic drainage'))
+ el('p',modal,tr('Trasee obișnuite. Alege o stație ca să o vezi pe CT.','Usual pathways. Choose a station to see it on the CT.'))
+ for(const d of drains){
+  el('h3',modal,txt(d.name),'vxPathway');el('p',modal,txt(d.text))
+  const row=el('div',modal,'','drain');row.setAttribute('role','group');row.setAttribute('aria-label',txt(d.name))
+  for(const code of d.codes){const s=stationByCode(code),b=button(row,'',code,()=>{modal.close();if(!nodal&&!focusMode)rememberAtlas();goStation(s)});b.title=stationName(s);b.setAttribute('aria-label',stationName(s))}
+ }
+}

@@ -8,118 +8,25 @@
  }
  if(typeof window==='undefined'){module.exports={decrease};return}
  const t=s=>s.split('|')[lang]??s
- const normal='Mikael Häggström, MD', h='Hellerhoff', pd='PD', cc='by-sa/4.0'
- const muscle=['9/9f/PET_physiologic_muscle_activity.jpg','Hg6996',pd,'Captare musculară fiziologică|Physiologic muscle uptake','Urmărește distribuția alungită de-a lungul mușchilor brațelor. Verifică localizarea pe CT.|Follow the elongated uptake along the arm muscles. Check the location on CT.']
- const mc='McKeith IG, Boeve BF, Dickson DW et al. · Wikimedia edit by Lukelahood'
- const pairs={
-  nodes:['PET · Ganglioni|PET · Nodes','Ce structură corespunde captării pe imaginile de fuziune?|Which structure accounts for the uptake on the fused images?',muscle,
-   ['f/fa/HodgkinLymphomPETCT.jpg','Hg6996 · Südwestdeutsches PET-Zentrum Stuttgart am Diakonie-Klinikum',pd,'Limfom Hodgkin|Hodgkin lymphoma','Corelează focarele toracice de pe proiecția PET cu imaginea axială de fuziune. Diagnosticul provine din histologie. Miniatura nu permite scor Deauville.|Match the thoracic foci on the PET projection to the axial fusion. Diagnosis comes from histology. This figure cannot support a Deauville score.'],
-   'Focare de hipercaptare în proiecția ganglionilor mediastinali.|Foci of increased tracer uptake localize to mediastinal nodes.'],
-  neuro:['PET · Neuro','Cum diferă metabolismul occipital și cel din girusul cingulat posterior?|How do occipital and posterior cingulate metabolism differ?',
-   ['e/e2/FDG_Alzheimer_Disease_and_Dementia_with_Lewy_Bodies.jpg',mc,'by/4.0','Secțiune axială · cingulat posterior|Axial slice · posterior cingulate','Săgeata galbenă indică păstrarea relativă a metabolismului cingulat posterior în DLB, în contrast cu reducerea sa în AD. Compară cu martorul din dreapta.|The yellow arrow shows relative preservation of posterior cingulate metabolism in DLB, compared with reduction in AD. Check the control on the right.'],
-   ['f/fb/Surface_FDG_Alzheimer_Disease_and_Dementia_with_Lewy_Bodies.jpg',mc,'by/4.0','Proiecție corticală · occipital|Cortical projection · occipital','Săgețile albastre indică metabolism occipital redus în exemplul DLB față de AD și martor. Este un semn de susținere, insuficient izolat pentru diagnostic.|Blue arrows mark lower occipital metabolism in the DLB example compared with AD and the control. This is supportive and cannot establish the diagnosis alone.'],
-   'Hipometabolism occipital cu prezervarea relativă a metabolismului în girusul cingulat posterior.|Occipital hypometabolism with relatively preserved posterior cingulate metabolism.'],
-  ileum:['PET · Ileon|PET · Ileum','Există o modificare structurală în zona de hipercaptare?|Is there a structural finding at the site of increased uptake?',muscle,
-   ['1/1c/Lymphom_terminales_Ileum_74M_-_CT_3_Eb_und_PET-CT_axial_-_001.jpg',h,cc,'Limfom cu celule B · ileon terminal|B-cell lymphoma · terminal ileum','Compară peretele îngroșat circumferențial de pe CT cu inelul de captare pe fuziune. Captarea intestinală izolată nu stabilește etiologia.|Compare the circumferential wall thickening on CT with the ring of uptake on fusion. Bowel uptake alone cannot establish the cause.'],
-   'Îngroșare circumferențială a peretelui ileonului terminal cu hipercaptare FDG concordantă.|Circumferential terminal ileal wall thickening with corresponding increased FDG uptake.'],
-  mip:['PET · MIP','Ce acumulări sunt așteptate și ce focare necesită corelare pe secțiuni?|Which sites are expected and which foci need cross-sectional correlation?',muscle,
-   ['e/e9/PET-MIPS_anim_frame.PNG','Jens Langner',pd,'Captare fiziologică și metastaze hepatice|Physiologic uptake and liver metastases','Aceeași proiecție include captare cerebrală și excreție urinară fiziologice, precum și metastaze hepatice de origine colorectală descrise de autor. Confirmă localizarea pe secțiuni.|This projection includes expected brain uptake and urinary excretion alongside liver metastases from colorectal cancer documented by the author. Confirm location on cross-sections.'],
-   'Focare multiple de hipercaptare în proiecția ficatului pe imaginea MIP.|Multiple foci of increased uptake project over the liver on the MIP.'],
-  brain:['CT · Creier|CT · Brain','Compară densitatea nucleilor bazali și forma ventriculilor laterali.|Compare basal ganglia attenuation and lateral ventricular shape.',
-   ['9/93/CT_of_a_normal_brain%2C_axial_18.png',normal,'CC0','CT cerebral normal|Normal brain CT','Urmărește simetria și poziția liniei mediane pe secțiunea axială.|Trace the symmetry and midline position on the axial section.'],
-   ['5/5f/CT_of_basal_ganglionic_hemorrhage.png','Shazia Mirza & Sankalp Gokhale','by/4.0','Hemoragie în nucleii bazali|Basal ganglia hemorrhage','Observă hiperdensitatea asimetrică și compresia ventriculară. Asteriscul și săgețile sunt din imaginea originală.|Look for asymmetric hyperattenuation and ventricular compression. The asterisk and arrows are original annotations.'],
-   'Hematom profund la nivelul nucleilor bazali, cu efect de masă asupra ventriculului lateral adiacent.|Deep basal ganglia hematoma with mass effect on the adjacent lateral ventricle.'],
-  liver:['CT · Ficat|CT · Liver','Urmărește vasele. Care zone de densitate scăzută au contur rotund, fără ramificații?|Trace the vessels. Which low-attenuation areas are round without branching?',
-   ['e/e7/CT_of_a_normal_abdomen_and_pelvis%2C_axial_plane_60.png',normal,'CC0','Ficat · CT abdominal normal|Liver · normal abdominal CT','Compară omogenitatea parenchimului cu structurile vasculare.|Compare parenchymal homogeneity with the vascular structures.'],
-   ['7/71/Zystenleber_80M_-_CT_KM_pv_-_001.jpg',h,cc,'Chisturi hepatice multiple|Multiple liver cysts','Urmărește leziunile în cele trei planuri. Diagnosticul aparține sursei. Nu estima HU din imagine.|Follow the lesions in three planes. The diagnosis comes from the source. Do not estimate HU from the image.'],
-   'Multiple leziuni hepatice hipodense, rotunjite, de dimensiuni variabile.|Multiple rounded hypoattenuating liver lesions of varying sizes.'],
-  kidney:['CT · Rinichi|CT · Kidneys','Urmărește polii inferiori spre linia mediană. Există o punte între rinichi?|Follow the lower poles toward the midline. Does tissue bridge the kidneys?',
-   ['a/a9/CT_of_a_normal_abdomen_and_pelvis%2C_axial_plane_105.png',normal,'CC0','Rinichi · CT abdominal normal|Kidneys · normal abdominal CT','Identifică cei doi rinichi, de o parte și de alta a coloanei.|Locate the separate kidneys on either side of the spine.'],
-   ['a/a7/Hufeisenniere_08_-_CT_-_axial_-_024.jpg',h,'by-sa/3.0','Variantă · rinichi în potcoavă|Variant · horseshoe kidney','Caută istmul care traversează linia mediană. Descrie anatomia separat de eventualele complicații.|Look for the isthmus crossing the midline. Describe the anatomy separately from any complications.'],
-   'Fuziune renală prin istm median, cu aspect de rinichi în potcoavă.|Renal fusion across a midline isthmus, consistent with a horseshoe kidney.']
- }
  const link=(p,title,url)=>{
   const a=el('a',p,title+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer'
  }
  const btn=(p,title,fn,on)=>mark(button(p,'',t(title),fn),on)
- let consent=false,key='nodes',back='report'
- function links(p,from){
-  button(p,'read',tr('PET/CT · exemple și raport','PET/CT · examples & report'),()=>open('nodes',from)).className='petLink'
-  button(p,'duet',tr('CT · normal și patologic','CT · normal vs abnormal'),()=>open('brain',from))
- }
+ let back='report'
  function open(page,from='report'){
   back=from
-  if(Object.hasOwn(pairs,page))key=page
-  else if(!['criteria','report','gallery'].includes(page))key='nodes'
-  const tab=['report','criteria'].includes(page)?page:'gallery'
-  sheet(tr('PET/CT și anatomie comparată','PET/CT & comparative anatomy'))
+  const tab=page==='report'?'report':'criteria'
+  sheet(tr('PET/CT · criterii și raport','PET/CT · criteria & report'))
   const root=el('div',modal,'','pet42'), nav=el('div',root,'','ptNav')
   button(nav,'left',vxRead.pageName(back),()=>vxRead.hub(back))
-  for(const [id,title] of [['gallery','Compară|Compare'],['criteria','Criterii FDG|FDG criteria'],['report','Raport PET/CT|PET/CT report']]){
+  for(const [id,title] of [['criteria','Criterii FDG|FDG criteria'],['report','Raport PET/CT|PET/CT report']]){
    const b=btn(nav,title,()=>open(id,back),id===tab);b.dataset.pet=id
   }
+  if(back!=='compare')btn(nav,'Cazuri reale|Real cases',()=>vxRead.hub('compare'))
   const main=el('div',root,'','ptMain')
   if(tab==='report')report(main)
-  else if(tab==='criteria')criteria(main)
-  else gallery(main)
+  else criteria(main)
   el('small',root,t('Exercițiu educațional · fără date identificabile · separat de raportul CT.|Teaching exercise · no identifiable data · separate from the CT report.'),'ptFoot')
- }
- function gallery(root){
-  const row=el('div',root,'','ptRow'),stage=el('div',root)
-  for(const k of Object.keys(pairs))btn(row,pairs[k][0],()=>{key=k;render()}).dataset.pairKey=k
-  function render(){
-   for(const b of row.children)mark(b,b.dataset.pairKey===key)
-   stage.replaceChildren()
-   const [,question,a,b,phrase]=pairs[key],pet=a===muscle,neuro=key==='neuro'
-   el('h2',stage,t(question))
-   if(neuro){
-    el('p',stage,t('În ambele panouri FDG PET, de la stânga la dreapta · boala Alzheimer (AD), demență cu corpi Lewy (DLB), martor normal (NC).|Both FDG PET panels show Alzheimer’s disease (AD), dementia with Lewy bodies (DLB) and a normal control (NC), from left to right.'))
-    link(stage,'McKeith et al. · Neurology 2017 · Fig. 4','https://doi.org/10.1212/WNL.0000000000004058')
-   }else el('p',stage,t(pet?'Cazuri diferite. În A analizăm un tipar fiziologic, fără a declara întreaga examinare normală. Nu compara intensitatea culorilor între imagini.|Different cases. A illustrates a physiologic pattern only. The whole scan is not certified normal. Color scales differ.':'Cazuri diferite, fără aliniere, scară sau protocol comun. A este secțiunea de referință normală.|Different cases without matched scale, alignment or protocol. A is the normal reference section.'))
-   if(!consent){
-    const load=el('div',stage,'','ptLoad')
-    button(load,'layers',tr('Încarcă imaginile','Load images'),()=>{consent=true;render()}).className='primary'
-    el('small',load,t('Wikimedia Commons · conexiune externă doar la cerere, pentru această filă.|Wikimedia Commons · external requests enabled for this tab on demand.'))
-   }
-   const grid=el('div',stage,'',neuro?'ptGrid ptNeuro':'ptGrid')
-   for(const [i,[file,author,lic,title,tip]] of [a,b].entries()){
-    const card=el('section',grid,'','ptCard'),tag=i?'B':'A'
-    const bar=el('div',card,'','ptBar')
-    el('strong',bar,tag+'  /  '+t(neuro?(i?'Suprafață|Surface':'Axial'):i?'Exemplu|Example':pet?'Tipar fiziologic|Physiologic pattern':'Referință|Reference'))
-    if(consent){
-     const frame=el('div',card,'','ptFrame'),status=el('small',frame,t('Se încarcă…|Loading…'))
-     const img=el('img',frame)
-     img.hidden=true;img.referrerPolicy='no-referrer';img.alt=tag+' · '+t(pairs[key][0])
-     img.onerror=()=>{status.textContent=t('Imagine indisponibilă. Deschide sursa de mai jos.|Image unavailable. Open the source below.')}
-     img.onload=()=>{
-      status.remove();img.hidden=false
-      const zoom=button(bar,'',tr('Mărește','Enlarge'),()=>{
-       const big=card.classList.toggle('ptZoom')
-       for(const other of grid.children)if(other!==card)other.hidden=big
-       zoom.textContent=big?tr('Alăturat','Side by side'):tr('Mărește','Enlarge')
-       zoom.title=zoom.textContent;zoom.setAttribute('aria-label',zoom.textContent)
-       bar.scrollIntoView({block:'nearest'})
-      })
-      img.onclick=()=>zoom.click()
-     }
-     img.src='https://upload.wikimedia.org/wikipedia/commons/'+file
-    }
-    const credit=el('small',card,'','ptCredit')
-    link(credit,author,'https://commons.wikimedia.org/wiki/File:'+file.split('/').pop())
-    if(lic===pd)el('span',credit,tr('Domeniu public','Public domain'))
-    else link(credit,lic==='CC0'?lic:'CC '+lic.replace('/',' ').toUpperCase(),'https://creativecommons.org/'+(lic==='CC0'?'publicdomain/zero/1.0':'licenses/'+lic)+'/')
-   }
-   const reveal=el('details',stage,'','ptReveal')
-   el('summary',reveal,t('Vezi explicația și formularea|Reveal findings & reporting example'))
-   const notes=el('div',reveal,'','ptGrid')
-   for(const [i,item] of [a,b].entries()){
-    const d=el('div',notes);el('strong',d,(i?'B · ':'A · ')+t(item[3]));el('p',d,t(item[4]))
-   }
-   el('small',reveal,neuro?t('Exemplu descriptiv · DLB|Descriptive example · DLB'):t('Exemplu descriptiv · B|Descriptive example · B'))
-   el('p',reveal,t(phrase),'ptPhrase')
-   reveal.ontoggle=()=>{if(reveal.open)reveal.scrollIntoView({block:'nearest'})}
-  }
-  render()
  }
  function criteria(root){
   const grid=el('div',root,'','ptGrid')
@@ -194,7 +101,7 @@
  }
  function report(root){
   el('h2',root,t('Limfom Hodgkin · două evoluții posibile|Hodgkin lymphoma · two possible outcomes'))
-  el('p',root,t('Același punct de plecare, două scenarii fictive la final de tratament. Datele nu provin din galerie. Bifează secțiunile verificate.|Same baseline, two fictional end-of-treatment scenarios. Values are independent of the gallery images. Check each section as you review it.'))
+  el('p',root,t('Același punct de plecare, două scenarii fictive la final de tratament. Datele nu aparțin unui caz real. Bifează secțiunile verificate.|Same baseline, two fictional end-of-treatment scenarios. The values do not belong to a real case. Check each section as you review it.'))
   const rows=[
    ['Indicație și comparație|Indication & comparison','Limfom Hodgkin avid FDG. Evaluare la 8 săptămâni după chimioterapie. Comparație cu PET/CT preterapeutic cu adenopatie mediastinală de 28 mm în ax scurt, intens hipermetabolică (SUVmax 12).|FDG-avid Hodgkin lymphoma. Assessment 8 weeks after chemotherapy. Baseline PET/CT showed an intensely avid mediastinal node measuring 28 mm short axis (SUVmax 12).'],
    ['Tehnică și limite|Technique & limitations','Repaus alimentar 6 ore. Glicemie 94 mg/dL. ¹⁸F-FDG 240 MBq i.v. Achiziție la 60 min, bază de craniu–jumătatea coapselor. CT cu doză redusă, fără contrast i.v., pentru corecția atenuării și localizare. Evaluare morfologică limitată. Protocol comparabil, fără artefacte semnificative.|Fast 6 h. Glucose 94 mg/dL. IV ¹⁸F-FDG 240 MBq. Imaging at 60 min from skull base to mid-thigh. Low-dose CT without IV contrast for attenuation correction and localization. Limited morphologic assessment. Comparable protocol without significant artifacts.'],
@@ -227,5 +134,5 @@
   }
   show(0)
  }
- window.vxPet={open,links}
+ window.vxPet={open}
 })()

@@ -228,3 +228,14 @@ body.working .vxRail .vxFlag{display:none}
 /* pull down to reload (refresh.js) */
 .vxPull{position:fixed;inset:auto;left:50%;top:-34px;z-index:50;margin:0;padding:9px 16px;border:1px solid #57468a;border-radius:999px;background:#241f33;color:#d9d0ff;font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none;box-shadow:0 8px 24px #0008}.vxPull.on{background:#ceb7ff;color:#251939;border-color:#ceb7ff}
 html[data-fixed]{overscroll-behavior-y:none}
+a.vxCard{text-decoration:none;color:inherit}
+.drain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 0}
+.drain button{min-width:44px;min-height:36px;justify-content:center;padding:6px 12px;border-radius:10px;background:#292836;border:1px solid #393847;color:#e3d8fb;font-size:13px}
+.drain button:hover{background:#403357}
+.vxReal+h2,.vxReal+.vxActions+h2{margin-top:24px}
+.vxPathway{margin:18px 0 4px;font-size:15px;font-weight:620;letter-spacing:-.2px;text-transform:none}
+@media(max-width:680px){
+ .vxPage .vxReal{grid-template-columns:1fr}
+ .vxPage .vxReal .vxCard{flex-direction:row;align-items:center;gap:12px}
+ .vxPage .vxReal .vxPhoto{width:88px;height:66px}
+}

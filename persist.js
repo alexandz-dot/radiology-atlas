@@ -9,7 +9,7 @@
   set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},
   drop(k){try{localStorage.removeItem(k)}catch{}},
   // Scores, review list, skills, drafts and measurements written by the pathology cases page.
-  dropCases(){try{for(const k of Object.keys(localStorage))if(/^voxira\.(case|work|review|skills|read)\./.test(k))localStorage.removeItem(k)}catch{}}
+  dropCases(){try{for(const k of Object.keys(localStorage))if(/^voxira\.(case|work|review|skills|read)\./.test(k)||k==='atlas11-picks')localStorage.removeItem(k)}catch{}}
  }
  let on=store.get(OFF)!=='1',last='',savedAt=0,timer=0,broken=false
  const ok=x=>x&&typeof x==='object'

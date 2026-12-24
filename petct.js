@@ -296,5 +296,5 @@ document.addEventListener('keydown',e=>{
  if(!now||e.key.toLowerCase()!=='p'||document.querySelector('dialog[open]')||e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input,textarea,select'))return
  e.preventDefault();const list=MODES.map(m=>m[0]);show(list[(list.indexOf(now.mode)+1)%list.length])
 })
-return {...core,open,close,bar,tab,mip,view,outlines:()=>!!now?.outlines,active:()=>!!now,ready:()=>!!now?.pet,suv:l=>now?.pet&&now.info.lesions[l]}
+return {...core,open,close,show,bar,tab,mip,view,outlines:()=>!!now?.outlines,active:()=>!!now,ready:()=>!!now?.pet,suv:l=>now?.pet&&now.info.lesions[l]}
 })()

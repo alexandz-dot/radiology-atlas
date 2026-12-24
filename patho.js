@@ -201,9 +201,11 @@ function drawAtlas(pos,ww,wc){
  const colors={};for(const s of current.structures)for(const k of current.atlas.ids[s.label]||[])colors[k]=rgb(s.color)
  vxBeside.draw(pos,ww,wc,labels.spacing[2],colors)
 }
+// On a phone the other two planes make room, so that the case and the atlas fit on one screen (native.css).
+const bothInView=()=>{if(state.atlas)$('planes').scrollIntoView({block:'start'})}
 function atlasBar(parent){
  const b=el('button',parent,state.atlas?t('Închide atlasul','Close the atlas'):t('Compară cu atlasul','Compare with the atlas'),'cpCompare');b.setAttribute('aria-expanded',!!state.atlas)
- b.onclick=()=>{state.atlas=!state.atlas;render(state.tab);panel.querySelector('.cpCompare').focus()}
+ b.onclick=()=>{state.atlas=!state.atlas;render(state.tab);panel.querySelector('.cpCompare').focus({preventScroll:state.atlas});bothInView()}
  if(state.atlas){vxBeside.mount(parent,current,state,()=>vxMPR.refresh());vxMPR.refresh()}
 }
 let paneId=0
@@ -419,7 +421,12 @@ document.addEventListener('click',e=>{if(e.target.id==='reset'){document.body.cl
 const pageTitle=document.title=t('Voxira · Cazuri CT și PET/CT','Voxira · CT and PET/CT cases')
 cards().then(()=>{
  const q=new URLSearchParams(location.search),id=q.get('case'),blind=BLIND[q.get('read')-1]
- if((collection?.ids||LIST).includes(id))open(id)
+ if((collection?.ids||LIST).includes(id))open(id).then(()=>{
+  // ?atlas=1 opens the atlas next to the case, ?pet=1 the fusion: the links on the comparison page.
+  if(current?.id!==id)return
+  if(q.has('atlas')&&current.atlas){state.atlas=true;render(state.tab);bothInView()}
+  if(q.has('pet')&&current.pet)vxPetCt.show('fusion')
+ })
  else if((collection?.ids||BLIND).includes(blind))open(blind,true)
  else document.body.classList.remove('wait')
  if(q.has('reading')){history.replaceState(null,'',address());pick()}

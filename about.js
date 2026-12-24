@@ -8,9 +8,9 @@ const vxAbout=(()=>{
  const cropped='Decupate, reeșantionate și comprimate; aerul din afara corpului este setat la −1024 HU.|Cropped, resampled and compressed; air outside the body is set to −1024 HU.'
  // name, licence, used in, citation, what was changed, links
  const datasets=[
-  ['TotalSegmentator-CT-Lite','CC BY 4.0',['CT-urile de referință s1380 și s1397|Reference CTs s1380 and s1397','modulul s0050|s0050 module'],
+  ['TotalSegmentator-CT-Lite','CC BY 4.0',['CT-urile de referință s1380 și s1397|Reference CTs s1380 and s1397'],
    'Yao Y. TotalSegmentator-CT-Lite, derivat din: Wasserthal J et al. TotalSegmentator, Universitätsspital Basel.|Yao Y. TotalSegmentator-CT-Lite, derived from: Wasserthal J et al. TotalSegmentator, University Hospital Basel.',
-   'Axe reorientate și fișiere comprimate; s0050 este și decupat. Modelele 3D sunt extrase din măști, simplificate și netezite.|Axes reoriented and files compressed; s0050 is also cropped. The 3D models are extracted from the masks, simplified and smoothed.',
+   'Axe reorientate și fișiere comprimate. Modelele 3D sunt extrase din măști, simplificate și netezite.|Axes reoriented and files compressed. The 3D models are extracted from the masks, simplified and smoothed.',
    [['Set de date|Dataset','https://huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite'],['Set original|Original dataset','https://doi.org/10.5281/zenodo.10047292']]],
   ['FDG-PET-CT-Lesions','CC BY 4.0',['Cancer pulmonar|Lung cancer','Limfom|Lymphoma',reading],
    'Gatidis S, Kuestner T. A whole-body FDG-PET/CT dataset with manually annotated tumor lesions. The Cancer Imaging Archive, 2022.',cropped,[['TCIA','https://doi.org/10.7937/gkr0-xv29']]],
@@ -40,8 +40,7 @@ const vxAbout=(()=>{
  ]
  const other=[
   ['Exemple de înaltă rezoluție|High-resolution examples','CT_Electrodes (Seg3DData, University of Utah, MIT) și CT_Philips (Philips Medical), prin NiiVue. Se descarcă de pe GitHub doar când le alegi.|CT_Electrodes (Seg3DData, University of Utah, MIT) and CT_Philips (Philips Medical), through NiiVue. Downloaded from GitHub only when you choose them.','https://github.com/neurolabusc/niivue-images/tree/87579783591ae33603452ba48f1e20cc80a860f6#licenses'],
-  ['three.js','Desenează corpul 3D din Atlas 3D și din Ecografie. Licență MIT, copie în aplicație.|Draws the 3D body in the 3D atlas and in Ultrasound. MIT licence, copy included in the app.','https://github.com/mrdoob/three.js/tree/r170'],
-  ['Ilustrații din Wikimedia Commons|Wikimedia Commons illustrations','Folosite la comparații și la exemplele PET. Autorul și licența sunt scrise lângă fiecare imagine.|Used in the comparisons and the PET examples. Author and licence are shown next to each image.','https://commons.wikimedia.org/']
+  ['three.js','Desenează corpul 3D din Atlas 3D și din Ecografie. Licență MIT, copie în aplicație.|Draws the 3D body in the 3D atlas and in Ultrasound. MIT licence, copy included in the app.','https://github.com/mrdoob/three.js/tree/r170']
  ]
  // colour, title, who made them, what they cover
  const outlines=[
@@ -131,9 +130,9 @@ else{
  list(box,[
   'Fără cont, fără reclame, fără statistici de utilizare.|No account, no ads, no usage tracking.',
   'CT-ul propriu este citit în browser și nu se încarcă nicăieri. Măsurătorile lui dispar când îl închizi.|Your own CT is read in the browser and is not uploaded anywhere. Its measurements disappear when you close it.',
-  'Notele, ciornele și progresul rămân în browserul tău. Le poți șterge sau poți opri salvarea din Acasă → Salvat pe acest dispozitiv. Grupurile salvate în ghid se șterg din ghid.|Notes, drafts and progress stay in your browser. You can clear them or turn saving off in Home → Saved on this device. Sets saved in the guide are deleted in the guide.',
+  'Notele, ciornele și progresul rămân în browserul tău. Le poți șterge sau poți opri salvarea din Acasă → Salvat pe acest dispozitiv.|Notes, drafts and progress stay in your browser. You can clear them or turn saving off in Home → Saved on this device.',
   'Dictarea este opțională și folosește browserul. Unele browsere trimit sunetul producătorului lor.|Dictation is optional and uses the browser. Some browsers send the audio to their maker.',
-  'Site-ul este găzduit pe GitHub Pages. Exemplele de înaltă rezoluție vin de pe GitHub, iar ilustrațiile de pe Wikimedia, doar la cerere.|The site is hosted on GitHub Pages. The high-resolution examples come from GitHub and the illustrations from Wikimedia, only on request.',
+  'Site-ul este găzduit pe GitHub Pages. Exemplele de înaltă rezoluție vin de pe GitHub, doar la cerere.|The site is hosted on GitHub Pages. The high-resolution examples come from GitHub, only on request.',
   'Nu introduce date care identifică un pacient.|Do not enter data that identifies a patient.'])
 
  head('software',t('Modele și verificări','Models and checks'))

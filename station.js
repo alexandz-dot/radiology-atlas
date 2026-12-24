@@ -655,19 +655,9 @@ function choice(iconName,s,caption,fn,on=false){
  return b
 }
 $('exam').onclick=studyMenu
-function guidesSheet(){
- sheet(tr('Ghiduri și module','Guides & modules'))
- choice('nodes',tr('Grupe ganglionare pe CT','Nodal groups on CT'),tr('Deschide harta în vizualizator','Open map in viewer'),()=>{modal.close();openNodes()})
- el('p',modal,tr('Se deschid separat pe cazurile de referință. Pozițiile și notele nu se transferă între cazuri.','Opens in a separate tab on the indicated reference case. Positions and notes stay with each case.'))
- for(const [hash,k,r,e,sub,eng] of [['report','file','Raport pe secțiuni','Report outline','25 de pași','25 steps'],['lymph','layers','Sistem limfatic','Lymphatic system','45 de repere','45 landmarks'],['atlas','book','Grupuri anatomice','Anatomical groups','Selecții personalizate','Custom sets']])choice(k,tr(r,e),'s1380 · '+tr(sub,eng),'guide.html?lang='+tr('ro','en')+'#'+hash)
- choice('cube',tr('Module de anatomie','Anatomy modules'),'s0050 · '+tr('Caz separat','Separate study'),'detalii/')
-}
 $('language').onclick=()=>{lang=1-lang;renderUI();result()}
 $('info').onclick=()=>{
- sheet(tr('Ajutor și ghiduri','Help & guides'))
- el('h4',modal,tr('Ghiduri','Guides'))
- for(const [hash,k,r,e,sub,eng] of [['report','file','Raport pe secțiuni','Report outline','25 de pași','25 steps'],['lymph','layers','Sistem limfatic','Lymphatic system','45 de repere','45 landmarks'],['atlas','book','Grupuri anatomice','Anatomical groups','Selecții personalizate','Custom sets']])choice(k,tr(r,e),'s1380 · '+tr(sub,eng),'guide.html?lang='+tr('ro','en')+'#'+hash)
- choice('cube',tr('Module de anatomie','Anatomy modules'),'s0050 · '+tr('Caz separat','Separate study'),'detalii/')
+ sheet(tr('Ajutor','Help'))
  choice('globe',tr('English','Română'),tr('Schimbă limba','Change language'),()=>{modal.close();$('language').click()})
  el('h4',modal,tr('Utilizare','How to use'))
  el('p',modal,tr('Glisează pe localizator pentru a schimba secțiunea axială. Proiecția se calculează din CT-ul curent și servește doar orientării. Pe telefon, deschide-o din butonul din stânga planurilor.','Drag over the locator to change the axial slice. The projection is derived from the current CT for navigation only. On phones, tap the icon to the left of the planes.'))
@@ -722,7 +712,6 @@ function moreSheet(){
  choice(vxTheme.light()?'moon':'sun',vxTheme.light()?tr('Temă întunecată','Dark theme'):tr('Temă deschisă','Light theme'),'',()=>{modal.close();$('theme').click()})
  choice('school',tr('Test de anatomie','Anatomy quiz'),txt(zones[currentZone()].slice(1,3)),startQuiz)
  choice('stack',tr('Secțiuni cheie','Key slices'),caseId(),allMarks)
- choice('book',tr('Ghiduri și module','Guides & modules'),'',guidesSheet)
  choice('cross',tr('Linii de referință','Reference lines'),tr('Arată poziția celorlalte planuri','Show where the other planes cut'),()=>{modal.close();lines=!lines;sync()},lines)
  choice('compare',tr('Compară CT cu straturile','Compare CT with layers'),'C',()=>{modal.close();toggleSplit()},!!split)
  choice('pan',tr('Mută imaginea','Pan image'),'',()=>{modal.close();stop();action=action==='pan'?'browse':'pan';sync()},action==='pan')
