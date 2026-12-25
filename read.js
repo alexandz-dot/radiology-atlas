@@ -322,6 +322,15 @@
  // Older links: ?hub=explore, nodes, learn, read.
  const moved={explore:'anatomy',nodes:'anatomy',learn:'anatomy',read:'home'}
  const pageName=v=>v==='compare'?tr('Comparații','Comparisons'):v==='reference'?tr('Fișe de referință','Reference cards'):pages[v]?tr(pages[v][1],pages[v][2]):tr('Acasă','Home')
+ // The cases that open next to the atlas or fused with their PET (patho.js reads ?atlas and ?pet).
+ const realCases=[
+  ['liver','atlas','Metastaze hepatice|Liver metastases','Cinci leziuni, segmente Couinaud|Five lesions, Couinaud segments'],
+  ['kidney','atlas','Masă renală solidă|Solid renal mass','Rinichiul stâng|Left kidney'],
+  ['lung','atlas','Cancer pulmonar|Lung cancer','Masă perihilară stângă|Left perihilar mass'],
+  ['lymphoma','pet','Limfom mediastinal|Mediastinal lymphoma','FDG · mediastin și axile|FDG · mediastinum and axillae'],
+  ['lung','pet','Cancer pulmonar|Lung cancer','FDG · masă și stațiile 7 și 4L|FDG · mass and stations 7 and 4L'],
+  ['psma','pet','Cancer de prostată|Prostate cancer','PSMA · ganglioni iliaci și retroperitoneali|PSMA · iliac and retroperitoneal nodes']
+ ]
  const casesUrl=()=>'native.html?lang='+tr('ro','en')
  function hub(view='home'){
   view=moved[view]||view
@@ -368,6 +377,15 @@
    const text=el('div',b);el('b',text,title);if(desc)el('span',text,desc);if(note)el('small',text,note)
    b.onclick=fn;return b
   }
+  const realCards=how=>{
+   const grid=el('div',page,'','vxCards vxThree vxReal')
+   for(const [id,mode,title,desc] of realCases)if(mode===how){
+    const b=el('a',grid,'','vxCard'),img=el('img',el('div',b,'','vxPhoto')),text=el('div',b)
+    b.href=casesUrl()+'&case='+id+'&'+how+'=1';b.dataset.case=id
+    img.src='patho/'+id+'/thumb.webp';img.alt='';img.width=img.height=240
+    el('b',text,label(title));el('span',text,label(desc))
+   }
+  }
   if(home){
    el('p',page,tr('Anatomie CT, ecografie și citire oncologică. Alege ce vrei să faci.','CT anatomy, ultrasound and oncology reading. Choose what you want to do.'),'vxLead')
    if(p)button(page,'read',tr('Continuă · ','Continue · ')+modeName(p)+' · '+position(p),()=>begin(p)).className='vxContinue'
@@ -405,6 +423,7 @@
    button(maps,'segments',tr('Segmente hepatice','Liver segments'),()=>go(()=>openFocus('liver')))
    button(maps,'segments',tr('Segmente pulmonare','Lung segments'),()=>go(()=>openFocus('lung')))
    button(maps,'duet',tr('Compară două stații','Compare two stations'),()=>vxPair())
+   button(maps,'nodes',tr('Drenaj limfatic','Lymphatic drainage'),drainage)
    if(male)el('small',page,tr('Hărțile se deschid pe CT-ul feminin, s1380.','The maps open on the female CT, s1380.'),'vxMale')
    el('h3',page,tr('Test de anatomie','Anatomy quiz'))
    const tests=el('div',page,'','vxQuiz')
@@ -415,8 +434,7 @@
     if(again)b.classList.add('due')
    }
    const actions=el('div',page,'','vxActions vxMore')
-   button(actions,'duet',tr('Variante și comparații','Variants and comparisons'),()=>hub('compare'))
-   button(actions,'book',tr('Ghiduri','Guides'),guidesSheet)
+   button(actions,'duet',tr('Normal și patologic','Normal and abnormal'),()=>hub('compare'))
    button(actions,'layers',tr('Despre CT-urile de referință','About the reference CTs'),studyMenu)
   }else if(view==='report'){
    studyHead(tr('Citire ghidată','Guided reading'),tr('Pași de verificat și raport separat pentru fiecare examinare','Steps to check and a separate report for each exam'))
@@ -499,11 +517,14 @@
    }
    search.oninput=filter;scope.onchange=filter
   }else{
-   heading(tr('Variante și comparații','Variants and comparisons'))
+   heading(tr('Normal și patologic','Normal and abnormal'),tr('Cazul se deschide cu atlasul CT alături, la același nivel.','The case opens with the CT atlas next to it, at the same level.'))
+   realCards('atlas')
+   heading(tr('PET/CT · captare și CT','PET/CT · uptake and CT'),tr('Examinări reale, cu fuziune și SUV.','Real studies, with fusion and SUV.'))
+   realCards('pet')
    const actions=el('div',page,'','vxActions')
-   vxPet.links(actions,'compare')
-   window.vxCases?.mount(page)
-   heading(tr('Repere și exemple','Landmarks and examples'),tr('Compară două persoane la repere similare. Miniaturile nu sunt înregistrate anatomic și nu reprezintă un standard de normalitate. Variantele și patologia se deschid la sursa externă.','Compare two people at similar landmarks. Thumbnails are not anatomically registered or certified normal. Variants and pathology open at the external source.'))
+   button(actions,'book',tr('Criterii FDG','FDG criteria'),()=>vxPet.open('criteria','compare'))
+   button(actions,'report',tr('Raport PET/CT','PET/CT report'),()=>vxPet.open('report','compare'))
+   heading(tr('Două persoane, același nivel','Two people, same level'),tr('CT-ul feminin și cel masculin din atlas. Linkurile duc la exemple ilustrate pe alte site-uri.','The female and the male CT of the atlas. The links lead to illustrated examples on other sites.'))
    for(const [,title,index,url] of examples){
     const row=el('div',page,'','vxLesson')
     const info=el('div',row);el('strong',info,label(title))
@@ -573,7 +594,8 @@
     if(again)return
     if(modal.open||['pair','nod','report','at','module','region','case'].some(k=>param.has(k)))return
     if(param.has('pet')||param.has('compare')){
-     vxPet.open(param.get('compare')||param.get('pet'));return
+     if(['criteria','report'].includes(param.get('pet')))vxPet.open(param.get('pet'));else hub('compare')
+     return
     }
     if(param.has('desk')){
      const plan=plans.find(x=>x.key===param.get('read'))

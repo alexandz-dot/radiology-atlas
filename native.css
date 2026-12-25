@@ -151,3 +151,4 @@ body.wait #launch{visibility:hidden}
 
 /* pull down to reload (refresh.js) */
 .vxPull{position:fixed;inset:auto;left:50%;top:-34px;z-index:50;margin:0;padding:9px 16px;border:1px solid #57468a;border-radius:999px;background:#241f33;color:#d9d0ff;font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none;box-shadow:0 8px 24px #0008}.vxPull.on{background:#ceb7ff;color:#251939;border-color:#ceb7ff}
+@media(max-width:740px) and (orientation:portrait){body.case:has(.cpAtlas) #planes{height:42dvh;grid-template:1fr/1fr}body.case:has(.cpAtlas) #planes article{grid-area:1/1}body.case:has(.cpAtlas) #planes article:not(:first-child),#casePanel:has(.cpAtlas) .cpHead p{display:none}}

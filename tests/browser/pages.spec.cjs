@@ -38,7 +38,36 @@ test('older start page links still open the right page',async({page})=>{
  await page.goto('index.html?hub=read');await expect(page.locator('.vxDoor')).toHaveCount(4);await page.goto('index.html?hub=cases');await expect(page.locator('.caseCard')).toHaveCount(6)
 })
 test('male study opens',async({page})=>{await page.goto('index.html?hub=off&case=s1397');await atlasReady(page)})
-test('guide opens',async({page})=>{await page.goto('guide.html');await page.waitForLoadState('networkidle');await expect(page.locator('canvas').first()).toBeVisible()})
+test('addresses of the retired pages lead to the current ones',async({page})=>{
+ for(const [old,title] of [['guide.html#report','Raport'],['guide.html#lymph','Anatomie'],['guide.html?lang=en','Anatomy'],['detalii/','Anatomie']]){await page.goto(old);await expect(page.locator('.vxTabs .active')).toHaveText(title)}
+ await page.goto('index.html?compare=brain');await expect(page.locator('.vxHub')).toHaveAttribute('data-view','compare')
+ await page.goto('index.html?pet=criteria');await expect(page.locator('.ptNav .active')).toHaveText('Criterii FDG')
+})
+test('a device with the old s0050 module installed lets go of it',async({page})=>{
+ await page.goto('about.html')
+ const left=await page.evaluate(async()=>{
+  await caches.open('atlas-ct-mobile-v091');const r=await navigator.serviceWorker.register('detalii/sw.js')
+  for(let i=0;i<50&&(await navigator.serviceWorker.getRegistrations()).some(x=>x.scope.endsWith('/detalii/'));i++)await new Promise(f=>setTimeout(f,100))
+  return [(await navigator.serviceWorker.getRegistrations()).filter(x=>x.scope.endsWith('/detalii/')).length,await caches.has('atlas-ct-mobile-v091')]
+ })
+ expect(left).toEqual([0,false])
+})
+test('normal and abnormal: a case opens next to the atlas, or fused with its PET',async({page})=>{
+ await page.goto('index.html?hub=compare');await expect(page.locator('.vxHub a.vxCard')).toHaveCount(6)
+ await page.locator('a.vxCard[data-case=liver]').click();await expect(page.locator('.cpCompare')).toHaveAttribute('aria-expanded','true',{timeout:45000});await expect(page.locator('.cpOther canvas')).toBeVisible()
+ await page.goto('index.html?hub=compare&lang=en');await page.locator('a.vxCard[data-case=psma]').click();await expect(page.locator('.cpVisits [aria-pressed=true]')).toHaveText('Fusion',{timeout:45000})
+})
+test('phone: the case and the atlas are on one screen',async({browser})=>{
+ const context=await browser.newContext(phone),page=await context.newPage()
+ await page.goto('native.html?case=liver&atlas=1');await expect(page.locator('.cpOther canvas')).toBeInViewport({ratio:.8,timeout:45000});await expect(page.locator('#planes article').first().locator('canvas')).toBeInViewport({ratio:.9})
+ await page.locator('.cpCompare').click();await expect(page.locator('#planes article').nth(1)).toBeVisible();await context.close()
+})
+test('lymphatic drainage: each stop opens on the CT',async({page})=>{
+ await page.goto('index.html?hub=anatomy');await atlasReady(page);await page.getByRole('button',{name:'Drenaj limfatic'}).click()
+ await expect(page.locator('.drain')).toHaveCount(5);await accessible(page,'drainage');await fits(page)
+ await page.locator('.drain').nth(3).getByRole('button',{name:/^1L/}).click();await expect(page.locator('#modal')).toBeHidden();await expect(page.locator('#nodes')).toHaveClass(/active/)
+ expect(await page.evaluate(()=>nodal.code)).toBe('1L')
+})
 
 for(const lang of ['ro','en'])test('about page '+lang,async({page})=>{
  await page.goto('about.html?lang='+lang);await expect(page.locator('h1')).toHaveText(lang==='en'?'About Voxira':'Despre Voxira')

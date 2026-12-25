@@ -1,10 +1,8 @@
 # Voxira · Atlas 3D, CT, ecografie și cazuri oncologice
 
-[Deschide aplicația](https://alexandz-dot.github.io/radiology-atlas/) · [English](https://alexandz-dot.github.io/radiology-atlas/?lang=en) · [Ghid de raport](https://alexandz-dot.github.io/radiology-atlas/guide.html#report) · [Despre: surse, licențe, limite](https://alexandz-dot.github.io/radiology-atlas/about.html)
+[Deschide aplicația](https://alexandz-dot.github.io/radiology-atlas/) · [English](https://alexandz-dot.github.io/radiology-atlas/?lang=en) · [Citire ghidată și raport](https://alexandz-dot.github.io/radiology-atlas/?hub=report) · [Despre: surse, licențe, limite](https://alexandz-dot.github.io/radiology-atlas/about.html)
 
-[PET/CT și comparații](https://alexandz-dot.github.io/radiology-atlas/?pet=1) · [Criterii](https://alexandz-dot.github.io/radiology-atlas/?pet=criteria) · [Raport fictiv](https://alexandz-dot.github.io/radiology-atlas/?pet=report) · [CT normal și patologic](https://alexandz-dot.github.io/radiology-atlas/?compare=brain)
-
-Exemple statice din Wikimedia Commons, încărcate la cerere. Sursele și licențele sunt afișate pentru fiecare imagine. Comparațiile sunt între cazuri diferite. Exercițiile sunt separate de rapoartele CT. Pagina aceasta de comparații nu calculează SUV; SUV-ul real se citește la cazurile PET/CT din [Cazuri](./native.html).
+[Normal și patologic, PET/CT real](https://alexandz-dot.github.io/radiology-atlas/?hub=compare) · [Criterii FDG](https://alexandz-dot.github.io/radiology-atlas/?pet=criteria) · [Raport PET/CT fictiv](https://alexandz-dot.github.io/radiology-atlas/?pet=report)
 
 Instrument de studiu pe cazuri de referință. Fără validare clinică. Nu se folosește pentru diagnostic, stadializare, planificare, măsurători clinice sau decizii terapeutice. Nu introduceți date identificabile. Imaginile de referință pot include patologie.
 
@@ -14,7 +12,8 @@ Instrument de studiu pe cazuri de referință. Fără validare clinică. Nu se f
 - [Torace](./?read=chest&desk=path) include pași, căutare în cazul activ, măști vecine pe secțiune, opacități și formulări editabile în română sau engleză. Textul este adăugat în raport doar după verificare.
 - [Ganglioni](./?desk=nodes) folosește măștile estimate și reperele din s1380. Proiecția 3D traversează structurile. Selecțiile după sediu sunt parțiale, fără deducerea drenajului ori a stadiului.
 - [Criterii](./?desk=ref) oferă exerciții limitate la nucleul N pulmonar, nodulul solid unic incidental ori de screening inițial, morfologia unei mase renale chistice, criterii majore LR-5 și profunzimea unei lacerații splenice izolate. Verificați aplicabilitatea, ediția și sursele indicate în fiecare fișă. Nu există validare clinică.
-- [Variante și comparații](./?hub=compare) solicită imaginile externe numai după acțiunea utilizatorului. Autorii, licențele și fișierele originale sunt indicate la fiecare imagine. Cazurile nu sunt înregistrate anatomic.
+- [Normal și patologic](./?hub=compare) deschide cazurile reale cu atlasul CT alături (`native.html?case=<caz>&atlas=1`) sau cu PET-ul în fuziune (`native.html?case=<caz>&pet=1`). Aplicația nu încarcă ilustrații de pe alte site-uri.
+- **Drenaj limfatic** (Anatomie → Hărți) descrie cinci trasee și deschide pe CT stațiile de pe parcurs. Ductele nu sunt desenate.
 - [CT de înaltă rezoluție](./native.html) încarcă la cerere exemplele NiiVue CT_Electrodes și CT_Philips de pe GitHub sau citește local o serie DICOM (folder sau fișiere) ori un NIfTI-1 tridimensional pe 16 biți, în mm, fără oblicitate. Folosiți exclusiv date educaționale dezidentificate. Nu există legătură cu dosare clinice. Verificați orientarea și scalarea. Pasul voxelizării nu confirmă grosimea de achiziție. MIP folosește maximul din secțiunile aflate în banda selectată, limitată la capetele volumului. Rigla funcționează numai pe MPR.
 - Reținerea progresului este opțională. Stocarea locală conține identificatori de trasee, poziții și bife pentru cele două cazuri de studiu. Dezactivarea opțiunii șterge progresul stocat. Niciun text de raport sau fișier local nu este inclus.
 
@@ -114,7 +113,7 @@ Y. Yao, TotalSegmentator-CT-Lite, derivat din [Wasserthal et al., TotalSegmentat
 - Images/s1397.nii.gz, SHA-256 3a1c65375bab90a4387bc468dd6e433d434d5304d346f0b737aa4e3e21941c82
 - Masks/s1397.nii.gz, SHA-256 2e5a786061ce2373581f629dae546d2f82a50e7b97d09faf4197b9a9cd4d3a6f
 
-Pasul axial este cel din fișierele NIfTI publicate. Grosimea și protocolul de achiziție DICOM nu sunt confirmate. Nu se prezintă interpolarea drept o achiziție mai fină. Cazul s0050 este disponibil separat în Ghiduri.
+Pasul axial este cel din fișierele NIfTI publicate. Grosimea și protocolul de achiziție DICOM nu sunt confirmate. Nu se prezintă interpolarea drept o achiziție mai fină.
 
 ## Ganglioni pe CT
 
@@ -185,39 +184,11 @@ Pentru site-ul publicat, se adaugă `SITE=https://alexandz-dot.github.io/radiolo
 
 Porniți din directorul extras un server local cu `python -m http.server 8248 --bind 127.0.0.1` și deschideți http://127.0.0.1:8248/. Folosiți un browser actual cu DecompressionStream. Pentru un site static păstrați structura directoarelor.
 
-## Ghidurile s1380
-
-[Ghidurile](https://alexandz-dot.github.io/radiology-atlas/guide.html) se deschid în filă separată, pe cazul de corp întreg s1380. Cuprind exercițiul de raportare, grupurile anatomice și explorarea pe regiuni.
-
-### Exercițiu de raportare
-
-- „Raport” deschide 25 de secțiuni de la context, tehnică și comparație până la concluzii. Selectați o secțiune sau navigați cu Page Up și Page Down. Pe telefon deschideți „Secțiuni”. Bifa înregistrează doar progresul.
-- În secțiunile ganglionare, „Vezi grupele” deschide regiunea corespunzătoare. „Înapoi la raport” readuce secțiunea de pornire. În „Limfatic” aveți acces direct la 40 de grupe sau regiuni și 5 repere pentru drenaj. Căutarea include toate regiunile. Nivelurile cervicale urmează convenția Grégoire 2013, stațiile pulmonare și mediastinale folosesc IASLC. Abrevierile abdominale și pelvine sunt interne. Sursele se găsesc în panoul de informații.
-- Secțiunile sunt orientative. Culorile arată structuri vecine segmentate. Ganglionii și ductele nu sunt segmentate. Atlasul nu detectează leziuni, nu măsoară automat și nu face stadializare.
-- „Notă” adaugă text la pasul curent. Pentru grupe ganglionare se pot introduce lateralitatea și axul scurt în mm. „Schiță” ordonează notele pe regiuni. Selectați o notă pentru a reveni la poziția memorată sau creionul pentru modificare și ștergere. Exportați TXT înainte de reîncărcare sau închiderea filei. Notele și progresul sunt temporare. Nu introduceți date identificabile. Exclusiv educațional, fără validare clinică.
-
-### Grupuri anatomice
-
-- În modul Atlas este selectat grupul „Plămâni și trahee”. Cele 17 grupuri sunt organizate pe regiuni. Numele grupului deschide o secțiune reprezentativă și setează fereastra. Plus adaugă un grup fără a schimba poziția. Bifa îl elimină. Structurile comune rămân vizibile dacă sunt incluse și în alt grup activ.
-- În „Structuri” folosiți + pentru a personaliza selecția. Alegeți un nume pentru localizare. Căutarea include toate regiunile. „În secțiune” folosește secțiunea axială curentă.
-- Steaua salvează grupul, poziția și fereastra în browserul folosit. Lista „Salvate” permite revenirea și ștergerea. Nu introduceți date personale în numele grupurilor.
-- Banda colorată de sub glisor aproximează intervalul axial al structurii sau selecției. Butonul cu pin revine la reper. Pe telefon, grupurile din regiunea curentă sunt accesibile și prin glisarea orizontală a listei de sub planuri, dacă înălțimea ecranului permite.
-- „Etichete” activează denumirile structurilor vizibile, prioritizând selecția. „Contur” păstrează doar marginile măștilor. Comutatorul de deplasare apare după mărire. Pe desktop tasta / deschide căutarea, iar Space ținut apăsat ascunde temporar măștile.
-- Miniaturile sunt proiecții ilustrative ale măștilor cazului s1380. Grupurile sunt selecții educaționale, fără pretenția de a cuprinde toate structurile unei regiuni.
-
-### Explorare
-
-- Selectați Cap, Gât, Torace, Abdomen sau Pelvis. Limitele sunt repere de navigare aproximative.
-- Derulați cu rotița sau prin glisare verticală. Selectați o structură din imagine sau căutați după nume în română sau engleză. Comanda / deschide căutarea. Lista „În secțiune” folosește secțiunea axială curentă.
-- „Izolează” limitează suprapunerea la masca selectată. „Doar CT” ascunde măștile. „Reper” indică punctul sincronizat. Mărirea este centrată pe punctul selectat. Resetarea readuce regiunea la poziția inițială.
-- Fereastra cerebrală folosește opțional media a trei secțiuni axiale adiacente, dacă sunt disponibile. HU reprezintă voxelul central. Ferestrele și interpolarea de afișare nu modifică valorile stocate.
-- „Module 3D” deschide alt caz, s0050. Folosiți legătura s1380 pentru revenire. Modulele hepatice, pulmonare și ganglionare nu sunt înregistrate pe s1380.
-
 ## Date și limite
 
 Atlas educațional, fără validare clinică. Nu se folosește pentru diagnostic, stadializare sau tratament. CT de corp, detaliu cerebral limitat. Regiunea facială este parțial estompată în sursă. Măștile de creier și craniu nu delimitează structurile intracraniene individuale.
 
-Sursa s1380 este Yongcheng Yao, TotalSegmentator-CT-Lite, https://huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite, derivat din Wasserthal et al., University Hospital Basel, TotalSegmentator, https://doi.org/10.5281/zenodo.10047292. Imagini și măști sub CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Atribuirea și limitele s0050 se află în detalii/README.md.
+Sursa s1380 este Yongcheng Yao, TotalSegmentator-CT-Lite, https://huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite, derivat din Wasserthal et al., University Hospital Basel, TotalSegmentator, https://doi.org/10.5281/zenodo.10047292. Imagini și măști sub CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
 
 S-au folosit Images/s1380.nii.gz și Masks/s1380.nii.gz. Geometria NIfTI coincide. Am inversat cele trei axe pentru afișare radiologică, păstrând toate cele 543 de secțiuni de 1,5 mm și câmpul x=[16,304), y=[24,248) din planul reorientat de 320 × 320. Toți voxelii etichetați au fost păstrați. Am tradus etichetele și comprimat datele în 34 de blocuri gzip, fiecare cu cel mult 16 secțiuni Int16 little-endian HU și măști Uint8. Memorie brută aproximativ 100 MiB, suplimentar față de afișare. Au fost verificate 113 puncte de navigare în măștile corespunzătoare. Aceasta este verificare tehnică, nu validare medicală.
 

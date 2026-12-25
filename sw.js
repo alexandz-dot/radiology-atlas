@@ -2,10 +2,12 @@
 // Pages, scripts and styles: network first, the last good copy kept for offline use.
 // CT data (.bin, .mesh, .nii.gz) and the organ model (.onnx, .wasm): kept in a separate cache that survives app updates.
 // A request that names its SHA-256 (?h=…) is immutable and served from the cache first.
-const CACHE='atlas-ct-mobile-v121',DATA='atlas-ct-mobile-v09-data'
+const CACHE='atlas-ct-mobile-v122',DATA='atlas-ct-mobile-v09-data'
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png']
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())))
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('atlas-ct-mobile-')&&k!==CACHE&&k!==DATA).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))
+// Data of the retired s0050 module leaves the device with the next update.
+const retired=()=>caches.open(DATA).then(async c=>{for(const r of await c.keys())if(new URL(r.url).pathname.includes('/detalii/'))await c.delete(r)}).catch(()=>{})
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('atlas-ct-mobile-')&&k!==CACHE&&k!==DATA).map(k=>caches.delete(k)))).then(retired).then(()=>self.clients.claim())))
 const isData=path=>/\.(bin|mesh|onnx|wasm)$|\.nii\.gz$/.test(path)
 function keep(name,request,response){
  if(response.ok&&response.status===200&&response.type==='basic'){const copy=response.clone();caches.open(name).then(c=>c.put(request,copy)).catch(()=>{})}

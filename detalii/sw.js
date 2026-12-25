@@ -1,1 +1,6 @@
-const CACHE='atlas-ct-mobile-v091';const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('atlas-ct-mobile-')&&k!==CACHE&&k!=='atlas-ct-mobile-v09-data').map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin||new URL(e.request.url).pathname.endsWith('.bin'))return;e.respondWith(fetch(e.request).catch(()=>caches.match(e.request).then(r=>r||(e.request.mode==='navigate'?caches.match('./index.html'):Response.error()))))});
+// The separate s0050 module is gone. This worker replaces the old one, removes what it kept and signs itself off.
+self.addEventListener('install',()=>self.skipWaiting())
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ await caches.delete('atlas-ct-mobile-v091')
+ await self.registration.unregister()
+})()))
